@@ -61,6 +61,8 @@ Ejemplo: video llamado `historia-de-nayarit` para **Nayarit en Punto**:
 
 Las marcas pueden compartir componentes a través de `src/shared/`, pero sus recursos y campañas permanecen separados. Evitar almacenar imágenes o videos fuera de la marca correspondiente.
 
+Cuando existan composiciones, **Remotion Studio también las agrupará por marca**, utilizando `<Folder name="Nayarit en Punto">`, `<Folder name="Axl Rivera">`, etc. en `src/Root.tsx`. Una marca sin videos todavía no aparecerá en Studio; sí será visible en el explorador de VS Code.
+
 ## Cómo iniciar
 
 ```bash

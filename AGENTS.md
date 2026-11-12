@@ -21,6 +21,8 @@ Nuevas marcas: nombres de carpeta en minúsculas, sin acentos, separados por gui
 
 No poner materiales de una marca en la carpeta de otra. Dar a cada composición un ID distinto con prefijo representativo de su marca.
 
+En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nombre de marca">` y mantener cada proyecto dentro de la carpeta de su marca. No crear composiciones ficticias solo para mostrar carpetas vacías en Studio.
+
 ## Proceso antes de desarrollar
 1. Elegir marca y nombrar el proyecto.
 2. Consultar la Skill de Remotion pertinente.
