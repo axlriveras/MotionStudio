@@ -1,0 +1,74 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition:
+        description: Composicion a exportar
+        required: true
+        default: IntroVertical
+        type: choice
+        options:
+          - IntroHorizontal
+          - IntroVertical
+          - PromoVertical
+          - MediaVertical
+          - MediaHorizontal
+      props_json:
+        description: 'Props en JSON (opcional, ejemplo {"title":"Hola"})'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    name: Exportar MP4
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - name: Instalar dependencias
+        run: npm install --no-audit --no-fund
+
+      - name: Instalar navegador
+        run: npx remotion browser ensure
+
+      - name: Validar parametros opcionales
+        env:
+          VIDEO_PROPS: ${{ inputs.props_json }}
+        shell: bash
+        run: |
+          if [ -n "$VIDEO_PROPS" ]; then
+            node -e 'const p=JSON.parse(process.env.VIDEO_PROPS); if (!p || Array.isArray(p) || typeof p !== "object") {throw Error("Las props deben ser un objeto JSON");}'
+            printf '%s' "$VIDEO_PROPS" > /tmp/remotion-props.json
+          fi
+
+      - name: Renderizar video
+        env:
+          COMPOSITION_ID: ${{ inputs.composition }}
+        shell: bash
+        run: |
+          mkdir -p out
+          if [ -f /tmp/remotion-props.json ]; then
+            npx remotion render src/index.ts "$COMPOSITION_ID" "out/$COMPOSITION_ID.mp4" --codec=h264 --concurrency=2 --props=/tmp/remotion-props.json
+          else
+            npx remotion render src/index.ts "$COMPOSITION_ID" "out/$COMPOSITION_ID.mp4" --codec=h264 --concurrency=2
+          fi
+
+      - name: Guardar MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.composition }}
+          path: out/*.mp4
+          retention-days: 7
+          if-no-files-found: error
