@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   verify:
-    name: TypeScript y composiciones
+    name: Validar estudio de Remotion
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -22,13 +22,17 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Instalar dependencias
-        run: npm install --no-audit --no-fund
+        run: npm ci
 
-      - name: Comprobar tipos
+      - name: Comprobar TypeScript
         run: npm run typecheck
 
-      - name: Instalar navegador de Remotion
-        run: npx remotion browser ensure
-
-      - name: Verificar composiciones registradas
-        run: npm run compositions
+      - name: Comprobar composiciones cuando existan
+        shell: bash
+        run: |
+          if grep -Eq '<(Composition|Still)([[:space:]>])' src/Root.tsx; then
+            npx remotion browser ensure
+            npm run compositions
+          else
+            echo "Estudio vacío: sin composiciones, como se solicitó."
+          fi

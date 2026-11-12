@@ -1,121 +1,70 @@
-# Remotion — Estudio de video 🎬
+# Remotion — Estudio limpio
 
-Proyecto base para crear, previsualizar y exportar videos programáticos con **Remotion + React + TypeScript**. Incluye composiciones editables, formatos para redes sociales, soporte para video/audio propio y renderizado manual desde GitHub Actions.
+Este repositorio es el **entorno base** de Remotion, React y TypeScript. Se reorganizó para comenzar desde cero.
 
-## Requisitos
+**Estado actual: sin proyectos, videos, composiciones, imágenes, música ni renders de campañas.** Al abrir Remotion Studio, la lista de composiciones aparecerá vacía: es intencional.
 
-- **Node.js 22** (hay un archivo `.nvmrc`).
-- **npm**.
-- macOS, Windows o Linux compatible con [Remotion](https://www.remotion.dev/docs).
-- Para imágenes, música y clips reales: tener derecho a utilizarlos.
+Se conservan la configuración del Codespace, las dependencias, el control de versiones y las **13 Skills de Remotion** para el agente de programación.
 
-> GitHub guarda el **código**. Remotion Studio se ejecuta en tu computadora o entorno de desarrollo; **no es un editor de video alojado automáticamente en GitHub**.
-
-## Empezar
+## Iniciar en el Codespace
 
 ```bash
-git clone https://github.com/axlriveras/Remotion.git
-cd Remotion
 npm install
 npm run dev
 ```
 
-Se abrirá **Remotion Studio** (generalmente en `http://localhost:3000`) para editar propiedades, inspeccionar la línea de tiempo y previsualizar las composiciones.
-
-## Composiciones iniciales
-
-| ID | Formato | Duración | Uso |
-| --- | --- | --- | --- |
-| `IntroHorizontal` | 1920 × 1080 · 30 fps | 6 s | Apertura para YouTube y video horizontal |
-| `IntroVertical` | 1080 × 1920 · 30 fps | 6 s | Apertura para reels e historias |
-| `PromoVertical` | 1080 × 1920 · 30 fps | 15 s | Promoción de tres escenas |
-| `MediaVertical` | 1080 × 1920 · 30 fps | 10 s | Clip real con título y música opcional |
-| `MediaHorizontal` | 1920 × 1080 · 30 fps | 10 s | Versión horizontal para footage |
-| `PortadaCuadrada` | 1080 × 1080 | Imagen | Portada / miniatura estática |
-
-Todas las composiciones tienen un **estado visual de ejemplo** y funcionan sin archivos multimedia externos. Los títulos, colores, llamados a la acción y rutas de medios se pueden editar desde las propiedades de Remotion Studio.
-
-## Comandos
+Para validar el entorno:
 
 ```bash
-npm run dev                    # Abrir Remotion Studio
-npm run compositions           # Listar composiciones
-npm run typecheck              # Validación TypeScript
-npm run render:horizontal      # MP4 1080p horizontal
-npm run render:vertical        # MP4 vertical
-npm run render:promo           # MP4 promocional
-npm run render:media           # MP4 con footage opcional
-npm run render:cover           # PNG cuadrado
+npm run typecheck
+npm run compositions
 ```
 
-Los renders se guardan en `out/` (ignorado por Git).
+`npm run compositions` puede informar que no hay composiciones; **no es un fallo del proyecto** cuando todavía no hemos creado ninguna.
 
-### Personalizar desde JSON
-
-```bash
-npx remotion render src/index.ts IntroVertical out/mi-intro.mp4 --props=examples/intro.props.json
-npx remotion render src/index.ts PromoVertical out/mi-promo.mp4 --props=examples/promo.props.json
-npx remotion render src/index.ts MediaVertical out/mi-video.mp4 --props=examples/media.props.json
-```
-
-También puedes cambiar los **defaultProps** en `src/Root.tsx` o editarlos visualmente desde Studio.
-
-## Usar video, audio e imágenes
-
-- Coloca clips en `public/media/`, música y locuciones en `public/audio/`, imágenes en `public/images/`.
-- En `MediaVertical` o `MediaHorizontal`, establece `videoSrc` como `"media/mi-clip.mp4"` y `musicSrc` como `"audio/mi-musica.mp3"`. Si dejas las rutas vacías, se ve una composición gráfica de respaldo.
-- También se aceptan URLs HTTPS, siempre que el servidor permita acceder al archivo y la licencia de uso sea adecuada.
-- `muteVideo` permite silenciar el audio original para dar prioridad a la música.
-- Para medios grandes, considera **Git LFS** o almacenamiento externo y evita subir videos finales al historial Git.
-
-No hay reconocimiento de voz ni subtitulado automático instalado por defecto; el campo `caption` sirve como texto superpuesto editable.
-
-## Renderizar directamente desde GitHub
-
-1. Ve a la pestaña **Actions** del repositorio.
-2. Selecciona el workflow **Render video**.
-3. Pulsa **Run workflow**, elige una composición y, si quieres, pega un objeto JSON de propiedades.
-4. Descarga el MP4 de la sección **Artifacts** cuando termine.
-
-Este proceso **se ejecuta sólo de forma manual** y puede consumir minutos de GitHub Actions, según tu plan. El workflow **CI** valida TypeScript cuando haces `push` o abres un pull request.
-
-## Estructura
+## Organización de nuevos proyectos
 
 ```text
 src/
-  index.ts                 # Punto de entrada de Remotion
-  Root.tsx                 # Registro y formatos
-  theme.ts                 # Tokens de estilo compartidos
-  components/
-    DecorativeBackground.tsx
-    KineticText.tsx
-  videos/
-    BrandIntro.tsx
-    SocialPromo.tsx
-    MediaVideo.tsx
-    SquareCover.tsx
+  index.ts               # Registro de Remotion (infraestructura)
+  Root.tsx               # Punto único donde registraremos las composiciones
+  projects/              # Un directorio por video o campaña
+  shared/                # Componentes de uso común
+
 public/
-  media/                   # Clips
-  audio/                   # Música/locuciones
-  images/                  # Fotografías/logotipos
-examples/                  # Props JSON reutilizables
-.github/workflows/
-  ci.yml                   # Control de tipos
-  render.yml               # Render remoto bajo demanda
-AGENTS.md                  # Convenciones para agentes de IA
+  projects/              # Recursos de cada proyecto, agrupados por su nombre
+  shared/                # Recursos genéricos reutilizables
+
+docs/                    # Guiones, fuentes, especificaciones, decisiones
+
+.agents/skills/           # Skills instaladas
+.github/workflows/ci.yml # Comprobación de TypeScript
 ```
 
-## Cómo crear otro video
+### Convención por proyecto
 
-1. Crea un componente React en `src/videos/`.
-2. Usa `useCurrentFrame()`, `useVideoConfig()`, `spring()` e `interpolate()` para animar de forma determinista.
-3. Registra un `<Composition />` (o `<Still />`) en `src/Root.tsx` con ID, dimensiones, FPS, duración y `defaultProps`.
-4. Abre Studio, revisa el encuadre y exporta el archivo.
+Por ejemplo, cuando creemos un documental llamado `mi-documental`:
 
-Referencia: [Documentación oficial](https://www.remotion.dev/docs) · [Licencia de Remotion](https://www.remotion.dev/license).
+- Código: `src/projects/mi-documental/`
+- Fotografías, clips y audio: `public/projects/mi-documental/`
+- Guion y fuentes: `docs/mi-documental.md`
+- Registro: `src/Root.tsx` con un ID único
 
-**Importante:** Remotion tiene condiciones de licencia específicas para ciertos usos organizacionales o comerciales. Revísalas antes de desplegar un servicio de renderizado.
+**Primero crear y aprobar una prueba corta en Remotion Studio.** Solo entonces se construye el video completo. No agregar proyectos ni contenido de ejemplo sin indicación expresa.
 
-## Estado de la configuración
+## Comandos
 
-Los paquetes de Remotion están fijados a la misma versión exacta para evitar incompatibilidades. Al ejecutar `npm install` por primera vez se generará `package-lock.json`; recomendamos incluirlo en el siguiente commit. El repositorio no contiene credenciales ni archivos multimedia de terceros.
+- `npm run dev` — iniciar Remotion Studio.
+- `npm run studio` — equivalente a `dev`.
+- `npm run typecheck` — comprobar tipos de TypeScript.
+- `npm run compositions` — listar composiciones cuando existan.
+
+## Respaldo previo a la limpieza
+
+Se conserva toda la versión anterior en la rama de GitHub:
+
+`backup/remotion-completo-antes-de-limpieza-2026-11-12`
+
+Esa rama es una copia recuperable y **no forma parte de la rama principal limpia**.
+
+No eliminar la rama de respaldo sin una solicitud explícita.
