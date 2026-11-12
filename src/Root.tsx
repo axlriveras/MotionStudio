@@ -109,7 +109,7 @@ export const RemotionRoot: FC = () => {
           width={1080}
           height={1920}
           defaultProps={{
-            showArchivePortrait: false,
+            showArchivePortrait: true,
             portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
             narrationSrc: '',
             musicSrc: '',
@@ -124,7 +124,7 @@ export const RemotionRoot: FC = () => {
           width={1920}
           height={1080}
           defaultProps={{
-            showArchivePortrait: false,
+            showArchivePortrait: true,
             portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
             narrationSrc: '',
             musicSrc: '',
