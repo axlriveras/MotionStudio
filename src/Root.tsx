@@ -1,8 +1,13 @@
 import type {FC} from 'react';
 
 /**
- * Remotion Studio starts empty by design.
- * Register a new Composition in this file after defining a project
- * inside src/projects/<project-slug>/.
+ * Registro central de composiciones.
+ *
+ * Cada nuevo proyecto pertenece a una marca:
+ * src/brands/<marca>/projects/<proyecto>/
+ *
+ * Studio empieza deliberadamente sin composiciones.
+ * Al crear un video, importarlo y registrar su <Composition /> aquí
+ * con un identificador único y el prefijo de la marca.
  */
 export const RemotionRoot: FC = () => null;

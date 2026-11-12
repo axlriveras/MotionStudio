@@ -1,70 +1,93 @@
-# Remotion — Estudio limpio
+# Remotion — Estudio organizado por marcas
 
-Este repositorio es el **entorno base** de Remotion, React y TypeScript. Se reorganizó para comenzar desde cero.
+Entorno limpio para producir videos con **Remotion, React y TypeScript**. Los proyectos se agrupan primero por **marca** y, dentro de cada marca, por **video o campaña**. No hay composiciones de ejemplo ni videos cargados.
 
-**Estado actual: sin proyectos, videos, composiciones, imágenes, música ni renders de campañas.** Al abrir Remotion Studio, la lista de composiciones aparecerá vacía: es intencional.
+## Marcas iniciales
 
-Se conservan la configuración del Codespace, las dependencias, el control de versiones y las **13 Skills de Remotion** para el agente de programación.
+| Marca | Identificador de carpeta |
+| --- | --- |
+| Nayarit en Punto | `nayarit-en-punto` |
+| Axl Rivera | `axl-rivera` |
+| Stay See | `stay-see` |
 
-## Iniciar en el Codespace
+Se podrán incorporar más marcas creando nuevas carpetas con la misma convención, sin afectar proyectos existentes.
+
+## Estructura
+
+```text
+src/
+  Root.tsx                       # Registro de composiciones (vacío por ahora)
+  index.ts
+  brands/
+    nayarit-en-punto/
+      projects/
+    axl-rivera/
+      projects/
+    stay-see/
+      projects/
+  shared/                        # Componentes React reutilizables
+
+public/
+  brands/
+    nayarit-en-punto/
+      identity/                   # Logos, gráficos de marca, fuentes con licencia
+      projects/                   # Imágenes, clips y audios por proyecto
+    axl-rivera/
+      identity/
+      projects/
+    stay-see/
+      identity/
+      projects/
+  shared/                        # Recursos audiovisuales comunes
+
+docs/
+  brands/
+    nayarit-en-punto/
+    axl-rivera/
+    stay-see/
+
+.agents/skills/                  # Skills Remotion instaladas
+```
+
+### Regla para cada video
+
+Ejemplo: video llamado `historia-de-nayarit` para **Nayarit en Punto**:
+
+- Código: `src/brands/nayarit-en-punto/projects/historia-de-nayarit/`
+- Imágenes, video y audio: `public/brands/nayarit-en-punto/projects/historia-de-nayarit/`
+- Guion, fuentes, créditos y derechos: `docs/brands/nayarit-en-punto/historia-de-nayarit.md`
+- ID de composición único, con prefijo de marca (por ejemplo, `NEPHistoriaDeNayaritVertical`).
+- Registrar cada composición en `src/Root.tsx` **solo** cuando exista y esté lista para revisión.
+
+Las marcas pueden compartir componentes a través de `src/shared/`, pero sus recursos y campañas permanecen separados. Evitar almacenar imágenes o videos fuera de la marca correspondiente.
+
+## Cómo iniciar
 
 ```bash
 npm install
 npm run dev
 ```
 
-Para validar el entorno:
+Validación:
 
 ```bash
 npm run typecheck
-npm run compositions
 ```
 
-`npm run compositions` puede informar que no hay composiciones; **no es un fallo del proyecto** cuando todavía no hemos creado ninguna.
+Actualmente Studio **no registra composiciones**; es intencional, porque estamos empezando desde cero. `npm run compositions` se utiliza cuando ya hay composiciones registradas.
 
-## Organización de nuevos proyectos
+## Cómo trabajar
 
-```text
-src/
-  index.ts               # Registro de Remotion (infraestructura)
-  Root.tsx               # Punto único donde registraremos las composiciones
-  projects/              # Un directorio por video o campaña
-  shared/                # Componentes de uso común
+1. Elegir la marca.
+2. Crear una carpeta de proyecto dentro de esa marca.
+3. Definir formato, duración, guion y recursos propios.
+4. Crear una primera prueba corta y comprobar su resultado visual en Remotion Studio.
+5. Desarrollar el resto de la producción solo después de validar la prueba.
 
-public/
-  projects/              # Recursos de cada proyecto, agrupados por su nombre
-  shared/                # Recursos genéricos reutilizables
+No generar proyectos de muestra ni traer composiciones del historial sin solicitarlo.
 
-docs/                    # Guiones, fuentes, especificaciones, decisiones
+## Respaldo histórico
 
-.agents/skills/           # Skills instaladas
-.github/workflows/ci.yml # Comprobación de TypeScript
-```
+La rama `backup/remotion-completo-antes-de-limpieza-2026-11-12` conserva el estado anterior a la limpieza, por si alguna vez necesitamos consultar archivos históricos. No es parte de este estudio limpio.
 
-### Convención por proyecto
-
-Por ejemplo, cuando creemos un documental llamado `mi-documental`:
-
-- Código: `src/projects/mi-documental/`
-- Fotografías, clips y audio: `public/projects/mi-documental/`
-- Guion y fuentes: `docs/mi-documental.md`
-- Registro: `src/Root.tsx` con un ID único
-
-**Primero crear y aprobar una prueba corta en Remotion Studio.** Solo entonces se construye el video completo. No agregar proyectos ni contenido de ejemplo sin indicación expresa.
-
-## Comandos
-
-- `npm run dev` — iniciar Remotion Studio.
-- `npm run studio` — equivalente a `dev`.
-- `npm run typecheck` — comprobar tipos de TypeScript.
-- `npm run compositions` — listar composiciones cuando existan.
-
-## Respaldo previo a la limpieza
-
-Se conserva toda la versión anterior en la rama de GitHub:
-
-`backup/remotion-completo-antes-de-limpieza-2026-11-12`
-
-Esa rama es una copia recuperable y **no forma parte de la rama principal limpia**.
-
-No eliminar la rama de respaldo sin una solicitud explícita.
+Las dependencias y las 13 Skills instaladas permanecen disponibles.
