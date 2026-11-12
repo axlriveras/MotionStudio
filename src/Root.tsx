@@ -6,6 +6,7 @@ import {SocialPromo} from './videos/SocialPromo';
 import {SquareCover} from './videos/SquareCover';
 import {CafeCasaJimenez} from './videos/CafeCasaJimenez';
 import {TigreDeAlica} from './videos/TigreDeAlica';
+import {TigreDeAlicaEditorial} from './videos/TigreDeAlicaEditorial';
 
 export const RemotionRoot: FC = () => {
   return (
@@ -101,6 +102,37 @@ export const RemotionRoot: FC = () => {
       </Folder>
 
       <Folder name="Documentales">
+        <Composition
+          id="TigreDeAlicaEditorialVertical"
+          component={TigreDeAlicaEditorial}
+          durationInFrames={2400}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{
+            portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
+            showPortrait: true,
+            musicSrc: '',
+            narrationSrc: '',
+            accentColor: '#dd4739',
+          }}
+        />
+        <Composition
+          id="TigreDeAlicaEditorialHorizontal"
+          component={TigreDeAlicaEditorial}
+          durationInFrames={2400}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
+            showPortrait: true,
+            musicSrc: '',
+            narrationSrc: '',
+            accentColor: '#dd4739',
+          }}
+        />
+
         <Composition
           id="TigreDeAlicaVertical"
           component={TigreDeAlica}
