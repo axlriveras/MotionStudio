@@ -52,3 +52,15 @@ El producto debe preservar exactamente la bolsa central de 500 gramos de la foto
 ## Archivos finales
 
 Los MP4 de entrega del primer corte se han producido en 1920×1080 y 1080×1920, H.264, 30 fps. El render maestro se realizó a partir de las fotografías y banda sonora del paquete de producción. La composición de Remotion registra estructura y timings para posteriores ediciones; el ajuste visual de esa implementación debe validarse con las fotografías cargadas antes de publicar un render desde Studio.
+
+## Versión 2 — movimiento cinematográfico
+
+Las composiciones `CasaJimenezHorizontal` y `CasaJimenezVertical` ahora incluyen un ajuste de `motionIntensity` (predeterminado: 1). Los cinco planos reciben movimientos de cámara diferentes: travellings, micro-panorámicas, zoom de revelación y acercamiento final. Hay un solapamiento de 23 fotogramas con fundidos progresivos, entrada tipográfica por líneas, reflejo lateral tenue y un fundido musical al principio y al final.
+
+- `motionIntensity: 0` elimina el movimiento de cámara.
+- `motionIntensity: 1` es la versión cinematográfica recomendada.
+- `motionIntensity: 1.2` intensifica el movimiento con precaución (revisa los bordes del encuadre).
+- El video conserva los **25 segundos, 30 fps y 5 escenas**, y **no deforma ni redibuja** las fotografías originales.
+- El material sigue siendo una sucesión de fotografías en movimiento, no video capturado con cámara ni una reconstrucción tridimensional. Para rotaciones reales de la bolsa o acciones físicas continuas, se necesitarían clips originales o material animado adicional.
+
+En tu Codespace, trae el commit más reciente con `git pull --ff-only` (después de confirmar que tus cambios locales estén guardados) y recarga Remotion Studio.

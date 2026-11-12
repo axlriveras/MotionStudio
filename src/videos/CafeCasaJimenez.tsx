@@ -3,8 +3,9 @@ import {Audio} from '@remotion/media';
 import {
   AbsoluteFill,
   CanvasImage,
+  Easing,
   interpolate,
-  Series,
+  Sequence,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
@@ -25,9 +26,15 @@ export type CafeCasaJimenezProps = {
   readonly musicSrc: string;
   readonly brandName: string;
   readonly tagline: string;
+  /** 0 = still, 1 = cinematic default, up to 1.4 = stronger travel. */
+  readonly motionIntensity?: number;
 };
 
-type StageProps = Pick<CafeCasaJimenezProps, 'usePhotographs' | 'assetFolder'> & {
+type CameraShot = 'aroma' | 'zipper' | 'identity' | 'hero' | 'closing';
+
+type StageProps = Pick<CafeCasaJimenezProps, 'usePhotographs' | 'assetFolder' | 'motionIntensity'> & {
+  readonly shot: CameraShot;
+  readonly durationInFrames: number;
   readonly photo: string;
   readonly portraitPhoto: string;
   readonly fallback: ReactNode;
@@ -164,20 +171,95 @@ const SampleBag: FC<{final?: boolean; brandName: string; tagline: string}> = ({
   );
 };
 
+/**
+ * Camera movement is intentionally performed on the original photo as a single
+ * layer: no warping of the pouch, artwork, zipper, or brand typography.
+ * Parameters are distinct per shot to avoid a repeating slideshow zoom.
+ * The overscan minimizes visible edges during lateral tracking.
+ */
+const cameraShots: Record<
+  CameraShot,
+  {
+    readonly scale: readonly [number, number];
+    readonly x: readonly [number, number];
+    readonly y: readonly [number, number];
+    readonly angle: readonly [number, number];
+    readonly highlight: number;
+  }
+> = {
+  aroma: {
+    scale: [1.16, 1.33],
+    x: [0.035, -0.035],
+    y: [-0.02, 0.025],
+    angle: [-0.45, 0.35],
+    highlight: 0.055,
+  },
+  zipper: {
+    scale: [1.27, 1.16],
+    x: [0.038, -0.028],
+    y: [-0.028, 0.026],
+    angle: [0, 0],
+    highlight: 0.105,
+  },
+  identity: {
+    scale: [1.16, 1.27],
+    x: [-0.026, 0.035],
+    y: [0.016, -0.022],
+    angle: [0, 0],
+    highlight: 0.072,
+  },
+  hero: {
+    scale: [1.24, 1.055],
+    x: [0.012, 0],
+    y: [0.014, 0],
+    angle: [0, 0],
+    highlight: 0.055,
+  },
+  closing: {
+    scale: [1.075, 1.15],
+    x: [0, -0.015],
+    y: [0, -0.01],
+    angle: [0, 0],
+    highlight: 0.065,
+  },
+};
+
 const StudioStage: FC<StageProps> = ({
   usePhotographs,
   assetFolder,
   photo,
   portraitPhoto,
   fallback,
+  shot,
+  durationInFrames,
+  motionIntensity,
 }) => {
   const frame = useCurrentFrame();
-  const {width, height, fps} = useVideoConfig();
+  const {width, height} = useVideoConfig();
   const portrait = height > width;
-  const zoom = interpolate(frame, [0, 7 * fps], [1.02, 1.08], {
+  const camera = cameraShots[shot];
+  const intensity = Math.min(1.4, Math.max(0, motionIntensity ?? 1));
+  const total = Math.max(1, durationInFrames - 1);
+  const tween = (begin: number, end: number) =>
+    interpolate(frame, [0, total], [begin, end], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+      easing: Easing.bezier(0.32, 0.04, 0.52, 1),
+    });
+  const zoom = tween(
+    1 + (camera.scale[0] - 1) * intensity,
+    1 + (camera.scale[1] - 1) * intensity,
+  );
+  const translateX = tween(camera.x[0], camera.x[1]) * width * intensity;
+  const translateY = tween(camera.y[0], camera.y[1]) * height * intensity;
+  const rotation = tween(camera.angle[0], camera.angle[1]) * intensity;
+  const focus = interpolate(frame, [0, Math.min(total, 16)], [2.1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
+    easing: Easing.bezier(0.18, 0.65, 0.3, 1),
   });
+  const beamTravel = tween(-0.23, 0.24) * width;
+
   return (
     <AbsoluteFill
       style={{
@@ -187,26 +269,57 @@ const StudioStage: FC<StageProps> = ({
         color: palette.ivory,
       }}
     >
-      {usePhotographs ? (
-        <CanvasImage
-          src={staticFile(
-            assetFolder.replace(/\/+$/, '') + '/' + (portrait ? portraitPhoto : photo),
-          )}
-          style={{
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            scale: zoom,
-          }}
-        />
-      ) : (
-        fallback
-      )}
+      <AbsoluteFill
+        style={{
+          scale: zoom,
+          translate: `${translateX}px ${translateY}px`,
+          rotate: `${rotation}deg`,
+          overflow: 'hidden',
+        }}
+      >
+        {usePhotographs ? (
+          <CanvasImage
+            src={staticFile(
+              assetFolder.replace(/\/+$/, '') + '/' + (portrait ? portraitPhoto : photo),
+            )}
+            style={{
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+              filter: `blur(${focus}px)`,
+            }}
+          />
+        ) : (
+          fallback
+        )}
+      </AbsoluteFill>
+
+      {/* A very soft moving reflection creates life on the matte packaging
+          without repainting the label or changing the image geometry. */}
+      <AbsoluteFill
+        style={{
+          pointerEvents: 'none',
+          opacity: camera.highlight * intensity,
+          background:
+            'linear-gradient(103deg, transparent 18%, #F5D4A200 36%, #FCE4C8 49%, #E0B68100 60%, transparent 80%)',
+          translate: `${beamTravel}px 0px`,
+          mixBlendMode: 'screen',
+        }}
+      />
+
+      <AbsoluteFill
+        style={{
+          pointerEvents: 'none',
+          background:
+            'radial-gradient(ellipse at 53% 42%, transparent 35%, #0303045C 100%)',
+          opacity: portrait ? 0.25 : 0.34,
+        }}
+      />
       <AbsoluteFill
         style={{
           background:
             'linear-gradient(90deg, #020203B0 0%, transparent 62%), linear-gradient(0deg, #02020348, transparent 35%)',
-          opacity: usePhotographs && portrait ? 0.30 : 1,
+          opacity: usePhotographs && portrait ? 0.24 : 0.82,
         }}
       />
     </AbsoluteFill>
@@ -221,15 +334,14 @@ const Copy: FC<{text: string; durationInFrames: number; isLast?: boolean}> = ({
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const portrait = height > width;
-  const appear = interpolate(frame, [0.4 * fps, 1.1 * fps], [0, 1], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  const depart = interpolate(frame, [durationInFrames - 0.45 * fps, durationInFrames], [1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
+  const depart = interpolate(
+    frame,
+    [durationInFrames - 0.55 * fps, durationInFrames],
+    [1, 0],
+    {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'},
+  );
   const baseSize = portrait ? 87 : isLast ? 110 : 91;
+
   return (
     <div
       style={{
@@ -245,14 +357,46 @@ const Copy: FC<{text: string; durationInFrames: number; isLast?: boolean}> = ({
         whiteSpace: 'pre-line',
         color: palette.ivory,
         textShadow: '0 4px 18px #000000A8',
-        opacity: appear * depart,
-        transform: 'translateY(' + (1 - appear) * 30 + 'px)',
       }}
     >
       {!isLast && (
-        <div style={{height: 3, background: palette.champagne, width: 65, marginBottom: 35}} />
+        <div
+          style={{
+            height: 3,
+            background: palette.champagne,
+            width: interpolate(frame, [0.2 * fps, 0.85 * fps], [0, 65], {
+              extrapolateLeft: 'clamp',
+              extrapolateRight: 'clamp',
+              easing: Easing.bezier(0.16, 1, 0.3, 1),
+            }),
+            opacity: depart,
+            marginBottom: 35,
+          }}
+        />
       )}
-      {text}
+
+      {text.split('\n').map((line, i) => (
+        <span
+          key={i}
+          style={{
+            display: 'block',
+            opacity:
+              interpolate(
+                frame,
+                [(0.22 + i * 0.14) * fps, (0.85 + i * 0.14) * fps],
+                [0, 1],
+                {
+                  extrapolateLeft: 'clamp',
+                  extrapolateRight: 'clamp',
+                  easing: Easing.bezier(0.18, 0.65, 0.3, 1),
+                },
+              ) * depart,
+            translate: `${interpolate(frame, [(0.22 + i * 0.14) * fps, (1 + i * 0.14) * fps], [46, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.bezier(0.16, 1, 0.3, 1)})}px 0px`,
+          }}
+        >
+          {line}
+        </span>
+      ))}
     </div>
   );
 };
@@ -260,13 +404,13 @@ const Copy: FC<{text: string; durationInFrames: number; isLast?: boolean}> = ({
 const AromaScene: FC<CafeCasaJimenezProps> = (props) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const fade = interpolate(frame, [0, 0.35 * fps, 3.6 * fps, 4 * fps], [0, 1, 1, 0], {
+  const fade = interpolate(frame, [0, 0.55 * fps], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
   return (
     <AbsoluteFill style={{opacity: fade}}>
-      <StudioStage {...props} photo="01-aroma.jpg" portraitPhoto="v01-aroma.jpg" fallback={<Beans />} />
+      <StudioStage {...props} shot="aroma" durationInFrames={4 * fps + 8} photo="01-aroma.jpg" portraitPhoto="v01-aroma.jpg" fallback={<Beans />} />
       <Copy text={'Hay aromas\nque permanecen.'} durationInFrames={4 * fps} />
     </AbsoluteFill>
   );
@@ -276,7 +420,7 @@ const ZipperScene: FC<CafeCasaJimenezProps> = (props) => {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const portrait = height > width;
-  const fade = interpolate(frame, [0, 0.3 * fps, 4.6 * fps, 5 * fps], [0, 1, 1, 0], {
+  const fade = interpolate(frame, [0, 0.75 * fps], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -284,6 +428,8 @@ const ZipperScene: FC<CafeCasaJimenezProps> = (props) => {
     <AbsoluteFill style={{opacity: fade}}>
       <StudioStage
         {...props}
+        shot="zipper"
+        durationInFrames={5 * fps + 23}
         photo="02-cierre.jpg"
         portraitPhoto="v02-cierre.jpg"
         fallback={
@@ -313,7 +459,7 @@ const ZipperScene: FC<CafeCasaJimenezProps> = (props) => {
 const BrandScene: FC<CafeCasaJimenezProps> = (props) => {
   const frame = useCurrentFrame();
   const {fps, height, width} = useVideoConfig();
-  const fade = interpolate(frame, [0, 0.3 * fps, 4.6 * fps, 5 * fps], [0, 1, 1, 0], {
+  const fade = interpolate(frame, [0, 0.75 * fps], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -321,6 +467,8 @@ const BrandScene: FC<CafeCasaJimenezProps> = (props) => {
     <AbsoluteFill style={{opacity: fade}}>
       <StudioStage
         {...props}
+        shot="identity"
+        durationInFrames={5 * fps + 23}
         photo="03-identidad.jpg"
         portraitPhoto="v03-identidad.jpg"
         fallback={
@@ -350,7 +498,7 @@ const BrandScene: FC<CafeCasaJimenezProps> = (props) => {
 const HeroScene: FC<CafeCasaJimenezProps> = (props) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
-  const fade = interpolate(frame, [0, 0.4 * fps, 6.6 * fps, 7 * fps], [0, 1, 1, 0], {
+  const fade = interpolate(frame, [0, 0.75 * fps], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -358,6 +506,8 @@ const HeroScene: FC<CafeCasaJimenezProps> = (props) => {
     <AbsoluteFill style={{opacity: fade}}>
       <StudioStage
         {...props}
+        shot="hero"
+        durationInFrames={7 * fps + 23}
         photo="04-producto.jpg"
         portraitPhoto="v04-producto.jpg"
         fallback={
@@ -376,7 +526,7 @@ const ClosingScene: FC<CafeCasaJimenezProps> = (props) => {
   const frame = useCurrentFrame();
   const {fps, height, width} = useVideoConfig();
   const portrait = height > width;
-  const fade = interpolate(frame, [0, 0.35 * fps, 3.3 * fps, 4 * fps], [0, 1, 1, 0], {
+  const fade = interpolate(frame, [0, 0.75 * fps, 3.82 * fps, 4.5 * fps], [0, 1, 1, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -384,6 +534,8 @@ const ClosingScene: FC<CafeCasaJimenezProps> = (props) => {
     <AbsoluteFill style={{opacity: fade}}>
       <StudioStage
         {...props}
+        shot="closing"
+        durationInFrames={4.5 * fps}
         photo="05-cierre-marca.jpg"
         portraitPhoto="v05-cierre-marca.jpg"
         fallback={<SampleBag final brandName={props.brandName} tagline={props.tagline} />}
@@ -391,6 +543,8 @@ const ClosingScene: FC<CafeCasaJimenezProps> = (props) => {
       <Copy text={props.brandName} durationInFrames={4 * fps} isLast />
       <div
         style={{
+          opacity: interpolate(frame, [0.8 * fps, 1.55 * fps, 3.8 * fps, 4.5 * fps], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}),
+          translate: `0px ${interpolate(frame, [0.8 * fps, 1.55 * fps], [20, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}px`,
           position: 'absolute',
           left: portrait ? 94 : 145,
           top: portrait ? 465 : 570,
@@ -406,29 +560,42 @@ const ClosingScene: FC<CafeCasaJimenezProps> = (props) => {
   );
 };
 
+/**
+ * Solapamiento de 23 fotogramas entre escenas: el plano siguiente entra
+ * mientras el anterior todavía se mueve. Los cinco planos terminan
+ * exactamente en el fotograma 750 (25 s a 30 fps).
+ *
+ * No añadimos dependencias externas de transiciones: las entradas por
+ * opacidad ocurren dentro de cada escena y son totalmente deterministas.
+ */
 export const CafeCasaJimenez: FC<CafeCasaJimenezProps> = (props) => {
+  const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+
   return (
     <AbsoluteFill style={{backgroundColor: palette.ink}}>
-      <Series>
-        <Series.Sequence name="01 Aroma" durationInFrames={4 * fps} premountFor={fps}>
-          <AromaScene {...props} />
-        </Series.Sequence>
-        <Series.Sequence name="02 El cierre" durationInFrames={5 * fps} premountFor={fps}>
-          <ZipperScene {...props} />
-        </Series.Sequence>
-        <Series.Sequence name="03 La identidad" durationInFrames={5 * fps} premountFor={fps}>
-          <BrandScene {...props} />
-        </Series.Sequence>
-        <Series.Sequence name="04 El protagonista" durationInFrames={7 * fps} premountFor={fps}>
-          <HeroScene {...props} />
-        </Series.Sequence>
-        <Series.Sequence name="05 Cierre de marca" durationInFrames={4 * fps} premountFor={fps}>
-          <ClosingScene {...props} />
-        </Series.Sequence>
-      </Series>
+      <Sequence name="01 Aroma — travelling macro" from={0} durationInFrames={4 * fps + 8} premountFor={fps}>
+        <AromaScene {...props} />
+      </Sequence>
+      <Sequence name="02 El cierre — retroceso" from={3.5 * fps} durationInFrames={5 * fps + 23} premountFor={fps}>
+        <ZipperScene {...props} />
+      </Sequence>
+      <Sequence name="03 La identidad — desplazamiento" from={8.5 * fps} durationInFrames={5 * fps + 23} premountFor={fps}>
+        <BrandScene {...props} />
+      </Sequence>
+      <Sequence name="04 El protagonista — revelación" from={13.5 * fps} durationInFrames={7 * fps + 23} premountFor={fps}>
+        <HeroScene {...props} />
+      </Sequence>
+      <Sequence name="05 Cierre — acercamiento" from={20.5 * fps} durationInFrames={4.5 * fps} premountFor={fps}>
+        <ClosingScene {...props} />
+      </Sequence>
+
       {props.musicSrc.trim() && (
-        <Audio src={staticFile(props.musicSrc)} volume={0.65} premountFor={fps} />
+        <Audio
+          src={staticFile(props.musicSrc)}
+          premountFor={fps}
+          volume={interpolate(frame, [0, 0.8 * fps, 24 * fps, 25 * fps], [0, 0.64, 0.64, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}
+        />
       )}
     </AbsoluteFill>
   );

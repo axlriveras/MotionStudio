@@ -113,6 +113,7 @@ export const RemotionRoot: FC = () => {
             musicSrc: 'audio/casa-jimenez/banda-original.mp3',
             brandName: 'CASA JIMÉNEZ',
             tagline: 'Tradición Familiar',
+            motionIntensity: 1,
           }}
         />
         <Composition
@@ -128,6 +129,7 @@ export const RemotionRoot: FC = () => {
             musicSrc: '',
             brandName: 'CASA JIMÉNEZ',
             tagline: 'Tradición Familiar',
+            motionIntensity: 1,
           }}
         />
       </Folder>
