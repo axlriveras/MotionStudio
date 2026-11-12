@@ -108,9 +108,9 @@ export const RemotionRoot: FC = () => {
           width={1920}
           height={1080}
           defaultProps={{
-            usePhotographs: false,
+            usePhotographs: true,
             assetFolder: 'images/casa-jimenez',
-            musicSrc: '',
+            musicSrc: 'audio/casa-jimenez/banda-original.mp3',
             brandName: 'CASA JIMÉNEZ',
             tagline: 'Tradición Familiar',
           }}
@@ -123,7 +123,7 @@ export const RemotionRoot: FC = () => {
           width={1080}
           height={1920}
           defaultProps={{
-            usePhotographs: false,
+            usePhotographs: true,
             assetFolder: 'images/casa-jimenez',
             musicSrc: '',
             brandName: 'CASA JIMÉNEZ',
