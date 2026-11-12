@@ -616,10 +616,6 @@ const Opening: FC<{props: TigreCaricaturaProps}> = ({props}) => {
         <Title at={3.9} color={GOLD} size={portrait?135:158}>DE ÁLICA</Title>
         <Explanation at={4.7}>Su nombre real: Manuel Lozada.</Explanation>
       </div>
-      <Actor pose="surprised"
-        poses={['surprised','point','talk','hero','present']}
-        props={props}
-        style={portrait?{top:height*.49}:undefined}/>
       <Stamps items={[
         {at:3.8,text:'MANUEL LOZADA'},
         {at:6.4,text:'EL PERSONAJE'},
@@ -647,8 +643,6 @@ const Origins: FC<{props: TigreCaricaturaProps}> = ({props}) => {
         <Title at={1.2} color={INK}>EN DISPUTA</Title>
         <Explanation color={INK} at={2}>Un tiempo de haciendas y conflictos por la tierra.</Explanation>
       </div>
-      <Actor pose="think" poses={['think','talk','point','think','present']}
-        props={props} style={portrait?{left:width*.12,top:height*.445,width:width*.78}:undefined}/>
       <Stamps bright items={[
         {at:3.3,text:'¿DE QUIÉN ERA LA TIERRA?'},
         {at:6.4,text:'HACIENDAS Y PUEBLOS'},
@@ -707,9 +701,6 @@ const Peoples: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           );
         })}
       </div>
-      <Actor pose="point" poses={['present','point','talk','point','hero']}
-        props={props}
-        style={portrait?{left:width*.34,width:width*.69,top:height*.47}:{left:width*.63,width:width*.35}}/>
       <Stamps items={[
         {at:3.8,text:'DESDE 1858'},
         {at:6.3,text:'DIVERSAS COMUNIDADES'},
@@ -760,9 +751,6 @@ const Alliances: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           );
         })}
       </div>
-      <Actor pose="serious" poses={['think','serious','point','determined','talk']}
-        props={props}
-        style={portrait?{left:width*.19,top:height*.48,width:width*.71}:{left:width*.6}}/>
       <Stamps items={[
         {at:4.0,text:'¿HÉROE O CAUDILLO?'},
         {at:7.1,text:'HISTORIA COMPLEJA'},
@@ -819,9 +807,6 @@ const Plan: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           }}>RECREACIÓN GRÁFICA, NO DOCUMENTO ORIGINAL</div>
         </div>
       </div>
-      <Actor pose="point" poses={['present','point','talk','determined','point']}
-        props={props} style={portrait?
-        {left:width*.35,top:height*.49,width:width*.68}: {left:width*.55,top:height*.07,width:width*.40}}/>
       <Stamps bright items={[
         {at:3.9,text:'17 DE ENERO'},
         {at:6.5,text:'PUEBLOS UNIDOS'},
@@ -868,9 +853,6 @@ const End: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           );
         })}
       </div>
-      <Actor pose="serious" poses={['serious','determined','think','serious','hero']}
-        props={props} style={portrait?
-        {left:width*.23,top:height*.53,width:width*.69}:{left:width*.59,width:width*.35}}/>
       <Stamps items={[
         {at:4.2,text:'28 DE ENERO'},
         {at:8.1,text:'19 DE JULIO'},
@@ -897,11 +879,6 @@ const Legacy: FC<{props: TigreCaricaturaProps}> = ({props}) => {
         <Title at={.9} color={BURGUNDY} size={portrait?124:147}>LOZADA</Title>
         <Explanation at={2} color={INK}>Su legado todavía genera debate.</Explanation>
       </div>
-      <Actor pose="think" poses={['think','present','serious','talk','wave']}
-        props={props}
-        style={portrait?{left:width*.40,top:height*.52,width:width*.50,opacity:0.76}:{
-          left:width*.64,width:width*.29,opacity:0.74,
-        }}/>
       <div style={{
         position:'absolute',
         left:portrait?width*.11:width*.42,
@@ -948,6 +925,46 @@ const Legacy: FC<{props: TigreCaricaturaProps}> = ({props}) => {
         {at:10.1,text:'Su legado sigue abierto al debate histórico.'},
       ]}/>
     </Stage>
+  );
+};
+
+/**
+ * El presentador NO pertenece a ninguna escena. Su única instancia
+ * queda visible encima de todas las transiciones durante 80 segundos.
+ */
+const PersistentTigre: FC<{props: TigreCaricaturaProps}> = ({props}) => {
+  const frame = useCurrentFrame();
+  const {fps, width, height, portrait} = useCanvas();
+  const second = frame / fps;
+  const chapters: ReadonlyArray<{from: number; poses: readonly Pose[]}> = [
+    {from: 0, poses: ['surprised', 'talk', 'present', 'hero']},
+    {from: 9, poses: ['think', 'talk', 'point', 'present']},
+    {from: 20, poses: ['point', 'present', 'talk', 'hero']},
+    {from: 31, poses: ['think', 'serious', 'point', 'determined']},
+    {from: 42, poses: ['present', 'point', 'talk', 'determined']},
+    {from: 53, poses: ['serious', 'determined', 'think', 'serious']},
+    {from: 66, poses: ['think', 'present', 'talk', 'wave']},
+  ];
+  const chapter = [...chapters].reverse().find((part) => second >= part.from) ?? chapters[0];
+  const pose = chapter.poses[
+    Math.floor((second - chapter.from) / 2.35) % chapter.poses.length
+  ];
+
+  return (
+    <AbsoluteFill style={{zIndex: 100, pointerEvents: 'none', overflow: 'hidden'}}>
+      <Actor
+        pose={pose}
+        props={props}
+        style={{
+          left: portrait ? width * 0.32 : width * 0.605,
+          top: portrait ? height * 0.395 : height * 0.105,
+          width: portrait ? width * 0.69 : width * 0.36,
+          height: portrait ? height * 0.61 : height * 0.89,
+          opacity: 1,
+          zIndex: 101,
+        }}
+      />
+    </AbsoluteFill>
   );
 };
 
@@ -998,6 +1015,8 @@ export const TigreDeAlicaCaricatura: FC<TigreCaricaturaProps> = (props) => {
       <Sequence name="07 · El hombre real" from={66*fps} durationInFrames={14*fps} premountFor={fps}>
         <Legacy props={props}/>
       </Sequence>
+      {/* Una sola capa visible durante toda la historia. */}
+      <PersistentTigre props={props}/>
       <Footer/>
       {props.musicSrc.trim() && (
         <Audio src={staticFile(props.musicSrc)} volume={0.19} premountFor={fps}/>
