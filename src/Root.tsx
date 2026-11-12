@@ -7,7 +7,7 @@ import type {FC} from 'react';
  * src/brands/<marca>/projects/<proyecto>/
  *
  * Studio empieza deliberadamente sin composiciones.
- * Al crear un video, importarlo y registrar su <Composition /> aquí
+ * Al crear un video, importarlo y registrar su composición aquí
  * con un identificador único y el prefijo de la marca.
  */
 export const RemotionRoot: FC = () => null;
