@@ -1,0 +1,81 @@
+name: Verificar nuevo Tigre piloto
+
+on:
+  push:
+    paths:
+      - src/videos/TigreNuevoPersonaje.tsx
+      - src/videos/TigreDeAlicaPiloto.tsx
+      - src/Root.tsx
+      - .github/workflows/tigre-piloto.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Dependencias
+        run: npm ci
+
+      - name: Compilar TypeScript
+        run: npm run typecheck
+
+      - name: Navegador
+        run: npx remotion browser ensure
+
+      - name: Capturas de los fotogramas 0, 2, 4, 6 y 7
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out/piloto
+          for sec in 0 2 4 6 7; do
+            npx remotion still src/index.ts TigreDeAlicaPilotoVertical \
+              "out/piloto/vertical-$sec.png" --frame=$((sec * 30)) --log=error
+            npx remotion still src/index.ts TigreDeAlicaPilotoHorizontal \
+              "out/piloto/horizontal-$sec.png" --frame=$((sec * 30)) --log=error
+          done
+
+      - name: Contar pixeles del rostro naranja
+        shell: bash
+        run: |
+          python3 -m pip install --quiet --break-system-packages pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          previews=sorted(Path("out/piloto").glob("*.png"))
+          assert len(previews)==10
+          for path in previews:
+              im=Image.open(path).convert("RGB")
+              w,h=im.size
+              if h>w:
+                  region=im.crop((int(.35*w),int(.34*h),int(.87*w),int(.66*h)))
+              else:
+                  region=im.crop((int(.63*w),int(.14*h),int(.92*w),int(.60*h)))
+              orange=0
+              for r,g,b in region.getdata():
+                  if r>170 and 85<g<225 and b<120 and r>g*1.26 and g>b*1.65:
+                      orange+=1
+              print(path.name, "rostro naranja:",orange)
+              assert orange>6000,f"Personaje no visible: {path}"
+          print("El tigre está presente en los 10 fotogramas probados.")
+          PY
+
+      - name: Adjuntar capturas comprobables
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tigre-nuevo-piloto-8seg
+          path: out/piloto/
+          retention-days: 14

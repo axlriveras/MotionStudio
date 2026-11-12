@@ -5,9 +5,7 @@ import {MediaVideo} from './videos/MediaVideo';
 import {SocialPromo} from './videos/SocialPromo';
 import {SquareCover} from './videos/SquareCover';
 import {CafeCasaJimenez} from './videos/CafeCasaJimenez';
-import {TigreDeAlica} from './videos/TigreDeAlica';
-import {TigreDeAlicaEditorial} from './videos/TigreDeAlicaEditorial';
-import {TigreDeAlicaCaricatura} from './videos/TigreDeAlicaCaricatura';
+import {TigreDeAlicaPiloto} from './videos/TigreDeAlicaPiloto';
 
 export const RemotionRoot: FC = () => {
   return (
@@ -104,102 +102,20 @@ export const RemotionRoot: FC = () => {
 
       <Folder name="Documentales">
         <Composition
-          id="TigreDeAlicaCaricaturaVertical"
-          component={TigreDeAlicaCaricatura}
-          durationInFrames={2400}
+          id="TigreDeAlicaPilotoVertical"
+          component={TigreDeAlicaPiloto}
+          durationInFrames={240}
           fps={30}
           width={1080}
           height={1920}
-          defaultProps={{
-            accentColor: '#9a3531',
-            characterLabel: 'El Tigre de Álica',
-            useCharacterGif: false,
-            characterGifSrc: 'images/tigre-de-alica/tigre-animado.gif',
-            historicalPortraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
-            showHistoricalPortrait: true,
-            musicSrc: '',
-            narrationSrc: '',
-          }}
         />
         <Composition
-          id="TigreDeAlicaCaricaturaHorizontal"
-          component={TigreDeAlicaCaricatura}
-          durationInFrames={2400}
+          id="TigreDeAlicaPilotoHorizontal"
+          component={TigreDeAlicaPiloto}
+          durationInFrames={240}
           fps={30}
           width={1920}
           height={1080}
-          defaultProps={{
-            accentColor: '#9a3531',
-            characterLabel: 'El Tigre de Álica',
-            useCharacterGif: false,
-            characterGifSrc: 'images/tigre-de-alica/tigre-animado.gif',
-            historicalPortraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
-            showHistoricalPortrait: true,
-            musicSrc: '',
-            narrationSrc: '',
-          }}
-        />
-
-        <Composition
-          id="TigreDeAlicaEditorialVertical"
-          component={TigreDeAlicaEditorial}
-          durationInFrames={2400}
-          fps={30}
-          width={1080}
-          height={1920}
-          defaultProps={{
-            portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
-            showPortrait: true,
-            musicSrc: '',
-            narrationSrc: '',
-            accentColor: '#dd4739',
-          }}
-        />
-        <Composition
-          id="TigreDeAlicaEditorialHorizontal"
-          component={TigreDeAlicaEditorial}
-          durationInFrames={2400}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{
-            portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
-            showPortrait: true,
-            musicSrc: '',
-            narrationSrc: '',
-            accentColor: '#dd4739',
-          }}
-        />
-
-        <Composition
-          id="TigreDeAlicaVertical"
-          component={TigreDeAlica}
-          durationInFrames={2400}
-          fps={30}
-          width={1080}
-          height={1920}
-          defaultProps={{
-            showArchivePortrait: true,
-            portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
-            narrationSrc: '',
-            musicSrc: '',
-            accentColor: '#d4ad76',
-          }}
-        />
-        <Composition
-          id="TigreDeAlicaHorizontal"
-          component={TigreDeAlica}
-          durationInFrames={2400}
-          fps={30}
-          width={1920}
-          height={1080}
-          defaultProps={{
-            showArchivePortrait: true,
-            portraitSrc: 'history/manuel-lozada/loc-portrait.jpg',
-            narrationSrc: '',
-            musicSrc: '',
-            accentColor: '#d4ad76',
-          }}
         />
       </Folder>
 
