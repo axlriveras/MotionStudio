@@ -50,3 +50,42 @@ Consultar \`docs/TIGRE-DE-ALICA.md\` y \`docs/TIGRE-DE-ALICA-EDITORIAL.md\`. En 
 1. Actualizar el Codespace mediante \`git pull --ff-only\` si no hay modificaciones locales sin guardar.
 2. Abrir Remotion Studio → Documentales → \`TigreDeAlicaCaricaturaVertical\`.
 3. Reproducir una escena con parpadeo, movimiento del brazo y cambios de escenario. El render final queda pendiente de revisión y aprobación.
+
+
+## Versión con ritmo dinámico (80 segundos)
+
+Se mantiene intacta la duración original: \`2400\` fotogramas a \`30 fps\`. Cambia la **densidad narrativa**, no el tiempo total.
+
+### Hook: primeros cuatro segundos
+
+- 0–1 s: pregunta en pantalla «¿UN TIGRE?»
+- 1–3 s: remate visual «¡SÍ, PERO ES UN APODO!»
+- 3–4 s: entra «EL TIGRE DE ÁLICA», después se revela su nombre «Manuel Lozada».
+- La caricatura ya está activa desde el primer fotograma, con expresión de sorpresa y un gesto dirigido al espectador.
+
+### Dinamismo que se incorpora a toda la película
+
+- **Movimiento de cámara** continuo muy sutil, con acentuaciones cada 2,4 segundos.
+- **Cambio de pose** del personaje cada 2,35 segundos, incluyendo presentar, sorpresa, señalar, pensar o adoptar un gesto decidido.
+- **Captions con cuatro ideas por capítulo**: texto cambia dentro de cada escena en lugar de permanecer más de diez segundos estático.
+- **Sellos y anotaciones animados**: fechas, giros de la historia y preguntas aparecen y desaparecen para reforzar las ideas.
+- **Barrido de entrada** de menos de un segundo y superposiciones suaves entre capítulos.
+- El desenlace de 1873 mantiene un tono respetuoso; la energía visual no trivializa las muertes ni las contradicciones políticas.
+
+### Dirección de la narración
+
+Se propone una voz cercana, con curiosidad y cambios de intención, sin impostar una voz infantil. La caricatura no debe hacerse pasar por una reconstrucción histórica de Lozada. La boca se mueve de manera ilustrativa, **no es lip-sync sincronizado a voz real**.
+
+| Rango | Locución sugerida |
+| --- | --- |
+| 0–10 s | «¿Un tigre que hizo historia en Nayarit? Tranquilo: no hablamos de un felino. Así apodaban a Manuel Lozada, uno de los personajes más controvertidos del siglo diecinueve.» |
+| 9–21 s | «Su historia comienza en un mundo de haciendas y disputas por la tierra. Numerosas comunidades defendían bienes que consideraban propios, mientras la región atravesaba grandes conflictos políticos.» |
+| 20–32 s | «Desde mil ochocientos cincuenta y ocho crecieron los Pueblos Unidos del Nayarit. No se trataba de una sola comunidad ni de un solo dirigente: había distintas voces, demandas y formas de organización.» |
+| 31–43 s | «Y aquí viene una contradicción importante. Lozada tuvo vínculos con los conservadores y el Segundo Imperio. Algunos lo recuerdan como defensor; otros cuestionan su poder y sus decisiones.» |
+| 42–54 s | «El diecisiete de enero de mil ochocientos setenta y tres se proclamó el Plan Libertador de los Pueblos Unidos. Fue un nuevo desafío al gobierno federal, pero la campaña pronto dio un giro.» |
+| 53–67 s | «A finales de enero, sus fuerzas fueron derrotadas en La Mojonera. Meses después, tras ser capturado, Manuel Lozada fue fusilado el diecinueve de julio de mil ochocientos setenta y tres.» |
+| 66–80 s | «Entonces, ¿quién fue el Tigre de Álica? ¿Un defensor de comunidades, un caudillo, o ambas cosas en distintos momentos? La historia no cabe en una etiqueta. Su legado todavía se debate.» |
+
+**Nota:** los tiempos son de montaje y se solapan visualmente; el texto de voz debe grabarse, medirse y retemporizarse antes del corte final. No hay locución ni música agregadas por este cambio. No inventar una pista o simular sincronización labial exacta.
+
+Fuente: \`docs/TIGRE-DE-ALICA.md\` mantiene la bibliografía y las distinciones entre hechos, diagramas y recreación artística.

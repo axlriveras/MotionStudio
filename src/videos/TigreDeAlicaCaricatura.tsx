@@ -33,7 +33,7 @@ export type TigreCaricaturaProps = {
   readonly narrationSrc: string;
 };
 
-type Pose = 'hero' | 'talk' | 'point' | 'think' | 'serious' | 'wave';
+type Pose = 'hero' | 'talk' | 'point' | 'think' | 'serious' | 'wave' | 'surprised' | 'determined' | 'present';
 const NIGHT = '#151515';
 const INK = '#292320';
 const CREAM = '#f3e6d2';
@@ -60,16 +60,30 @@ const useCanvas = () => {
 const tween = (frame: number, fps: number, from: number, to: number, begin: number, end: number) =>
   interpolate(frame, [begin * fps, end * fps], [from, to], {...LIMIT, easing: EASE});
 
+/**
+ * A new piece of motion is introduced every ~2.4 seconds without reducing
+ * the educational 80-second runtime. Camera pulses are subtle enough not
+ * to overwhelm the illustrated historical context.
+ */
 const Stage: FC<{children: ReactNode; duration: number; bright?: boolean}> = ({
   children,
   duration,
   bright = false,
 }) => {
   const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
+  const {fps, width, height} = useVideoConfig();
   const fade = interpolate(
-    frame, [0, 0.48 * fps, duration - 0.64 * fps, duration],
+    frame, [0, 0.38 * fps, duration - 0.48 * fps, duration],
     [0, 1, 1, 0], LIMIT,
+  );
+  const beatFrames = Math.max(1, Math.round(2.4 * fps));
+  const beatPhase = (frame % beatFrames) / beatFrames;
+  const kick = Math.max(0, 1 - beatPhase / 0.28);
+  const cameraScale = 1.012 + Math.sin(frame / (fps * 2.8)) * 0.012 + kick * 0.012;
+  const cameraX = Math.sin(frame / (fps * 1.3)) * width * 0.007;
+  const cameraY = Math.cos(frame / (fps * 1.8)) * height * 0.005;
+  const wipe = interpolate(
+    frame, [0, 0.6 * fps], [-0.18 * width, 1.17 * width], LIMIT,
   );
 
   return (
@@ -81,18 +95,76 @@ const Stage: FC<{children: ReactNode; duration: number; bright?: boolean}> = ({
         ? 'radial-gradient(ellipse at 55% 35%, #efe1c7, #c9a779 80%, #99734e)'
         : 'radial-gradient(ellipse at 55% 30%, #46352d, #221c1b 57%, #111314)',
     }}>
-      {/* A subtle, deterministic texture on the illustrated set */}
       <AbsoluteFill style={{
         pointerEvents: 'none',
-        opacity: 0.3,
+        opacity: 0.30,
         backgroundImage: 'radial-gradient(#f4dbb323 1px, transparent 1.5px)',
         backgroundSize: '13px 13px',
       }}/>
       <AbsoluteFill style={{
-        pointerEvents: 'none',
-        boxShadow: 'inset 0 0 160px #090a0b98',
+        scale: cameraScale,
+        translate: cameraX + 'px ' + cameraY + 'px',
+        overflow: 'hidden',
+      }}>
+        {children}
+      </AbsoluteFill>
+      <div style={{
+        position: 'absolute', pointerEvents: 'none', zIndex: 25,
+        left: wipe, top: -height * 0.15,
+        width: 13, height: height * 1.3,
+        background: bright ? '#9a35314a' : '#d5a16563',
+        rotate: '-18deg',
+        boxShadow: '24px 0px 0px #f5dfb022',
       }}/>
-      {children}
+      <AbsoluteFill style={{
+        pointerEvents: 'none',
+        boxShadow: 'inset 0 0 145px #090a0b80',
+        opacity: 0.9,
+      }}/>
+    </AbsoluteFill>
+  );
+};
+
+/** Light, playful annotation stamps; a new visual beat every few seconds. */
+const Stamps: FC<{
+  items: readonly {at: number; text: string}[];
+  bright?: boolean;
+}> = ({items, bright = false}) => {
+  const frame = useCurrentFrame();
+  const {fps, portrait, width, height, safe} = useCanvas();
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none', zIndex: 12}}>
+      {items.map((item, i) => {
+        const appear = tween(frame, fps, 0, 1, item.at, item.at + 0.38);
+        const disappear = interpolate(frame,
+          [(item.at + 1.6) * fps, (item.at + 2.05) * fps],
+          [1, 0], LIMIT);
+        const visibility = appear * disappear;
+        const rotation = (i % 2 ? -7 : 6) * visibility;
+        return (
+          <div key={item.at} style={{
+            position: 'absolute',
+            right: portrait ? safe * 0.8 : safe,
+            top: portrait ? height * 0.345 : height * 0.445,
+            background: bright ? '#7d3431' : '#f5dfb8',
+            color: bright ? '#fff5e9' : INK,
+            border: '3px solid ' + (bright ? '#492524' : '#d3a269'),
+            boxShadow: '8px 12px 0px #15100d65',
+            padding: portrait ? '15px 21px' : '15px 25px',
+            maxWidth: portrait ? width * 0.55 : width * 0.36,
+            textAlign: 'center',
+            fontFamily: MONO,
+            fontWeight: 900,
+            fontSize: portrait ? 26 : 29,
+            lineHeight: 1.2,
+            letterSpacing: 0.8,
+            rotate: rotation + 'deg',
+            scale: 0.72 + visibility * 0.28,
+            opacity: visibility,
+            translate: '0px ' + ((1 - visibility) * 24) + 'px',
+          }}>{item.text}</div>
+        );
+      })}
     </AbsoluteFill>
   );
 };
@@ -213,17 +285,23 @@ const TigerRig: FC<{pose: Pose; accent: string}> = ({pose, accent}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
 
-  const speaking = pose === 'talk' || pose === 'point';
+  const speaking = pose === 'talk' || pose === 'point' || pose === 'present';
   const wave = pose === 'wave';
   const nod = Math.sin(frame / (fps * 1.05)) * (pose === 'serious' ? 1.0 : 2.5);
   const breath = Math.sin(frame / (fps * 1.7)) * 5.5;
   const blinkPhase = frame % Math.round(fps * 3.2);
-  const blink = blinkPhase >= Math.round(fps * 3.2) - 4 ? 0.12 : 1;
-  const openMouth = speaking ? 4 + Math.abs(Math.sin(frame / 3.5)) * 10 : 2.4;
-  const arm = wave ? Math.sin(frame / 6) * 13 - 24 :
-    pose === 'point' ? -35 + Math.sin(frame / 10) * 2 : -4 + Math.sin(frame / 20) * 1.5;
+  const blink = pose === 'surprised' ? 1.1 :
+    blinkPhase >= Math.round(fps * 3.2) - 4 ? 0.12 : pose === 'determined' ? 0.7 : 1;
+  const openMouth = pose === 'surprised' ? 16 :
+    speaking ? 4 + Math.abs(Math.sin(frame / 3.5)) * 10 : 2.4;
+  const arm = wave ? Math.sin(frame / 6) * 15 - 32 :
+    pose === 'present' ? -52 + Math.sin(frame / 9) * 7 :
+    pose === 'point' ? -38 + Math.sin(frame / 10) * 4 :
+    pose === 'surprised' ? -16 : -4 + Math.sin(frame / 20) * 1.5;
   const tail = Math.sin(frame / 12) * 5.0;
-  const headTurn = pose === 'think' ? -3 : pose === 'serious' ? 1.8 : nod;
+  const headTurn = pose === 'think' ? -5 :
+    pose === 'determined' ? 3 : pose === 'surprised' ? -5 :
+    pose === 'serious' ? 1.8 : nod;
   const idleShift = pose === 'hero' ? 0 : Math.sin(frame / 18) * 2.8;
 
   return (
@@ -390,13 +468,22 @@ const TigerRig: FC<{pose: Pose; accent: string}> = ({pose, accent}) => {
 
 const Actor: FC<{
   pose: Pose;
+  poses?: readonly Pose[];
   props: TigreCaricaturaProps;
   style?: CSSProperties;
-}> = ({pose, props, style}) => {
+}> = ({pose, poses, props, style}) => {
   const frame = useCurrentFrame();
   const {fps, portrait, width, height} = useCanvas();
-  const comeIn = tween(frame, fps, 0, 1, 0.1, 1.15);
+  const comeIn = tween(frame, fps, 0, 1, 0.05, 0.76);
   const entrance = (1 - comeIn) * (portrait ? 220 : 175);
+  const effectivePose = poses && poses.length
+    ? poses[Math.floor(frame / (fps * 2.35)) % poses.length]
+    : pose;
+  const shiftX = Math.sin(frame / (fps * 1.16)) * (portrait ? 9 : 11);
+  const shiftY = Math.sin(frame / (fps * 0.74)) * 6;
+  const tilt = Math.sin(frame / (fps * 1.6)) * 1.15;
+  const emphasis = Math.max(0, 1 - (frame % Math.round(fps * 2.35)) / (fps * 0.31));
+
   return (
     <div style={{
       position: 'absolute',
@@ -405,7 +492,10 @@ const Actor: FC<{
       height: portrait ? height*.56 : height*.91,
       top: portrait ? height*.405 : height*.075,
       opacity: comeIn,
-      translate: entrance + 'px 0px',
+      translate: (entrance + shiftX) + 'px ' + shiftY + 'px',
+      scale: 1 + emphasis * 0.028,
+      rotate: tilt + 'deg',
+      transformOrigin: '50% 82%',
       zIndex: 5,
       ...style,
     }}>
@@ -421,53 +511,125 @@ const Actor: FC<{
           />
         </div>
       ) : (
-        <TigerRig pose={pose} accent={props.accentColor || BURGUNDY}/>
+        <TigerRig pose={effectivePose} accent={props.accentColor || BURGUNDY}/>
       )}
     </div>
   );
 };
 
-const StoryCaption: FC<{text: string; time?: number; bright?: boolean}> = ({
-  text, time = 2.6, bright = false,
-}) => {
-  const {portrait, height, safe} = useCanvas();
+/**
+ * Unlike a static lower-third, each chapter displays 3-5 successive
+ * narrative beats, timed independently, every 2-3 seconds.
+ */
+const StoryCaption: FC<{
+  text?: string;
+  beats?: readonly {at: number; text: string}[];
+  time?: number;
+  bright?: boolean;
+}> = ({text = '', beats, time = 2.6, bright = false}) => {
+  const frame = useCurrentFrame();
+  const {portrait, height, safe, fps} = useCanvas();
+  const script = beats && beats.length > 0 ? beats : [{at: time, text}];
+  const bg = bright ? '#f4ebd9ed' : '#131313ed';
   return (
-    <Kinetic at={time} style={{
+    <div style={{
       position: 'absolute',
       left: safe, right: safe,
       bottom: portrait ? height*.118 : height*.107,
-      zIndex: 9,
-      background: bright ? '#f4ebd9ed' : '#131313d9',
-      borderLeft: '6px solid ' + GOLD,
-      padding: portrait ? '20px 27px' : '20px 38px',
-      fontFamily: SERIF,
-      fontSize: portrait ? 31 : 36,
-      lineHeight: 1.24,
+      zIndex: 16,
+      background: bg,
+      borderLeft: '7px solid ' + GOLD,
+      padding: portrait ? '22px 25px' : '19px 32px',
+      height: portrait ? 137 : 102,
       color: bright ? '#29221c' : CREAM,
       boxShadow: '0 12px 43px #0b0a0a77',
-    }}>{text}</Kinetic>
+    }}>
+      {script.map((item, i) => {
+        const next = script[i+1];
+        const enter = tween(frame, fps, 0, 1, item.at, item.at + 0.38);
+        const leave = next
+          ? interpolate(frame, [(next.at - 0.32)*fps, next.at*fps], [1,0], LIMIT)
+          : 1;
+        const visible = enter * leave;
+        return (
+          <div key={i} style={{
+            position: 'absolute',
+            left: portrait ? 25 : 32, right: portrait ? 25 : 32,
+            top: portrait ? 19 : 17,
+            opacity: visible,
+            translate: '0px ' + ((1-visible)*24) + 'px',
+            fontFamily: SERIF,
+            fontSize: portrait ? 30 : 35,
+            fontWeight: 500,
+            lineHeight: 1.27,
+          }}>{item.text}</div>
+        );
+      })}
+    </div>
   );
 };
 
+/** 0–4s: a punchy question and immediate answer before the historical setup. */
 const Opening: FC<{props: TigreCaricaturaProps}> = ({props}) => {
+  const frame = useCurrentFrame();
   const {portrait, height, safe, fps} = useCanvas();
+  const question = interpolate(frame, [0, 2.7*fps, 3.3*fps], [1, 1, 0], LIMIT);
+  const reveal = tween(frame, fps, 0, 1, 2.9, 3.35);
+  const burst = tween(frame, fps, 0.7, 1, .1, .6);
   return (
     <Stage duration={10*fps}>
       <Mountains red={props.accentColor}/>
       <div style={{
-        position:'absolute',top:portrait?height*.17:height*.215,
-        left:safe,right:portrait?safe:undefined,zIndex:7,
+        position:'absolute',top:portrait?height*.15:height*.19,
+        left:safe,right:safe,zIndex:9,
+        opacity:question,
       }}>
-        <Kinetic at={0.25}><Eyebrow>UNA HISTORIA DE NAYARIT</Eyebrow></Kinetic>
-        <div style={{height:28}}/>
-        <Title at={0.48} size={portrait?127:153}>EL TIGRE</Title>
-        <Title at={0.94} color={GOLD} size={portrait?135:158}>DE ÁLICA</Title>
-        <Explanation at={1.65}>
-          ¿Quién fue el hombre detrás del apodo?
-        </Explanation>
+        <Kinetic at={.08}><Eyebrow>UN MISTERIO DEL SIGLO XIX...</Eyebrow></Kinetic>
+        <div style={{height:portrait?25:20}}/>
+        <div style={{
+          scale:burst,
+          rotate: '-2deg',
+          transformOrigin: '0% 0%',
+          fontFamily: SERIF,
+          fontSize:portrait?144:162,
+          fontWeight:900,
+          lineHeight:.96,
+          letterSpacing:-5,
+          color:CREAM,
+          textShadow:'7px 9px 0px #09090982',
+        }}>¿UN TIGRE?</div>
+        <Kinetic at={1.15} style={{
+          display:'inline-block',marginTop:36,
+          padding:'15px 25px',background:GOLD,color:INK,
+          rotate:'4deg',fontFamily:MONO,fontSize:portrait?27:34,
+          fontWeight:900,boxShadow:'8px 9px 0px #191511a6',
+        }}>¡SÍ, PERO ES UN APODO!</Kinetic>
       </div>
-      <Actor pose="hero" props={props} style={portrait?{top:height*.49}:undefined}/>
-      <StoryCaption text="Una caricatura para contar una historia real." time={3.5}/>
+      <div style={{
+        position:'absolute',top:portrait?height*.17:height*.215,
+        left:safe,right:portrait?safe:undefined,zIndex:8,
+        opacity:reveal,
+      }}>
+        <Kinetic at={3.15}><Eyebrow>CONOCE AL HOMBRE DETRÁS DEL NOMBRE</Eyebrow></Kinetic>
+        <div style={{height:28}}/>
+        <Title at={3.45} size={portrait?127:153}>EL TIGRE</Title>
+        <Title at={3.9} color={GOLD} size={portrait?135:158}>DE ÁLICA</Title>
+        <Explanation at={4.7}>Su nombre real: Manuel Lozada.</Explanation>
+      </div>
+      <Actor pose="surprised"
+        poses={['surprised','point','talk','hero','present']}
+        props={props}
+        style={portrait?{top:height*.49}:undefined}/>
+      <Stamps items={[
+        {at:3.8,text:'MANUEL LOZADA'},
+        {at:6.4,text:'EL PERSONAJE'},
+      ]}/>
+      <StoryCaption beats={[
+        {at:.35,text:'¿Por qué a un hombre le decían «el Tigre»?'},
+        {at:2.85,text:'No era un animal: era un apodo de Manuel Lozada.'},
+        {at:5.6,text:'Su poder y sus decisiones marcaron una época.'},
+        {at:8.0,text:'Y aquí comienza la historia.'},
+      ]}/>
     </Stage>
   );
 };
@@ -485,8 +647,19 @@ const Origins: FC<{props: TigreCaricaturaProps}> = ({props}) => {
         <Title at={1.2} color={INK}>EN DISPUTA</Title>
         <Explanation color={INK} at={2}>Un tiempo de haciendas y conflictos por la tierra.</Explanation>
       </div>
-      <Actor pose="think" props={props} style={portrait?{left:width*.12,top:height*.445,width:width*.78}:undefined}/>
-      <StoryCaption bright text="El liderazgo de Lozada creció entre comunidades del occidente mexicano."/>
+      <Actor pose="think" poses={['think','talk','point','think','present']}
+        props={props} style={portrait?{left:width*.12,top:height*.445,width:width*.78}:undefined}/>
+      <Stamps bright items={[
+        {at:3.3,text:'¿DE QUIÉN ERA LA TIERRA?'},
+        {at:6.4,text:'HACIENDAS Y PUEBLOS'},
+        {at:9.0,text:'EL CONFLICTO CRECE'},
+      ]}/>
+      <StoryCaption bright beats={[
+        {at:1.25,text:'En el siglo XIX había grandes disputas por la tierra.'},
+        {at:3.9,text:'Haciendas y comunidades tenían intereses enfrentados.'},
+        {at:6.8,text:'La defensa de los bienes colectivos era una demanda.'},
+        {at:9.35,text:'En ese escenario creció el liderazgo de Lozada.'},
+      ]}/>
     </Stage>
   );
 };
@@ -534,9 +707,20 @@ const Peoples: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           );
         })}
       </div>
-      <Actor pose="point" props={props}
+      <Actor pose="point" poses={['present','point','talk','point','hero']}
+        props={props}
         style={portrait?{left:width*.34,width:width*.69,top:height*.47}:{left:width*.63,width:width*.35}}/>
-      <StoryCaption text="No era un solo ejército: participaban pueblos y liderazgos distintos." time={4.6}/>
+      <Stamps items={[
+        {at:3.8,text:'DESDE 1858'},
+        {at:6.3,text:'DIVERSAS COMUNIDADES'},
+        {at:9.2,text:'NO UN SOLO LÍDER'},
+      ]}/>
+      <StoryCaption beats={[
+        {at:1.4,text:'Los Pueblos Unidos reunieron fuerzas desde 1858.'},
+        {at:3.65,text:'Pueblos de la región apoyaron distintas reivindicaciones.'},
+        {at:6.1,text:'La organización tenía varios dirigentes y alianzas.'},
+        {at:9.0,text:'No fue un movimiento uniforme ni sin conflictos.'},
+      ]}/>
     </Stage>
   );
 };
@@ -576,9 +760,19 @@ const Alliances: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           );
         })}
       </div>
-      <Actor pose="serious" props={props}
+      <Actor pose="serious" poses={['think','serious','point','determined','talk']}
+        props={props}
         style={portrait?{left:width*.19,top:height*.48,width:width*.71}:{left:width*.6}}/>
-      <StoryCaption text="Las alianzas militares y políticas de Lozada siguen siendo debatidas." time={4.7}/>
+      <Stamps items={[
+        {at:4.0,text:'¿HÉROE O CAUDILLO?'},
+        {at:7.1,text:'HISTORIA COMPLEJA'},
+      ]}/>
+      <StoryCaption beats={[
+        {at:1.35,text:'Aquí viene el giro: no todas sus alianzas fueron iguales.'},
+        {at:3.95,text:'Se relacionó con fuerzas conservadoras.'},
+        {at:6.6,text:'También se vinculó con el Segundo Imperio.'},
+        {at:9.3,text:'Por eso su papel político continúa en debate.'},
+      ]}/>
     </Stage>
   );
 };
@@ -625,9 +819,20 @@ const Plan: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           }}>RECREACIÓN GRÁFICA, NO DOCUMENTO ORIGINAL</div>
         </div>
       </div>
-      <Actor pose="point" props={props} style={portrait?
+      <Actor pose="point" poses={['present','point','talk','determined','point']}
+        props={props} style={portrait?
         {left:width*.35,top:height*.49,width:width*.68}: {left:width*.55,top:height*.07,width:width*.40}}/>
-      <StoryCaption bright text="En 1873, los Pueblos Unidos proclamaron el Plan Libertador." time={4}/>
+      <Stamps bright items={[
+        {at:3.9,text:'17 DE ENERO'},
+        {at:6.5,text:'PUEBLOS UNIDOS'},
+        {at:9.2,text:'DESAFÍO POLÍTICO'},
+      ]}/>
+      <StoryCaption bright beats={[
+        {at:1.2,text:'El 17 de enero de 1873 se proclamó el Plan Libertador.'},
+        {at:3.9,text:'Los Pueblos Unidos se pronunciaron desde la sierra.'},
+        {at:6.5,text:'El movimiento volvió a desafiar al poder federal.'},
+        {at:9.25,text:'Pero la campaña pronto tomaría otro rumbo.'},
+      ]}/>
     </Stage>
   );
 };
@@ -663,9 +868,19 @@ const End: FC<{props: TigreCaricaturaProps}> = ({props}) => {
           );
         })}
       </div>
-      <Actor pose="serious" props={props} style={portrait?
+      <Actor pose="serious" poses={['serious','determined','think','serious','hero']}
+        props={props} style={portrait?
         {left:width*.23,top:height*.53,width:width*.69}:{left:width*.59,width:width*.35}}/>
-      <StoryCaption text="Manuel Lozada fue fusilado el 19 de julio de 1873." time={5.3}/>
+      <Stamps items={[
+        {at:4.2,text:'28 DE ENERO'},
+        {at:8.1,text:'19 DE JULIO'},
+      ]}/>
+      <StoryCaption beats={[
+        {at:1.4,text:'En La Mojonera, sus fuerzas sufrieron una derrota.'},
+        {at:4.0,text:'El ejército del gobierno frenó su campaña de 1873.'},
+        {at:7.15,text:'Meses después, Lozada fue capturado.'},
+        {at:10.35,text:'Fue fusilado el 19 de julio de 1873.'},
+      ]}/>
     </Stage>
   );
 };
@@ -682,7 +897,8 @@ const Legacy: FC<{props: TigreCaricaturaProps}> = ({props}) => {
         <Title at={.9} color={BURGUNDY} size={portrait?124:147}>LOZADA</Title>
         <Explanation at={2} color={INK}>Su legado todavía genera debate.</Explanation>
       </div>
-      <Actor pose="wave" props={props}
+      <Actor pose="think" poses={['think','present','serious','talk','wave']}
+        props={props}
         style={portrait?{left:width*.40,top:height*.52,width:width*.50,opacity:0.76}:{
           left:width*.64,width:width*.29,opacity:0.74,
         }}/>
@@ -720,7 +936,17 @@ const Legacy: FC<{props: TigreCaricaturaProps}> = ({props}) => {
         fontFamily:MONO,fontSize:portrait?16:19,
         color:'#3e3229',zIndex:9,
       }}>RETRATO DOCUMENTAL / LIBRARY OF CONGRESS</div>
-      <StoryCaption text="El tigre es una metáfora; Lozada fue una persona real." bright time={4}/>
+      <Stamps bright items={[
+        {at:3.8,text:'¿DEFENSOR?'},
+        {at:6.5,text:'¿CAUDILLO?'},
+        {at:9.7,text:'¿QUÉ PIENSAS?'},
+      ]}/>
+      <StoryCaption bright beats={[
+        {at:1.3,text:'Este tigre animado representa un apodo, no un retrato.'},
+        {at:4.0,text:'Lozada fue una persona real con una historia compleja.'},
+        {at:6.95,text:'Para algunos, defensor de tierras; para otros, caudillo.'},
+        {at:10.1,text:'Su legado sigue abierto al debate histórico.'},
+      ]}/>
     </Stage>
   );
 };
