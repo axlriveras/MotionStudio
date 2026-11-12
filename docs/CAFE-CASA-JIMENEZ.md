@@ -64,3 +64,17 @@ Las composiciones `CasaJimenezHorizontal` y `CasaJimenezVertical` ahora incluyen
 - El material sigue siendo una sucesión de fotografías en movimiento, no video capturado con cámara ni una reconstrucción tridimensional. Para rotaciones reales de la bolsa o acciones físicas continuas, se necesitarían clips originales o material animado adicional.
 
 En tu Codespace, trae el commit más reciente con `git pull --ff-only` (después de confirmar que tus cambios locales estén guardados) y recarga Remotion Studio.
+
+## Versión 3 — primera toma con video real
+
+La apertura puede usar metraje de granos reales cayendo en cámara lenta, en lugar de una fotografía animada.
+
+- Archivo fuente recortado: `public/videos/casa-jimenez/01-aroma.mp4`.
+- Clip de **4,5 segundos**, 1920 × 1080, H.264, 30 fps; la escena se solapa con la segunda toma antes de acabar.
+- Control editable en Studio: `useVideoOpening`. Actívalo **después** de comprobar que el clip está disponible localmente. `aromaVideoSrc` señala la ruta del MP4, relativa a `public/`.
+- El fondo sigue siendo video auténtico; Remotion añade el texto, gradiente de legibilidad y música como capas editables.
+- La versión vertical reencuadra el mismo video horizontal; conviene revisar ese recorte.
+
+**Fuente de metraje:** [Evgenij Mikhailov, «Coffee Beans Falling in Dark Ambience», Pexels](https://www.pexels.com/video/coffee-beans-falling-in-dark-ambience-32896425/). Descargado desde Pexels, licencia gratuita de Pexels para uso comercial; mantener procedencia documentada. No presenta ninguna bolsa de producto, por lo que la fidelidad del empaque se mantiene intacta. El material recortado es un recurso fuente, no un video final de campaña.
+
+El flujo `.github/workflows/cafe-footage.yml` descarga el original, lo convierte en un clip corto y guarda solamente este recurso de edición en `public/videos/casa-jimenez/`. No almacenar los originales de 4K ni archivos de exportación final en Git.

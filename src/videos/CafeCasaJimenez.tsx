@@ -1,5 +1,5 @@
 import type {FC, ReactNode} from 'react';
-import {Audio} from '@remotion/media';
+import {Audio, Video} from '@remotion/media';
 import {
   AbsoluteFill,
   CanvasImage,
@@ -26,6 +26,10 @@ export type CafeCasaJimenezProps = {
   readonly musicSrc: string;
   readonly brandName: string;
   readonly tagline: string;
+  /** Enable live-action footage for the opening once the MP4 is present in public/. */
+  readonly useVideoOpening?: boolean;
+  /** Path relative to public/, e.g. videos/casa-jimenez/01-aroma.mp4. */
+  readonly aromaVideoSrc?: string;
   /** 0 = still, 1 = cinematic default, up to 1.4 = stronger travel. */
   readonly motionIntensity?: number;
 };
@@ -410,7 +414,32 @@ const AromaScene: FC<CafeCasaJimenezProps> = (props) => {
   });
   return (
     <AbsoluteFill style={{opacity: fade}}>
-      <StudioStage {...props} shot="aroma" durationInFrames={4 * fps + 8} photo="01-aroma.jpg" portraitPhoto="v01-aroma.jpg" fallback={<Beans />} />
+      {props.useVideoOpening && props.aromaVideoSrc?.trim() ? (
+        <AbsoluteFill>
+          <Video
+            src={staticFile(props.aromaVideoSrc)}
+            muted
+            objectFit="cover"
+            premountFor={fps}
+            style={{width: '100%', height: '100%'}}
+          />
+          <AbsoluteFill
+            style={{
+              pointerEvents: 'none',
+              background: 'linear-gradient(90deg, #020203BD, #02020340 55%, transparent 85%)',
+            }}
+          />
+        </AbsoluteFill>
+      ) : (
+        <StudioStage
+          {...props}
+          shot="aroma"
+          durationInFrames={4 * fps + 8}
+          photo="01-aroma.jpg"
+          portraitPhoto="v01-aroma.jpg"
+          fallback={<Beans />}
+        />
+      )}
       <Copy text={'Hay aromas\nque permanecen.'} durationInFrames={4 * fps} />
     </AbsoluteFill>
   );

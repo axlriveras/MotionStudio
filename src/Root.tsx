@@ -113,6 +113,8 @@ export const RemotionRoot: FC = () => {
             musicSrc: 'audio/casa-jimenez/banda-original.mp3',
             brandName: 'CASA JIMÉNEZ',
             tagline: 'Tradición Familiar',
+            useVideoOpening: false,
+            aromaVideoSrc: 'videos/casa-jimenez/01-aroma.mp4',
             motionIntensity: 1,
           }}
         />
@@ -129,6 +131,8 @@ export const RemotionRoot: FC = () => {
             musicSrc: '',
             brandName: 'CASA JIMÉNEZ',
             tagline: 'Tradición Familiar',
+            useVideoOpening: false,
+            aromaVideoSrc: 'videos/casa-jimenez/01-aroma.mp4',
             motionIntensity: 1,
           }}
         />
