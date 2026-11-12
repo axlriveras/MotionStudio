@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "remotion-captions": {
+      "source": "remotion-dev/skills",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-captions/SKILL.md",
+      "computedHash": "a8a73d2d8ec8a19ae1ab088616457204d06b55d0bd193aab11a8b9cec8758c08"
+    }
+  }
+}
