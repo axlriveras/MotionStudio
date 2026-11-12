@@ -4,6 +4,7 @@ import {BrandIntro} from './videos/BrandIntro';
 import {MediaVideo} from './videos/MediaVideo';
 import {SocialPromo} from './videos/SocialPromo';
 import {SquareCover} from './videos/SquareCover';
+import {CafeCasaJimenez} from './videos/CafeCasaJimenez';
 
 export const RemotionRoot: FC = () => {
   return (
@@ -94,6 +95,39 @@ export const RemotionRoot: FC = () => {
             musicSrc: '',
             muteVideo: true,
             accentColor: '#A882FF',
+          }}
+        />
+      </Folder>
+
+      <Folder name="Cafe-Casa-Jimenez">
+        <Composition
+          id="CasaJimenezHorizontal"
+          component={CafeCasaJimenez}
+          durationInFrames={750}
+          fps={30}
+          width={1920}
+          height={1080}
+          defaultProps={{
+            usePhotographs: false,
+            assetFolder: 'images/casa-jimenez',
+            musicSrc: '',
+            brandName: 'CASA JIMÉNEZ',
+            tagline: 'Tradición Familiar',
+          }}
+        />
+        <Composition
+          id="CasaJimenezVertical"
+          component={CafeCasaJimenez}
+          durationInFrames={750}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{
+            usePhotographs: false,
+            assetFolder: 'images/casa-jimenez',
+            musicSrc: '',
+            brandName: 'CASA JIMÉNEZ',
+            tagline: 'Tradición Familiar',
           }}
         />
       </Folder>

@@ -14,6 +14,8 @@ on:
           - PromoVertical
           - MediaVertical
           - MediaHorizontal
+          - CasaJimenezHorizontal
+          - CasaJimenezVertical
       props_json:
         description: 'Props en JSON (opcional, ejemplo {"title":"Hola"})'
         required: false

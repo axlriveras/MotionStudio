@@ -15,7 +15,9 @@
     "render:vertical": "remotion render src/index.ts IntroVertical out/intro-vertical.mp4 --codec=h264",
     "render:promo": "remotion render src/index.ts PromoVertical out/promo-vertical.mp4 --codec=h264",
     "render:media": "remotion render src/index.ts MediaVertical out/media-vertical.mp4 --codec=h264",
-    "render:cover": "remotion still src/index.ts PortadaCuadrada out/portada.png"
+    "render:cover": "remotion still src/index.ts PortadaCuadrada out/portada.png",
+    "render:cafe-horizontal": "remotion render src/index.ts CasaJimenezHorizontal out/casa-jimenez-horizontal.mp4 --codec=h264",
+    "render:cafe-vertical": "remotion render src/index.ts CasaJimenezVertical out/casa-jimenez-vertical.mp4 --codec=h264"
   },
   "dependencies": {
     "@remotion/media": "4.0.543",
