@@ -43,13 +43,13 @@ jobs:
             echo "kind=fixture" >> "$GITHUB_OUTPUT"
             echo "public_dir=$RUNNER_TEMP/panem-fixture-public" >> "$GITHUB_OUTPUT"
           fi
-      - name: Validar seis escenas con el navegador de Remotion
+      - name: Validar escenas y revelación del título con el navegador de Remotion
         shell: bash
         env:
           PUBLIC_DIR: ${{ steps.assets.outputs.public_dir }}
         run: |
           mkdir -p out/panem-review
-          npm run render -- ARPanemApertura out/panem-review/frames --frames=90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false,"captions":true}'
+          npm run render -- ARPanemApertura out/panem-review/frames --frames=30,56,90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false,"captions":true}'
       - name: Render real con voz aprobada (solo con los nueve recursos)
         if: steps.assets.outputs.kind == 'real'
         run: |

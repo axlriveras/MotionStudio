@@ -40,14 +40,34 @@ const Rule:FC<{x:number;y:number;width:number;delay:number;height?:number;color?
   const f=useCurrentFrame();return <div style={{...abs(x,y,width*ease((f-delay)/22),height),background:color}}/>;
 };
 
-const Capital:FC=()=> <Shot>
-  <Photo name="capitol" box={{x:0,y:0,w:720,h:1280}} frames={116} position="50% 46%"/>
-  <Shade/><div style={{...abs(0,0,720,10),background:red}}/>
-  <Header n="01" label="CINE Y SOCIEDAD"/>
-  <Heading lines={['PANEM']} top={850} size={150} delay={8}/>
-  <Rule x={56} y={1040} width={240} delay={31}/>
-  <Heading lines={['Una contradicción.']} top={1070} size={48} delay={36}/>
-</Shot>;
+/** Identificación editorial de la saga y revelación del tema del ensayo.
+ * No reproduce el logotipo oficial ni utiliza símbolos de terceros.
+ * La narración comienza en el frame 0; no se añade una intro separada.
+ */
+const Capital:FC=()=>{
+  const f=useCurrentFrame();
+  const titleOpacity=interpolate(f,[0,9,48,62],[.28,1,1,0],clamp);
+  const topicOpacity=interpolate(f,[54,70],[0,1],clamp);
+  return <Shot>
+    <Photo name="capitol" box={{x:0,y:0,w:720,h:1280}} frames={116} position="50% 46%" zoom={.09}/>
+    <div style={{...fill,background:'linear-gradient(180deg,rgba(17,20,20,.15) 0%,rgba(17,20,20,0) 29%,rgba(17,20,20,.22) 43%,rgba(17,20,20,.91) 72%,#111414 100%)'}}/>
+    <div style={{...abs(0,0,720,10),background:red}}/>
+    <Header n="01" label="CINE Y SOCIEDAD"/>
+    <div style={{...abs(54,688,612,365),opacity:titleOpacity,transform:'translateY('+(-8*(1-titleOpacity))+'px)'}}>
+      <div style={{fontFamily:mono,fontSize:22,letterSpacing:4,color:gold,marginBottom:20}}>EL UNIVERSO DE</div>
+      <div style={{height:2,width:612,background:gold,opacity:.8,marginBottom:22}}/>
+      <div style={{fontFamily:display,fontWeight:900,fontSize:85,lineHeight:1.04,letterSpacing:-1.8,color:paper,textShadow:'0 2px 16px rgba(0,0,0,.45)',whiteSpace:'nowrap'}}>LOS JUEGOS</div>
+      <div style={{fontFamily:display,fontWeight:900,fontSize:85,lineHeight:1.04,letterSpacing:-1.8,color:paper,textShadow:'0 2px 16px rgba(0,0,0,.45)',whiteSpace:'nowrap'}}>DEL HAMBRE</div>
+      <div style={{width:240,height:5,background:red,marginTop:22,transformOrigin:'left center',scale:ease(f/24)+' 1'}}/>
+    </div>
+    <div style={{...abs(54,720,612,350),opacity:topicOpacity,transform:'translateY('+16*(1-topicOpacity)+'px)'}}>
+      <div style={{fontFamily:mono,color:gold,fontSize:22,letterSpacing:3}}>UNA CONTRADICCIÓN</div>
+      <div style={{fontFamily:display,fontSize:152,fontWeight:900,lineHeight:1.03,letterSpacing:-4,marginTop:14}}>PANEM</div>
+      <div style={{height:5,width:240,background:red,marginTop:16}}/>
+      <div style={{fontSize:40,fontWeight:700,marginTop:19,letterSpacing:-.6}}>El sistema de poder.</div>
+    </div>
+  </Shot>;
+};
 
 const Dependency:FC=()=>{
   const f=useCurrentFrame(),p=ease((f-12)/30);

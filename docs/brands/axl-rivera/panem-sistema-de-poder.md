@@ -150,3 +150,7 @@ El commit [40da30d](https://github.com/axlriveras/Remotion/commit/40da30d6045325
 ### Ajuste de montaje y subtítulos provisionales
 
 Se recuperó la evidencia de 79 palabras de faster-whisper desde el artefacto 16010273054. La omisión detectada es «a» en «necesita a los distritos». Se añadieron opening-alignment-evidence.json y opening-captions.json al código del proyecto: 16 frases con texto editorial aprobado, límites de palabra observados y sin timestamps individuales inventados. La composición híbrida integra captions activables por prop y ajusta cortes e inicios de rótulos conforme a esas marcas. Pendientes: escuchar discrepancia, comprobar legibilidad y revisión artística del corte. El propietario pidió continuar desde ChatGPT/GitHub, sin depender de Codex. Ver continuidad.md. Sin nuevas llamadas a ElevenLabs.
+
+### Reconocimiento inmediato de la saga
+
+El primer plano identifica «LOS JUEGOS DEL HAMBRE» mediante un título editorial original y después revela «PANEM / El sistema de poder». Mantiene la toma de voz, captions, duración y cortes de la apertura. Ver dirección artística y continuidad. Se añaden fotogramas de control para comprobar el título y su transición; pendiente resultado del render.
