@@ -49,7 +49,10 @@ jobs:
           PUBLIC_DIR: ${{ steps.assets.outputs.public_dir }}
         run: |
           mkdir -p out/panem-review
-          npm run render -- ARPanemApertura out/panem-review/frames --frames=30,56,90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false,"captions":true}'
+          npm run render -- ARPanemApertura out/panem-review/frames --frames=30,56,64,90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false,"captions":true}'
+      - name: Revisar seis planos del capítulo Origen (preproducción sin voz)
+        if: steps.assets.outputs.kind == 'real'
+        run: npm run render -- ARPanemOrigen out/panem-review/origen-frames --frames=130,500,700,850,1180,1480 --image-format=png --sequence --scale=0.5 --is-production=false
       - name: Render real con voz aprobada (solo con los nueve recursos)
         if: steps.assets.outputs.kind == 'real'
         run: |

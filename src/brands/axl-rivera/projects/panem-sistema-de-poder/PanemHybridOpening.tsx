@@ -47,8 +47,8 @@ const Rule:FC<{x:number;y:number;width:number;delay:number;height?:number;color?
  */
 const Capital:FC=()=>{
   const f=useCurrentFrame();
-  const titleOpacity=interpolate(f,[0,9,48,62],[.28,1,1,0],clamp);
-  const topicOpacity=interpolate(f,[54,70],[0,1],clamp);
+  const titleOpacity=interpolate(f,[0,9,48,60],[.55,1,1,0],clamp);
+  const topicOpacity=interpolate(f,[61,75],[0,1],clamp);
   return <Shot>
     <Photo name="capitol" box={{x:0,y:0,w:720,h:1280}} frames={116} position="50% 46%" zoom={.09}/>
     <div style={{...fill,background:'linear-gradient(180deg,rgba(17,20,20,.15) 0%,rgba(17,20,20,0) 29%,rgba(17,20,20,.22) 43%,rgba(17,20,20,.91) 72%,#111414 100%)'}}/>

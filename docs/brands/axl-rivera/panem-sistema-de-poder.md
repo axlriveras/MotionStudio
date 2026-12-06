@@ -158,3 +158,7 @@ El primer plano identifica «LOS JUEGOS DEL HAMBRE» mediante un título editori
 ### Emblema de la saga
 
 A petición de Axl se incorporó la ilustración original del sinsajo de Tim O’Brien al primer plano. Fuente y derechos pendientes de revisión en `references/provenance.json`; ver continuidad y dirección artística. Se conserva el audio y los 32 segundos.
+
+### Continuación: El origen del poder
+
+El [capítulo 02](panem-capitulo-origen.md) adapta los dos párrafos del guion base a lenguaje oral de Eleven v4. ARPanemOrigen es la previsualización de 52 s provisional y muda, independiente de la apertura. Falta obtener y aprobar la nueva toma, producir recursos originales del capítulo y sincronizar; no es una versión final.

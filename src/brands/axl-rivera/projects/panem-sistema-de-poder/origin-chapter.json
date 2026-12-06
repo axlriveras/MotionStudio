@@ -1,0 +1,53 @@
+{
+  "chapter": 2,
+  "title": "El origen del poder",
+  "fps": 30,
+  "durationInFrames": 1560,
+  "status": "visual-preproduction-no-voice",
+  "timing": "provisional: no timestamps from narration; conform to approved audio",
+  "source": "Guion base aprobado, párrafos de origen y Tratado de la Traición. Adaptación oral; no hechos nuevos.",
+  "scenes": [
+    {
+      "id": "relato",
+      "label": "¿Quién cuenta la historia?",
+      "from": 0,
+      "duration": 258,
+      "narration": "Para entenderlo, hay que regresar al origen de Panem. Pero hay un detalle importante: [curious] ¿quién nos cuenta esa historia?"
+    },
+    {
+      "id": "origen",
+      "label": "Antes de Panem",
+      "from": 258,
+      "duration": 336,
+      "narration": "Según la versión que el Capitolio repite durante la cosecha, una sucesión de catástrofes, crisis ambientales y guerras por los recursos transformó la antigua Norteamérica."
+    },
+    {
+      "id": "trece",
+      "label": "Una capital, trece distritos",
+      "from": 594,
+      "duration": 138,
+      "narration": "De ese pasado surgió Panem: una capital rodeada de trece distritos."
+    },
+    {
+      "id": "dias-oscuros",
+      "label": "Los Días Oscuros",
+      "from": 732,
+      "duration": 198,
+      "narration": "Pero esa estructura terminó en una guerra civil, conocida como los Días Oscuros."
+    },
+    {
+      "id": "tratado",
+      "label": "Tratado de la Traición",
+      "from": 930,
+      "duration": 348,
+      "narration": "El Capitolio derrotó a doce distritos, anunció la destrucción del decimotercero e impuso el Tratado de la Traición."
+    },
+    {
+      "id": "ritual",
+      "label": "La versión oficial",
+      "from": 1278,
+      "duration": 282,
+      "narration": "Los Juegos del Hambre se convirtieron en un ritual anual. Y aquel relato no solo explicaba el pasado: también servía para justificar la autoridad del Capitolio."
+    }
+  ]
+}
