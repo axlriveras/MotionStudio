@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "status": "preproduction-not-aligned",
+  "status": "observed-review-not-release",
   "fps": 30,
   "width": 1080,
   "height": 1920,
   "openingFrames": 960,
-  "durationInFrames": 15037,
+  "durationInFrames": 15308,
   "shots": [
     {
       "id": "origen/relato",
@@ -17,7 +17,7 @@
       "brief": "Archivo del Capitolio con expedientes y pantalla vacía",
       "from": 960,
       "chapterFrom": 0,
-      "duration": 242,
+      "duration": 244,
       "narration": "Para entenderlo, hay que regresar al origen de Panem. Pero hay un detalle importante: [curious] ¿quién nos cuenta esa historia?"
     },
     {
@@ -28,9 +28,9 @@
       "layout": "hero",
       "path": "artwork/chapters/origen/poscatastrofe.jpg",
       "brief": "Paisaje norteamericano ficticio poscatástrofe, puente en ruinas, vegetación, bruma",
-      "from": 1202,
-      "chapterFrom": 242,
-      "duration": 317,
+      "from": 1204,
+      "chapterFrom": 244,
+      "duration": 337,
       "narration": "Según la versión que el Capitolio repite durante la cosecha, una sucesión de catástrofes, crisis ambientales y guerras por los recursos transformó la antigua Norteamérica."
     },
     {
@@ -41,9 +41,9 @@
       "layout": "districts",
       "path": "artwork/chapters/origen/fundacion.jpg",
       "brief": "Ciudad naciente con periferia industrial, vías y andamios",
-      "from": 1519,
-      "chapterFrom": 559,
-      "duration": 142,
+      "from": 1541,
+      "chapterFrom": 581,
+      "duration": 144,
       "narration": "De ese pasado surgió Panem: una capital rodeada de trece distritos."
     },
     {
@@ -54,9 +54,9 @@
       "layout": "hero",
       "path": "artwork/chapters/origen/dias-oscuros.jpg",
       "brief": "Plaza con siluetas lejanas de protesta no violenta, pancartas sin texto",
-      "from": 1661,
-      "chapterFrom": 701,
-      "duration": 167,
+      "from": 1685,
+      "chapterFrom": 725,
+      "duration": 179,
       "narration": "Pero esa estructura terminó en una guerra civil, conocida como los Días Oscuros."
     },
     {
@@ -67,9 +67,9 @@
       "layout": "archive",
       "path": "artwork/chapters/origen/tratado.jpg",
       "brief": "Escritorio institucional con papel vacío, sello neutro y lámpara",
-      "from": 1828,
-      "chapterFrom": 868,
-      "duration": 230,
+      "from": 1864,
+      "chapterFrom": 904,
+      "duration": 239,
       "narration": "El Capitolio derrotó a doce distritos, anunció la destrucción del decimotercero e impuso el Tratado de la Traición."
     },
     {
@@ -80,9 +80,9 @@
       "layout": "signal",
       "path": "artwork/chapters/origen/ritual.jpg",
       "brief": "Pantallas institucionales y plaza ceremonial con banderas lisas",
-      "from": 2058,
-      "chapterFrom": 1098,
-      "duration": 330,
+      "from": 2103,
+      "chapterFrom": 1143,
+      "duration": 309,
       "narration": "Los Juegos del Hambre se convirtieron en un ritual anual. Y aquel relato no solo explicaba el pasado: también servía para justificar la autoridad del Capitolio."
     },
     {
@@ -93,9 +93,9 @@
       "layout": "archive",
       "path": "artwork/chapters/economia/tecnologia.jpg",
       "brief": "Taller de instrumentación y circuitos del Distrito Tres, manos adultas y herramientas",
-      "from": 2388,
+      "from": 2412,
       "chapterFrom": 0,
-      "duration": 192,
+      "duration": 237,
       "narration": "La primera pieza del sistema es económica. Los distritos están especializados. El tercero fabrica tecnología;"
     },
     {
@@ -106,9 +106,9 @@
       "layout": "hero",
       "path": "artwork/chapters/economia/energia.jpg",
       "brief": "Central eléctrica monumental del Distrito Cinco, turbinas y luz brumosa",
-      "from": 2580,
-      "chapterFrom": 192,
-      "duration": 54,
+      "from": 2649,
+      "chapterFrom": 237,
+      "duration": 61,
       "narration": "el quinto produce energía;"
     },
     {
@@ -119,9 +119,9 @@
       "layout": "hero",
       "path": "artwork/chapters/economia/transporte.jpg",
       "brief": "Estación de carga ferroviaria del Distrito Seis, vías en perspectiva",
-      "from": 2634,
-      "chapterFrom": 246,
-      "duration": 80,
+      "from": 2710,
+      "chapterFrom": 298,
+      "duration": 74,
       "narration": "el sexto se dedica al transporte;"
     },
     {
@@ -132,9 +132,9 @@
       "layout": "hero",
       "path": "artwork/chapters/economia/agricultura.jpg",
       "brief": "Campos de cultivo del Distrito Once, cuadrillas lejanas y surcos al amanecer",
-      "from": 2714,
-      "chapterFrom": 326,
-      "duration": 67,
+      "from": 2784,
+      "chapterFrom": 372,
+      "duration": 58,
       "narration": "el undécimo, a la agricultura;"
     },
     {
@@ -145,9 +145,9 @@
       "layout": "hero",
       "path": "artwork/chapters/economia/carbon.jpg",
       "brief": "Mina de carbón del Distrito Doce, lámparas y trabajadores anónimos",
-      "from": 2781,
-      "chapterFrom": 393,
-      "duration": 305,
+      "from": 2842,
+      "chapterFrom": 430,
+      "duration": 295,
       "narration": "y el duodécimo, a la extracción de carbón. Una red productiva sostiene al país, pero producir un recurso no equivale a controlar su distribución."
     },
     {
@@ -158,9 +158,9 @@
       "layout": "archive",
       "path": "artwork/chapters/economia/escasez.jpg",
       "brief": "Vivienda minera austera, mesa con un plato casi vacío",
-      "from": 3086,
-      "chapterFrom": 698,
-      "duration": 305,
+      "from": 3137,
+      "chapterFrom": 725,
+      "duration": 309,
       "narration": "Pensemos en el Distrito Doce. Katniss describe una comunidad minera en la que muchas familias tienen dificultades para comer y la electricidad es intermitente."
     },
     {
@@ -171,9 +171,9 @@
       "layout": "hero",
       "path": "artwork/chapters/economia/abundancia.jpg",
       "brief": "Salón de banquete monumental, abundancia de alimentos y mármol",
-      "from": 3391,
-      "chapterFrom": 1003,
-      "duration": 142,
+      "from": 3446,
+      "chapterFrom": 1034,
+      "duration": 128,
       "narration": "Esa escasez contrasta con la abundancia que vemos en el Capitolio."
     },
     {
@@ -184,9 +184,9 @@
       "layout": "flow",
       "path": "artwork/chapters/economia/distribucion.jpg",
       "brief": "Patio logístico de mercancías con administración al fondo",
-      "from": 3533,
-      "chapterFrom": 1145,
-      "duration": 742,
+      "from": 3574,
+      "chapterFrom": 1162,
+      "duration": 665,
       "narration": "Podemos interpretar esta relación como una economía extractiva: el centro del poder se beneficia de la producción de la periferia sin que esa prosperidad llegue de la misma manera a quienes trabajan allí. No conocemos su producto interno bruto ni sus presupuestos; lo que la novela muestra son las condiciones de vida y la distribución desigual de los recursos."
     },
     {
@@ -197,9 +197,9 @@
       "layout": "archive",
       "path": "artwork/chapters/fragmentacion/lujo.jpg",
       "brief": "Taller de joyería del Distrito Uno, manos anónimas labrando metal",
-      "from": 4275,
+      "from": 4239,
       "chapterFrom": 0,
-      "duration": 317,
+      "duration": 316,
       "narration": "La segunda pieza es la fragmentación. Los distritos no ocupan la misma posición en el sistema. El primero produce artículos de lujo para el Capitolio."
     },
     {
@@ -210,9 +210,9 @@
       "layout": "hero",
       "path": "artwork/chapters/fragmentacion/construccion.jpg",
       "brief": "Cantera y fortificación del Distrito Dos, grúas y trabajadores adultos",
-      "from": 4592,
-      "chapterFrom": 317,
-      "duration": 155,
+      "from": 4555,
+      "chapterFrom": 316,
+      "duration": 152,
       "narration": "El segundo está vinculado a la construcción y a sus estructuras militares."
     },
     {
@@ -223,9 +223,9 @@
       "layout": "hero",
       "path": "artwork/chapters/fragmentacion/incentivos.jpg",
       "brief": "Centro deportivo institucional vacío, equipamiento y luz fría",
-      "from": 4747,
-      "chapterFrom": 472,
-      "duration": 392,
+      "from": 4707,
+      "chapterFrom": 468,
+      "duration": 373,
       "narration": "En los distritos uno, dos y cuatro es habitual que algunos jóvenes entrenen para participar en los Juegos. En otros, ser seleccionado es una amenaza que la familia no puede evitar."
     },
     {
@@ -236,9 +236,9 @@
       "layout": "flow",
       "path": "artwork/chapters/fragmentacion/comunidades.jpg",
       "brief": "Asentamientos separados por infraestructura ferroviaria, perspectiva alta",
-      "from": 5139,
-      "chapterFrom": 864,
-      "duration": 455,
+      "from": 5080,
+      "chapterFrom": 841,
+      "duration": 555,
       "narration": "No significa que todos los habitantes de un distrito privilegiado apoyen al gobierno. Significa que existen incentivos y condiciones distintos. Una sociedad dividida por su posición económica y territorial tiene más dificultades para desarrollar intereses comunes."
     },
     {
@@ -249,9 +249,9 @@
       "layout": "hero",
       "path": "artwork/chapters/fragmentacion/vigilancia.jpg",
       "brief": "Puesto de control con guardias distantes, arquitectura y barreras protagonistas",
-      "from": 5594,
-      "chapterFrom": 1319,
-      "duration": 280,
+      "from": 5635,
+      "chapterFrom": 1396,
+      "duration": 262,
       "narration": "Esa fragmentación también se mantiene mediante la fuerza. Los agentes de la paz hacen cumplir las leyes del Capitolio en los distritos."
     },
     {
@@ -262,9 +262,9 @@
       "layout": "archive",
       "path": "artwork/chapters/fragmentacion/cerca.jpg",
       "brief": "Cerca metálica junto a bosque y viviendas mineras al atardecer",
-      "from": 5874,
-      "chapterFrom": 1599,
-      "duration": 280,
+      "from": 5897,
+      "chapterFrom": 1658,
+      "duration": 258,
       "narration": "La novela abre con Katniss viviendo junto a una cerca que delimita el Distrito Doce y cazando fuera de ella, algo prohibido."
     },
     {
@@ -275,9 +275,9 @@
       "layout": "hero",
       "path": "artwork/chapters/fragmentacion/susurro.jpg",
       "brief": "Dos figuras adultas de espaldas en interior modesto, conversación privada",
-      "from": 6154,
-      "chapterFrom": 1879,
-      "duration": 405,
+      "from": 6155,
+      "chapterFrom": 1916,
+      "duration": 384,
       "narration": "Incluso teme que una conversación privada sobre el gobierno pueda llegar a oídos de las autoridades. No es solo una economía desigual: existe una estructura que limita la autonomía de las personas."
     },
     {
@@ -288,9 +288,9 @@
       "layout": "hero",
       "path": "artwork/chapters/teselas/papeletas.jpg",
       "brief": "Urna de vidrio con papeletas marfil sin letras sobre madera oscura",
-      "from": 6559,
+      "from": 6539,
       "chapterFrom": 0,
-      "duration": 117,
+      "duration": 147,
       "narration": "Pero hay un mecanismo todavía más revelador: las teselas."
     },
     {
@@ -301,9 +301,9 @@
       "layout": "age",
       "path": "artwork/chapters/teselas/edad.jpg",
       "brief": "Fichas de archivo sin texto, espacio para cronología 12–18",
-      "from": 6676,
-      "chapterFrom": 117,
-      "duration": 367,
+      "from": 6686,
+      "chapterFrom": 147,
+      "duration": 346,
       "narration": "A los doce años, cada joven entra una vez en el sorteo de la cosecha; a los trece, dos veces, hasta llegar a siete participaciones obligatorias a los dieciocho."
     },
     {
@@ -314,9 +314,9 @@
       "layout": "archive",
       "path": "artwork/chapters/teselas/raciones.jpg",
       "brief": "Saco de cereal y botella de aceite sin etiqueta en casa austera",
-      "from": 7043,
-      "chapterFrom": 484,
-      "duration": 342,
+      "from": 7032,
+      "chapterFrom": 493,
+      "duration": 325,
       "narration": "Quienes necesitan alimentos pueden añadir entradas a cambio de una ración anual de cereal y aceite para sí mismos o para familiares. Las entradas adicionales se acumulan."
     },
     {
@@ -327,9 +327,9 @@
       "layout": "tickets",
       "path": "artwork/chapters/teselas/katniss.jpg",
       "brief": "Dos pilas neutras de papeletas, composición simétrica; recuento exacto en código",
-      "from": 7385,
-      "chapterFrom": 826,
-      "duration": 867,
+      "from": 7357,
+      "chapterFrom": 818,
+      "duration": 888,
       "narration": "Veamos el caso de Katniss. A los doce años tenía cuatro papeletas: una obligatoria y tres por las raciones de su hogar. A los dieciséis, después de solicitar esas raciones cada año, tenía veinte. Una joven de esa misma edad que nunca necesitó teselas tendría cinco. Cuatro veces más papeletas en el mismo sorteo, sin que eso permita calcular la probabilidad absoluta sin conocer el número total de entradas."
     },
     {
@@ -340,9 +340,9 @@
       "layout": "hero",
       "path": "artwork/chapters/teselas/pobreza.jpg",
       "brief": "Cuenco con cereal y recipientes escasos, luz natural",
-      "from": 8252,
-      "chapterFrom": 1693,
-      "duration": 192,
+      "from": 8245,
+      "chapterFrom": 1706,
+      "duration": 206,
       "narration": "Las reglas parecen iguales para todos, pero las circunstancias económicas cambian la exposición al riesgo."
     },
     {
@@ -353,9 +353,9 @@
       "layout": "archive",
       "path": "artwork/chapters/teselas/division.jpg",
       "brief": "Cola de distribución alimentaria con adultos anónimos y bolsas",
-      "from": 8444,
-      "chapterFrom": 1885,
-      "duration": 392,
+      "from": 8451,
+      "chapterFrom": 1912,
+      "duration": 397,
       "narration": "Además, la necesidad de sobrevivir divide a las propias comunidades. En vez de que todos miren hacia quienes diseñaron el sorteo, algunos terminan resentidos con quienes nunca tuvieron que solicitar ayuda."
     },
     {
@@ -366,9 +366,9 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/cosecha.jpg",
       "brief": "Plaza ceremonial con podio vacío y audiencia distante, bandera roja lisa",
-      "from": 8836,
+      "from": 8848,
       "chapterFrom": 0,
-      "duration": 180,
+      "duration": 185,
       "narration": "Esto nos lleva a la tercera pieza: los Juegos del Hambre como institución política."
     },
     {
@@ -379,9 +379,9 @@
       "layout": "tributes",
       "path": "artwork/chapters/juegos/tributos.jpg",
       "brief": "Recinto ceremonial vacío para diagrama exacto 12 × 2 = 24",
-      "from": 9016,
-      "chapterFrom": 180,
-      "duration": 567,
+      "from": 9033,
+      "chapterFrom": 185,
+      "duration": 585,
       "narration": "Después de la guerra, cada uno de los doce distritos sometidos debe aportar, en una edición ordinaria, una chica y un chico de entre doce y dieciocho años. Veinticuatro tributos. El gobierno convierte el castigo colectivo en un espectáculo que todo el país debe presenciar."
     },
     {
@@ -392,9 +392,9 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/desfile.jpg",
       "brief": "Avenida ceremonial monumental con gradas, luces y siluetas lejanas",
-      "from": 9583,
-      "chapterFrom": 747,
-      "duration": 54,
+      "from": 9618,
+      "chapterFrom": 770,
+      "duration": 47,
       "narration": "Desfiles,"
     },
     {
@@ -405,9 +405,9 @@
       "layout": "archive",
       "path": "artwork/chapters/juegos/entrevista.jpg",
       "brief": "Estudio ficticio de televisión con dos sillones vacíos y cámaras",
-      "from": 9637,
-      "chapterFrom": 801,
-      "duration": 54,
+      "from": 9665,
+      "chapterFrom": 817,
+      "duration": 31,
       "narration": "entrevistas,"
     },
     {
@@ -418,9 +418,9 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/patrocinio.jpg",
       "brief": "Mesa de control con paquetes de suministros y monitor neutro",
-      "from": 9691,
-      "chapterFrom": 855,
-      "duration": 130,
+      "from": 9696,
+      "chapterFrom": 848,
+      "duration": 168,
       "narration": "patrocinadores y retransmisiones transforman a los tributos en figuras públicas."
     },
     {
@@ -431,9 +431,9 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/vencedor.jpg",
       "brief": "Casa privilegiada y cajas de alimentos en el porche",
-      "from": 9821,
-      "chapterFrom": 985,
-      "duration": 542,
+      "from": 9864,
+      "chapterFrom": 1016,
+      "duration": 633,
       "narration": "El vencedor recibe una vida materialmente privilegiada, y su distrito obtiene recompensas alimentarias. Incluso las comunidades que sufren la imposición de los Juegos tienen motivos para desear que gane su representante. El mismo acontecimiento funciona como entretenimiento, amenaza y distribución selectiva de recursos."
     },
     {
@@ -444,9 +444,9 @@
       "layout": "archive",
       "path": "artwork/chapters/juegos/roma.jpg",
       "brief": "Arquitectura de graderías romanas antiguas, piedra envejecida",
-      "from": 10363,
-      "chapterFrom": 1527,
-      "duration": 767,
+      "from": 10497,
+      "chapterFrom": 1649,
+      "duration": 827,
       "narration": "El nombre de Panem remite a una expresión de la Roma antigua: panem et circenses, pan y circo. En su décima sátira, Juvenal criticaba que una población antes implicada en la vida política terminara concentrando sus deseos en el sustento y el espectáculo. No es una equivalencia histórica exacta entre Roma y Panem, pero permite entender el contraste de la saga."
     },
     {
@@ -457,9 +457,9 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/audiencia.jpg",
       "brief": "Salón opulento con asistentes adultos frente a pantalla",
-      "from": 11130,
-      "chapterFrom": 2294,
-      "duration": 92,
+      "from": 11324,
+      "chapterFrom": 2476,
+      "duration": 108,
       "narration": "En el Capitolio, los Juegos son entretenimiento."
     },
     {
@@ -470,9 +470,9 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/familias.jpg",
       "brief": "Familia anónima de espaldas frente a televisor en cuarto humilde",
-      "from": 11222,
-      "chapterFrom": 2386,
-      "duration": 155,
+      "from": 11432,
+      "chapterFrom": 2584,
+      "duration": 174,
       "narration": "En los distritos, una amenaza y una oportunidad desesperada de conseguir recursos."
     },
     {
@@ -483,9 +483,9 @@
       "layout": "hero",
       "path": "artwork/chapters/informacion/control.jpg",
       "brief": "Sala de realización televisiva con operadores de espaldas y monitores neutros",
-      "from": 11377,
+      "from": 11606,
       "chapterFrom": 0,
-      "duration": 480,
+      "duration": 464,
       "narration": "La cuarta pieza es el control de la información. El Capitolio no solo organiza los Juegos. También controla cómo se presenta la competición: qué imágenes se emiten, qué historias se cuentan y cómo se interpreta lo que ocurre."
     },
     {
@@ -496,9 +496,9 @@
       "layout": "signal",
       "path": "artwork/chapters/informacion/edicion.jpg",
       "brief": "Consola de edición audiovisual con pantalla múltiple y patrones sin texto",
-      "from": 11857,
-      "chapterFrom": 480,
-      "duration": 317,
+      "from": 12070,
+      "chapterFrom": 464,
+      "duration": 272,
       "narration": "La capacidad de editar una transmisión permite que un acontecimiento tenga un significado para quienes lo vivieron y otro para quienes lo vieron en pantalla."
     },
     {
@@ -509,9 +509,9 @@
       "layout": "archive",
       "path": "artwork/chapters/informacion/percepcion.jpg",
       "brief": "Dos entornos de visualización contrastados, pantalla grande y aparato pequeño",
-      "from": 12174,
-      "chapterFrom": 797,
-      "duration": 355,
+      "from": 12342,
+      "chapterFrom": 736,
+      "duration": 400,
       "narration": "Suzanne Collins explica que, al escribir Amanecer en la cosecha, retomó una pregunta del filósofo escocés David Hume: ¿cómo es posible que una minoría gobierne a una mayoría?"
     },
     {
@@ -522,9 +522,9 @@
       "layout": "archive",
       "path": "artwork/chapters/informacion/hume.jpg",
       "brief": "Escritorio de filósofo del siglo XVIII, pluma, libros sin texto, no retrato ficticio",
-      "from": 12529,
-      "chapterFrom": 1152,
-      "duration": 355,
+      "from": 12742,
+      "chapterFrom": 1136,
+      "duration": 358,
       "narration": "Para Hume, hasta un gobierno que posee un ejército necesita que quienes ejercen y obedecen su autoridad tengan ciertas creencias sobre la legitimidad o conveniencia de ese orden."
     },
     {
@@ -535,9 +535,9 @@
       "layout": "flow",
       "path": "artwork/chapters/informacion/opinion.jpg",
       "brief": "Asamblea con ciudadanos adultos de espaldas y tribuna vacía",
-      "from": 12884,
-      "chapterFrom": 1507,
-      "duration": 205,
+      "from": 13100,
+      "chapterFrom": 1494,
+      "duration": 194,
       "narration": "Collins vincula esa idea con la propaganda y la percepción de que las instituciones son inevitables."
     },
     {
@@ -548,9 +548,9 @@
       "layout": "hero",
       "path": "artwork/chapters/informacion/propaganda.jpg",
       "brief": "Torre de comunicación y pantallas en calle distópica",
-      "from": 13089,
-      "chapterFrom": 1712,
-      "duration": 255,
+      "from": 13294,
+      "chapterFrom": 1688,
+      "duration": 294,
       "narration": "Por eso resulta tan importante repetir los Juegos. Cuanto más lejos queda la guerra, menos personas recuerdan directamente sus consecuencias."
     },
     {
@@ -561,9 +561,9 @@
       "layout": "signal",
       "path": "artwork/chapters/informacion/repeticion.jpg",
       "brief": "Archivo de pantallas televisivas de distintas épocas, ritual repetido",
-      "from": 13344,
-      "chapterFrom": 1967,
-      "duration": 442,
+      "from": 13588,
+      "chapterFrom": 1982,
+      "duration": 404,
       "narration": "El ritual televisado renueva la versión oficial del pasado y ofrece al gobierno una justificación para el presente. En el universo de la saga, la violencia y la edición de la realidad se refuerzan mutuamente."
     },
     {
@@ -574,9 +574,9 @@
       "layout": "hero",
       "path": "artwork/chapters/cierre/interdependencia.jpg",
       "brief": "Ciudad central monumental y campo, industria y vías en primer plano",
-      "from": 13786,
+      "from": 13992,
       "chapterFrom": 0,
-      "duration": 217,
+      "duration": 245,
       "narration": "Pero toda esta estructura contiene una gran contradicción. El Capitolio necesita a las personas que mantiene subordinadas."
     },
     {
@@ -587,9 +587,9 @@
       "layout": "flow",
       "path": "artwork/chapters/cierre/trabajo.jpg",
       "brief": "Retrato colectivo de trabajadores adultos anónimos de distintos oficios",
-      "from": 14003,
-      "chapterFrom": 217,
-      "duration": 517,
+      "from": 14237,
+      "chapterFrom": 245,
+      "duration": 545,
       "narration": "Necesita su energía, su alimento, su tecnología y su trabajo. Su superioridad militar no elimina esa dependencia. La autoridad parece concentrada en una ciudad, mientras que buena parte de las capacidades materiales que la hacen posible están repartidas por el territorio."
     },
     {
@@ -600,9 +600,9 @@
       "layout": "hero",
       "path": "artwork/chapters/cierre/inevitable.jpg",
       "brief": "Panorama desde la periferia al Capitolio al amanecer, cierre sobrio",
-      "from": 14520,
-      "chapterFrom": 734,
-      "duration": 517,
+      "from": 14782,
+      "chapterFrom": 790,
+      "duration": 526,
       "narration": "Esta es la pregunta más interesante que plantea Los juegos del hambre. No solamente cómo una dictadura consigue mantenerse en el poder, sino cómo una sociedad llega a considerar inevitable un orden que, en realidad, depende de ella para seguir existiendo."
     }
   ],
@@ -612,70 +612,1209 @@
       "title": "El origen del poder",
       "slug": "origen",
       "from": 960,
-      "duration": 1428,
-      "audio": null,
-      "captions": [],
-      "timing": "estimated-no-voice"
+      "duration": 1452,
+      "audio": "voice/origen.mp3",
+      "captions": [
+        {
+          "text": "Para entenderlo, hay que regresar al origen",
+          "startMs": 0,
+          "endMs": 2580
+        },
+        {
+          "text": "de Panem.",
+          "startMs": 2580,
+          "endMs": 3100
+        },
+        {
+          "text": "Pero hay un detalle importante:",
+          "startMs": 3500,
+          "endMs": 5380
+        },
+        {
+          "text": "¿quién nos cuenta esa historia?",
+          "startMs": 6100,
+          "endMs": 7400
+        },
+        {
+          "text": "Según la versión que el Capitolio repite durante",
+          "startMs": 8140,
+          "endMs": 10640
+        },
+        {
+          "text": "la cosecha,",
+          "startMs": 10640,
+          "endMs": 11420
+        },
+        {
+          "text": "una sucesión de catástrofes, crisis",
+          "startMs": 11880,
+          "endMs": 14140
+        },
+        {
+          "text": "ambientales y guerras por los recursos",
+          "startMs": 14140,
+          "endMs": 16480
+        },
+        {
+          "text": "transformó la antigua Norteamérica.",
+          "startMs": 16480,
+          "endMs": 18760
+        },
+        {
+          "text": "De ese pasado surgió Panem:",
+          "startMs": 19360,
+          "endMs": 21220
+        },
+        {
+          "text": "una capital rodeada de trece distritos.",
+          "startMs": 21660,
+          "endMs": 24160
+        },
+        {
+          "text": "Pero esa estructura terminó en una guerra",
+          "startMs": 24160,
+          "endMs": 26780
+        },
+        {
+          "text": "civil,",
+          "startMs": 26780,
+          "endMs": 27200
+        },
+        {
+          "text": "conocida como los Días Oscuros.",
+          "startMs": 27560,
+          "endMs": 29520
+        },
+        {
+          "text": "El Capitolio derrotó a doce distritos,",
+          "startMs": 30120,
+          "endMs": 32360
+        },
+        {
+          "text": "anunció la destrucción del decimotercero",
+          "startMs": 32780,
+          "endMs": 35180
+        },
+        {
+          "text": "e impuso el Tratado de la Traición.",
+          "startMs": 35180,
+          "endMs": 37560
+        },
+        {
+          "text": "Los Juegos del Hambre se convirtieron en un",
+          "startMs": 38100,
+          "endMs": 40320
+        },
+        {
+          "text": "ritual anual.",
+          "startMs": 40320,
+          "endMs": 41220
+        },
+        {
+          "text": "Y aquel relato no solo explicaba el pasado:",
+          "startMs": 41740,
+          "endMs": 44120
+        },
+        {
+          "text": "también servía para justificar la autoridad",
+          "startMs": 44760,
+          "endMs": 47360
+        },
+        {
+          "text": "del Capitolio.",
+          "startMs": 47360,
+          "endMs": 48200
+        }
+      ],
+      "timing": "observed-text-normalized",
+      "observedDurationMs": 48400
     },
     {
       "number": 3,
       "title": "Producir no es distribuir",
       "slug": "economia",
-      "from": 2388,
-      "duration": 1887,
-      "audio": null,
-      "captions": [],
-      "timing": "estimated-no-voice"
+      "from": 2412,
+      "duration": 1827,
+      "audio": "voice/economia.mp3",
+      "captions": [
+        {
+          "text": "La primera pieza del sistema es",
+          "startMs": 0,
+          "endMs": 1920
+        },
+        {
+          "text": "económica.",
+          "startMs": 1920,
+          "endMs": 2720
+        },
+        {
+          "text": "Los distritos están especializados.",
+          "startMs": 3200,
+          "endMs": 5100
+        },
+        {
+          "text": "El tercero fabrica tecnología;",
+          "startMs": 5660,
+          "endMs": 7260
+        },
+        {
+          "text": "el quinto produce energía;",
+          "startMs": 7900,
+          "endMs": 9280
+        },
+        {
+          "text": "el sexto se dedica al transporte;",
+          "startMs": 9940,
+          "endMs": 12060
+        },
+        {
+          "text": "el undécimo, a la agricultura;",
+          "startMs": 12400,
+          "endMs": 14020
+        },
+        {
+          "text": "y el duodécimo, a la extracción de carbón.",
+          "startMs": 14340,
+          "endMs": 16740
+        },
+        {
+          "text": "Una red productiva sostiene al país,",
+          "startMs": 17340,
+          "endMs": 19460
+        },
+        {
+          "text": "pero producir un recurso no equivale a",
+          "startMs": 19960,
+          "endMs": 22340
+        },
+        {
+          "text": "controlar su distribución.",
+          "startMs": 22340,
+          "endMs": 23620
+        },
+        {
+          "text": "Pensemos en el Distrito Doce.",
+          "startMs": 24180,
+          "endMs": 25800
+        },
+        {
+          "text": "Katniss describe una comunidad minera",
+          "startMs": 25800,
+          "endMs": 28440
+        },
+        {
+          "text": "en la que muchas familias tienen dificultades",
+          "startMs": 28440,
+          "endMs": 31000
+        },
+        {
+          "text": "para comer y la electricidad es",
+          "startMs": 31000,
+          "endMs": 33220
+        },
+        {
+          "text": "intermitente.",
+          "startMs": 33220,
+          "endMs": 34020
+        },
+        {
+          "text": "Esa escasez contrasta con la abundancia",
+          "startMs": 34480,
+          "endMs": 37000
+        },
+        {
+          "text": "que vemos en el Capitolio.",
+          "startMs": 37000,
+          "endMs": 38380
+        },
+        {
+          "text": "Podemos interpretar esta relación como una",
+          "startMs": 38720,
+          "endMs": 41260
+        },
+        {
+          "text": "economía extractiva:",
+          "startMs": 41260,
+          "endMs": 42520
+        },
+        {
+          "text": "el centro del poder se beneficia de la",
+          "startMs": 43040,
+          "endMs": 45180
+        },
+        {
+          "text": "producción de la periferia sin que esa",
+          "startMs": 45180,
+          "endMs": 47480
+        },
+        {
+          "text": "prosperidad llegue de la misma manera a quienes",
+          "startMs": 47480,
+          "endMs": 50080
+        },
+        {
+          "text": "trabajan allí.",
+          "startMs": 50080,
+          "endMs": 50940
+        },
+        {
+          "text": "No conocemos su producto interno bruto ni sus",
+          "startMs": 51400,
+          "endMs": 54040
+        },
+        {
+          "text": "presupuestos;",
+          "startMs": 54040,
+          "endMs": 54760
+        },
+        {
+          "text": "lo que la novela muestra son las",
+          "startMs": 54760,
+          "endMs": 56920
+        },
+        {
+          "text": "condiciones de vida y la distribución",
+          "startMs": 56920,
+          "endMs": 59140
+        },
+        {
+          "text": "desigual de los recursos.",
+          "startMs": 59140,
+          "endMs": 60480
+        }
+      ],
+      "timing": "observed-needs-listening",
+      "observedDurationMs": 60880
     },
     {
       "number": 4,
       "title": "Una sociedad fragmentada",
       "slug": "fragmentacion",
-      "from": 4275,
-      "duration": 2284,
-      "audio": null,
-      "captions": [],
-      "timing": "estimated-no-voice"
+      "from": 4239,
+      "duration": 2300,
+      "audio": "voice/fragmentacion.mp3",
+      "captions": [
+        {
+          "text": "La segunda pieza es la fragmentación.",
+          "startMs": 0,
+          "endMs": 2360
+        },
+        {
+          "text": "Los distritos no ocupan la misma posición",
+          "startMs": 2980,
+          "endMs": 5600
+        },
+        {
+          "text": "en el sistema.",
+          "startMs": 5600,
+          "endMs": 6300
+        },
+        {
+          "text": "El primero produce artículos de lujo para el",
+          "startMs": 6920,
+          "endMs": 9420
+        },
+        {
+          "text": "Capitolio.",
+          "startMs": 9420,
+          "endMs": 10040
+        },
+        {
+          "text": "El segundo está vinculado a la construcción",
+          "startMs": 10540,
+          "endMs": 13160
+        },
+        {
+          "text": "y a sus estructuras militares.",
+          "startMs": 13160,
+          "endMs": 14960
+        },
+        {
+          "text": "En los distritos uno, dos y cuatro",
+          "startMs": 15600,
+          "endMs": 18220
+        },
+        {
+          "text": "es habitual que algunos jóvenes entrenen",
+          "startMs": 18500,
+          "endMs": 21180
+        },
+        {
+          "text": "para participar en los Juegos.",
+          "startMs": 21180,
+          "endMs": 22580
+        },
+        {
+          "text": "En otros,",
+          "startMs": 23180,
+          "endMs": 23600
+        },
+        {
+          "text": "ser seleccionado es una amenaza que la familia",
+          "startMs": 24160,
+          "endMs": 26840
+        },
+        {
+          "text": "no puede evitar.",
+          "startMs": 26840,
+          "endMs": 28040
+        },
+        {
+          "text": "No significa que todos los",
+          "startMs": 28040,
+          "endMs": 30360
+        },
+        {
+          "text": "habitantes de un distrito privilegiado",
+          "startMs": 30360,
+          "endMs": 32480
+        },
+        {
+          "text": "apoyen al gobierno.",
+          "startMs": 32480,
+          "endMs": 33580
+        },
+        {
+          "text": "Significa que existen incentivos y",
+          "startMs": 34080,
+          "endMs": 36440
+        },
+        {
+          "text": "condiciones distintos.",
+          "startMs": 36440,
+          "endMs": 37680
+        },
+        {
+          "text": "Una sociedad dividida por su posición",
+          "startMs": 38400,
+          "endMs": 40440
+        },
+        {
+          "text": "económica y territorial tiene más",
+          "startMs": 40440,
+          "endMs": 43040
+        },
+        {
+          "text": "dificultades para desarrollar intereses",
+          "startMs": 43040,
+          "endMs": 45480
+        },
+        {
+          "text": "comunes.",
+          "startMs": 45480,
+          "endMs": 46040
+        },
+        {
+          "text": "Esa fragmentación también se mantiene mediante",
+          "startMs": 46520,
+          "endMs": 49220
+        },
+        {
+          "text": "la fuerza.",
+          "startMs": 49220,
+          "endMs": 49720
+        },
+        {
+          "text": "Los agentes de la paz hacen cumplir las",
+          "startMs": 50320,
+          "endMs": 52580
+        },
+        {
+          "text": "leyes del Capitolio en los distritos.",
+          "startMs": 52580,
+          "endMs": 54640
+        },
+        {
+          "text": "La novela abre con Katniss viviendo junto",
+          "startMs": 55280,
+          "endMs": 57760
+        },
+        {
+          "text": "a una cerca que delimita el Distrito Doce",
+          "startMs": 57760,
+          "endMs": 60320
+        },
+        {
+          "text": "y cazando fuera de ella,",
+          "startMs": 60320,
+          "endMs": 62140
+        },
+        {
+          "text": "algo prohibido.",
+          "startMs": 62500,
+          "endMs": 63480
+        },
+        {
+          "text": "Incluso teme que una conversación privada",
+          "startMs": 63880,
+          "endMs": 66480
+        },
+        {
+          "text": "sobre el gobierno pueda llegar a oídos de",
+          "startMs": 66480,
+          "endMs": 68860
+        },
+        {
+          "text": "las autoridades.",
+          "startMs": 68860,
+          "endMs": 69660
+        },
+        {
+          "text": "No es solo una economía desigual:",
+          "startMs": 70360,
+          "endMs": 72340
+        },
+        {
+          "text": "existe una estructura que limita la",
+          "startMs": 72860,
+          "endMs": 74960
+        },
+        {
+          "text": "autonomía de las personas.",
+          "startMs": 74960,
+          "endMs": 76260
+        }
+      ],
+      "timing": "observed-text-normalized",
+      "observedDurationMs": 76640
     },
     {
       "number": 5,
       "title": "Las teselas: el riesgo desigual",
       "slug": "teselas",
-      "from": 6559,
-      "duration": 2277,
-      "audio": null,
-      "captions": [],
-      "timing": "estimated-no-voice"
+      "from": 6539,
+      "duration": 2309,
+      "audio": "voice/teselas.mp3",
+      "captions": [
+        {
+          "text": "Pero hay un mecanismo todavía más",
+          "startMs": 0,
+          "endMs": 2140
+        },
+        {
+          "text": "revelador:",
+          "startMs": 2140,
+          "endMs": 2740
+        },
+        {
+          "text": "las teselas.",
+          "startMs": 3400,
+          "endMs": 4120
+        },
+        {
+          "text": "A los doce años,",
+          "startMs": 4900,
+          "endMs": 5820
+        },
+        {
+          "text": "cada joven entra una vez en el sorteo",
+          "startMs": 6240,
+          "endMs": 8600
+        },
+        {
+          "text": "de la cosecha;",
+          "startMs": 8600,
+          "endMs": 9320
+        },
+        {
+          "text": "a los trece, dos veces,",
+          "startMs": 9760,
+          "endMs": 11360
+        },
+        {
+          "text": "hasta llegar a siete participaciones",
+          "startMs": 11840,
+          "endMs": 14060
+        },
+        {
+          "text": "obligatorias a los dieciocho.",
+          "startMs": 14060,
+          "endMs": 15740
+        },
+        {
+          "text": "Quienes necesitan alimentos pueden añadir",
+          "startMs": 16440,
+          "endMs": 18800
+        },
+        {
+          "text": "entradas a cambio de una ración anual de",
+          "startMs": 18800,
+          "endMs": 21260
+        },
+        {
+          "text": "cereal y aceite para sí mismos o para",
+          "startMs": 21260,
+          "endMs": 23900
+        },
+        {
+          "text": "familiares.",
+          "startMs": 23900,
+          "endMs": 24580
+        },
+        {
+          "text": "Las entradas adicionales se acumulan.",
+          "startMs": 25080,
+          "endMs": 27280
+        },
+        {
+          "text": "Veamos el caso de Katniss.",
+          "startMs": 27280,
+          "endMs": 29560
+        },
+        {
+          "text": "A los doce años tenía cuatro papeletas:",
+          "startMs": 30060,
+          "endMs": 32660
+        },
+        {
+          "text": "una obligatoria y tres por las raciones de",
+          "startMs": 33060,
+          "endMs": 35560
+        },
+        {
+          "text": "su hogar.",
+          "startMs": 35560,
+          "endMs": 35980
+        },
+        {
+          "text": "A los dieciséis,",
+          "startMs": 36480,
+          "endMs": 37240
+        },
+        {
+          "text": "después de solicitar esas raciones cada",
+          "startMs": 37680,
+          "endMs": 40000
+        },
+        {
+          "text": "año, tenía veinte.",
+          "startMs": 40000,
+          "endMs": 41480
+        },
+        {
+          "text": "Una joven de esa misma edad que nunca",
+          "startMs": 42060,
+          "endMs": 44360
+        },
+        {
+          "text": "necesitó teselas tendría cinco.",
+          "startMs": 44360,
+          "endMs": 46620
+        },
+        {
+          "text": "Cuatro veces más papeletas en el mismo",
+          "startMs": 47140,
+          "endMs": 49740
+        },
+        {
+          "text": "sorteo, sin que eso permita calcular",
+          "startMs": 49740,
+          "endMs": 52240
+        },
+        {
+          "text": "la probabilidad absoluta sin conocer el",
+          "startMs": 52240,
+          "endMs": 54820
+        },
+        {
+          "text": "número total de entradas.",
+          "startMs": 54820,
+          "endMs": 56200
+        },
+        {
+          "text": "Las reglas parecen iguales para todos,",
+          "startMs": 56880,
+          "endMs": 59040
+        },
+        {
+          "text": "pero las circunstancias económicas cambian la",
+          "startMs": 59440,
+          "endMs": 62020
+        },
+        {
+          "text": "exposición al riesgo.",
+          "startMs": 62020,
+          "endMs": 63280
+        },
+        {
+          "text": "Además,",
+          "startMs": 63740,
+          "endMs": 64100
+        },
+        {
+          "text": "la necesidad de sobrevivir divide a las",
+          "startMs": 64560,
+          "endMs": 66980
+        },
+        {
+          "text": "propias comunidades.",
+          "startMs": 66980,
+          "endMs": 68020
+        },
+        {
+          "text": "En vez de que todos miren hacia quienes",
+          "startMs": 68620,
+          "endMs": 70640
+        },
+        {
+          "text": "diseñaron el sorteo,",
+          "startMs": 70640,
+          "endMs": 72040
+        },
+        {
+          "text": "algunos terminan resentidos con quienes nunca",
+          "startMs": 72460,
+          "endMs": 75120
+        },
+        {
+          "text": "tuvieron que solicitar ayuda.",
+          "startMs": 75120,
+          "endMs": 76640
+        }
+      ],
+      "timing": "observed-needs-listening",
+      "observedDurationMs": 76960
     },
     {
       "number": 6,
       "title": "Los Juegos como institución",
       "slug": "juegos",
-      "from": 8836,
-      "duration": 2541,
-      "audio": null,
-      "captions": [],
-      "timing": "estimated-no-voice"
+      "from": 8848,
+      "duration": 2758,
+      "audio": "voice/juegos.mp3",
+      "captions": [
+        {
+          "text": "Esto nos lleva a la tercera pieza:",
+          "startMs": 0,
+          "endMs": 2120
+        },
+        {
+          "text": "los Juegos del Hambre como institución política.",
+          "startMs": 2600,
+          "endMs": 5200
+        },
+        {
+          "text": "Después de la guerra,",
+          "startMs": 6160,
+          "endMs": 7160
+        },
+        {
+          "text": "cada uno de los doce distritos sometidos",
+          "startMs": 7620,
+          "endMs": 10020
+        },
+        {
+          "text": "debe aportar, en una edición ordinaria,",
+          "startMs": 10020,
+          "endMs": 12720
+        },
+        {
+          "text": "una chica y un chico de entre doce",
+          "startMs": 13100,
+          "endMs": 15440
+        },
+        {
+          "text": "y dieciocho años.",
+          "startMs": 15440,
+          "endMs": 16680
+        },
+        {
+          "text": "Veinticuatro tributos.",
+          "startMs": 17300,
+          "endMs": 18840
+        },
+        {
+          "text": "El gobierno convierte el castigo colectivo en",
+          "startMs": 19760,
+          "endMs": 22420
+        },
+        {
+          "text": "un espectáculo que todo el país debe",
+          "startMs": 22420,
+          "endMs": 24960
+        },
+        {
+          "text": "presenciar.",
+          "startMs": 24960,
+          "endMs": 25680
+        },
+        {
+          "text": "Desfiles,",
+          "startMs": 25680,
+          "endMs": 26780
+        },
+        {
+          "text": "entrevistas,",
+          "startMs": 27220,
+          "endMs": 27840
+        },
+        {
+          "text": "patrocinadores y retransmisiones",
+          "startMs": 28260,
+          "endMs": 30420
+        },
+        {
+          "text": "transforman a los tributos en figuras",
+          "startMs": 30420,
+          "endMs": 32600
+        },
+        {
+          "text": "públicas.",
+          "startMs": 32600,
+          "endMs": 33340
+        },
+        {
+          "text": "El vencedor recibe una vida",
+          "startMs": 33860,
+          "endMs": 35540
+        },
+        {
+          "text": "materialmente privilegiada, y su",
+          "startMs": 35540,
+          "endMs": 38020
+        },
+        {
+          "text": "distrito obtiene recompensas alimentarias.",
+          "startMs": 38020,
+          "endMs": 40640
+        },
+        {
+          "text": "Incluso las comunidades que sufren la imposición",
+          "startMs": 41160,
+          "endMs": 43840
+        },
+        {
+          "text": "de los Juegos tienen motivos para desear",
+          "startMs": 43840,
+          "endMs": 46340
+        },
+        {
+          "text": "que gane su representante.",
+          "startMs": 46340,
+          "endMs": 47860
+        },
+        {
+          "text": "El mismo acontecimiento funciona como",
+          "startMs": 48680,
+          "endMs": 50820
+        },
+        {
+          "text": "entretenimiento,",
+          "startMs": 50820,
+          "endMs": 51720
+        },
+        {
+          "text": "amenaza y distribución selectiva de",
+          "startMs": 52220,
+          "endMs": 54540
+        },
+        {
+          "text": "recursos.",
+          "startMs": 54540,
+          "endMs": 54960
+        },
+        {
+          "text": "El nombre de Panem",
+          "startMs": 54960,
+          "endMs": 57180
+        },
+        {
+          "text": "remite a una expresión de la Roma antigua:",
+          "startMs": 57180,
+          "endMs": 59800
+        },
+        {
+          "text": "panem et circenses,",
+          "startMs": 60220,
+          "endMs": 61660
+        },
+        {
+          "text": "pan y circo.",
+          "startMs": 62180,
+          "endMs": 63420
+        },
+        {
+          "text": "En su décima sátira,",
+          "startMs": 64140,
+          "endMs": 65340
+        },
+        {
+          "text": "Juvenal criticaba que una población antes",
+          "startMs": 65780,
+          "endMs": 68360
+        },
+        {
+          "text": "implicada en la vida política terminara",
+          "startMs": 68360,
+          "endMs": 70880
+        },
+        {
+          "text": "concentrando sus deseos en el sustento",
+          "startMs": 70880,
+          "endMs": 73400
+        },
+        {
+          "text": "y el espectáculo.",
+          "startMs": 73400,
+          "endMs": 74480
+        },
+        {
+          "text": "No es una equivalencia histórica exacta",
+          "startMs": 75120,
+          "endMs": 77640
+        },
+        {
+          "text": "entre Roma y Panem, pero permite",
+          "startMs": 77640,
+          "endMs": 80060
+        },
+        {
+          "text": "entender el contraste de la saga.",
+          "startMs": 80060,
+          "endMs": 81900
+        },
+        {
+          "text": "En el Capitolio, los Juegos son",
+          "startMs": 82520,
+          "endMs": 84720
+        },
+        {
+          "text": "entretenimiento.",
+          "startMs": 84720,
+          "endMs": 85600
+        },
+        {
+          "text": "En los distritos, una amenaza y una",
+          "startMs": 86140,
+          "endMs": 88660
+        },
+        {
+          "text": "oportunidad desesperada de conseguir",
+          "startMs": 88660,
+          "endMs": 90960
+        },
+        {
+          "text": "recursos.",
+          "startMs": 90960,
+          "endMs": 91500
+        }
+      ],
+      "timing": "observed-needs-listening",
+      "observedDurationMs": 91920
     },
     {
       "number": 7,
       "title": "El control de lo que creemos",
       "slug": "informacion",
-      "from": 11377,
-      "duration": 2409,
-      "audio": null,
-      "captions": [],
-      "timing": "estimated-no-voice"
+      "from": 11606,
+      "duration": 2386,
+      "audio": "voice/informacion.mp3",
+      "captions": [
+        {
+          "text": "La cuarta pieza es el control de la",
+          "startMs": 0,
+          "endMs": 2220
+        },
+        {
+          "text": "información.",
+          "startMs": 2220,
+          "endMs": 2660
+        },
+        {
+          "text": "El Capitolio no solo organiza los Juegos.",
+          "startMs": 3300,
+          "endMs": 5780
+        },
+        {
+          "text": "También controla cómo se presenta la",
+          "startMs": 6280,
+          "endMs": 8620
+        },
+        {
+          "text": "competición:",
+          "startMs": 8620,
+          "endMs": 9280
+        },
+        {
+          "text": "qué imágenes se emiten,",
+          "startMs": 9820,
+          "endMs": 11020
+        },
+        {
+          "text": "qué historias se cuentan y cómo se",
+          "startMs": 11520,
+          "endMs": 13700
+        },
+        {
+          "text": "interpreta lo que ocurre.",
+          "startMs": 13700,
+          "endMs": 14980
+        },
+        {
+          "text": "La capacidad de editar una transmisión",
+          "startMs": 15480,
+          "endMs": 17660
+        },
+        {
+          "text": "permite que un acontecimiento tenga un",
+          "startMs": 17660,
+          "endMs": 20060
+        },
+        {
+          "text": "significado para quienes lo vivieron y",
+          "startMs": 20060,
+          "endMs": 22500
+        },
+        {
+          "text": "otro para quienes lo vieron en pantalla.",
+          "startMs": 22500,
+          "endMs": 24540
+        },
+        {
+          "text": "Suzanne Collins explica que,",
+          "startMs": 24540,
+          "endMs": 26960
+        },
+        {
+          "text": "al escribir Amanecer en la cosecha,",
+          "startMs": 27180,
+          "endMs": 29380
+        },
+        {
+          "text": "retomó una pregunta del filósofo escocés",
+          "startMs": 29820,
+          "endMs": 32180
+        },
+        {
+          "text": "David Hume:",
+          "startMs": 32180,
+          "endMs": 33160
+        },
+        {
+          "text": "¿cómo es posible que una minoría gobierne",
+          "startMs": 33740,
+          "endMs": 36420
+        },
+        {
+          "text": "a una mayoría?",
+          "startMs": 36420,
+          "endMs": 37220
+        },
+        {
+          "text": "Para Hume, hasta un gobierno que posee un",
+          "startMs": 37860,
+          "endMs": 40480
+        },
+        {
+          "text": "ejército necesita que quienes ejercen",
+          "startMs": 40480,
+          "endMs": 42980
+        },
+        {
+          "text": "y obedecen su autoridad tengan",
+          "startMs": 42980,
+          "endMs": 45100
+        },
+        {
+          "text": "ciertas creencias sobre la legitimidad",
+          "startMs": 45100,
+          "endMs": 47580
+        },
+        {
+          "text": "o conveniencia de ese orden.",
+          "startMs": 47580,
+          "endMs": 49360
+        },
+        {
+          "text": "Collins vincula esa idea con la propaganda",
+          "startMs": 49800,
+          "endMs": 52340
+        },
+        {
+          "text": "y la percepción de que las instituciones",
+          "startMs": 52340,
+          "endMs": 54660
+        },
+        {
+          "text": "son inevitables.",
+          "startMs": 54660,
+          "endMs": 55480
+        },
+        {
+          "text": "Por eso resulta tan importante",
+          "startMs": 56280,
+          "endMs": 58300
+        },
+        {
+          "text": "repetir los Juegos.",
+          "startMs": 58300,
+          "endMs": 59500
+        },
+        {
+          "text": "Cuanto más lejos queda la guerra,",
+          "startMs": 60040,
+          "endMs": 61920
+        },
+        {
+          "text": "menos personas recuerdan directamente sus",
+          "startMs": 62460,
+          "endMs": 64820
+        },
+        {
+          "text": "consecuencias.",
+          "startMs": 64820,
+          "endMs": 65600
+        },
+        {
+          "text": "El ritual televisado renueva la versión",
+          "startMs": 66060,
+          "endMs": 68320
+        },
+        {
+          "text": "oficial del pasado y ofrece al gobierno",
+          "startMs": 68320,
+          "endMs": 70820
+        },
+        {
+          "text": "una justificación para el presente.",
+          "startMs": 70820,
+          "endMs": 72920
+        },
+        {
+          "text": "En el universo de la saga,",
+          "startMs": 73580,
+          "endMs": 74860
+        },
+        {
+          "text": "la violencia y la edición de la realidad",
+          "startMs": 75300,
+          "endMs": 77480
+        },
+        {
+          "text": "se refuerzan mutuamente.",
+          "startMs": 77480,
+          "endMs": 79180
+        }
+      ],
+      "timing": "observed-needs-listening",
+      "observedDurationMs": 79520
     },
     {
       "number": 8,
       "title": "El poder depende de quienes lo sostienen",
       "slug": "cierre",
-      "from": 13786,
-      "duration": 1251,
-      "audio": null,
-      "captions": [],
-      "timing": "estimated-no-voice"
+      "from": 13992,
+      "duration": 1316,
+      "audio": "voice/cierre.mp3",
+      "captions": [
+        {
+          "text": "Pero toda esta estructura contiene una gran",
+          "startMs": 0,
+          "endMs": 2640
+        },
+        {
+          "text": "contradicción.",
+          "startMs": 2640,
+          "endMs": 3460
+        },
+        {
+          "text": "El Capitolio necesita a las personas que",
+          "startMs": 3920,
+          "endMs": 6420
+        },
+        {
+          "text": "mantiene subordinadas.",
+          "startMs": 6420,
+          "endMs": 7620
+        },
+        {
+          "text": "Necesita su energía,",
+          "startMs": 8160,
+          "endMs": 9400
+        },
+        {
+          "text": "su alimento,",
+          "startMs": 9840,
+          "endMs": 10320
+        },
+        {
+          "text": "su tecnología y su trabajo.",
+          "startMs": 10760,
+          "endMs": 12380
+        },
+        {
+          "text": "Su superioridad militar no elimina esa",
+          "startMs": 13040,
+          "endMs": 15500
+        },
+        {
+          "text": "dependencia.",
+          "startMs": 15500,
+          "endMs": 16200
+        },
+        {
+          "text": "La autoridad parece concentrada en una",
+          "startMs": 16760,
+          "endMs": 19100
+        },
+        {
+          "text": "ciudad, mientras que buena parte de las",
+          "startMs": 19100,
+          "endMs": 21500
+        },
+        {
+          "text": "capacidades materiales que la hacen posible",
+          "startMs": 21500,
+          "endMs": 23980
+        },
+        {
+          "text": "están repartidas por el territorio.",
+          "startMs": 23980,
+          "endMs": 26320
+        },
+        {
+          "text": "Esta es la pregunta más interesante",
+          "startMs": 26320,
+          "endMs": 28960
+        },
+        {
+          "text": "que plantea Los juegos del hambre.",
+          "startMs": 28960,
+          "endMs": 30740
+        },
+        {
+          "text": "No solamente cómo una dictadura consigue",
+          "startMs": 31220,
+          "endMs": 33680
+        },
+        {
+          "text": "mantenerse en el poder,",
+          "startMs": 33680,
+          "endMs": 34900
+        },
+        {
+          "text": "sino cómo una sociedad llega a",
+          "startMs": 35400,
+          "endMs": 37640
+        },
+        {
+          "text": "considerar inevitable un orden que,",
+          "startMs": 37640,
+          "endMs": 40140
+        },
+        {
+          "text": "en realidad,",
+          "startMs": 40340,
+          "endMs": 40940
+        },
+        {
+          "text": "depende de ella para seguir existiendo.",
+          "startMs": 41640,
+          "endMs": 43640
+        }
+      ],
+      "timing": "aligned-audio",
+      "observedDurationMs": 43840
     }
   ]
 }

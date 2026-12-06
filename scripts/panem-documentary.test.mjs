@@ -8,7 +8,7 @@ const timeline=JSON.parse(read('documentary-timeline.json'));
 const art=JSON.parse(read('origin-art-import.json'));
 const norm=s=>s.replace(/\s+/g,' ').trim();
 test('Panem: 46 planos distintos, montaje íntegro y continuidad sin cortes inventados',()=>{
- assert.equal(timeline.status,'preproduction-not-aligned');
+ assert.ok(['preproduction-not-aligned','observed-review-not-release'].includes(timeline.status));
  assert.equal(timeline.openingFrames,960);
  assert.equal(timeline.shots.length,46);
  assert.equal(new Set(timeline.shots.map(s=>s.path)).size,46);
@@ -17,7 +17,13 @@ test('Panem: 46 planos distintos, montaje íntegro y continuidad sin cortes inve
  assert.equal(cursor,timeline.durationInFrames);
  for(const c of timeline.chapters){
    const ss=timeline.shots.filter(s=>s.chapter===c.number),expected=plan.chapters.find(p=>p.number===c.number);
-   assert.equal(c.audio,null);assert.equal(c.timing,'estimated-no-voice');assert.deepEqual(c.captions,[]);
+   if(timeline.status==='observed-review-not-release'){
+     const ev=JSON.parse(read('alignment/'+c.slug+'.json')),review=JSON.parse(read('alignment-review.json')).chapters.find(x=>x.slug===c.slug);
+     assert.equal(c.audio,'voice/'+c.slug+'.mp3');assert.equal(c.duration,Math.ceil(ev.durationMs*30/1000));assert.equal(review.status,c.timing);
+     assert.ok(c.captions.length>0);assert.equal(norm(c.captions.map(x=>x.text).join(' ')),norm(read(expected.voiceFile).replace(/\[[^\]]*\]/g,'')));
+     const starts=new Set(ev.words.map(w=>w.startMs)),ends=new Set(ev.words.map(w=>w.endMs));
+     for(const cue of c.captions){assert.ok(starts.has(cue.startMs)&&ends.has(cue.endMs));assert.ok(cue.endMs>cue.startMs&&cue.endMs<=ev.durationMs);}
+   }else{assert.equal(c.audio,null);assert.equal(c.timing,'estimated-no-voice');assert.deepEqual(c.captions,[]);}
    assert.equal(norm(ss.map(s=>s.narration).join(' ')),norm(read(expected.voiceFile)));
    assert.equal(ss[0].chapterFrom,0);
    assert.equal(ss.reduce((a,s)=>a+s.duration,0),c.duration);
