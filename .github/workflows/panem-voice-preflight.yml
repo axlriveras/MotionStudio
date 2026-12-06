@@ -1,0 +1,37 @@
+name: Panem - Preflight de voz sin consumo
+on:
+  push:
+    branches:
+      - feat/axl-rivera-panem
+    paths:
+      - 'scripts/panem-voice-preflight.mjs'
+      - '.github/workflows/panem-voice-preflight.yml'
+permissions:
+  contents: read
+concurrency:
+  group: panem-voice-preflight
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/feat/axl-rivera-panem'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: node --test scripts/panem-voice-preflight.test.mjs
+      - name: Verificar modelo, voz y presupuesto con GET
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PANEM_PREFLIGHT_RESULT: ${{ runner.temp }}/panem-preflight/result.json
+        run: node scripts/panem-voice-preflight.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-voice-preflight
+          path: ${{ runner.temp }}/panem-preflight/result.json
+          retention-days: 3
+          if-no-files-found: error

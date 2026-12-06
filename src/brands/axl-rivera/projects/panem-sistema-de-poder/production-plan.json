@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "status": "planned-not-rendered",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "opening": {
+    "durationInFrames": 960,
+    "voiceFile": "opening-voice-v4.txt",
+    "status": "approved-source"
+  },
+  "voice": {
+    "id": "vFfadXv092ei40kxCwlq",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "clone_strength": 0
+    },
+    "maxNewCharacters": 10000,
+    "maxNewCredits": 15000,
+    "newScriptCharacters": 7033,
+    "confirmedNewSynthesisCharacters": 0,
+    "confirmedNewCredits": 0
+  },
+  "chapters": [
+    {
+      "number": 2,
+      "slug": "origen",
+      "title": "El origen del poder",
+      "voiceFile": "origen-voice-v4.txt",
+      "textCharacters": 730,
+      "wordCount": 112,
+      "sourceParagraphs": [],
+      "assetIds": [
+        "origen/relato",
+        "origen/poscatastrofe",
+        "origen/fundacion",
+        "origen/dias-oscuros",
+        "origen/tratado",
+        "origen/ritual"
+      ],
+      "status": "provisional-visual-no-voice"
+    },
+    {
+      "number": 3,
+      "slug": "economia",
+      "title": "Producir no es distribuir",
+      "voiceFile": "economia-voice-v4.txt",
+      "textCharacters": 937,
+      "wordCount": 148,
+      "sourceParagraphs": [
+        5,
+        6
+      ],
+      "assetIds": [
+        "economia/tecnologia",
+        "economia/energia",
+        "economia/transporte",
+        "economia/agricultura",
+        "economia/carbon",
+        "economia/escasez",
+        "economia/abundancia",
+        "economia/distribucion"
+      ],
+      "status": "planned-no-voice-no-assets"
+    },
+    {
+      "number": 4,
+      "slug": "fragmentacion",
+      "title": "Una sociedad fragmentada",
+      "voiceFile": "fragmentacion-voice-v4.txt",
+      "textCharacters": 1132,
+      "wordCount": 180,
+      "sourceParagraphs": [
+        7,
+        8,
+        9
+      ],
+      "assetIds": [
+        "fragmentacion/lujo",
+        "fragmentacion/construccion",
+        "fragmentacion/incentivos",
+        "fragmentacion/comunidades",
+        "fragmentacion/vigilancia",
+        "fragmentacion/cerca",
+        "fragmentacion/susurro"
+      ],
+      "status": "planned-no-voice-no-assets"
+    },
+    {
+      "number": 5,
+      "slug": "teselas",
+      "title": "Las teselas: el riesgo desigual",
+      "voiceFile": "teselas-voice-v4.txt",
+      "textCharacters": 1112,
+      "wordCount": 180,
+      "sourceParagraphs": [
+        10,
+        11,
+        12
+      ],
+      "assetIds": [
+        "teselas/papeletas",
+        "teselas/raciones",
+        "teselas/edad",
+        "teselas/katniss",
+        "teselas/pobreza",
+        "teselas/division"
+      ],
+      "status": "planned-no-voice-no-assets"
+    },
+    {
+      "number": 6,
+      "slug": "juegos",
+      "title": "Los Juegos como institución",
+      "voiceFile": "juegos-voice-v4.txt",
+      "textCharacters": 1279,
+      "wordCount": 194,
+      "sourceParagraphs": [
+        13,
+        14,
+        15
+      ],
+      "assetIds": [
+        "juegos/cosecha",
+        "juegos/tributos",
+        "juegos/desfile",
+        "juegos/entrevista",
+        "juegos/patrocinio",
+        "juegos/vencedor",
+        "juegos/roma",
+        "juegos/audiencia",
+        "juegos/familias"
+      ],
+      "status": "planned-no-voice-no-assets"
+    },
+    {
+      "number": 7,
+      "slug": "informacion",
+      "title": "El control de lo que creemos",
+      "voiceFile": "informacion-voice-v4.txt",
+      "textCharacters": 1191,
+      "wordCount": 190,
+      "sourceParagraphs": [
+        16,
+        17,
+        18
+      ],
+      "assetIds": [
+        "informacion/control",
+        "informacion/edicion",
+        "informacion/percepcion",
+        "informacion/hume",
+        "informacion/opinion",
+        "informacion/propaganda",
+        "informacion/repeticion"
+      ],
+      "status": "planned-no-voice-no-assets"
+    },
+    {
+      "number": 8,
+      "slug": "cierre",
+      "title": "El poder depende de quienes lo sostienen",
+      "voiceFile": "cierre-voice-v4.txt",
+      "textCharacters": 652,
+      "wordCount": 99,
+      "sourceParagraphs": [
+        19,
+        20
+      ],
+      "assetIds": [
+        "cierre/interdependencia",
+        "cierre/trabajo",
+        "cierre/inevitable"
+      ],
+      "status": "planned-no-voice-no-assets"
+    }
+  ],
+  "assets": [
+    {
+      "id": "origen/relato",
+      "path": "artwork/chapters/origen/relato.jpg",
+      "brief": "Archivo del Capitolio con expedientes y pantalla vacía",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "origen/poscatastrofe",
+      "path": "artwork/chapters/origen/poscatastrofe.jpg",
+      "brief": "Paisaje norteamericano ficticio poscatástrofe, puente en ruinas, vegetación, bruma",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "origen/fundacion",
+      "path": "artwork/chapters/origen/fundacion.jpg",
+      "brief": "Ciudad naciente con periferia industrial, vías y andamios",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "origen/dias-oscuros",
+      "path": "artwork/chapters/origen/dias-oscuros.jpg",
+      "brief": "Plaza con siluetas lejanas de protesta no violenta, pancartas sin texto",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "origen/tratado",
+      "path": "artwork/chapters/origen/tratado.jpg",
+      "brief": "Escritorio institucional con papel vacío, sello neutro y lámpara",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "origen/ritual",
+      "path": "artwork/chapters/origen/ritual.jpg",
+      "brief": "Pantallas institucionales y plaza ceremonial con banderas lisas",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/tecnologia",
+      "path": "artwork/chapters/economia/tecnologia.jpg",
+      "brief": "Taller de instrumentación y circuitos del Distrito Tres, manos adultas y herramientas",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/energia",
+      "path": "artwork/chapters/economia/energia.jpg",
+      "brief": "Central eléctrica monumental del Distrito Cinco, turbinas y luz brumosa",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/transporte",
+      "path": "artwork/chapters/economia/transporte.jpg",
+      "brief": "Estación de carga ferroviaria del Distrito Seis, vías en perspectiva",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/agricultura",
+      "path": "artwork/chapters/economia/agricultura.jpg",
+      "brief": "Campos de cultivo del Distrito Once, cuadrillas lejanas y surcos al amanecer",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/carbon",
+      "path": "artwork/chapters/economia/carbon.jpg",
+      "brief": "Mina de carbón del Distrito Doce, lámparas y trabajadores anónimos",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/escasez",
+      "path": "artwork/chapters/economia/escasez.jpg",
+      "brief": "Vivienda minera austera, mesa con un plato casi vacío",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/abundancia",
+      "path": "artwork/chapters/economia/abundancia.jpg",
+      "brief": "Salón de banquete monumental, abundancia de alimentos y mármol",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "economia/distribucion",
+      "path": "artwork/chapters/economia/distribucion.jpg",
+      "brief": "Patio logístico de mercancías con administración al fondo",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "fragmentacion/lujo",
+      "path": "artwork/chapters/fragmentacion/lujo.jpg",
+      "brief": "Taller de joyería del Distrito Uno, manos anónimas labrando metal",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "fragmentacion/construccion",
+      "path": "artwork/chapters/fragmentacion/construccion.jpg",
+      "brief": "Cantera y fortificación del Distrito Dos, grúas y trabajadores adultos",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "fragmentacion/incentivos",
+      "path": "artwork/chapters/fragmentacion/incentivos.jpg",
+      "brief": "Centro deportivo institucional vacío, equipamiento y luz fría",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "fragmentacion/comunidades",
+      "path": "artwork/chapters/fragmentacion/comunidades.jpg",
+      "brief": "Asentamientos separados por infraestructura ferroviaria, perspectiva alta",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "fragmentacion/vigilancia",
+      "path": "artwork/chapters/fragmentacion/vigilancia.jpg",
+      "brief": "Puesto de control con guardias distantes, arquitectura y barreras protagonistas",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "fragmentacion/cerca",
+      "path": "artwork/chapters/fragmentacion/cerca.jpg",
+      "brief": "Cerca metálica junto a bosque y viviendas mineras al atardecer",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "fragmentacion/susurro",
+      "path": "artwork/chapters/fragmentacion/susurro.jpg",
+      "brief": "Dos figuras adultas de espaldas en interior modesto, conversación privada",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "teselas/papeletas",
+      "path": "artwork/chapters/teselas/papeletas.jpg",
+      "brief": "Urna de vidrio con papeletas marfil sin letras sobre madera oscura",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "teselas/raciones",
+      "path": "artwork/chapters/teselas/raciones.jpg",
+      "brief": "Saco de cereal y botella de aceite sin etiqueta en casa austera",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "teselas/edad",
+      "path": "artwork/chapters/teselas/edad.jpg",
+      "brief": "Fichas de archivo sin texto, espacio para cronología 12–18",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "teselas/katniss",
+      "path": "artwork/chapters/teselas/katniss.jpg",
+      "brief": "Dos pilas neutras de papeletas, composición simétrica; recuento exacto en código",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "teselas/pobreza",
+      "path": "artwork/chapters/teselas/pobreza.jpg",
+      "brief": "Cuenco con cereal y recipientes escasos, luz natural",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "teselas/division",
+      "path": "artwork/chapters/teselas/division.jpg",
+      "brief": "Cola de distribución alimentaria con adultos anónimos y bolsas",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/cosecha",
+      "path": "artwork/chapters/juegos/cosecha.jpg",
+      "brief": "Plaza ceremonial con podio vacío y audiencia distante, bandera roja lisa",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/tributos",
+      "path": "artwork/chapters/juegos/tributos.jpg",
+      "brief": "Recinto ceremonial vacío para diagrama exacto 12 × 2 = 24",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/desfile",
+      "path": "artwork/chapters/juegos/desfile.jpg",
+      "brief": "Avenida ceremonial monumental con gradas, luces y siluetas lejanas",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/entrevista",
+      "path": "artwork/chapters/juegos/entrevista.jpg",
+      "brief": "Estudio ficticio de televisión con dos sillones vacíos y cámaras",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/patrocinio",
+      "path": "artwork/chapters/juegos/patrocinio.jpg",
+      "brief": "Mesa de control con paquetes de suministros y monitor neutro",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/vencedor",
+      "path": "artwork/chapters/juegos/vencedor.jpg",
+      "brief": "Casa privilegiada y cajas de alimentos en el porche",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/roma",
+      "path": "artwork/chapters/juegos/roma.jpg",
+      "brief": "Arquitectura de graderías romanas antiguas, piedra envejecida",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/audiencia",
+      "path": "artwork/chapters/juegos/audiencia.jpg",
+      "brief": "Salón opulento con asistentes adultos frente a pantalla",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "juegos/familias",
+      "path": "artwork/chapters/juegos/familias.jpg",
+      "brief": "Familia anónima de espaldas frente a televisor en cuarto humilde",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "informacion/control",
+      "path": "artwork/chapters/informacion/control.jpg",
+      "brief": "Sala de realización televisiva con operadores de espaldas y monitores neutros",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "informacion/edicion",
+      "path": "artwork/chapters/informacion/edicion.jpg",
+      "brief": "Consola de edición audiovisual con pantalla múltiple y patrones sin texto",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "informacion/percepcion",
+      "path": "artwork/chapters/informacion/percepcion.jpg",
+      "brief": "Dos entornos de visualización contrastados, pantalla grande y aparato pequeño",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "informacion/hume",
+      "path": "artwork/chapters/informacion/hume.jpg",
+      "brief": "Escritorio de filósofo del siglo XVIII, pluma, libros sin texto, no retrato ficticio",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "informacion/opinion",
+      "path": "artwork/chapters/informacion/opinion.jpg",
+      "brief": "Asamblea con ciudadanos adultos de espaldas y tribuna vacía",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "informacion/propaganda",
+      "path": "artwork/chapters/informacion/propaganda.jpg",
+      "brief": "Torre de comunicación y pantallas en calle distópica",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "informacion/repeticion",
+      "path": "artwork/chapters/informacion/repeticion.jpg",
+      "brief": "Archivo de pantallas televisivas de distintas épocas, ritual repetido",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "cierre/interdependencia",
+      "path": "artwork/chapters/cierre/interdependencia.jpg",
+      "brief": "Ciudad central monumental y campo, industria y vías en primer plano",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "cierre/trabajo",
+      "path": "artwork/chapters/cierre/trabajo.jpg",
+      "brief": "Retrato colectivo de trabajadores adultos anónimos de distintos oficios",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "cierre/inevitable",
+      "path": "artwork/chapters/cierre/inevitable.jpg",
+      "brief": "Panorama desde la periferia al Capitolio al amanecer, cierre sobrio",
+      "status": "planned-not-generated"
+    }
+  ],
+  "style": "Placas cinematográficas originales 9:16, carbón, rojo apagado, marfil y latón; atmósfera, profundidad real, sin texto incrustado, rostros de actores, fotogramas oficiales, fronteras inventadas o datos no documentados. Variar encuadres, montaje y movimiento; reutilizar solo motivos de identidad. No se atribuye existencia a archivos planeados. Duración pendiente del audio real."
+}

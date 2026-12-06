@@ -39,3 +39,7 @@ La fuente editorial es el [guion base y fuentes](panem-sistema-de-poder.md), sec
 - El bloque se previsualiza en Studio desde Axl-Rivera > ARPanemOrigen, con aviso «PREVISUALIZACIÓN SIN VOZ · TIEMPOS PROVISIONALES». ARPanemApertura conserva la toma aprobada y sigue siendo independiente.
 - El workflow genera seis fotogramas del nuevo capítulo para revisar las composiciones; no exporta el capítulo mudo como video final.
 - Próximo paso: obtener voz aprobada, alinear y ajustar los planos y rótulos, crear nuevas placas cinematográficas y subtítulos, luego ensamblar los capítulos en la línea de tiempo del documental. No inventar tiempos ni generar audio sin autorización.
+
+## Recursos definitivos
+
+El inventario de [producción integral](panem-plan-produccion.md) define seis placas propias de Origen. Sustituir reutilizaciones provisionales; no presentar el montaje actual como definitivo.

@@ -162,3 +162,7 @@ A petición de Axl se incorporó la ilustración original del sinsajo de Tim O�
 ### Continuación: El origen del poder
 
 El [capítulo 02](panem-capitulo-origen.md) adapta los dos párrafos del guion base a lenguaje oral de Eleven v4. ARPanemOrigen es la previsualización de 52 s provisional y muda, independiente de la apertura. Falta obtener y aprobar la nueva toma, producir recursos originales del capítulo y sincronizar; no es una versión final.
+
+## Producción integral delegada
+
+Consultar [plan integral](panem-plan-produccion.md) para textos de los capítulos restantes, inventario de placas originales y puerta de coste de voz. No equivale a activos generados.
