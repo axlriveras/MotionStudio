@@ -97,3 +97,7 @@ Las dependencias y las 13 Skills instaladas permanecen disponibles.
 ## Herramientas de producción
 
 Consulta [el flujo audiovisual y los perfiles de entrega](docs/production.md). Los comandos `npm run doctor`, `npm test`, `npm run test:render`, `npm run render:social`, `npm run media:probe` y `npm run media:verify` permiten comprobar el entorno, renderizar y verificar archivos. FFmpeg y FFprobe se usan a través de Remotion; las extensiones de transiciones, desenfoque de movimiento, subtítulos y tipografía ya están incluidas en `npm ci`.
+
+## Framework editorial
+
+El [framework audiovisual editorial](docs/editorial-framework.md) permite crear producciones parametrizadas, gráficos, tipografía cinética, subtítulos, mapas, animaciones Lottie y mezcla de audio. Incluye comandos de validación y adaptadores opt-in de voz, transcripción y efectos. No contiene composiciones ni identidades de ejemplo.

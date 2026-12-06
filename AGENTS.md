@@ -44,3 +44,10 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Mantener las versiones de todas las dependencias directas Remotion fijadas e iguales. Al instalar extensiones, actualizar y confirmar `package.json` y `package-lock.json` juntos.
 - Ejecutar `npm run doctor`, `npm test` y `npm run typecheck`; cuando proceda, `npm run test:render` y una revisión visual de la producción real. La prueba técnica temporal no se registra en Studio ni constituye un proyecto de ejemplo.
 - Validar el archivo final mediante el perfil correspondiente con `npm run media:verify`; comprobar audio y contenido visual aparte. No guardar renders finales ni credenciales en Git.
+
+## Framework editorial asistido por IA
+- Consultar `docs/editorial-framework.md` y las Skills pertinentes. Usar `src/shared/editorial` para acelerar escenas; no imponer una plantilla visual a toda marca.
+- Investigar y verificar hechos, documentar derechos y fuentes, preparar guion y storyboard, obtener voz y validar tiempos antes de animar. No inventar recursos ni identidades.
+- Validar manifiestos con `npm run project:validate`. Revisar fotogramas y audio reales, no solo tests o metadatos.
+- Las llamadas de IA externas requieren autorización de costes y materiales, credenciales por entorno y `--allow-paid`. Nunca llamar proveedores de pago durante CI o render. Mantener datos de cada marca en su carpeta.
+- Ejecutar `npm test`, `npm run typecheck` y `npm run test:editorial` al modificar el framework. Las pruebas sintéticas son efímeras y no aparecen en Studio.

@@ -19,19 +19,33 @@
     "media:probe": "node scripts/studio.mjs probe",
     "media:verify": "node scripts/studio.mjs verify",
     "doctor": "node scripts/studio.mjs doctor",
-    "test": "node --test scripts/media-checks.test.mjs",
-    "test:render": "node scripts/studio.mjs smoke"
+    "test": "node --experimental-strip-types --test scripts/*.test.mjs",
+    "test:render": "node scripts/studio.mjs smoke",
+    "project:validate": "node --experimental-strip-types scripts/project.mjs",
+    "audio:voice": "node scripts/audio.mjs voice",
+    "audio:transcribe": "node scripts/audio.mjs transcribe",
+    "audio:sfx": "node scripts/audio.mjs sfx",
+    "test:editorial": "node scripts/editorial-smoke.mjs",
+    "project:plan": "node --experimental-strip-types scripts/project.mjs --plan",
+    "audio:local": "node scripts/local-sfx.mjs"
   },
   "dependencies": {
     "@remotion/captions": "4.0.543",
     "@remotion/google-fonts": "4.0.543",
     "@remotion/layout-utils": "4.0.543",
+    "@remotion/lottie": "4.0.543",
     "@remotion/media": "4.0.543",
     "@remotion/motion-blur": "4.0.543",
+    "@remotion/noise": "4.0.543",
+    "@remotion/paths": "4.0.543",
+    "@remotion/shapes": "4.0.543",
     "@remotion/transitions": "4.0.543",
+    "lottie-web": "5.13.0",
+    "lucide-react": "1.88.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
-    "remotion": "4.0.543"
+    "remotion": "4.0.543",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@remotion/cli": "4.0.543",
