@@ -1,0 +1,30 @@
+name: Panem - Importar referencia de sinsajo
+on:
+  push:
+    branches:
+      - chore/panem-import-mockingjay-reference
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Obtener ilustración publicada por Pratt Institute
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --proto '=https' --max-time 30 --max-filesize 1048576 'https://www.pratt.edu/wp-content/uploads/tinymce/plugins/imagemanager/files/HungerGames_Updated_CC.jpg' -o "$RUNNER_TEMP/mockingjay.jpg"
+          python3 - <<'PY'
+          import base64, hashlib, os
+          from pathlib import Path
+          f=Path(os.environ["RUNNER_TEMP"])/"mockingjay.jpg"
+          data=f.read_bytes()
+          assert 1000<len(data)<1048576 and data.startswith(b"\xff\xd8\xff") and data.endswith(b"\xff\xd9"), "Expected original JPEG"
+          print("PANEM_REFERENCE_SHA256 "+hashlib.sha256(data).hexdigest())
+          print("PANEM_REFERENCE_BYTES "+str(len(data)))
+          encoded=base64.b64encode(data).decode("ascii")
+          for i in range(0,len(encoded),512):
+              print("PANEM_REFERENCE_PART %05d "%(i//512)+encoded[i:i+512])
+          print("PANEM_REFERENCE_END "+str((len(encoded)+511)//512))
+          PY
