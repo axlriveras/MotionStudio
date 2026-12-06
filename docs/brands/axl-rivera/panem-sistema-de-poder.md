@@ -154,3 +154,7 @@ Se recuperó la evidencia de 79 palabras de faster-whisper desde el artefacto 16
 ### Reconocimiento inmediato de la saga
 
 El primer plano identifica «LOS JUEGOS DEL HAMBRE» mediante un título editorial original y después revela «PANEM / El sistema de poder». Mantiene la toma de voz, captions, duración y cortes de la apertura. Ver dirección artística y continuidad. Se añaden fotogramas de control para comprobar el título y su transición; pendiente resultado del render.
+
+### Emblema de la saga
+
+A petición de Axl se incorporó la ilustración original del sinsajo de Tim O’Brien al primer plano. Fuente y derechos pendientes de revisión en `references/provenance.json`; ver continuidad y dirección artística. Se conserva el audio y los 32 segundos.

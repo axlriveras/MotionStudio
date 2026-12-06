@@ -4,6 +4,7 @@ import {Audio} from '@remotion/media';
 import {OpeningCaptions} from './OpeningCaptions';
 
 const base='brands/axl-rivera/projects/panem-sistema-de-poder/';
+const mockingjayReference=base+'references/mockingjay-2012.jpg';
 const artworkNames=['capitol','capital-detail','workers','industry','industrial-wide','district-collage','paper'] as const;
 const ink='#111414',paper='#E7DDC6',red='#8D1C1C',gold='#BD9B65';
 const display='"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif';
@@ -41,7 +42,7 @@ const Rule:FC<{x:number;y:number;width:number;delay:number;height?:number;color?
 };
 
 /** Identificación editorial de la saga y revelación del tema del ensayo.
- * No reproduce el logotipo oficial ni utiliza símbolos de terceros.
+ * Incluye la ilustración original del sinsajo como referencia editorial de la saga.
  * La narración comienza en el frame 0; no se añade una intro separada.
  */
 const Capital:FC=()=>{
@@ -53,6 +54,10 @@ const Capital:FC=()=>{
     <div style={{...fill,background:'linear-gradient(180deg,rgba(17,20,20,.15) 0%,rgba(17,20,20,0) 29%,rgba(17,20,20,.22) 43%,rgba(17,20,20,.91) 72%,#111414 100%)'}}/>
     <div style={{...abs(0,0,720,10),background:red}}/>
     <Header n="01" label="CINE Y SOCIEDAD"/>
+    <div style={{...abs(102,178,516,502),opacity:titleOpacity,background:'radial-gradient(ellipse at center,rgba(11,12,12,.88) 0%,rgba(11,12,12,.68) 48%,rgba(11,12,12,0) 74%)',pointerEvents:'none'}}/>
+    <div style={{...abs(151,245,418,366),opacity:titleOpacity,scale:interpolate(f,[0,48],[.95,1.025],clamp),mixBlendMode:'screen',pointerEvents:'none'}}>
+      <Img src={staticFile(mockingjayReference)} alt="Emblema del sinsajo de Los juegos del hambre" style={{width:'100%',height:'100%',objectFit:'contain'}}/>
+    </div>
     <div style={{...abs(54,688,612,365),opacity:titleOpacity,transform:'translateY('+(-8*(1-titleOpacity))+'px)'}}>
       <div style={{fontFamily:mono,fontSize:22,letterSpacing:4,color:gold,marginBottom:20}}>EL UNIVERSO DE</div>
       <div style={{height:2,width:612,background:gold,opacity:.8,marginBottom:22}}/>
@@ -164,7 +169,7 @@ export const PanemHybridOpening:FC<{narration:boolean;captions:boolean}>=({narra
   const env=useRemotionEnvironment();
   const scale=Math.min(width/720,height/1280);
   const available=new Set(getStaticFiles().map(file=>file.name));
-  const required=[...artworkNames.map(name=>base+'artwork/'+name+'.jpg'),...(narration?[base+'narration.mp3']:[])];
+  const required=[mockingjayReference,...artworkNames.map(name=>base+'artwork/'+name+'.jpg'),...(narration?[base+'narration.mp3']:[])];
   const missing=required.filter(name=>!available.has(name));
   if(missing.length){
     if(env.isRendering)throw Error('Faltan recursos de Panem. Ejecuta npm run panem:import.');
