@@ -10,10 +10,25 @@
     "dev": "remotion studio src/index.ts",
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
-    "compositions": "remotion compositions src/index.ts"
+    "compositions": "remotion compositions src/index.ts",
+    "render": "remotion render src/index.ts",
+    "render:social": "remotion render src/index.ts --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18",
+    "still": "remotion still src/index.ts",
+    "media:ffmpeg": "remotion ffmpeg",
+    "media:ffprobe": "remotion ffprobe",
+    "media:probe": "node scripts/studio.mjs probe",
+    "media:verify": "node scripts/studio.mjs verify",
+    "doctor": "node scripts/studio.mjs doctor",
+    "test": "node --test scripts/media-checks.test.mjs",
+    "test:render": "node scripts/studio.mjs smoke"
   },
   "dependencies": {
+    "@remotion/captions": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/layout-utils": "4.0.543",
     "@remotion/media": "4.0.543",
+    "@remotion/motion-blur": "4.0.543",
+    "@remotion/transitions": "4.0.543",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "remotion": "4.0.543"
