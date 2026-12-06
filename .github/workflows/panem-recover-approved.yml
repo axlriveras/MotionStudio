@@ -1,0 +1,43 @@
+name: Panem - Recuperar toma V4 aprobada
+on:
+  push:
+    branches:
+      - chore/panem-recover-approved-v4
+permissions:
+  contents: read
+concurrency:
+  group: panem-recover-approved-v4
+  cancel-in-progress: false
+jobs:
+  history:
+    if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/chore/panem-recover-approved-v4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '593b497ba2e66b1b07148bd6403d9b908219706d'
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Validar adaptadores sin credenciales
+        run: node --test scripts/audio.test.mjs scripts/elevenlabs-actions.test.mjs scripts/elevenlabs-history.test.mjs
+      - name: Recuperar exclusivamente la toma autorizada (GET)
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          AUDIO_OPERATION: history
+          AUDIO_ALLOW_PAID: 'false'
+          AUDIO_RECOVERY_REQUEST: >-
+            {"voiceId":"vFfadXv092ei40kxCwlq","model":"eleven_v4","text":"En Los juegos del hambre hay una contradicción que resulta fascinante. El Capitolio necesita a los distritos para alimentarse, generar energía y fabricar prácticamente todo lo que utiliza. Sin embargo, son esos mismos distritos los que viven sometidos a su autoridad.\n\n[curious] Entonces, ¿cómo consigue una sola ciudad dominar a quienes producen todo lo que necesita para sobrevivir?\n\nLa respuesta está en la propia estructura de Panem: su economía, sus instituciones y su capacidad para controlar lo que las personas creen.","from":"2026-12-06T20:45:00Z","to":"2026-12-06T21:10:00Z","sha256":"738e4232808fb8cfad84b8e47bd4ff449c44789668580130e09a5bc3d1a10748","packetSha256":"5a9362456411ff2370c93ccac41e327d4a411fd19948791f2a96f3da7f61bcc2"}
+          AUDIO_OUTPUT_DIR: ${{ runner.temp }}/panem-approved-v4
+        run: node scripts/elevenlabs-actions.mjs
+      - name: Revisar metadatos de la toma recuperada
+        run: |
+          node -e 'const m=require(process.env.RUNNER_TEMP+"/panem-approved-v4/metadata.json"); console.log(JSON.stringify({model:m.model,match:m.match,wordCount:m.wordCount,lastWordEndMs:m.lastWordEndMs,alignmentStatus:m.alignmentStatus}));'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: elevenlabs-history
+          path: ${{ runner.temp }}/panem-approved-v4/
+          retention-days: 3
+          if-no-files-found: error
