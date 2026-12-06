@@ -65,7 +65,7 @@ Esta es la pregunta más interesante que plantea Los juegos del hambre. No solam
 - Paleta: #141414 (carbón), #E4DDCB (papel), #9E2226 (rojo), #B39A64 (latón), #777872 (gris).
 - Tipografía de partida: serif editorial de sistema + sans y monoespaciada de apoyo. No constituyen identidad definitiva de Axl Rivera. Usar jerarquías grandes y zonas seguras; reservar la parte inferior para subtítulos.
 - Ilustraciones originales mediante SVG/React, no fotogramas, rostros de actores, emblemas oficiales ni banda sonora de la película. La silueta urbana es conceptual, no una reproducción del Capitolio. Mapas sin fronteras inventadas; representar relaciones mediante esquemas sin ubicación geográfica cuando no haya mapa de referencia licenciado.
-- Narración: español de México, masculina, cercana, reflexiva, no tráiler ni comercial. Voz no seleccionada todavía. Música/ambiente únicamente originales o licenciados; no iniciar servicios de pago automáticamente.
+- Narración: español de México, masculina, cercana, reflexiva, no tráiler ni comercial. Voz seleccionada por Axl directamente en ElevenLabs: Voice ID `vFfadXv092ei40kxCwlq`. Modelo de síntesis: `eleven_multilingual_v2`. La elección es específica de esta producción; no fija una voz global ni valida aún el acceso por API. Música/ambiente únicamente originales o licenciados; no iniciar servicios de pago automáticamente.
 
 ## Storyboard por capítulos (duración provisional, ajustar a voz)
 
@@ -94,7 +94,7 @@ No es una prueba sonora ni un resultado definitivo. La duración de cada plano y
 
 ## Próxima puerta de producción: audio
 
-En [ElevenLabs - Audio y voces](https://github.com/axlriveras/Remotion/actions/workflows/elevenlabs.yml), ejecutar main con operation=list y allow_paid=false. Elegir Voice ID tras escuchar muestras; no asignarlo automáticamente. Autorizar la síntesis de la apertura (archivo `opening-voice.txt`) antes de ejecutar operation=voice. El texto es propio, 478 caracteres; no estimar como consumo real. Descargar MP3 y tiempos, verificar crédito y duración, revisar fonética de Panem, Capitolio, teselas y nombres de autores. Si se aprueba, producir por capítulos con el mismo Voice ID y parámetros, respetando el máximo de 5000 caracteres por solicitud. Ajustar timing a la voz y añadir diseño sonoro y subtítulos reales. No se ha usado API de pago para esta animática.
+Axl seleccionó la voz `vFfadXv092ei40kxCwlq` directamente en ElevenLabs. No es necesario listar la biblioteca para elegirla. En [ElevenLabs - Audio y voces](https://github.com/axlriveras/Remotion/actions/workflows/elevenlabs.yml), ejecutar desde main con `operation=voice`, `voice_id=vFfadXv092ei40kxCwlq`, `search` vacío y `text` igual al contenido de `opening-voice.txt`. Marcar `allow_paid=true` solamente al autorizar el consumo y el envío del texto al proveedor. La ejecución manual probará el acceso real al Voice ID y la clave. El texto es propio, 478 caracteres; no estimar como consumo real. Descargar MP3 y tiempos, verificar crédito y duración, revisar fonética de Panem, Capitolio, teselas y nombres de autores. Si se aprueba, producir por capítulos con el mismo Voice ID y parámetros, respetando el máximo de 5000 caracteres por solicitud. Ajustar timing a la voz y añadir diseño sonoro y subtítulos reales. No se ha usado API de pago para esta animática.
 
 ## Recursos y derechos
 
@@ -102,4 +102,4 @@ Solo gráficos SVG originales y fuentes de sistema en el prototipo; no archivos 
 
 ## Revisión
 
-Composición: ARPanemApertura. Abrir con npm run dev; consultar stills de control en el workflow temporal de revisión si se ejecutó. No publicar ni fusionar como versión final sin verificación visual y sonora.
+Composición: ARPanemApertura. Abrir con npm run dev; [CI de la primera revisión aprobada](https://github.com/axlriveras/Remotion/actions/runs/47698836439); [fotogramas de control generados](https://github.com/axlriveras/Remotion/actions/runs/47698821548). Queda pendiente la inspección visual y sonora de los archivos. No publicar ni fusionar como versión final sin verificación visual y sonora.
