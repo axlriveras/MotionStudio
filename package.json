@@ -25,7 +25,9 @@
     "audio:voice": "node scripts/audio.mjs voice",
     "audio:transcribe": "node scripts/audio.mjs transcribe",
     "audio:sfx": "node scripts/audio.mjs sfx",
-    "test:editorial": "node scripts/editorial-smoke.mjs"
+    "test:editorial": "node scripts/editorial-smoke.mjs",
+    "project:plan": "node --experimental-strip-types scripts/project.mjs --plan",
+    "audio:local": "node scripts/local-sfx.mjs"
   },
   "dependencies": {
     "@remotion/captions": "4.0.543",

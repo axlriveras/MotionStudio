@@ -19,7 +19,7 @@ export const themeSchema = z.object({
 }).strict();
 export type Theme = z.infer<typeof themeSchema>;
 const base = {
-  id: slug, frames: duration, transitionFrames: integer.default(0), title: text,
+  id: slug, frames: duration, transitionFrames: integer.default(0), transition: z.enum(['fade','wipe','slide']).default('fade'), title: text,
   eyebrow: text.optional(), description: z.string().max(500).optional(), theme: themeSchema.partial().optional(),
 };
 const point = z.object({x: finite.min(0).max(1000), y: finite.min(0).max(650)}).strict();
@@ -48,6 +48,7 @@ export const projectSchema = z.object({
   width: duration.max(3840), height: duration.max(3840), fps: duration.max(60),
   theme: themeSchema, scenes: z.array(scene).min(1).max(200),
   audio: z.array(audioTrack).max(200).default([]), captions: z.array(wordSchema).max(20000).default([]),
+  brandMark: asset.optional(),
   captionStyle: z.enum(['none','word','line']).default('line'),
   captionWords: duration.max(8).default(5),
   musicDuck: finite.min(0).max(1).default(0.35),
@@ -91,5 +92,5 @@ export function assetPath(project: Pick<EditorialProject,'brand'|'project'>, src
   return 'brands/'+slug.parse(project.brand)+'/projects/'+slug.parse(project.project)+'/'+asset.parse(src);
 }
 export function projectAssets(p: EditorialProject) {
-  return [...new Set([...p.scenes.flatMap(s=>'src' in s?[s.src]:[]),...p.audio.map(a=>a.src),...p.sources.flatMap(s=>s.asset?[s.asset]:[])])].map(src=>assetPath(p,src));
+  return [...new Set([...(p.brandMark?[p.brandMark]:[]),...p.scenes.flatMap(s=>'src' in s?[s.src]:[]),...p.audio.map(a=>a.src),...p.sources.flatMap(s=>s.asset?[s.asset]:[])])].map(src=>assetPath(p,src));
 }

@@ -50,3 +50,9 @@ ElevenLabs devuelve audio y alineación de caracteres, agrupada en palabras. Whi
 ## Pruebas
 
 `npm test` verifica contratos, tiempos, rutas, proveedores simulados y validación multimedia. `npm run test:editorial` genera recursos sintéticos temporales (sin IA ni derechos externos), renderiza las once variantes de escena, mezcla audio, prueba subtítulos, transiciones y valida salida con FFprobe. No persiste proyectos ni registra composiciones. Revisar visualmente cada video comercial por separado.
+
+### Plan de montaje, efectos locales y marca
+
+`npm run project:plan -- ruta/manifiesto.json` valida el proyecto y devuelve una línea de tiempo JSON con frames, milisegundos, solapamientos, pistas y fuentes. Es una base para el storyboard y la revisión de sincronía, no un guion generado automáticamente. Las escenas admiten `transition` = fade, wipe o slide; `brandMark` opcional referencia un logo real del proyecto que se conserva durante el montaje. Lottie se restringe a JSON vectorial autocontenido sin imágenes externas.
+
+`npm run audio:local -- whoosh 0.8 public/brands/<marca>/projects/<proyecto>/whoosh.wav` sintetiza recursos WAV sin API ni costes. Tipos: click, whoosh, impact, pulse y ambient. Son efectos básicos, no grabaciones realistas ni una biblioteca musical; audicionar antes de publicar.

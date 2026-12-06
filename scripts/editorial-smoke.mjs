@@ -42,7 +42,7 @@ try{
   ];
   const projectData={version:1,brand:'ci-technical',project,width:360,height:640,fps:30,
     theme:{background:'#101419',foreground:'#F1EEE5',accent:'#FF6256',secondary:'#74C6D8',muted:'#AAB5BC',font:'Arial',displayFont:'Georgia',grain:0.2,grid:true,vignette:.2},
-    scenes:specs.map((s,i)=>({...s,id:'scene-'+i,title:'Technical '+i,frames:14,transitionFrames:i?2:0,eyebrow:'CI'})),
+    scenes:specs.map((s,i)=>({...s,id:'scene-'+i,title:'Technical '+i,frames:14,transitionFrames:i?2:0,transition:['fade','wipe','slide'][i%3],eyebrow:'CI'})),
     audio:[{src:'tone.wav',role:'voice',from:0,frames:120,volume:.3},{src:'music.wav',role:'music',from:0,frames:120,volume:.2,fadeIn:3,fadeOut:3},{src:'tone.wav',role:'sfx',from:20,frames:10,volume:.2}],
     captions:[{text:'Technical',startMs:0,endMs:300},{text:'render',startMs:300,endMs:650}],captionStyle:'line'};
   const entry=join(dir,'entry.tsx'),out=join(dir,'video.mp4');

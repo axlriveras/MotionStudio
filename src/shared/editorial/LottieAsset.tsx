@@ -12,7 +12,7 @@ export function LottieAsset({src}:{src:string}) {
     let completed=false;
     const finish=()=>{if(!completed){completed=true;continueRender(handle);}};
     fetch(src,{signal:controller.signal}).then(r=>{if(!r.ok)throw new Error('Lottie HTTP '+r.status);return r.json();})
-      .then(value=>{if(!controller.signal.aborted){setData(value as Data);finish();}})
+      .then(value=>{if(!controller.signal.aborted){if(!value||typeof value!=='object'||(Array.isArray(value.assets)&&value.assets.some((a:{p?:unknown;u?:unknown})=>typeof a.p==='string'||typeof a.u==='string')))throw new Error('Lottie debe ser vectorial autocontenido, sin imágenes externas.');setData(value as Data);finish();}})
       .catch(error=>{if(!controller.signal.aborted)cancelRender(error);});
     return ()=>{controller.abort();finish();};
   },[src]);

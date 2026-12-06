@@ -32,7 +32,7 @@ function EditorialScene({scene,project}:{scene:Scene;project:EditorialProject}) 
   const theme={...project.theme,...scene.theme};
   const margin=width*0.075;
   const alpha=scene.transitionFrames?progress(frame,0,scene.transitionFrames):1;
-  return <AbsoluteFill style={{background:theme.background,color:theme.foreground,fontFamily:theme.font,opacity:alpha,overflow:'hidden'}}>
+  return <AbsoluteFill style={{background:theme.background,color:theme.foreground,fontFamily:theme.font,opacity:scene.transition==='fade'?alpha:1,clipPath:scene.transition==='wipe'&&scene.transitionFrames?'inset(0 '+((1-alpha)*100)+'% 0 0)':undefined,transform:scene.transition==='slide'&&scene.transitionFrames?'translateX('+((1-alpha)*100)+'%)':undefined,overflow:'hidden'}}>
     <Texture theme={theme}/>
     <AbsoluteFill style={{padding:margin,paddingBottom:height*0.19,paddingTop:height*0.11,display:'flex',flexDirection:'column',gap:height*0.024}}>
       {scene.eyebrow&&<Reveal><div style={{fontSize:width*0.027,letterSpacing:'0.12em',color:theme.accent,textTransform:'uppercase',fontWeight:700}}>{scene.eyebrow}</div></Reveal>}
@@ -57,6 +57,7 @@ export function EditorialVideo({project}:EditorialVideoProps) {
     {project.scenes.map((scene,i)=><Sequence key={scene.id} from={timeline[i].from} durationInFrames={scene.frames} name={scene.id}>
       <EditorialScene scene={scene} project={project}/>
     </Sequence>)}
+    {project.brandMark&&<Img src={staticFile(assetPath(project,project.brandMark))} style={{position:'absolute',top:'4%',right:'7.5%',maxWidth:'18%',height:'4%',objectFit:'contain',objectPosition:'right center'}}/>}
     <AudioMix project={project}/>
     <Captions words={project.captions} theme={theme} mode={project.captionStyle} pageSize={project.captionWords}/>
   </AbsoluteFill>;

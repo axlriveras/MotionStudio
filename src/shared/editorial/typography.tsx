@@ -22,12 +22,15 @@ export function KineticText({text,theme,emphasis,treatment='underline',size=72}:
 export function captionPage(words:readonly Word[],ms:number,pageSize:number) {
   const active=words.findIndex(w=>ms>=w.startMs&&ms<w.endMs);
   if(active<0) return {words:[],active:-1};
-  // Respect long silences and limit each line to a short contiguous phrase.
-  let start=active;
-  while(start>0&&active-start<pageSize-1&&words[start].startMs-words[start-1].endMs<500) start--;
-  let end=start+1;
-  while(end<words.length&&end-start<pageSize&&words[end].startMs-words[end-1].endMs<500) end++;
-  return {words:words.slice(start,end),active:active-start};
+  // Build stable, non-sliding pages, split at pauses and maximum page length.
+  let start=0;
+  for(let end=1;end<=words.length;end++){
+    const boundary=end===words.length||end-start===pageSize||words[end].startMs-words[end-1].endMs>=500;
+    if(!boundary)continue;
+    if(active>=start&&active<end)return {words:words.slice(start,end),active:active-start};
+    start=end;
+  }
+  return {words:[],active:-1};
 }
 export function Captions({words,theme,mode='line',pageSize=5}:{words:readonly Word[];theme:Theme;mode?:'none'|'word'|'line';pageSize?:number}) {
   const frame=useCurrentFrame();
