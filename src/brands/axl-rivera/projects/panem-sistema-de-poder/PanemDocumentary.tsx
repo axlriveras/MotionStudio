@@ -1,7 +1,14 @@
 import type {FC, CSSProperties} from 'react';
 import {AbsoluteFill, Sequence, Img, staticFile, getStaticFiles, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import {PanemHybridOpening} from './PanemHybridOpening';
-import timeline from './documentary-timeline.json';
+import {Audio} from '@remotion/media';
+import timelineData from './documentary-timeline.json';
+import readiness from './documentary-release-readiness.json';
+
+type Cue={text:string;startMs:number;endMs:number};
+type Chapter={number:number;title:string;slug:string;from:number;duration:number;audio:string|null;captions:Cue[];timing:string};
+const timeline:Omit<typeof timelineData,'chapters'>&{chapters:Chapter[]}=timelineData;
+
 
 const root='brands/axl-rivera/projects/panem-sistema-de-poder/';
 const ink='#111414',paper='#E7DDC6',gold='#BD9B65',red='#8D1C1C';
@@ -46,7 +53,7 @@ const DataGraphic:FC<{shot:Shot}>=({shot})=>{
  }
  return null;
 };
-const EditorialShot:FC<{shot:Shot;available:boolean}>=({shot,available})=>{
+const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean}>=({shot,available,preview})=>{
  const f=useCurrentFrame(),p=progress(f,20),graphic=['districts','tributes','tickets','age','flow','signal'].includes(shot.layout),archive=shot.layout==='archive';
  const photoHeight=graphic?690:archive?780:1280;
  const chapter=timeline.chapters.find(c=>c.number===shot.chapter)!;
@@ -62,7 +69,15 @@ const EditorialShot:FC<{shot:Shot;available:boolean}>=({shot,available})=>{
    <div style={{...at(54,graphic?751:archive?965:1030,230*p,5),background:red}}/>
    <DataGraphic shot={shot}/>
    <div style={{...at(54,1085,612),fontSize:25,lineHeight:1.2,fontWeight:700,color:gold,opacity:p}}>{shot.callout}</div>
-   <div style={{...at(0,1220,720,60),background:ink,color:paper,fontFamily:mono,fontSize:16,display:'flex',alignItems:'center',justifyContent:'center'}}>PREPRODUCCIÓN · TIEMPOS SIN VOZ · {available?'PLACA DISPONIBLE':'RECURSO PENDIENTE'}</div>
+   {preview&&<div style={{...at(0,1220,720,60),background:ink,color:paper,fontFamily:mono,fontSize:16,display:'flex',alignItems:'center',justifyContent:'center'}}>REVISIÓN · {chapter.timing==='aligned-audio'?'VOZ ALINEADA':'TIEMPOS PROVISIONALES'} · {available?'PLACA DISPONIBLE':'RECURSO PENDIENTE'}</div>}
+ </div>;
+};
+const ChapterCaptions:FC<{cues:Cue[]}>=({cues})=>{
+ const f=useCurrentFrame(),{fps}=useVideoConfig(),ms=f*1000/fps;
+ const cue=cues.find(c=>c.startMs<=ms&&ms<c.endMs);
+ if(!cue)return null;
+ return <div style={{...at(45,1145,630,75),display:'flex',justifyContent:'center',alignItems:'center',pointerEvents:'none'}}>
+  <div style={{background:'#111414ee',borderBottom:'3px solid '+gold,color:'#f7f0e1',fontFamily:'Arial,sans-serif',fontWeight:600,fontSize:28,lineHeight:1.14,textAlign:'center',padding:'7px 14px',maxWidth:630,whiteSpace:'pre-line'}}>{cue.text}</div>
  </div>;
 };
 export const documentaryDuration=timeline.durationInFrames;
@@ -70,13 +85,17 @@ export const PanemDocumentary:FC<{preview:boolean}>=({preview})=>{
  const {width,height}=useVideoConfig();
  const available=new Set(getStaticFiles().map(x=>x.name));
  const scale=Math.min(width/720,height/1280);
- if(!preview)throw Error('Panem todavía no tiene narración alineada, recursos aprobados y verificación final. No exportar como entrega.');
+ const missing=timeline.shots.filter(s=>!available.has(root+s.path));
+ const voicesReady=timeline.chapters.every(c=>c.audio&&available.has(root+c.audio)&&c.timing==='aligned-audio'&&c.captions.length>0);
+ if(!preview&&(!readiness.readyForCandidate||timeline.status!=='aligned-review'||missing.length||!voicesReady))throw Error('Panem no cumple los requisitos para render de candidato: faltan activos, voz alineada o revisión de sonido/arte.');
  return <AbsoluteFill style={{background:ink,overflow:'hidden'}}>
     <Sequence name="01 — Apertura aprobada" from={0} durationInFrames={timeline.openingFrames}><PanemHybridOpening narration={true} captions={true}/></Sequence>
     {timeline.chapters.map(c=><Sequence key={c.number} name={String(c.number).padStart(2,'0')+' — '+c.title} from={c.from} durationInFrames={c.duration}>
       <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
-        {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)}/></Sequence>)}
+        {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)} preview={preview}/></Sequence>)}
+        {c.captions.length>0&&<ChapterCaptions cues={c.captions}/>}
       </div>
+      {c.audio&&available.has(root+c.audio)&&<Audio src={staticFile(root+c.audio)} volume={1}/>}
     </Sequence>)}
  </AbsoluteFill>;
 };

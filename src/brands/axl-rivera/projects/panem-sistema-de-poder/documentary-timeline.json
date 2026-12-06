@@ -5,7 +5,7 @@
   "width": 1080,
   "height": 1920,
   "openingFrames": 960,
-  "durationInFrames": 15038,
+  "durationInFrames": 15037,
   "shots": [
     {
       "id": "origen/relato",
@@ -290,8 +290,21 @@
       "brief": "Urna de vidrio con papeletas marfil sin letras sobre madera oscura",
       "from": 6559,
       "chapterFrom": 0,
-      "duration": 480,
-      "narration": "Pero hay un mecanismo todavía más revelador: las teselas. A los doce años, cada joven entra una vez en el sorteo de la cosecha; a los trece, dos veces, hasta llegar a siete participaciones obligatorias a los dieciocho."
+      "duration": 117,
+      "narration": "Pero hay un mecanismo todavía más revelador: las teselas."
+    },
+    {
+      "id": "teselas/edad",
+      "chapter": 5,
+      "title": "DE 12 A 18 AÑOS",
+      "callout": "Participaciones obligatorias: 1 a 7, sin teselas",
+      "layout": "age",
+      "path": "artwork/chapters/teselas/edad.jpg",
+      "brief": "Fichas de archivo sin texto, espacio para cronología 12–18",
+      "from": 6676,
+      "chapterFrom": 117,
+      "duration": 367,
+      "narration": "A los doce años, cada joven entra una vez en el sorteo de la cosecha; a los trece, dos veces, hasta llegar a siete participaciones obligatorias a los dieciocho."
     },
     {
       "id": "teselas/raciones",
@@ -301,23 +314,10 @@
       "layout": "archive",
       "path": "artwork/chapters/teselas/raciones.jpg",
       "brief": "Saco de cereal y botella de aceite sin etiqueta en casa austera",
-      "from": 7039,
-      "chapterFrom": 480,
-      "duration": 280,
-      "narration": "Quienes necesitan alimentos pueden añadir entradas a cambio de una ración anual de cereal y aceite para sí mismos o para familiares."
-    },
-    {
-      "id": "teselas/edad",
-      "chapter": 5,
-      "title": "LAS ENTRADAS SE ACUMULAN",
-      "callout": "Participaciones obligatorias: edades 12 a 18",
-      "layout": "age",
-      "path": "artwork/chapters/teselas/edad.jpg",
-      "brief": "Fichas de archivo sin texto, espacio para cronología 12–18",
-      "from": 7319,
-      "chapterFrom": 760,
-      "duration": 67,
-      "narration": "Las entradas adicionales se acumulan."
+      "from": 7043,
+      "chapterFrom": 484,
+      "duration": 342,
+      "narration": "Quienes necesitan alimentos pueden añadir entradas a cambio de una ración anual de cereal y aceite para sí mismos o para familiares. Las entradas adicionales se acumulan."
     },
     {
       "id": "teselas/katniss",
@@ -327,8 +327,8 @@
       "layout": "tickets",
       "path": "artwork/chapters/teselas/katniss.jpg",
       "brief": "Dos pilas neutras de papeletas, composición simétrica; recuento exacto en código",
-      "from": 7386,
-      "chapterFrom": 827,
+      "from": 7385,
+      "chapterFrom": 826,
       "duration": 867,
       "narration": "Veamos el caso de Katniss. A los doce años tenía cuatro papeletas: una obligatoria y tres por las raciones de su hogar. A los dieciséis, después de solicitar esas raciones cada año, tenía veinte. Una joven de esa misma edad que nunca necesitó teselas tendría cinco. Cuatro veces más papeletas en el mismo sorteo, sin que eso permita calcular la probabilidad absoluta sin conocer el número total de entradas."
     },
@@ -340,8 +340,8 @@
       "layout": "hero",
       "path": "artwork/chapters/teselas/pobreza.jpg",
       "brief": "Cuenco con cereal y recipientes escasos, luz natural",
-      "from": 8253,
-      "chapterFrom": 1694,
+      "from": 8252,
+      "chapterFrom": 1693,
       "duration": 192,
       "narration": "Las reglas parecen iguales para todos, pero las circunstancias económicas cambian la exposición al riesgo."
     },
@@ -353,8 +353,8 @@
       "layout": "archive",
       "path": "artwork/chapters/teselas/division.jpg",
       "brief": "Cola de distribución alimentaria con adultos anónimos y bolsas",
-      "from": 8445,
-      "chapterFrom": 1886,
+      "from": 8444,
+      "chapterFrom": 1885,
       "duration": 392,
       "narration": "Además, la necesidad de sobrevivir divide a las propias comunidades. En vez de que todos miren hacia quienes diseñaron el sorteo, algunos terminan resentidos con quienes nunca tuvieron que solicitar ayuda."
     },
@@ -366,7 +366,7 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/cosecha.jpg",
       "brief": "Plaza ceremonial con podio vacío y audiencia distante, bandera roja lisa",
-      "from": 8837,
+      "from": 8836,
       "chapterFrom": 0,
       "duration": 180,
       "narration": "Esto nos lleva a la tercera pieza: los Juegos del Hambre como institución política."
@@ -379,7 +379,7 @@
       "layout": "tributes",
       "path": "artwork/chapters/juegos/tributos.jpg",
       "brief": "Recinto ceremonial vacío para diagrama exacto 12 × 2 = 24",
-      "from": 9017,
+      "from": 9016,
       "chapterFrom": 180,
       "duration": 567,
       "narration": "Después de la guerra, cada uno de los doce distritos sometidos debe aportar, en una edición ordinaria, una chica y un chico de entre doce y dieciocho años. Veinticuatro tributos. El gobierno convierte el castigo colectivo en un espectáculo que todo el país debe presenciar."
@@ -392,7 +392,7 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/desfile.jpg",
       "brief": "Avenida ceremonial monumental con gradas, luces y siluetas lejanas",
-      "from": 9584,
+      "from": 9583,
       "chapterFrom": 747,
       "duration": 54,
       "narration": "Desfiles,"
@@ -405,7 +405,7 @@
       "layout": "archive",
       "path": "artwork/chapters/juegos/entrevista.jpg",
       "brief": "Estudio ficticio de televisión con dos sillones vacíos y cámaras",
-      "from": 9638,
+      "from": 9637,
       "chapterFrom": 801,
       "duration": 54,
       "narration": "entrevistas,"
@@ -418,7 +418,7 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/patrocinio.jpg",
       "brief": "Mesa de control con paquetes de suministros y monitor neutro",
-      "from": 9692,
+      "from": 9691,
       "chapterFrom": 855,
       "duration": 130,
       "narration": "patrocinadores y retransmisiones transforman a los tributos en figuras públicas."
@@ -431,7 +431,7 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/vencedor.jpg",
       "brief": "Casa privilegiada y cajas de alimentos en el porche",
-      "from": 9822,
+      "from": 9821,
       "chapterFrom": 985,
       "duration": 542,
       "narration": "El vencedor recibe una vida materialmente privilegiada, y su distrito obtiene recompensas alimentarias. Incluso las comunidades que sufren la imposición de los Juegos tienen motivos para desear que gane su representante. El mismo acontecimiento funciona como entretenimiento, amenaza y distribución selectiva de recursos."
@@ -444,7 +444,7 @@
       "layout": "archive",
       "path": "artwork/chapters/juegos/roma.jpg",
       "brief": "Arquitectura de graderías romanas antiguas, piedra envejecida",
-      "from": 10364,
+      "from": 10363,
       "chapterFrom": 1527,
       "duration": 767,
       "narration": "El nombre de Panem remite a una expresión de la Roma antigua: panem et circenses, pan y circo. En su décima sátira, Juvenal criticaba que una población antes implicada en la vida política terminara concentrando sus deseos en el sustento y el espectáculo. No es una equivalencia histórica exacta entre Roma y Panem, pero permite entender el contraste de la saga."
@@ -457,7 +457,7 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/audiencia.jpg",
       "brief": "Salón opulento con asistentes adultos frente a pantalla",
-      "from": 11131,
+      "from": 11130,
       "chapterFrom": 2294,
       "duration": 92,
       "narration": "En el Capitolio, los Juegos son entretenimiento."
@@ -470,7 +470,7 @@
       "layout": "hero",
       "path": "artwork/chapters/juegos/familias.jpg",
       "brief": "Familia anónima de espaldas frente a televisor en cuarto humilde",
-      "from": 11223,
+      "from": 11222,
       "chapterFrom": 2386,
       "duration": 155,
       "narration": "En los distritos, una amenaza y una oportunidad desesperada de conseguir recursos."
@@ -483,7 +483,7 @@
       "layout": "hero",
       "path": "artwork/chapters/informacion/control.jpg",
       "brief": "Sala de realización televisiva con operadores de espaldas y monitores neutros",
-      "from": 11378,
+      "from": 11377,
       "chapterFrom": 0,
       "duration": 480,
       "narration": "La cuarta pieza es el control de la información. El Capitolio no solo organiza los Juegos. También controla cómo se presenta la competición: qué imágenes se emiten, qué historias se cuentan y cómo se interpreta lo que ocurre."
@@ -496,7 +496,7 @@
       "layout": "signal",
       "path": "artwork/chapters/informacion/edicion.jpg",
       "brief": "Consola de edición audiovisual con pantalla múltiple y patrones sin texto",
-      "from": 11858,
+      "from": 11857,
       "chapterFrom": 480,
       "duration": 317,
       "narration": "La capacidad de editar una transmisión permite que un acontecimiento tenga un significado para quienes lo vivieron y otro para quienes lo vieron en pantalla."
@@ -509,7 +509,7 @@
       "layout": "archive",
       "path": "artwork/chapters/informacion/percepcion.jpg",
       "brief": "Dos entornos de visualización contrastados, pantalla grande y aparato pequeño",
-      "from": 12175,
+      "from": 12174,
       "chapterFrom": 797,
       "duration": 355,
       "narration": "Suzanne Collins explica que, al escribir Amanecer en la cosecha, retomó una pregunta del filósofo escocés David Hume: ¿cómo es posible que una minoría gobierne a una mayoría?"
@@ -522,7 +522,7 @@
       "layout": "archive",
       "path": "artwork/chapters/informacion/hume.jpg",
       "brief": "Escritorio de filósofo del siglo XVIII, pluma, libros sin texto, no retrato ficticio",
-      "from": 12530,
+      "from": 12529,
       "chapterFrom": 1152,
       "duration": 355,
       "narration": "Para Hume, hasta un gobierno que posee un ejército necesita que quienes ejercen y obedecen su autoridad tengan ciertas creencias sobre la legitimidad o conveniencia de ese orden."
@@ -535,7 +535,7 @@
       "layout": "flow",
       "path": "artwork/chapters/informacion/opinion.jpg",
       "brief": "Asamblea con ciudadanos adultos de espaldas y tribuna vacía",
-      "from": 12885,
+      "from": 12884,
       "chapterFrom": 1507,
       "duration": 205,
       "narration": "Collins vincula esa idea con la propaganda y la percepción de que las instituciones son inevitables."
@@ -548,7 +548,7 @@
       "layout": "hero",
       "path": "artwork/chapters/informacion/propaganda.jpg",
       "brief": "Torre de comunicación y pantallas en calle distópica",
-      "from": 13090,
+      "from": 13089,
       "chapterFrom": 1712,
       "duration": 255,
       "narration": "Por eso resulta tan importante repetir los Juegos. Cuanto más lejos queda la guerra, menos personas recuerdan directamente sus consecuencias."
@@ -561,7 +561,7 @@
       "layout": "signal",
       "path": "artwork/chapters/informacion/repeticion.jpg",
       "brief": "Archivo de pantallas televisivas de distintas épocas, ritual repetido",
-      "from": 13345,
+      "from": 13344,
       "chapterFrom": 1967,
       "duration": 442,
       "narration": "El ritual televisado renueva la versión oficial del pasado y ofrece al gobierno una justificación para el presente. En el universo de la saga, la violencia y la edición de la realidad se refuerzan mutuamente."
@@ -574,7 +574,7 @@
       "layout": "hero",
       "path": "artwork/chapters/cierre/interdependencia.jpg",
       "brief": "Ciudad central monumental y campo, industria y vías en primer plano",
-      "from": 13787,
+      "from": 13786,
       "chapterFrom": 0,
       "duration": 217,
       "narration": "Pero toda esta estructura contiene una gran contradicción. El Capitolio necesita a las personas que mantiene subordinadas."
@@ -587,7 +587,7 @@
       "layout": "flow",
       "path": "artwork/chapters/cierre/trabajo.jpg",
       "brief": "Retrato colectivo de trabajadores adultos anónimos de distintos oficios",
-      "from": 14004,
+      "from": 14003,
       "chapterFrom": 217,
       "duration": 517,
       "narration": "Necesita su energía, su alimento, su tecnología y su trabajo. Su superioridad militar no elimina esa dependencia. La autoridad parece concentrada en una ciudad, mientras que buena parte de las capacidades materiales que la hacen posible están repartidas por el territorio."
@@ -600,7 +600,7 @@
       "layout": "hero",
       "path": "artwork/chapters/cierre/inevitable.jpg",
       "brief": "Panorama desde la periferia al Capitolio al amanecer, cierre sobrio",
-      "from": 14521,
+      "from": 14520,
       "chapterFrom": 734,
       "duration": 517,
       "narration": "Esta es la pregunta más interesante que plantea Los juegos del hambre. No solamente cómo una dictadura consigue mantenerse en el poder, sino cómo una sociedad llega a considerar inevitable un orden que, en realidad, depende de ella para seguir existiendo."
@@ -642,7 +642,7 @@
       "title": "Las teselas: el riesgo desigual",
       "slug": "teselas",
       "from": 6559,
-      "duration": 2278,
+      "duration": 2277,
       "audio": null,
       "captions": [],
       "timing": "estimated-no-voice"
@@ -651,7 +651,7 @@
       "number": 6,
       "title": "Los Juegos como institución",
       "slug": "juegos",
-      "from": 8837,
+      "from": 8836,
       "duration": 2541,
       "audio": null,
       "captions": [],
@@ -661,7 +661,7 @@
       "number": 7,
       "title": "El control de lo que creemos",
       "slug": "informacion",
-      "from": 11378,
+      "from": 11377,
       "duration": 2409,
       "audio": null,
       "captions": [],
@@ -671,7 +671,7 @@
       "number": 8,
       "title": "El poder depende de quienes lo sostienen",
       "slug": "cierre",
-      "from": 13787,
+      "from": 13786,
       "duration": 1251,
       "audio": null,
       "captions": [],

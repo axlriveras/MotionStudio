@@ -104,8 +104,8 @@
       ],
       "assetIds": [
         "teselas/papeletas",
-        "teselas/raciones",
         "teselas/edad",
+        "teselas/raciones",
         "teselas/katniss",
         "teselas/pobreza",
         "teselas/division"
@@ -319,15 +319,15 @@
       "status": "planned-not-generated"
     },
     {
-      "id": "teselas/raciones",
-      "path": "artwork/chapters/teselas/raciones.jpg",
-      "brief": "Saco de cereal y botella de aceite sin etiqueta en casa austera",
-      "status": "planned-not-generated"
-    },
-    {
       "id": "teselas/edad",
       "path": "artwork/chapters/teselas/edad.jpg",
       "brief": "Fichas de archivo sin texto, espacio para cronología 12–18",
+      "status": "planned-not-generated"
+    },
+    {
+      "id": "teselas/raciones",
+      "path": "artwork/chapters/teselas/raciones.jpg",
+      "brief": "Saco de cereal y botella de aceite sin etiqueta en casa austera",
       "status": "planned-not-generated"
     },
     {

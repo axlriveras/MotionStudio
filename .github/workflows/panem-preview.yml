@@ -4,9 +4,16 @@ on:
     branches:
       - feat/axl-rivera-panem
     paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
+      - 'src/Root.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemHybridOpening.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemOrigin.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/OpeningCaptions.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/opening-*.json'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/origin-chapter.json'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/references/**'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/*.jpg'
+      - 'scripts/panem-assets.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/panem-preview.yml'
