@@ -4,13 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       operation:
-        description: 'Listar voces o generar narración'
+        description: 'Listar voces, generar narración o recuperar toma aprobada'
         type: choice
         required: true
         default: list
         options:
           - list
           - voice
+          - history
+      model:
+        description: 'Modelo de narración (v4: estabilidad 50, similitud 75, clonación 0)'
+        type: choice
+        default: eleven_multilingual_v2
+        options:
+          - eleven_multilingual_v2
+          - eleven_v4
+      recovery_request:
+        description: 'JSON de recuperación de una toma existente (modo history, sin síntesis)'
+        type: string
+        default: ''
       search:
         description: 'Filtro opcional para buscar voces (modo list)'
         type: string
@@ -50,7 +62,7 @@ jobs:
         with:
           node-version-file: .nvmrc
       - name: Ejecutar pruebas locales sin credenciales
-        run: node --test scripts/audio.test.mjs scripts/elevenlabs-actions.test.mjs
+        run: node --test scripts/audio.test.mjs scripts/elevenlabs-actions.test.mjs scripts/elevenlabs-history.test.mjs
       - name: Consultar voces o generar narración
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
@@ -58,6 +70,8 @@ jobs:
           AUDIO_SEARCH: ${{ inputs.search }}
           AUDIO_VOICE_ID: ${{ inputs.voice_id }}
           AUDIO_TEXT: ${{ inputs.text }}
+          AUDIO_MODEL: ${{ inputs.model }}
+          AUDIO_RECOVERY_REQUEST: ${{ inputs.recovery_request }}
           AUDIO_ALLOW_PAID: ${{ inputs.allow_paid }}
           AUDIO_OUTPUT_DIR: ${{ runner.temp }}/elevenlabs-output
         run: node scripts/elevenlabs-actions.mjs
