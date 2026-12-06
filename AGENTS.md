@@ -64,3 +64,5 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 ## Continuidad entre conversaciones
 - Antes de retomar trabajo en una producción, leer `docs/continuidad.md` si está presente, el documento del proyecto y las Skills pertinentes. Comprobar el estado actual de Git, PR y CI; los SHA y artefactos documentados son puntos de control.
 - Tras cada avance relevante y antes de cambiar de conversación, actualizar `docs/continuidad.md` con decisiones aprobadas, evidencia, rutas, pendientes y bloqueos. No pedir de nuevo información ya documentada, regenerar recursos aprobados ni repetir configuraciones. No afirmar que algo está aprobado artísticamente solo por pasar CI.
+
+- Decisión del propietario: continuar en ChatGPT y GitHub Actions; no transferir tareas a Codex salvo solicitud explícita posterior. Si una operación no puede realizarse mediante la conexión al repo, explicar el bloqueo concreto y proponer la acción mínima. Evitar rerenders o síntesis innecesarios.

@@ -4,6 +4,6 @@ import {PanemHybridOpening} from './brands/axl-rivera/projects/panem-sistema-de-
 
 export const RemotionRoot: FC = () => (
   <Folder name="Axl-Rivera">
-    <Composition id="ARPanemApertura" component={PanemHybridOpening} durationInFrames={960} fps={30} width={1080} height={1920} defaultProps={{narration:true}}/>
+    <Composition id="ARPanemApertura" component={PanemHybridOpening} durationInFrames={960} fps={30} width={1080} height={1920} defaultProps={{narration:true,captions:true}}/>
   </Folder>
 );

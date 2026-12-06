@@ -19,10 +19,10 @@ El propietario aprobó la voz George (Eleven v4, toma original) y la dirección 
 | Frames | Tiempo aprox. | Plano |
 |---|---|---|
 | 0–115 | 0–3.87 s | Capitolio: panorama cinematográfico y título |
-| 116–219 | 3.87–7.33 s | Contraste de capital y distrito, recorte diagonal |
-| 220–335 | 7.33–11.20 s | Recursos: imagen industrial y etiquetas editoriales |
-| 336–504 | 11.20–16.83 s | Retratos de trabajadores y paradoja |
-| 505–685 | 16.83–22.87 s | Diagrama animado de doce distritos |
+| 116–177 | 3.87–5.93 s | Contraste de capital y distrito, recorte diagonal |
+| 178–335 | 5.93–11.20 s | Recursos: imagen industrial y etiquetas editoriales |
+| 336–494 | 11.20–16.50 s | Retratos de trabajadores y paradoja |
+| 495–685 | 16.50–22.87 s | Diagrama animado de doce distritos |
 | 686–959 | 22.87–32.00 s | Economía, instituciones e información |
 
 Los tres cortes principales se conservan de la revisión de pausas. Las subdivisiones y los tiempos de entrada de palabras gráficas son decisiones de montaje preliminares, no alineación exacta de la voz. El alineador local corregido ([run 47704671070](https://github.com/axlriveras/Remotion/actions/runs/47704671070)) detectó 79 de 80 palabras y una discrepancia en «a». No se activaron subtítulos automáticos ni se inventaron marcas temporales. Revisar esa discrepancia antes de generar subtítulos finales. Falta música, efectos, mezcla y revisión continua de movimiento.
@@ -46,3 +46,7 @@ No es necesario aprobar la estética de cada plano por separado; validar si el c
 3. En Ports, abrir el puerto 3000 como privado. Seleccionar Axl-Rivera > ARPanemApertura. El audio se reproduce desde la toma original de George, sin llamar a ElevenLabs.
 
 Para verificar por separado: `npm run panem:check`. El importador `npm run panem:import -- /ruta/al/paquete.zip` queda únicamente como mecanismo de recuperación de los activos aprobados si hace falta; comprueba las huellas, no sobrescribe archivos distintos y no ejecuta el ZIP. No versionar `out/`, ZIP, material no aprobado ni credenciales. La rama sigue sin fusionar hasta revisión. Continuar desde [el punto de control](../../continuidad.md).
+
+## Ajuste de sincronía y captions provisionales
+
+El render real anterior fue comprobado en seis fotogramas. Se guardaron los tiempos detectados (79 palabras) y se crearon 16 frases según los límites del ASR y el guion aprobado. La única discrepancia de texto es la preposición «a» en «necesita a los distritos»: la frase conserva el guion, sin asignar a «a» una marca individual. Los captions pueden desactivarse mediante la prop captions=false; se muestran por defecto. El área de subtítulos está al pie, independiente de las escenas, con pies editoriales desplazados para reducir solapamientos. El ajuste de sincronía adelanta recursos al frame 178 y pregunta al 495, y usa los tiempos observados para entradas de rótulos. Aún falta revisión de escucha, legibilidad y zonas seguras con captions activos. No se modificó la voz ni se generó audio nuevo.

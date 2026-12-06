@@ -1,0 +1,405 @@
+{
+  "sourceRunId": 47704671070,
+  "sourceArtifactId": 16010273054,
+  "audioSha256": "738e4232808fb8cfad84b8e47bd4ff449c44789668580130e09a5bc3d1a10748",
+  "method": "faster-whisper small CPU; palabras detectadas, marcas originales en ms; se omiten puntuaciones de confianza no necesarias para el montaje",
+  "status": "provisional-needs-listening-review",
+  "discrepancy": "Entre necesita y los distritos el ASR omitió «a». El texto editorial de la frase sigue el guion aprobado; la preposición no recibe timestamp de palabra ni resaltado individual.",
+  "words": [
+    {
+      "text": "En",
+      "startMs": 0,
+      "endMs": 160
+    },
+    {
+      "text": "los",
+      "startMs": 160,
+      "endMs": 260
+    },
+    {
+      "text": "juegos",
+      "startMs": 260,
+      "endMs": 480
+    },
+    {
+      "text": "del",
+      "startMs": 480,
+      "endMs": 720
+    },
+    {
+      "text": "hambre",
+      "startMs": 720,
+      "endMs": 1000
+    },
+    {
+      "text": "hay",
+      "startMs": 1000,
+      "endMs": 1280
+    },
+    {
+      "text": "una",
+      "startMs": 1280,
+      "endMs": 1420
+    },
+    {
+      "text": "contradicción",
+      "startMs": 1420,
+      "endMs": 2060
+    },
+    {
+      "text": "que",
+      "startMs": 2060,
+      "endMs": 2200
+    },
+    {
+      "text": "resulta",
+      "startMs": 2200,
+      "endMs": 2680
+    },
+    {
+      "text": "fascinante.",
+      "startMs": 2680,
+      "endMs": 3460
+    },
+    {
+      "text": "El",
+      "startMs": 4000,
+      "endMs": 4340
+    },
+    {
+      "text": "Capitolio",
+      "startMs": 4340,
+      "endMs": 4880
+    },
+    {
+      "text": "necesita",
+      "startMs": 4880,
+      "endMs": 5200
+    },
+    {
+      "text": "los",
+      "startMs": 5200,
+      "endMs": 5520
+    },
+    {
+      "text": "distritos",
+      "startMs": 5520,
+      "endMs": 5920
+    },
+    {
+      "text": "para",
+      "startMs": 5920,
+      "endMs": 6220
+    },
+    {
+      "text": "alimentarse,",
+      "startMs": 6220,
+      "endMs": 6860
+    },
+    {
+      "text": "generar",
+      "startMs": 7240,
+      "endMs": 7600
+    },
+    {
+      "text": "energía",
+      "startMs": 7600,
+      "endMs": 8000
+    },
+    {
+      "text": "y",
+      "startMs": 8000,
+      "endMs": 8520
+    },
+    {
+      "text": "fabricar",
+      "startMs": 8520,
+      "endMs": 8920
+    },
+    {
+      "text": "prácticamente",
+      "startMs": 8920,
+      "endMs": 9660
+    },
+    {
+      "text": "todo",
+      "startMs": 9660,
+      "endMs": 10100
+    },
+    {
+      "text": "lo",
+      "startMs": 10100,
+      "endMs": 10300
+    },
+    {
+      "text": "que",
+      "startMs": 10300,
+      "endMs": 10400
+    },
+    {
+      "text": "utiliza.",
+      "startMs": 10400,
+      "endMs": 10860
+    },
+    {
+      "text": "Sin",
+      "startMs": 11500,
+      "endMs": 11720
+    },
+    {
+      "text": "embargo,",
+      "startMs": 11720,
+      "endMs": 12020
+    },
+    {
+      "text": "son",
+      "startMs": 12540,
+      "endMs": 12640
+    },
+    {
+      "text": "esos",
+      "startMs": 12640,
+      "endMs": 12860
+    },
+    {
+      "text": "mismos",
+      "startMs": 12860,
+      "endMs": 13220
+    },
+    {
+      "text": "distritos",
+      "startMs": 13220,
+      "endMs": 13860
+    },
+    {
+      "text": "los",
+      "startMs": 13860,
+      "endMs": 14100
+    },
+    {
+      "text": "que",
+      "startMs": 14100,
+      "endMs": 14260
+    },
+    {
+      "text": "viven",
+      "startMs": 14260,
+      "endMs": 14500
+    },
+    {
+      "text": "sometidos",
+      "startMs": 14500,
+      "endMs": 15060
+    },
+    {
+      "text": "a",
+      "startMs": 15060,
+      "endMs": 15220
+    },
+    {
+      "text": "su",
+      "startMs": 15220,
+      "endMs": 15320
+    },
+    {
+      "text": "autoridad.",
+      "startMs": 15320,
+      "endMs": 15820
+    },
+    {
+      "text": "Entonces,",
+      "startMs": 16500,
+      "endMs": 17000
+    },
+    {
+      "text": "¿cómo",
+      "startMs": 17620,
+      "endMs": 17820
+    },
+    {
+      "text": "consigue",
+      "startMs": 17820,
+      "endMs": 18260
+    },
+    {
+      "text": "una",
+      "startMs": 18260,
+      "endMs": 18520
+    },
+    {
+      "text": "sola",
+      "startMs": 18520,
+      "endMs": 18840
+    },
+    {
+      "text": "ciudad",
+      "startMs": 18840,
+      "endMs": 19160
+    },
+    {
+      "text": "dominar",
+      "startMs": 19160,
+      "endMs": 19620
+    },
+    {
+      "text": "a",
+      "startMs": 19620,
+      "endMs": 19740
+    },
+    {
+      "text": "quienes",
+      "startMs": 19740,
+      "endMs": 19880
+    },
+    {
+      "text": "producen",
+      "startMs": 19880,
+      "endMs": 20420
+    },
+    {
+      "text": "todo",
+      "startMs": 20420,
+      "endMs": 20800
+    },
+    {
+      "text": "lo",
+      "startMs": 20800,
+      "endMs": 20980
+    },
+    {
+      "text": "que",
+      "startMs": 20980,
+      "endMs": 21080
+    },
+    {
+      "text": "necesita",
+      "startMs": 21080,
+      "endMs": 21520
+    },
+    {
+      "text": "para",
+      "startMs": 21520,
+      "endMs": 21760
+    },
+    {
+      "text": "sobrevivir?",
+      "startMs": 21760,
+      "endMs": 22400
+    },
+    {
+      "text": "La",
+      "startMs": 23160,
+      "endMs": 23440
+    },
+    {
+      "text": "respuesta",
+      "startMs": 23440,
+      "endMs": 23780
+    },
+    {
+      "text": "está",
+      "startMs": 23780,
+      "endMs": 24080
+    },
+    {
+      "text": "en",
+      "startMs": 24080,
+      "endMs": 24160
+    },
+    {
+      "text": "la",
+      "startMs": 24160,
+      "endMs": 24280
+    },
+    {
+      "text": "propia",
+      "startMs": 24280,
+      "endMs": 24600
+    },
+    {
+      "text": "estructura",
+      "startMs": 24600,
+      "endMs": 25100
+    },
+    {
+      "text": "de",
+      "startMs": 25100,
+      "endMs": 25220
+    },
+    {
+      "text": "Panem,",
+      "startMs": 25220,
+      "endMs": 25600
+    },
+    {
+      "text": "su",
+      "startMs": 25980,
+      "endMs": 26200
+    },
+    {
+      "text": "economía,",
+      "startMs": 26200,
+      "endMs": 26720
+    },
+    {
+      "text": "sus",
+      "startMs": 26720,
+      "endMs": 27200
+    },
+    {
+      "text": "instituciones",
+      "startMs": 27200,
+      "endMs": 27960
+    },
+    {
+      "text": "y",
+      "startMs": 27960,
+      "endMs": 28480
+    },
+    {
+      "text": "su",
+      "startMs": 28480,
+      "endMs": 28560
+    },
+    {
+      "text": "capacidad",
+      "startMs": 28560,
+      "endMs": 28980
+    },
+    {
+      "text": "para",
+      "startMs": 28980,
+      "endMs": 29300
+    },
+    {
+      "text": "controlar",
+      "startMs": 29300,
+      "endMs": 29700
+    },
+    {
+      "text": "lo",
+      "startMs": 29700,
+      "endMs": 29920
+    },
+    {
+      "text": "que",
+      "startMs": 29920,
+      "endMs": 30020
+    },
+    {
+      "text": "las",
+      "startMs": 30020,
+      "endMs": 30160
+    },
+    {
+      "text": "personas",
+      "startMs": 30160,
+      "endMs": 30580
+    },
+    {
+      "text": "creen.",
+      "startMs": 30580,
+      "endMs": 31060
+    }
+  ]
+}

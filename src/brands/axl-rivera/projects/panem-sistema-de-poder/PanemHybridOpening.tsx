@@ -1,6 +1,7 @@
 import type {FC, ReactNode, CSSProperties} from 'react';
 import {AbsoluteFill, Img, Sequence, interpolate, staticFile, getStaticFiles, useRemotionEnvironment, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
+import {OpeningCaptions} from './OpeningCaptions';
 
 const base='brands/axl-rivera/projects/panem-sistema-de-poder/';
 const artworkNames=['capitol','capital-detail','workers','industry','industrial-wide','district-collage','paper'] as const;
@@ -28,7 +29,7 @@ const Shade:FC<{style?:CSSProperties}>=({style})=><div style={{...fill,backgroun
 const Header:FC<{n:string;label:string;light?:boolean}>=({n,label,light=false})=><div style={{...abs(54,50,612),fontSize:19,fontFamily:mono,letterSpacing:1.2,color:light?ink:paper,textShadow:light?'none':'0 1px 6px #000,0 0 8px #000'}}>
   {n} / {label}<div style={{height:1,background:light?ink:paper,marginTop:12}}/>
 </div>;
-const Footer:FC<{children:ReactNode;light?:boolean}>=({children,light=false})=><div style={{...abs(54,1190,612),fontSize:17,fontFamily:mono,letterSpacing:.6,color:light?ink:paper}}>{children}</div>;
+const Footer:FC<{children:ReactNode;light?:boolean}>=({children,light=false})=><div style={{...abs(54,1230,612),fontSize:17,fontFamily:mono,letterSpacing:.6,color:light?ink:paper}}>{children}</div>;
 const Heading:FC<{lines:string[];top:number;size:number;delay?:number;step?:number;light?:boolean;left?:number;maxWidth?:number}>=({lines,top,size,delay=0,step=size,light=false,left=54,maxWidth=612})=>{
   const f=useCurrentFrame();
   return <div style={{...abs(left,top,maxWidth),fontFamily:display,fontWeight:800,fontSize:size,lineHeight:1,color:light?ink:paper}}>
@@ -51,8 +52,8 @@ const Capital:FC=()=> <Shot>
 const Dependency:FC=()=>{
   const f=useCurrentFrame(),p=ease((f-12)/30);
   return <Shot>
-    <Photo name="capital-detail" box={{x:0,y:0,w:720,h:677}} frames={104} position="58% 43%"/>
-    <Photo name="industry" box={{x:0,y:630,w:720,h:650}} frames={104} position="45% 55%" clip="polygon(0 11%,100% 0,100% 100%,0 100%)"/>
+    <Photo name="capital-detail" box={{x:0,y:0,w:720,h:677}} frames={62} position="58% 43%"/>
+    <Photo name="industry" box={{x:0,y:630,w:720,h:650}} frames={62} position="45% 55%" clip="polygon(0 11%,100% 0,100% 100%,0 100%)"/>
     <svg style={fill} width={720} height={1280}><path d="M0 702L720 630" stroke={red} strokeWidth={8}/></svg>
     <Shade/><Header n="02" label="DEPENDENCIA MATERIAL"/>
     <div style={{...abs(48,330,480,78),background:ink}}/>
@@ -69,13 +70,13 @@ const Dependency:FC=()=>{
 const Resources:FC=()=>{
   const f=useCurrentFrame();
   return <Shot>
-    <Photo name="industrial-wide" box={{x:0,y:0,w:720,h:685}} frames={116} position="52% 50%"/>
+    <Photo name="industrial-wide" box={{x:0,y:0,w:720,h:685}} frames={158} position="52% 50%"/>
     <Shade style={{height:685,background:'linear-gradient(180deg,rgba(17,20,20,.2),rgba(17,20,20,0) 40%,rgba(17,20,20,.45))'}}/>
     <Header n="03" label="RECURSOS"/>
-    <Photo name="paper" box={{x:0,y:580,w:720,h:700}} frames={116} zoom={0} clip="polygon(0 4%,9% 3%,17% 5%,26% 3%,34% 4%,42% 2%,51% 3%,58% 1%,66% 4%,75% 2%,85% 4%,94% 2%,100% 3%,100% 100%,0 100%)"/>
+    <Photo name="paper" box={{x:0,y:580,w:720,h:700}} frames={158} zoom={0} clip="polygon(0 4%,9% 3%,17% 5%,26% 3%,34% 4%,42% 2%,51% 3%,58% 1%,66% 4%,75% 2%,85% 4%,94% 2%,100% 3%,100% 100%,0 100%)"/>
     <Heading lines={['LO QUE SOSTIENE','A PANEM']} top={640} size={62} step={68} light/>
     {[['11','ALIMENTOS'],['05','ENERGÍA'],['03','TECNOLOGÍA']].map(([n,s],i)=>{
-      const p=ease((f-i*19-15)/12),y=837+i*94;
+      const p=ease((f-[9,39,78][i])/12),y=837+i*94;
       return <div key={n} style={{...abs(54,y,612,94),opacity:p}}>
         <div style={{width:612*p,height:1,background:ink}}/>
         <div style={{...abs(2,22),fontFamily:mono,fontSize:28,color:red}}>{n}</div>
@@ -87,9 +88,9 @@ const Resources:FC=()=>{
 };
 
 const Contradiction:FC=()=> <Shot>
-  <Photo name="workers" box={{x:0,y:0,w:720,h:890}} frames={169} position="37% 40%" zoom={.1}/>
+  <Photo name="workers" box={{x:0,y:0,w:720,h:890}} frames={159} position="37% 40%" zoom={.1}/>
   <Shade style={{height:890}}/>
-  <Photo name="industry" box={{x:0,y:875,w:720,h:405}} frames={169} position="63% 50%" clip="polygon(0 14%,100% 0,100% 100%,0 100%)"/>
+  <Photo name="industry" box={{x:0,y:875,w:720,h:405}} frames={159} position="63% 50%" clip="polygon(0 14%,100% 0,100% 100%,0 100%)"/>
   <Shade/><Header n="04" label="LA CONTRADICCIÓN"/>
   <Rule x={54} y={753} width={612} delay={5}/>
   <Heading lines={['PRODUCIR','NO ES','GOBERNAR.']} top={780} size={94} step={108} delay={12}/>
@@ -99,7 +100,7 @@ const Contradiction:FC=()=> <Shot>
 const Network:FC=()=>{
   const f=useCurrentFrame(),cx=360,cy=690,rr=241;
   return <Shot>
-    <Photo name="district-collage" box={{x:0,y:0,w:720,h:1280}} frames={181} position="52% 60%"/>
+    <Photo name="district-collage" box={{x:0,y:0,w:720,h:1280}} frames={191} position="52% 60%"/>
     <div style={{...fill,background:'rgba(11,14,14,.69)'}}/>
     <Header n="05" label="ESTRUCTURA DE PODER"/>
     <Heading lines={['¿QUIÉN SOSTIENE','A QUIÉN?']} top={130} size={70} step={82}/>
@@ -126,7 +127,7 @@ const Thesis:FC=()=>{
     <Header n="06" label="LOS MECANISMOS DE PANEM"/>
     <Heading lines={['CÓMO SE','SOSTIENE EL PODER']} top={550} size={58} step={64} light/>
     {['ECONOMÍA','INSTITUCIONES','INFORMACIÓN'].map((s,i)=>{
-      const p=ease((f-[85,130,169][i])/19),y=765+i*126;
+      const p=ease((f-[100,130,171][i])/19),y=765+i*126;
       return <div key={s} style={{...abs(54,y,612,126),opacity:p}}>
         <div style={{width:612*p,height:3,background:red}}/>
         <div style={{...abs(2,29),fontSize:26,fontFamily:mono,color:red}}>0{i+1}</div>
@@ -138,7 +139,7 @@ const Thesis:FC=()=>{
 };
 
 /** Apertura activa; no renderizar un video de entrega con recursos ausentes. */
-export const PanemHybridOpening:FC<{narration:boolean}>=({narration})=>{
+export const PanemHybridOpening:FC<{narration:boolean;captions:boolean}>=({narration,captions})=>{
   const {width,height}=useVideoConfig();
   const env=useRemotionEnvironment();
   const scale=Math.min(width/720,height/1280);
@@ -157,11 +158,12 @@ export const PanemHybridOpening:FC<{narration:boolean}>=({narration})=>{
   return <AbsoluteFill style={{background:ink,overflow:'hidden'}}>
     <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
       <Sequence name="01 — Panem" from={0} durationInFrames={116}><Capital/></Sequence>
-      <Sequence name="02 — Dependencia" from={116} durationInFrames={104}><Dependency/></Sequence>
-      <Sequence name="03 — Recursos" from={220} durationInFrames={116}><Resources/></Sequence>
-      <Sequence name="04 — Contradicción" from={336} durationInFrames={169}><Contradiction/></Sequence>
-      <Sequence name="05 — Red de poder" from={505} durationInFrames={181}><Network/></Sequence>
+      <Sequence name="02 — Dependencia" from={116} durationInFrames={62}><Dependency/></Sequence>
+      <Sequence name="03 — Recursos" from={178} durationInFrames={158}><Resources/></Sequence>
+      <Sequence name="04 — Contradicción" from={336} durationInFrames={159}><Contradiction/></Sequence>
+      <Sequence name="05 — Red de poder" from={495} durationInFrames={191}><Network/></Sequence>
       <Sequence name="06 — Tesis" from={686} durationInFrames={274}><Thesis/></Sequence>
+      {captions&&<OpeningCaptions/>}
     </div>
     {narration&&<Audio src={staticFile(base+'narration.mp3')} volume={1}/>}
   </AbsoluteFill>;

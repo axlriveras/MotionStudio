@@ -3,6 +3,13 @@ on:
   push:
     branches:
       - feat/axl-rivera-panem
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/panem-preview.yml'
 permissions:
   contents: read
 jobs:
@@ -42,7 +49,7 @@ jobs:
           PUBLIC_DIR: ${{ steps.assets.outputs.public_dir }}
         run: |
           mkdir -p out/panem-review
-          npm run render -- ARPanemApertura out/panem-review/frames --frames=90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false}'
+          npm run render -- ARPanemApertura out/panem-review/frames --frames=90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false,"captions":true}'
       - name: Render real con voz aprobada (solo con los nueve recursos)
         if: steps.assets.outputs.kind == 'real'
         run: |
