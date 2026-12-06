@@ -7,7 +7,7 @@ El estudio conserva sus tres marcas y el registro vacío hasta que exista un pro
 - Node.js: usar la versión de `.nvmrc`; instalar con `npm ci`.
 - Todas las dependencias directas `remotion` / `@remotion/*` deben fijarse a la misma versión.
 - FFmpeg y FFprobe vienen con Remotion. No hace falta instalarlos por separado para el flujo habitual. La compilación incluida tiene menos formatos y filtros que FFmpeg completo; instalar este último solo si un proyecto necesita una función no disponible.
-- Para gráficos, transiciones y tipografía avanzada, ejecutar `npm run setup:production` desde un entorno con acceso a npm. Este comando instala las cuatro extensiones oficiales a la versión exacta de Remotion y actualiza el manifiesto y el lockfile. Revisar el diff, correr `npm ci`, `npm test` y `npm run typecheck` antes de confirmar ambos archivos.
+- El toolkit de producción ya incluye `@remotion/transitions`, `@remotion/motion-blur`, `@remotion/google-fonts` y `@remotion/layout-utils`, fijados a la misma versión de Remotion. Para incorporar nuevas extensiones, fijar su versión exacta y actualizar el manifiesto y el lockfile juntos. Revisar el diff, correr `npm ci`, `npm test` y `npm run typecheck` antes de confirmarlos.
 - `@remotion/captions` ya es una dependencia directa. No confundir subtítulos con transcripción; esta última requiere un proveedor o herramienta externa.
 
 ## Flujo por proyecto
