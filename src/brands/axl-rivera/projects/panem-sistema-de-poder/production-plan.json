@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "status": "voice-generated-artwork-and-alignment-pending",
+  "status": "voice-timed-review-artwork-pending",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -44,7 +44,7 @@
         "origen/tratado",
         "origen/ritual"
       ],
-      "status": "voice-generated-awaiting-alignment-and-artwork"
+      "status": "voice-timed-awaiting-listening-and-artwork"
     },
     {
       "number": 3,
@@ -67,7 +67,7 @@
         "economia/abundancia",
         "economia/distribucion"
       ],
-      "status": "voice-generated-awaiting-alignment-and-artwork"
+      "status": "voice-timed-awaiting-listening-and-artwork"
     },
     {
       "number": 4,
@@ -90,7 +90,7 @@
         "fragmentacion/cerca",
         "fragmentacion/susurro"
       ],
-      "status": "voice-generated-awaiting-alignment-and-artwork"
+      "status": "voice-timed-awaiting-listening-and-artwork"
     },
     {
       "number": 5,
@@ -112,7 +112,7 @@
         "teselas/pobreza",
         "teselas/division"
       ],
-      "status": "voice-generated-awaiting-alignment-and-artwork"
+      "status": "voice-timed-awaiting-listening-and-artwork"
     },
     {
       "number": 6,
@@ -137,7 +137,7 @@
         "juegos/audiencia",
         "juegos/familias"
       ],
-      "status": "voice-generated-awaiting-alignment-and-artwork"
+      "status": "voice-timed-awaiting-listening-and-artwork"
     },
     {
       "number": 7,
@@ -160,7 +160,7 @@
         "informacion/propaganda",
         "informacion/repeticion"
       ],
-      "status": "voice-generated-awaiting-alignment-and-artwork"
+      "status": "voice-timed-awaiting-listening-and-artwork"
     },
     {
       "number": 8,
@@ -178,7 +178,7 @@
         "cierre/trabajo",
         "cierre/inevitable"
       ],
-      "status": "voice-generated-awaiting-alignment-and-artwork"
+      "status": "voice-timed-awaiting-artwork"
     }
   ],
   "assets": [
