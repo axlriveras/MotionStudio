@@ -1,10 +1,19 @@
 // Provider adapters run only in Node, never in the browser or render bundle.
-export function alignmentToWords(alignment) {
+export function alignmentToWords(alignment, {skipTags=false}={}) {
   const chars=alignment?.characters,starts=alignment?.character_start_times_seconds,ends=alignment?.character_end_times_seconds;
   if(!Array.isArray(chars)||!Array.isArray(starts)||!Array.isArray(ends)||chars.length!==starts.length||chars.length!==ends.length)throw Error('Alineación de caracteres inválida.');
   const result=[];let word='',start=0,end=0;
   const flush=()=>{if(word){if(end<=start)throw Error('Marca temporal sin duración.');result.push({text:word,startMs:Math.round(start*1000),endMs:Math.max(Math.round(start*1000)+1,Math.round(end*1000))});word='';}};
+  const omitted=new Set();
+  if(skipTags){
+    let start=-1;
+    for(let i=0;i<chars.length;i++){
+      if(chars[i]==='[')start=i;
+      else if(chars[i]===']'&&start>=0){for(let j=start;j<=i;j++)omitted.add(j);start=-1;}
+    }
+  }
   chars.forEach((ch,i)=>{
+    if(omitted.has(i)){flush();return;}
     if(typeof ch!=='string'||!Number.isFinite(starts[i])||!Number.isFinite(ends[i])||starts[i]<0||ends[i]<starts[i])throw Error('Carácter o tiempo inválido.');
     if(/^\s+$/u.test(ch)){flush();return;}
     if(!word)start=starts[i];word+=ch;end=ends[i];
@@ -23,15 +32,17 @@ async function request(url,options,fetcher=fetch) {
   if(!response.ok)throw Error('Proveedor HTTP '+response.status+'; consulta su panel. No se reintenta automáticamente.');
   return response;
 }
+export const V4_SETTINGS=Object.freeze({stability:0.5,similarity_boost:0.75,clone_strength:0});
 export async function generateVoice({text,voiceId,key,model='eleven_multilingual_v2'},fetcher=fetch) {
   if(!key||!voiceId||!text.trim())throw Error('Falta texto, voz o credencial.');
   const response=await request('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(voiceId)+'/with-timestamps?output_format=mp3_44100_128',
-    {method:'POST',headers:{'xi-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({text,model_id:model})},fetcher);
+    {method:'POST',headers:{'xi-api-key':key,'Content-Type':'application/json'},body:JSON.stringify({text,model_id:model,...(model==='eleven_v4'?{voice_settings:V4_SETTINGS}:{})})},fetcher);
   const data=await response.json();
   if(typeof data.audio_base64!=='string'||!data.audio_base64)throw Error('Respuesta sin audio.');
-  const words=alignmentToWords(data.alignment??data.normalized_alignment);
   const audio=Buffer.from(data.audio_base64,'base64');
   if(!audio.length)throw Error('Respuesta de audio vacía.');
+  let words=[];
+  try{words=alignmentToWords(data.normalized_alignment??data.alignment,{skipTags:model==='eleven_v4'});}catch(error){if(model!=='eleven_v4')throw error;}
   return {audio,words};
 }
 export async function transcribe({audio,filename,key,language='es'},fetcher=fetch) {
