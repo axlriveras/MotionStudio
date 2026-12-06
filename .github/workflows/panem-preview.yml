@@ -1,15 +1,14 @@
-name: Panem - Revisión de apertura
+name: Panem - Revisión de apertura híbrida
 on:
   push:
     branches:
       - feat/axl-rivera-panem
 permissions:
   contents: read
-  actions: read
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,35 +18,39 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: npm run typecheck
+      - run: npm run compositions
       - run: npx remotion browser ensure
-      - name: Leer identificador de recuperación (opcional)
-        id: recovery
-        run: |
-          RUN=$(node -e 'const n=require("./src/brands/axl-rivera/projects/panem-sistema-de-poder/recovery-run.json").runId;if(!Number.isSafeInteger(n)||n<0)process.exit(1);process.stdout.write(String(n))')
-          echo "run_id=$RUN" >> "$GITHUB_OUTPUT"
-          mkdir -p out/panem-review
-      - name: Recuperar toma aprobada sin nuevas llamadas a ElevenLabs
-        if: steps.recovery.outputs.run_id != '0'
-        uses: actions/download-artifact@v4
-        with:
-          name: elevenlabs-history
-          run-id: ${{ steps.recovery.outputs.run_id }}
-          github-token: ${{ github.token }}
-          path: ${{ runner.temp }}/panem-voice
-      - name: Preparar audio y tiempos verificados
-        if: steps.recovery.outputs.run_id != '0'
-        run: node src/brands/axl-rivera/projects/panem-sistema-de-poder/prepare-opening.mjs "$RUNNER_TEMP/panem-voice" out/panem-review/props.json
-      - name: Render de revisión (sin narración si aún no hay recuperación)
+      - name: Distinguir activos reales de la prueba técnica
+        id: assets
         shell: bash
         run: |
-          args=()
-          if [[ -f out/panem-review/props.json ]]; then args+=(--props=out/panem-review/props.json); fi
-          npm run render:social -- ARPanemApertura out/panem-review/panem-apertura.mp4 "${args[@]}" --scale=0.5 --is-production=false --concurrency=2
-      - name: Validar metadatos del corte
-        run: npm run media:probe -- out/panem-review/panem-apertura.mp4
+          path=public/brands/axl-rivera/projects/panem-sistema-de-poder
+          if [[ -d "$path/artwork" || -f "$path/narration.mp3" ]]; then
+            npm run panem:check
+            echo "kind=real" >> "$GITHUB_OUTPUT"
+            echo "public_dir=public" >> "$GITHUB_OUTPUT"
+          else
+            dest="$RUNNER_TEMP/panem-fixture-public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork"
+            mkdir -p "$dest"
+            node -e 'const fs=require("node:fs"),p=process.argv[1],b=Buffer.from("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAgACADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAID/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AgAM1AAAAAAP/2Q==","base64");for(const name of ["capitol","capital-detail","workers","industry","industrial-wide","district-collage","paper"])fs.writeFileSync(p+"/"+name+".jpg",b);' "$dest"
+            echo "kind=fixture" >> "$GITHUB_OUTPUT"
+            echo "public_dir=$RUNNER_TEMP/panem-fixture-public" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validar seis escenas con el navegador de Remotion
+        shell: bash
+        env:
+          PUBLIC_DIR: ${{ steps.assets.outputs.public_dir }}
+        run: |
+          mkdir -p out/panem-review
+          npm run render -- ARPanemApertura out/panem-review/frames --frames=90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false}'
+      - name: Render real con voz aprobada (solo con los nueve recursos)
+        if: steps.assets.outputs.kind == 'real'
+        run: |
+          npm run render:social -- ARPanemApertura out/panem-review/panem-apertura.mp4 --is-production=false --concurrency=2
+          npm run media:verify -- out/panem-review/panem-apertura.mp4 vertical --require-audio
       - uses: actions/upload-artifact@v4
         with:
-          name: panem-apertura-v4-review
+          name: panem-review-${{ steps.assets.outputs.kind }}
           path: out/panem-review/
           retention-days: 3
           if-no-files-found: error

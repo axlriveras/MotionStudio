@@ -11,3 +11,5 @@ Thumbs.db
 .env.*
 !.env.example
 *.tsbuildinfo
+
+/Panem-recursos-direccion-hibrida.zip

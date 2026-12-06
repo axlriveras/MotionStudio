@@ -1,8 +1,9 @@
 import type {FC, ReactNode, CSSProperties} from 'react';
-import {AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, Sequence, interpolate, staticFile, getStaticFiles, useRemotionEnvironment, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Audio} from '@remotion/media';
 
 const base='brands/axl-rivera/projects/panem-sistema-de-poder/';
+const artworkNames=['capitol','capital-detail','workers','industry','industrial-wide','district-collage','paper'] as const;
 const ink='#111414',paper='#E7DDC6',red='#8D1C1C',gold='#BD9B65';
 const display='"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif';
 const mono='"Courier New",monospace';
@@ -136,10 +137,23 @@ const Thesis:FC=()=>{
   </Shot>;
 };
 
-/** Hibridación cinematográfica/editorial. No registrar hasta importar el paquete de recursos. */
+/** Apertura activa; no renderizar un video de entrega con recursos ausentes. */
 export const PanemHybridOpening:FC<{narration:boolean}>=({narration})=>{
   const {width,height}=useVideoConfig();
+  const env=useRemotionEnvironment();
   const scale=Math.min(width/720,height/1280);
+  const available=new Set(getStaticFiles().map(file=>file.name));
+  const required=[...artworkNames.map(name=>base+'artwork/'+name+'.jpg'),...(narration?[base+'narration.mp3']:[])];
+  const missing=required.filter(name=>!available.has(name));
+  if(missing.length){
+    if(env.isRendering)throw Error('Faltan recursos de Panem. Ejecuta npm run panem:import.');
+    return <AbsoluteFill style={{background:ink,color:paper,justifyContent:'center',alignItems:'center',fontFamily:display,padding:90,textAlign:'center',gap:45}}>
+      <div style={{fontSize:92,fontWeight:800}}>PANEM</div>
+      <div style={{fontSize:50}}>Importa los recursos de la apertura</div>
+      <div style={{fontFamily:mono,fontSize:34}}>npm run panem:studio</div>
+      <div style={{fontSize:34}}>Faltan {missing.length} archivos. Reinicia Studio después de importarlos.</div>
+    </AbsoluteFill>;
+  }
   return <AbsoluteFill style={{background:ink,overflow:'hidden'}}>
     <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
       <Sequence name="01 — Panem" from={0} durationInFrames={116}><Capital/></Sequence>

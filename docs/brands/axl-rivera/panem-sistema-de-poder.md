@@ -134,3 +134,7 @@ Axl habilitó Historial: Leído. La consulta estricta inicial no encontró la to
 ### Rediseño cinematográfico/editorial
 
 El propietario eligió la dirección híbrida y pidió continuar. Se desarrollaron cuadros de estilo originales y una prueba de apertura de seis planos con la toma V4, con recursos fotográficos independientes, papel, tipografía condensada y motion graphics. Ver [dirección artística](panem-direccion-artistica.md) para especificaciones, tiempos, procedencia y puerta de aprobación. El corte local de revisión se verificó como H.264/AAC, 720×1280, 30 fps, 32 s; no es todavía un render del nuevo componente Remotion ni una entrega final. El componente queda preparado sin registrar hasta que los activos estén disponibles. Alineación local: 79 de 80 palabras, falta revisión de una discrepancia. No se regeneró la voz.
+
+### Apertura híbrida disponible en Studio
+
+ARPanemApertura registra ahora el componente cinematográfico de seis planos con voz aprobada. El ZIP de recursos se importa en Codespaces con `npm run panem:studio`. Ver [guía de dirección artística y Codespaces](panem-direccion-artistica.md). La transferencia inicial de binarios al entorno queda a cargo del propietario; no hay llamadas a ElevenLabs ni nuevas dependencias npm. La verificación final con recursos reales sigue pendiente.
