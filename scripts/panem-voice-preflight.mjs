@@ -35,14 +35,14 @@ export async function checkApprovedTakeCost(key,fetcher=fetch){
  const spokenCharacters=Array.from(String(item.text).replace(/\[[^\]]*\]/gu,'').trim()).length;
  return {status:actual===null?'matched-audio-cost-unknown':'matched-audio-cost-observed',actualCredits:actual,characters,spokenCharacters,observedRatio:actual===null?null:Math.round(actual/characters*10000)/10000,modelMatchesV4:metadataChecks.v4,metadataChecks};
 }
-export async function preflight(key,fetcher=fetch){
+export async function preflight(key,fetcher=fetch,characters=plan.voice.newScriptCharacters){
  if(!key)throw Error('Credencial ausente');
  const paths=['/v1/models','/v1/voices/'+encodeURIComponent(voiceId),'/v1/user/subscription','/v2/voices?'+new URLSearchParams({voice_ids:voiceId,include_custom_rates:'false',page_size:'10',include_total_count:'false'})];
  const responses=await Promise.all(paths.map(async path=>{
    const res=await fetcher('https://api.elevenlabs.io'+path,{method:'GET',headers:{'xi-api-key':key},signal:AbortSignal.timeout(30000),redirect:'error'});
    return {status:res.status,data:res.ok?await res.json():null};
  }));
- const result=evaluate(responses[0].data,responses[1].data,responses[2].data,plan.voice.newScriptCharacters,responses[3].data);
+ const result=evaluate(responses[0].data,responses[1].data,responses[2].data,characters,responses[3].data);
  return {...result,endpointStatus:responses.map(r=>r.status)};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){

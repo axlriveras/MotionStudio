@@ -1,0 +1,85 @@
+name: Panem - Lote de voz autorizado (una vez)
+on:
+  push:
+    branches:
+      - chore/panem-voice-authorized-20261206
+permissions:
+  contents: read
+concurrency:
+  group: panem-voice-authorized-20261206
+  cancel-in-progress: false
+jobs:
+  synthesis:
+    if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/chore/panem-voice-authorized-20261206' && github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Pruebas sin credenciales
+        run: node --test scripts/panem-voice-preflight.test.mjs scripts/panem-synthesize-authorized.test.mjs
+      - name: Sintetizar únicamente siete capítulos autorizados y comprobar cada cargo
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          PANEM_SYNTHESIS_AUTHORIZED: panem-20261206-7033-credits
+          PANEM_VOICE_OUTPUT: ${{ runner.temp }}/panem-voice-output
+        run: node scripts/panem-synthesize-authorized.mjs
+      - name: Preservar tomas y cargos incluso si se detiene el lote
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: panem-voice-authorized-20261206
+          path: ${{ runner.temp }}/panem-voice-output
+          retention-days: 7
+          if-no-files-found: warn
+  preserve:
+    needs: synthesis
+    if: always() && github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/chore/panem-voice-authorized-20261206' && github.event.created == true && github.run_attempt == 1 && needs.synthesis.result != 'skipped'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chore/panem-voice-authorized-20261206
+      - uses: actions/download-artifact@v4
+        with:
+          name: panem-voice-authorized-20261206
+          path: ${{ runner.temp }}/panem-voice-output
+      - name: Validar huellas y conservar exclusivamente fuentes nuevas en rama auxiliar
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="public/brands/axl-rivera/projects/panem-sistema-de-poder/voice"
+          test ! -d "$dest"
+          mkdir -p "$dest"
+          node --input-type=module - <<'JS'
+          import {readFileSync,writeFileSync,existsSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {createHash} from 'node:crypto';
+          const src=join(process.env.RUNNER_TEMP,'panem-voice-output'),dest='public/brands/axl-rivera/projects/panem-sistema-de-poder/voice';
+          const data=JSON.parse(readFileSync(join(src,'manifest.json')));
+          const allowed=['origen','economia','fragmentacion','teselas','juegos','informacion','cierre'];
+          if(data.batch!=='panem-20261206'||data.maxCredits!==15000||data.chapters.length>7||new Set(data.chapters.map(c=>c.slug)).size!==data.chapters.length)throw Error('Manifest no esperado');
+          for(const c of data.chapters){
+            if(!allowed.includes(c.slug))throw Error('Capítulo no previsto');
+            if(!c.sha256)continue;
+            const file=c.slug+'.mp3',b=readFileSync(join(src,file));
+            if(b.length!==c.bytes||createHash('sha256').update(b).digest('hex')!==c.sha256)throw Error('Fuente alterada: '+c.slug);
+            writeFileSync(join(dest,file),b,{flag:'wx'});
+          }
+          // No conservar identificadores de solicitud en el repositorio.
+          for(const c of data.chapters)delete c.requestId;
+          writeFileSync(join(dest,'manifest.json'),JSON.stringify(data,null,2)+'\n',{flag:'wx'});
+          JS
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$dest"
+          git commit -m "Preservar tomas reales de Panem y consumo confirmado para revisión"
+          git push origin HEAD:refs/heads/chore/panem-voice-authorized-20261206
