@@ -101,3 +101,5 @@ Consulta [el flujo audiovisual y los perfiles de entrega](docs/production.md). L
 ## Framework editorial
 
 El [framework audiovisual editorial](docs/editorial-framework.md) permite crear producciones parametrizadas, gráficos, tipografía cinética, subtítulos, mapas, animaciones Lottie y mezcla de audio. Incluye comandos de validación y adaptadores opt-in de voz, transcripción y efectos. No contiene composiciones ni identidades de ejemplo.
+
+La generación de narración y consulta de voces de ElevenLabs puede realizarse desde el workflow manual **ElevenLabs - Audio y voces**, con secreto de repositorio y selección dinámica de Voice ID. Consultar las instrucciones de [producción editorial](docs/editorial-framework.md).

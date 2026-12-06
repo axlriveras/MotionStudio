@@ -56,3 +56,12 @@ ElevenLabs devuelve audio y alineación de caracteres, agrupada en palabras. Whi
 `npm run project:plan -- ruta/manifiesto.json` valida el proyecto y devuelve una línea de tiempo JSON con frames, milisegundos, solapamientos, pistas y fuentes. Es una base para el storyboard y la revisión de sincronía, no un guion generado automáticamente. Las escenas admiten `transition` = fade, wipe o slide; `brandMark` opcional referencia un logo real del proyecto que se conserva durante el montaje. Lottie se restringe a JSON vectorial autocontenido sin imágenes externas.
 
 `npm run audio:local -- whoosh 0.8 public/brands/<marca>/projects/<proyecto>/whoosh.wav` sintetiza recursos WAV sin API ni costes. Tipos: click, whoosh, impact, pulse y ambient. Son efectos básicos, no grabaciones realistas ni una biblioteca musical; audicionar antes de publicar.
+
+
+## ElevenLabs desde GitHub Actions
+
+Guardar `ELEVENLABS_API_KEY` en Settings > Secrets and variables > Actions > New repository secret. Permisos mínimos: texto a voz, voces (lectura), y efectos de sonido si se usa el CLI de SFX. No fijar una voz global: el flujo manual acepta un Voice ID distinto por producción.
+
+En Actions > ElevenLabs - Audio y voces > Run workflow, seleccionar main. La operación `list` consulta el endpoint de lectura de voces (sin síntesis); puede filtrarse con `search`. Descargar el artefacto `elevenlabs-list` y consultar voices.json. Para sintetizar, elegir `voice`, indicar voice_id y text (máximo 5000 caracteres), y activar allow_paid. El modelo es Multilingual V2; para una primera prueba usar un texto de unos 100 caracteres. El artefacto `elevenlabs-voice` contiene narration.mp3, words.json y metadata.json. El tiempo de la última palabra no equivale necesariamente a la duración del audio. Mover los recursos aprobados a la carpeta pública del proyecto, escuchar y verificar su duración antes de montar.
+
+El workflow solo se ejecuta manualmente desde main, no durante CI. No imprime la clave, no modifica el repositorio, no necesita npm install, y conserva artefactos durante tres días accesibles a usuarios autorizados del repositorio. No enviar guiones confidenciales como entradas de Actions; pueden quedar registrados como metadatos de ejecución. No repetir una generación automáticamente tras un error (podría haber consumido créditos). El límite de texto reduce el riesgo, pero no fija el precio real: verificar tarifas/voz y créditos en ElevenLabs. La autorización del flujo es por ejecución. Rotar y revocar claves filtradas.

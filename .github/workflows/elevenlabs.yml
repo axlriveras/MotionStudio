@@ -1,0 +1,70 @@
+name: ElevenLabs - Audio y voces
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Listar voces o generar narración'
+        type: choice
+        required: true
+        default: list
+        options:
+          - list
+          - voice
+      search:
+        description: 'Filtro opcional para buscar voces (modo list)'
+        type: string
+        default: ''
+      voice_id:
+        description: 'Voice ID seleccionado (modo voice)'
+        type: string
+        default: ''
+      text:
+        description: 'Texto de narración, máximo 5000 caracteres (modo voice)'
+        type: string
+        default: ''
+      allow_paid:
+        description: 'Autorizo enviar el texto a ElevenLabs y consumir créditos'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elevenlabs-audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Descargar código de la revisión autorizada
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Ejecutar pruebas locales sin credenciales
+        run: node --test scripts/audio.test.mjs scripts/elevenlabs-actions.test.mjs
+      - name: Consultar voces o generar narración
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          AUDIO_OPERATION: ${{ inputs.operation }}
+          AUDIO_SEARCH: ${{ inputs.search }}
+          AUDIO_VOICE_ID: ${{ inputs.voice_id }}
+          AUDIO_TEXT: ${{ inputs.text }}
+          AUDIO_ALLOW_PAID: ${{ inputs.allow_paid }}
+          AUDIO_OUTPUT_DIR: ${{ runner.temp }}/elevenlabs-output
+        run: node scripts/elevenlabs-actions.mjs
+      - name: Guardar resultados privados de la ejecución
+        uses: actions/upload-artifact@v4
+        with:
+          name: elevenlabs-${{ inputs.operation }}
+          path: ${{ runner.temp }}/elevenlabs-output/
+          if-no-files-found: error
+          retention-days: 3

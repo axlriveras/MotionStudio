@@ -54,3 +54,32 @@ export async function generateSfx({text,duration,key},fetcher=fetch) {
   if(!audio.length)throw Error('Respuesta de efecto vacía.');
   return audio;
 }
+
+/** Read-only voice discovery; omit samples, private metadata and raw responses. */
+export async function listVoices({key,search=''},fetcher=fetch) {
+  if(!key)throw Error('Falta ELEVENLABS_API_KEY.');
+  if(typeof search!=='string'||search.length>100)throw Error('Búsqueda inválida (máximo 100 caracteres).');
+  const seen=new Map(),tokens=new Set();
+  let token;
+  for(let page=0;page<10;page++){
+    const url=new URL('https://api.elevenlabs.io/v2/voices');
+    url.searchParams.set('page_size','100');
+    url.searchParams.set('include_total_count','false');
+    if(search.trim())url.searchParams.set('search',search.trim());
+    if(token)url.searchParams.set('next_page_token',token);
+    const result=await request(url.toString(),{method:'GET',headers:{'xi-api-key':key}},fetcher);
+    const data=await result.json();
+    if(!Array.isArray(data?.voices)||typeof data.has_more!=='boolean')throw Error('Respuesta de voces inválida.');
+    for(const v of data.voices){
+      if(typeof v.voice_id!=='string'||!v.voice_id||typeof v.name!=='string')throw Error('Voz inválida en la respuesta.');
+      const labels={};
+      for(const field of ['language','accent','gender','age','use_case'])if(typeof v.labels?.[field]==='string')labels[field]=v.labels[field];
+      seen.set(v.voice_id,{voice_id:v.voice_id,name:v.name,category:typeof v.category==='string'?v.category:null,labels});
+    }
+    if(!data.has_more)return {voices:[...seen.values()],truncated:false};
+    token=data.next_page_token;
+    if(typeof token!=='string'||!token||tokens.has(token))throw Error('Paginación inválida de ElevenLabs.');
+    tokens.add(token);
+  }
+  return {voices:[...seen.values()],truncated:true};
+}
