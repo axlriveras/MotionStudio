@@ -39,6 +39,9 @@ jobs:
       - name: Comprobar TypeScript
         run: npm run typecheck
 
+      - name: Render de integración del framework editorial
+        run: npm run test:editorial
+
       - name: Comprobar composiciones cuando existan
         shell: bash
         run: |

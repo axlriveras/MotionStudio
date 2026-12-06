@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import {noise3D} from '@remotion/noise';
 import {AbsoluteFill, Easing, interpolate, random, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {Theme} from './schema';
 
@@ -29,7 +30,7 @@ export function Particles({theme,count=30}:{theme:Theme;count?:number}) {
   const {fps}=useVideoConfig();
   return <svg width="100%" height="100%" viewBox="0 0 1000 650">
     {Array.from({length:Math.max(0,Math.min(count,150))},(_,i)=>{
-      const x=random('px'+i)*1000;
+      const x=random('px'+i)*1000+noise3D('particle',i*0.1,0,frame/fps*0.25)*22;
       const y=(random('py'+i)*650-frame/fps*(12+random('ps'+i)*40)+650000)%650;
       return <circle key={i} cx={x} cy={y} r={2+random('pr'+i)*3} fill={theme.secondary} opacity={0.15+random('po'+i)*0.5}/>;
     })}

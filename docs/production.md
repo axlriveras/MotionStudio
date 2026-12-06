@@ -51,3 +51,5 @@ Son perfiles internos de entrega, no requisitos universales de plataformas. El v
 ## IA y licencias
 
 Utilizar proveedores de IA por proyecto, con credenciales de entorno y consentimiento para los materiales utilizados. No instalar servicios de pago sin necesidad. Comprobar la licencia de Remotion antes de renders comerciales y gestionar claves por variables de entorno, nunca en Git. Los renders finales viven en `out/`, ignorado por Git.
+
+Para producciones editoriales con narración, diagramas, escenas parametrizadas y subtítulos, consultar [el framework audiovisual](editorial-framework.md). Las API de audio son opt-in y no se ejecutan durante pruebas o renderizado.

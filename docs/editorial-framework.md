@@ -1,0 +1,52 @@
+# Framework audiovisual editorial
+
+Biblioteca reutilizable en `src/shared/editorial/`, independiente de cualquier marca. No registra composiciones ni contiene una producción de ejemplo. Se diseñó para explainer videos, documentales breves, publicidad e infografías con dirección editorial.
+
+## Arquitectura
+
+- `schema.ts`: contrato Zod para manifiestos JSON versionados, escenas, pistas, subtítulos, recursos y créditos. Tiempo de escenas y audio en frames; tiempos de palabras en milisegundos relativos al video final.
+- `themes.ts`: puntos de partida neutros (editorial oscuro, editorial claro y minimalista). No sustituyen la identidad aprobada de ninguna marca.
+- `motion.tsx`: revelado, textura/grilla/viñeta, ruido determinista, partículas y trazados SVG animados.
+- `typography.tsx`: tipografía cinética, énfasis, resaltado, subrayado, tachado y captions palabra a palabra.
+- `graphics.tsx`: contador, barras, líneas, indicador, diagramas conectados con ocho iconos técnicos, cronología y mapas SVG. El mapa requiere trazados geográficos reales proporcionados por el proyecto; no inventa fronteras.
+- `EditorialVideo.tsx`: 11 tipos de escenas (title, stat, bars, line, gauge, diagram, timeline, map, image, video, lottie), solapamiento de transición, cambios de tema, composición de audio y captions.
+- `audio.tsx`: pistas de narración, música y SFX, volumen, recorte, fundidos y ducking basado en intervalos de voz (no detector acústico ni masterización LUFS).
+- `LottieAsset.tsx`: animaciones JSON locales. Verificar expresiones y compatibilidad visual por proyecto.
+
+Se incluyen Shapes, Paths, Noise, Lottie, lottie-web, Lucide y Zod con lockfile; los gráficos base usan SVG nativo para mantener control de composición y no necesitan D3.js. Se puede programar una escena específica en React sin usar el manifiesto.
+
+## Proceso creativo y automatización
+
+1. **Investigación:** establecer objetivo, público, hechos verificables, fuentes, derechos y propuesta narrativa. Guardar referencias en documentación del proyecto.
+2. **Guion:** estructurar gancho, contexto, desarrollo y cierre; redactar narración por secuencias. No inventar hechos.
+3. **Voz:** utilizar locución propia/licenciada, o generar TTS con autorización de costes y una voz autorizada. Inspeccionar duración y palabras antes del storyboard definitivo.
+4. **Storyboard:** asignar a cada escena un propósito, composición visual, duración, movimiento, relación con voz, paleta y recursos. Priorizar escenas específicas cuando una gráfica genérica no explique el tema. No imponer el estilo de un video a todas las marcas.
+5. **Producción:** crear un manifiesto en la carpeta de código del proyecto; registrar únicamente la composición solicitada. Validar con `npm run project:validate -- ruta/al/manifiesto.json`.
+6. **Diseño sonoro:** elegir música licenciada, efectos y ambiente; fijar ganancias, fundidos y ducking. Revisar sincronía, pronunciación y mezcla escuchando todo el video.
+7. **Revisión:** producir fotogramas y una prueba corta; comprobar composición, contraste, safe zones, ritmo, títulos, datos, créditos y audio. Ajustar tras revisión. Exportar y usar `media:verify`. No considerar una prueba de CI sustituto de la revisión editorial humana.
+
+## Contrato del manifiesto
+
+Requeridos: version=1, brand, project, width, height, fps, theme y scenes. El schema es la fuente de verdad para cada tipo. Las dimensiones/FPS se definen por proyecto. Cada escena tiene id, kind, title, frames; transitionFrames (default 0) es el solapamiento con la anterior. Opcional: eyebrow, description, theme parcial. La duración total resta los solapamientos. No crear IDs duplicados, transiciones que consuman una escena ni audios fuera del montaje.
+
+`theme` contiene background, foreground, accent, secondary, muted (hex de seis dígitos), font, displayFont, grain (0..1), grid (boolean) y vignette (0..1). Las fuentes predeterminadas son de sistema; para una marca, proporcionar fuentes autorizadas y cargar antes del render. Las rutas de recursos son relativas a la carpeta pública de su proyecto (no URLs, rutas absolutas ni traversal). Los archivos compartidos se copian o referencian desde componentes específicos, no se mezclan marcas.
+
+`audio`: lista de objetos con src, role (voice/music/sfx), from, frames, trimBefore, volume, fadeIn, fadeOut, loop. La narración no se repite. `captions`: lista ordenada de {text,startMs,endMs}; si hay recorte o desplazamiento de audio, convertir tiempos relativos a la fuente a la línea de tiempo final antes de incorporarlos. `captionStyle` permite none, word, line; `captionWords` fija longitud de frase y `musicDuck` fija la atenuación de música. Registrar créditos en `sources` con reference, rights y asset opcional.
+
+Para conectar una composición real: importar `EditorialVideo`, `editorialMetadata`, `projectSchema` y `durationInFrames`; parsear el JSON con projectSchema; pasar {project} como defaultProps y editorialMetadata como calculateMetadata al Composition, con width, height, fps y duración del manifiesto. Agrupar por marca en Root.tsx. No registrar composiciones hasta que exista la solicitud.
+
+## Integraciones de IA (opt-in)
+
+Las API pueden generar cargos y transmitir guiones/audio a terceros. No se llaman en CI ni durante un render. Usar voces y material autorizados, revisar términos, costos y privacidad. Cargar ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID y OPENAI_API_KEY mediante variables de entorno (por ejemplo, export en el shell); ELEVENLABS_MODEL_ID es opcional. No incluir secretos en código ni JSON.
+
+```bash
+npm run audio:voice -- guion.txt public/brands/<marca>/projects/<proyecto>/voice.mp3 public/brands/<marca>/projects/<proyecto>/words.json --allow-paid
+npm run audio:transcribe -- voz.mp3 public/brands/<marca>/projects/<proyecto>/words.json es --allow-paid
+npm run audio:sfx -- prompt.txt public/brands/<marca>/projects/<proyecto>/effect.mp3 2 --allow-paid
+```
+
+ElevenLabs devuelve audio y alineación de caracteres, agrupada en palabras. Whisper devuelve tiempos por palabra (whisper-1, verbose_json); archivos de hasta 25 MiB. Ambos resultados deben revisarse y ajustarse al montaje. Las salidas no sobrescriben archivos. No hay suscripción o clave provisionada. Para música usar recursos propios/licenciados; los efectos generados requieren aprobación. Imágenes y clips pueden importarse desde cualquier proveedor, no se genera contenido externo automáticamente.
+
+## Pruebas
+
+`npm test` verifica contratos, tiempos, rutas, proveedores simulados y validación multimedia. `npm run test:editorial` genera recursos sintéticos temporales (sin IA ni derechos externos), renderiza las once variantes de escena, mezcla audio, prueba subtítulos, transiciones y valida salida con FFprobe. No persiste proyectos ni registra composiciones. Revisar visualmente cada video comercial por separado.

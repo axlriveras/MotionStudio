@@ -51,7 +51,7 @@ export function editorialMetadata({props}:{props:EditorialVideoProps}) {
 export function EditorialVideo({project}:EditorialVideoProps) {
   const timeline=sceneSchedule(project.scenes);
   const frame=useCurrentFrame();
-  const index=timeline.findLastIndex(s=>frame>=s.from);
+  const index=timeline.reduce((last,s,i)=>frame>=s.from?i:last,0);
   const theme={...project.theme,...project.scenes[Math.max(index,0)]?.theme};
   return <AbsoluteFill style={{background:project.theme.background}}>
     {project.scenes.map((scene,i)=><Sequence key={scene.id} from={timeline[i].from} durationInFrames={scene.frames} name={scene.id}>
