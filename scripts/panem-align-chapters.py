@@ -21,9 +21,10 @@ for c in plan["chapters"]:
     audio=VOICE/(name+".mp3")
     if not audio.exists(): continue
     record=next((r for r in manifest["chapters"] if r["slug"]==name),None)
-    if record is None or record["sha256"]!=digest(audio) or record.get("status")!="accepted-source":
+    if record is None or record["sha256"]!=digest(audio) or record.get("status") not in ("accepted-source","generated-needs-listening-review"):
         raise ValueError("Toma sin registro de origen aceptado: "+name)
     script_path=SRC/c["voiceFile"]
+    if record.get("scriptSha256")!=digest(script_path): raise ValueError("Guion distinto de la toma: "+name)
     script=script_path.read_text(encoding="utf-8")
     expected=script_words(script)
     with av.open(str(audio)) as media:

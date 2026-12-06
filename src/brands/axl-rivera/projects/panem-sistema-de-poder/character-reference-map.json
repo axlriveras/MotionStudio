@@ -1,0 +1,37 @@
+{
+  "teselas/katniss": {
+    "path": "references/characters/katniss-2012.jpg",
+    "label": "Katniss Everdeen",
+    "film": "The Hunger Games (2012)",
+    "credit": "Lionsgate, vía CBS News",
+    "rights": "private-review-only"
+  },
+  "informacion/control": {
+    "path": "references/characters/snow-2013.jpg",
+    "label": "Presidente Snow",
+    "film": "The Hunger Games: Catching Fire (2013)",
+    "credit": "Lionsgate, vía CBS News",
+    "rights": "private-review-only"
+  },
+  "juegos/entrevista": {
+    "path": "references/characters/caesar-2013.jpg",
+    "label": "Caesar Flickerman",
+    "film": "The Hunger Games: Catching Fire (2013)",
+    "credit": "Lionsgate, vía CBS News",
+    "rights": "private-review-only"
+  },
+  "juegos/patrocinio": {
+    "path": "references/characters/haymitch-2013.jpg",
+    "label": "Haymitch Abernathy",
+    "film": "The Hunger Games: Catching Fire (2013)",
+    "credit": "Lionsgate, vía CBS News",
+    "rights": "private-review-only"
+  },
+  "juegos/vencedor": {
+    "path": "references/characters/katniss-2013.jpg",
+    "label": "Katniss Everdeen",
+    "film": "The Hunger Games: Catching Fire (2013)",
+    "credit": "Lionsgate, vía CBS News",
+    "rights": "private-review-only"
+  }
+}

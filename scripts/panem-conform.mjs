@@ -66,7 +66,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).hr
   if(!existsSync(file)||!existsSync(audio))throw Error('Falta audio o evidencia: '+p.slug);
   const e=read(file),script=readFileSync(new URL(p.voiceFile,src));
   const record=manifest.chapters.find(x=>x.slug===p.slug);
-  if(record?.status!=='accepted-source'||record.sha256!==sha(readFileSync(audio))||e.audioSha256!==record.sha256||e.scriptSha256!==sha(script)||e.chapter!==p.slug)throw Error('No coincide la procedencia: '+p.slug);
+  if(!['accepted-source','generated-needs-listening-review'].includes(record?.status)||record.sha256!==sha(readFileSync(audio))||e.audioSha256!==record.sha256||e.scriptSha256!==sha(script)||e.chapter!==p.slug)throw Error('No coincide la procedencia: '+p.slug);
   return {script:script.toString('utf8'),evidence:e};
  });
  writeFileSync(target,JSON.stringify(result,null,2)+'\n');

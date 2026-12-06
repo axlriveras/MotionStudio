@@ -14,7 +14,8 @@ test('Panem: inventario y textos completos sin confundir planificación con acti
   assert.ok(plan.assets.every(a=>['planned-not-generated','generated-local-preview-not-in-git'].includes(a.status)));
   assert.equal(plan.chapters.reduce((a,c)=>a+Array.from(read(c.voiceFile)).length,0),plan.voice.newScriptCharacters);
   assert.ok(plan.voice.newScriptCharacters<=10000);
-  assert.equal(plan.voice.confirmedNewCredits,0);
+  assert.equal(plan.voice.confirmedNewCredits,3094);
+  assert.equal(plan.voice.confirmedNewSynthesisCharacters,7033);
   const text=plan.chapters.map(c=>read(c.voiceFile)).join(' ');
   for(const phrase of ['economía extractiva','electricidad es intermitente','agentes de la paz','veinte','cinco','probabilidad absoluta','Veinticuatro tributos','panem et circenses','David Hume','orden que, en realidad, depende de ella'])assert.ok(text.includes(phrase),phrase);
 });

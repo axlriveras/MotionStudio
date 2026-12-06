@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "batch": "panem-20261206",
+  "model": "eleven_v4",
+  "voiceId": "vFfadXv092ei40kxCwlq",
+  "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "clone_strength": 0
+  },
+  "maxCredits": 15000,
+  "plannedCharacters": 7033,
+  "actualCredits": 3094,
+  "status": "generated-needs-audiovisual-review",
+  "chapters": [
+    {
+      "slug": "origen",
+      "status": "generated-needs-listening-review",
+      "scriptSha256": "147b596498b45601bfb61b4d43e53efe194318f277d7b166ff4c4190057df39d",
+      "characters": 730,
+      "estimatedCredits": 730,
+      "file": "voice/origen.mp3",
+      "bytes": 775357,
+      "sha256": "df655560c1c48a8c60e12733f6c58e8f92051c774c783766e94c5decf42ef221",
+      "actualCredits": 321
+    },
+    {
+      "slug": "economia",
+      "status": "generated-needs-listening-review",
+      "scriptSha256": "a58ea9b0eb3d72732ad4ceb7d2391626027a1f34e7ab0aff7ef744464ea54b6e",
+      "characters": 937,
+      "estimatedCredits": 937,
+      "file": "voice/economia.mp3",
+      "bytes": 975141,
+      "sha256": "ddb217d4f897af82dd05e323c79cb47bbc1ec6befb1d780d0305163cc53112ca",
+      "actualCredits": 412
+    },
+    {
+      "slug": "fragmentacion",
+      "status": "generated-needs-listening-review",
+      "scriptSha256": "d241aca4b61c751b366b4c13bc3d878a11e6cc88d0a247b407afb6477c4baf98",
+      "characters": 1132,
+      "estimatedCredits": 1132,
+      "file": "voice/fragmentacion.mp3",
+      "bytes": 1227171,
+      "sha256": "c703260f1a8027c094bd2e132c05d5fed93eeb6ca32bfe52d53ed2679dfbaf1d",
+      "actualCredits": 498
+    },
+    {
+      "slug": "teselas",
+      "status": "generated-needs-listening-review",
+      "scriptSha256": "64e9f551df5aa2c0076d7526ff86a1e456d64faa560d043ce10d8a558c52dbe3",
+      "characters": 1112,
+      "estimatedCredits": 1112,
+      "file": "voice/teselas.mp3",
+      "bytes": 1232604,
+      "sha256": "ece471489cda8b3c7c277b8697eb09fa2b064aa117b4b8b4da53da7bbb6c621b",
+      "actualCredits": 489
+    },
+    {
+      "slug": "juegos",
+      "status": "generated-needs-listening-review",
+      "scriptSha256": "cb587d68dcbce9ea06a8867d33ce47d0dd3d3ca3cdb945b32215176c17892d48",
+      "characters": 1279,
+      "estimatedCredits": 1279,
+      "file": "voice/juegos.mp3",
+      "bytes": 1471677,
+      "sha256": "b9d7c73820a204defaf0d82e3f9ce5ef419f0d0103990719696a7f7feb03e29b",
+      "actualCredits": 563
+    },
+    {
+      "slug": "informacion",
+      "status": "generated-needs-listening-review",
+      "scriptSha256": "1acf3729f10596f92ebcc9d109ec534fc56a682ee9ad3ee0a47345015e1be86f",
+      "characters": 1191,
+      "estimatedCredits": 1191,
+      "file": "voice/informacion.mp3",
+      "bytes": 1273564,
+      "sha256": "0dc8ebdb3650e7149c5fe319c4b3d9483ae292c43c568fbc5f61e8dfbb9c2dca",
+      "actualCredits": 524
+    },
+    {
+      "slug": "cierre",
+      "status": "generated-needs-listening-review",
+      "scriptSha256": "e097702feffe9bce98e365b3d42d81433fc72d78c78e9b7e2ed4f26704d394f6",
+      "characters": 652,
+      "estimatedCredits": 652,
+      "file": "voice/cierre.mp3",
+      "bytes": 702632,
+      "sha256": "470b244a91a05f837eddca042d68ecd3ac40403b0ad0ae106131fed44f17c003",
+      "actualCredits": 287
+    }
+  ]
+}

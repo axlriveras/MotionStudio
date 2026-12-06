@@ -4,6 +4,9 @@ import {PanemHybridOpening} from './PanemHybridOpening';
 import {Audio} from '@remotion/media';
 import timelineData from './documentary-timeline.json';
 import readiness from './documentary-release-readiness.json';
+import characterReferences from './character-reference-map.json';
+type CharacterReference={path:string;label:string;film:string;credit:string;rights:string};
+const refByShot:Record<string,CharacterReference>=characterReferences;
 
 type Cue={text:string;startMs:number;endMs:number};
 type Chapter={number:number;title:string;slug:string;from:number;duration:number;audio:string|null;captions:Cue[];timing:string};
@@ -53,7 +56,7 @@ const DataGraphic:FC<{shot:Shot}>=({shot})=>{
  }
  return null;
 };
-const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean}>=({shot,available,preview})=>{
+const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean;reference?:CharacterReference}>=({shot,available,preview,reference})=>{
  const f=useCurrentFrame(),p=progress(f,20),graphic=['districts','tributes','tickets','age','flow','signal'].includes(shot.layout),archive=shot.layout==='archive';
  const photoHeight=graphic?690:archive?780:1280;
  const longestWord=Math.max(...shot.title.split(/\s+/).map(w=>w.length));
@@ -63,9 +66,13 @@ const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean}>=({shot,ava
    {available?<div style={{...at(0,0,720,photoHeight),overflow:'hidden'}}>
      <Img src={staticFile(root+shot.path)} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 40%',scale:interpolate(f,[0,Math.max(1,shot.duration-1)],[1,1.075],clamp)}}/>
    </div>:<div style={{...at(0,0,720,photoHeight),background:'radial-gradient(ellipse at 45% 30%,#4a4235,#111414 78%)',display:'flex',justifyContent:'center',alignItems:'center',padding:58,boxSizing:'border-box'}}>
-     <div style={{maxWidth:550,textAlign:'left',borderLeft:'4px solid '+gold,paddingLeft:22,fontFamily:mono}}><div style={{fontSize:21,color:gold,marginBottom:14}}>PLACA PENDIENTE / {shot.id.toUpperCase()}</div><div style={{fontSize:29,lineHeight:1.35,color:paper}}>{shot.brief}</div></div>
+     {!reference&&<div style={{maxWidth:550,textAlign:'left',borderLeft:'4px solid '+gold,paddingLeft:22,fontFamily:mono}}><div style={{fontSize:21,color:gold,marginBottom:14}}>PLACA PENDIENTE / {shot.id.toUpperCase()}</div><div style={{fontSize:29,lineHeight:1.35,color:paper}}>{shot.brief}</div></div>}
    </div>}
    <div style={{...fill,background:graphic?'linear-gradient(180deg,#11141455,transparent 32%,#111414 62%)':archive?'linear-gradient(180deg,#11141455,transparent 30%,#111414 72%)':'linear-gradient(180deg,#11141455,transparent 32%,#111414b0 64%,#111414 97%)',pointerEvents:'none'}}/>
+   {reference&&<div style={{...at(graphic?204:165,graphic?126:145,graphic?312:390,graphic?420:548),opacity:p,scale:.98+.02*p,background:'#111414',border:'1px solid '+gold,boxShadow:'0 12px 28px #0009',padding:8,boxSizing:'border-box',display:'flex',flexDirection:'column',alignItems:'center'}}>
+     <Img src={staticFile(root+reference.path)} alt={reference.label+' — cartel promocional de '+reference.film} style={{width:'100%',flex:1,minHeight:0,objectFit:'contain'}}/>
+     <div style={{fontFamily:mono,fontSize:15,lineHeight:1.2,color:paper,textAlign:'center',paddingTop:8}}>CARTEL PROMOCIONAL · LIONSGATE<br/>{reference.label}</div>
+   </div>}
    <div style={{...at(54,50,612),fontSize:17,fontFamily:mono,color:paper,letterSpacing:.7}}>CAPÍTULO {String(chapter.number).padStart(2,'0')} / {chapter.title.toUpperCase()}<div style={{height:1,background:gold,marginTop:10}}/></div>
    <div style={{...at(54,graphic?557:archive?730:800,612),opacity:p,translate:'0 '+(18*(1-p))+'px',fontSize:titleSize,lineHeight:1.02,fontWeight:900,letterSpacing:-.5,overflowWrap:'break-word'}}>{shot.title}</div>
    <div style={{...at(54,graphic?749:archive?965:1030,230*p,5),background:red}}/>
@@ -96,7 +103,7 @@ export const PanemDocumentary:FC<{preview:boolean;score:boolean}>=({preview,scor
     <Sequence name="01 — Apertura aprobada" from={0} durationInFrames={timeline.openingFrames}><PanemHybridOpening narration={true} captions={true}/></Sequence>
     {timeline.chapters.map(c=><Sequence key={c.number} name={String(c.number).padStart(2,'0')+' — '+c.title} from={c.from} durationInFrames={c.duration}>
       <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
-        {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)} preview={preview}/></Sequence>)}
+        {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)} preview={preview} reference={preview&&refByShot[shot.id]&&available.has(root+refByShot[shot.id].path)?refByShot[shot.id]:undefined}/></Sequence>)}
         {c.captions.length>0&&<ChapterCaptions cues={c.captions}/>}
       </div>
       {c.audio&&available.has(root+c.audio)&&<Audio src={staticFile(root+c.audio)} volume={1}/>}
