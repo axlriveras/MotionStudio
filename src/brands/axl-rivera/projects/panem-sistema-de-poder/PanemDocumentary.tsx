@@ -56,6 +56,8 @@ const DataGraphic:FC<{shot:Shot}>=({shot})=>{
 const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean}>=({shot,available,preview})=>{
  const f=useCurrentFrame(),p=progress(f,20),graphic=['districts','tributes','tickets','age','flow','signal'].includes(shot.layout),archive=shot.layout==='archive';
  const photoHeight=graphic?690:archive?780:1280;
+ const longestWord=Math.max(...shot.title.split(/\s+/).map(w=>w.length));
+ const titleSize=Math.min(graphic?54:shot.title.length>29?60:70,Math.floor(580/Math.max(1,longestWord)/.67));
  const chapter=timeline.chapters.find(c=>c.number===shot.chapter)!;
  return <div style={{...fill,background:ink,color:paper,fontFamily:display,overflow:'hidden'}}>
    {available?<div style={{...at(0,0,720,photoHeight),overflow:'hidden'}}>
@@ -65,8 +67,8 @@ const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean}>=({shot,ava
    </div>}
    <div style={{...fill,background:graphic?'linear-gradient(180deg,#11141455,transparent 32%,#111414 62%)':archive?'linear-gradient(180deg,#11141455,transparent 30%,#111414 72%)':'linear-gradient(180deg,#11141455,transparent 32%,#111414b0 64%,#111414 97%)',pointerEvents:'none'}}/>
    <div style={{...at(54,50,612),fontSize:17,fontFamily:mono,color:paper,letterSpacing:.7}}>CAPÍTULO {String(chapter.number).padStart(2,'0')} / {chapter.title.toUpperCase()}<div style={{height:1,background:gold,marginTop:10}}/></div>
-   <div style={{...at(54,graphic?570:archive?730:800,612),opacity:p,translate:'0 '+(18*(1-p))+'px',fontSize:shot.title.length>29?62:74,lineHeight:1.03,fontWeight:900,letterSpacing:-.5}}>{shot.title}</div>
-   <div style={{...at(54,graphic?751:archive?965:1030,230*p,5),background:red}}/>
+   <div style={{...at(54,graphic?557:archive?730:800,612),opacity:p,translate:'0 '+(18*(1-p))+'px',fontSize:titleSize,lineHeight:1.02,fontWeight:900,letterSpacing:-.5,overflowWrap:'break-word'}}>{shot.title}</div>
+   <div style={{...at(54,graphic?749:archive?965:1030,230*p,5),background:red}}/>
    <DataGraphic shot={shot}/>
    <div style={{...at(54,1085,612),fontSize:25,lineHeight:1.2,fontWeight:700,color:gold,opacity:p}}>{shot.callout}</div>
    {preview&&<div style={{...at(0,1220,720,60),background:ink,color:paper,fontFamily:mono,fontSize:16,display:'flex',alignItems:'center',justifyContent:'center'}}>REVISIÓN · {chapter.timing==='aligned-audio'?'VOZ ALINEADA':'TIEMPOS PROVISIONALES'} · {available?'PLACA DISPONIBLE':'RECURSO PENDIENTE'}</div>}
