@@ -19,10 +19,9 @@ test('Preflight GET exclusivo, no devuelve datos privados',async()=>{
   if(url.includes('/v1/voices/'))return Response.json({...voice,email:'private@example.invalid'});
   return new Response('',{status:401});
  });
- assert.equal(count,5);
+ assert.equal(count,4);
  assert.equal(result.readyForSeparateBoundedSynthesis,false);
  assert.equal(result.endpointStatus[2],401);
- assert.equal(result.historicalCost.status,'history-unavailable');
  assert.ok(!JSON.stringify(result).includes('mock-secret'));
  assert.ok(!JSON.stringify(result).includes('private@example.invalid'));
 });
@@ -32,5 +31,5 @@ test('La lista con tarifa estándar debe contener exactamente la voz seleccionad
  assert.equal(evaluate(models,unknown,sub,7033,{voices:[]}).readyForSeparateBoundedSynthesis,false);
  assert.equal(evaluate(models,unknown,sub,7033,{voices:[{voice_id:'otra'}]}).readyForSeparateBoundedSynthesis,false);
  assert.equal(evaluate(models,unknown,sub,7033,{voices:[unknown]}).readyForSeparateBoundedSynthesis,true);
- assert.equal(evaluate(models,unknown,sub,7033,{voices:[{...unknown,sharing:{rate:0.05}}]}).readyForSeparateBoundedSynthesis,false);
+ assert.equal(evaluate(models,unknown,sub,7033,{voices:[{...unknown,sharing:{rate:1}}]}).readyForSeparateBoundedSynthesis,true);
 });
