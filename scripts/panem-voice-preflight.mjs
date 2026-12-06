@@ -16,25 +16,23 @@ export function evaluate(models,voice,subscription,characters=plan.voice.newScri
 }
 const recovery=JSON.parse(readFileSync(new URL('../src/brands/axl-rivera/projects/panem-sistema-de-poder/recovery-request.json',import.meta.url),'utf8'));
 const normText=s=>String(s??'').normalize('NFC').replace(/\s+/gu,' ').trim();
+// ID recuperado del manifiesto original del artefacto 16010273054 (hash del MP3 aprobado).
+const approvedHistoryId='gpv7ysQ0mp0vFDCx2IDj';
 export async function checkApprovedTakeCost(key,fetcher=fetch){
- const q=new URLSearchParams({voice_id:voiceId,source:'TTS',date_after_unix:String(Math.floor(Date.parse(recovery.from)/1000)),date_before_unix:String(Math.ceil(Date.parse(recovery.to)/1000)),page_size:'30'});
  const get=path=>fetcher('https://api.elevenlabs.io'+path,{method:'GET',headers:{'xi-api-key':key},signal:AbortSignal.timeout(30000),redirect:'error'});
- const list=await get('/v1/history?'+q);
- if(!list.ok)return {status:'history-unavailable',httpStatus:list.status};
- const data=await list.json();
- const matches=(data.history??[]).filter(i=>i.voice_id===voiceId&&normText(i.text)===normText(recovery.text)&&typeof i.history_item_id==='string').slice(0,4);
- for(const item of matches){
-  const audio=await get('/v1/history/'+encodeURIComponent(item.history_item_id)+'/audio');
-  if(!audio.ok)continue;
-  const hash=createHash('sha256').update(Buffer.from(await audio.arrayBuffer())).digest('hex');
-  if(hash!==recovery.sha256)continue;
-  const from=item.character_count_change_from,to=item.character_count_change_to;
-  const actual=Number.isInteger(from)&&Number.isInteger(to)&&to>from?to-from:null;
-  const characters=Array.from(String(item.text).trim()).length;
-  const spokenCharacters=Array.from(String(item.text).replace(/\[[^\]]*\]/gu,'').trim()).length;
-  return {status:actual===null?'matched-audio-cost-unknown':'matched-audio-cost-observed',actualCredits:actual,characters,spokenCharacters,observedRatio:actual===null?null:Math.round(actual/characters*10000)/10000,modelMatchesV4:typeof item.model_id==='string'&&item.model_id.startsWith('eleven_v4')};
- }
- return {status:'approved-audio-not-found',matchedTextCount:matches.length};
+ const detail=await get('/v1/history/'+encodeURIComponent(approvedHistoryId));
+ if(!detail.ok)return {status:'history-unavailable',httpStatus:detail.status};
+ const item=await detail.json();
+ if(item.history_item_id!==approvedHistoryId||item.voice_id!==voiceId||normText(item.text)!==normText(recovery.text)||!String(item.model_id).startsWith('eleven_v4'))return {status:'approved-metadata-mismatch'};
+ const audio=await get('/v1/history/'+encodeURIComponent(approvedHistoryId)+'/audio');
+ if(!audio.ok)return {status:'approved-audio-unavailable',httpStatus:audio.status};
+ const hash=createHash('sha256').update(Buffer.from(await audio.arrayBuffer())).digest('hex');
+ if(hash!==recovery.sha256)return {status:'approved-audio-hash-mismatch'};
+ const from=item.character_count_change_from,to=item.character_count_change_to;
+ const actual=Number.isInteger(from)&&Number.isInteger(to)&&to>from?to-from:null;
+ const characters=Array.from(String(item.text).trim()).length;
+ const spokenCharacters=Array.from(String(item.text).replace(/\[[^\]]*\]/gu,'').trim()).length;
+ return {status:actual===null?'matched-audio-cost-unknown':'matched-audio-cost-observed',actualCredits:actual,characters,spokenCharacters,observedRatio:actual===null?null:Math.round(actual/characters*10000)/10000,modelMatchesV4:true};
 }
 export async function preflight(key,fetcher=fetch){
  if(!key)throw Error('Credencial ausente');
