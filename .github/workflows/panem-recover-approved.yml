@@ -1,36 +1,33 @@
-name: Panem - Recuperar toma V4 aprobada
+name: Panem - Alineación local de toma aprobada
 on:
   push:
     branches:
       - chore/panem-recover-approved-v4
 permissions:
   contents: read
-concurrency:
-  group: panem-recover-approved-v4
-  cancel-in-progress: false
+  actions: read
 jobs:
-  history:
+  align:
     if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/chore/panem-recover-approved-v4'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version-file: .nvmrc
-      - name: Validar adaptadores sin credenciales
-        run: node --test scripts/audio.test.mjs scripts/elevenlabs-actions.test.mjs scripts/elevenlabs-history.test.mjs
-      - name: Buscar solo el texto aprobado en ventana de seis minutos (GET)
-        env:
-          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-          AUDIO_OUTPUT_DIR: ${{ runner.temp }}/panem-approved-v4
-        run: node scripts/panem-approved-history-once.mjs
-      - name: Revisar metadatos de la toma recuperada
-        run: |
-          node -e 'const m=require(process.env.RUNNER_TEMP+"/panem-approved-v4/metadata.json"); console.log(JSON.stringify({model:m.model,match:m.match,wordCount:m.wordCount,lastWordEndMs:m.lastWordEndMs,alignmentStatus:m.alignmentStatus}));'
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: elevenlabs-history
+          run-id: 47702158994
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/panem-approved-v4
+      - name: Instalar alineador local (sin credenciales ni envío del audio)
+        run: python -m pip install faster-whisper==1.2.1
+      - name: Obtener marcas por palabra del MP3 original
+        run: python scripts/panem-align-once.py
       - uses: actions/upload-artifact@v4
         with:
           name: elevenlabs-history
