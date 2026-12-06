@@ -59,7 +59,7 @@ const City:FC=()=>{
   </Sheet>;
 };
 
-type Sector='Alimentos'|'Energía'|'Tecnología'|'Transporte';
+type Sector='Alimentos'|'Energía'|'Tecnología';
 const SectorArt:FC<{kind:Sector}>=({kind})=><svg viewBox="0 0 300 230" width="100%" height="100%" fill="none" stroke={ink} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
   {kind==='Alimentos'&&<g>
     {[65,120,175,230].map((x,i)=><g key={x}><path d={'M'+x+' 210 Q'+(x-12)+' 118 '+(x+8)+' 20'}/>{[45,77,109,141,173].map((y,j)=><g key={y}><path d={'M'+(x+2)+' '+y+' Q'+(x-42)+' '+(y-32)+' '+(x-30)+' '+(y-51)+' Q'+(x+4)+' '+(y-37)+' '+(x+2)+' '+y} fill={brass}/><path d={'M'+(x+2)+' '+y+' Q'+(x+43)+' '+(y-33)+' '+(x+32)+' '+(y-49)+' Q'+(x-2)+' '+(y-39)+' '+(x+2)+' '+y} fill={i===j?red:brass}/></g>)}</g>)}
@@ -76,37 +76,30 @@ const SectorArt:FC<{kind:Sector}>=({kind})=><svg viewBox="0 0 300 230" width="10
     <path d="M126 90H174V140H126Z" fill={red} stroke={brass}/>
     {[0,1,2,3,4].map(i=><g key={i}><path d={'M'+(100+i*25)+' 44V18H'+(82+i*25)+' M'+(100+i*25)+' 186V212H'+(118+i*25)} stroke={red}/><path d={'M83 '+(60+i*27)+'H28 M217 '+(60+i*27)+'H272'} stroke={ink}/><circle cx="27" cy={60+i*27} r="4" fill={brass}/><circle cx="273" cy={60+i*27} r="4" fill={brass}/></g>)}
   </g>}
-  {kind==='Transporte'&&<g>
-    <path d="M22 199H280M22 212H280" stroke={red} strokeWidth="4"/>
-    <path d="M28 96H165V162H28Z M167 78H222L268 124V162H167Z" fill={ink}/>
-    <path d="M185 92H215L244 121H185Z" fill={brass}/>
-    <path d="M45 111H145V136H45Z" fill={brass}/>
-    {[62,133,190,240].map(x=><circle key={x} cx={x} cy="167" r="19" fill={paper} stroke={ink} strokeWidth="6"/>)}
-    <path d="M23 60H140M45 42H155" stroke={gray} strokeWidth="3"/>
-  </g>}
 </svg>;
 
-const Resource:FC<{kind:Sector;number:string;delay:number;left:number;top:number}>=({kind,number,delay,left,top})=>{
+const Resource:FC<{kind:Sector;number:string;delay:number;top:number}>=({kind,number,delay,top})=>{
   const f=useCurrentFrame();
-  const p=progress(f,delay,24);
-  return <div style={{position:'absolute',left,top,width:426,height:400,opacity:p,translate:'0 '+(24*(1-p))+'px'}}>
-    <div style={{fontFamily:mono,fontSize:28,letterSpacing:2,color:red}}>DISTRITO {number}</div>
-    <div style={{height:245,marginTop:18,borderTop:'2px solid '+ink,borderBottom:'2px solid '+ink,padding:8}}><SectorArt kind={kind}/></div>
-    <div style={{fontFamily:serif,fontSize:54,fontWeight:700,marginTop:12}}>{kind}</div>
+  const p=progress(f,delay,18);
+  return <div style={{position:'absolute',left:84,right:84,top,height:266,opacity:p,translate:'0 '+(24*(1-p))+'px',display:'flex',alignItems:'center',gap:38,borderTop:'3px solid '+ink}}>
+    <div style={{width:348,height:225,flexShrink:0}}><SectorArt kind={kind}/></div>
+    <div style={{flex:1}}>
+      <div style={{fontFamily:mono,fontSize:32,letterSpacing:2,color:red}}>DISTRITO {number}</div>
+      <div style={{fontFamily:serif,fontSize:68,fontWeight:700,marginTop:10,lineHeight:1.05}}>{kind}</div>
+    </div>
   </div>;
 };
 
-const Resources:FC=()=>{
+const Resources:FC<{cues:number[]}>=({cues})=>{
   const f=useCurrentFrame();
   return <Sheet light>
     <Folio index="02" label="RECURSOS" light/>
     <Interactive.Div name="Resource headline" style={{position:'absolute',top:218,left:84,right:90,fontFamily:serif,fontWeight:700,fontSize:100,lineHeight:1.02,color:ink}}>El Capitolio<br/>depende de ellos.</Interactive.Div>
-    <Resource kind="Alimentos" number="11" delay={82} left={84} top={530}/>
-    <Resource kind="Energía" number="05" delay={132} left={570} top={530}/>
-    <Resource kind="Tecnología" number="03" delay={176} left={84} top={975}/>
-    <Resource kind="Transporte" number="06" delay={222} left={570} top={975}/>
-    <div style={{position:'absolute',left:84,right:84,top:1435,height:10,background:red,width:912*progress(f,222,32)}}/>
-    <div style={{position:'absolute',left:84,right:84,top:1475,fontSize:44,letterSpacing:1,fontWeight:700,opacity:progress(f,241,24)}}>Producción en los distritos.</div>
+    <Resource kind="Alimentos" number="11" delay={cues[0]} top={535}/>
+    <Resource kind="Energía" number="05" delay={cues[1]} top={812}/>
+    <Resource kind="Tecnología" number="03" delay={cues[2]} top={1089}/>
+    <div style={{position:'absolute',left:84,top:1390,height:9,background:red,width:912*progress(f,cues[2]+10,26)}}/>
+    <div style={{position:'absolute',left:84,right:84,top:1430,fontSize:44,letterSpacing:1,fontWeight:700,opacity:progress(f,cues[2]+18,20)}}>Producción en los distritos.</div>
   </Sheet>;
 };
 
@@ -139,26 +132,26 @@ const Paradox:FC=()=>{
   </Sheet>;
 };
 
-const Thesis:FC=()=>{
+const Thesis:FC<{cues:number[]}>=({cues})=>{
   const f=useCurrentFrame();
   return <Sheet light>
     <Folio index="04" label="ESTRUCTURA DEL PODER" light/>
     <Interactive.Div name="Question" style={{position:'absolute',left:84,right:84,top:246,fontFamily:serif,fontWeight:700,fontSize:92,lineHeight:1.02,color:ink}}>¿Cómo se sostiene<br/>el poder?</Interactive.Div>
     <div style={{position:'absolute',left:84,right:84,top:690}}>
-      {['Territorio','Recursos','Información'].map((label,i)=>{
-        const p=progress(f,[80,146,194][i],22);
+      {['Economía','Instituciones','Información'].map((label,i)=>{
+        const p=progress(f,cues[i],18);
         return <div key={label} style={{display:'flex',alignItems:'center',gap:34,borderTop:'3px solid '+ink,height:202,opacity:p,translate:(1-p)*30+'px 0'}}>
-          <span style={{fontFamily:mono,fontSize:36,color:red}}>0{i+1}</span><span style={{fontFamily:serif,fontSize:94,fontWeight:700}}>{label}</span>
+          <span style={{fontFamily:mono,fontSize:36,color:red}}>0{i+1}</span><span style={{fontFamily:serif,fontSize:84,fontWeight:700}}>{label}</span>
         </div>;
       })}
       <div style={{height:3,background:ink}}/>
     </div>
-    <div style={{position:'absolute',left:84,right:84,top:1400,fontSize:46,fontWeight:700,color:red,opacity:progress(f,226,22)}}>Los mecanismos de Panem.</div>
+    <div style={{position:'absolute',left:84,right:84,top:1400,fontSize:46,fontWeight:700,color:red,opacity:progress(f,cues[2]+20,18)}}>Los mecanismos de Panem.</div>
     <div style={{position:'absolute',left:84,right:84,top:1510,fontSize:28,fontFamily:mono,letterSpacing:3}}>AXL RIVERA  /  CINE Y SOCIEDAD</div>
   </Sheet>;
 };
 
-type OpeningProps={narration:boolean; words:Word[]};
+type OpeningProps={narration:boolean; words:Word[]; cuts:number[]; resourceCues:number[]; thesisCues:number[]};
 
 /** Hold caption pages through brief inter-word gaps; use the actual provider timestamps. */
 const OpeningCaptions:FC<{words:Word[]}>=({words})=>{
@@ -180,14 +173,16 @@ const OpeningCaptions:FC<{words:Word[]}>=({words})=>{
   </div>;
 };
 
-/** Frame cuts based on the real opening voice: 5.05, 14.396 and 25.646 s. */
-export const PanemOpening:FC<OpeningProps>=({narration,words})=>{
+/** Default cuts use measured pauses in the approved V4 audio. Word-level cues are supplied only when verified. */
+export const PanemOpening:FC<OpeningProps>=({narration,words,cuts,resourceCues,thesisCues})=>{
+  const {durationInFrames}=useVideoConfig();
+  const [a,b,c]=cuts;
   return <AbsoluteFill style={{backgroundColor:ink}}>
-    <Sequence name="01 — La ciudad" from={0} durationInFrames={151}><City/></Sequence>
-    <Sequence name="02 — Recursos" from={151} durationInFrames={281}><Resources/></Sequence>
-    <Sequence name="03 — Paradoja" from={432} durationInFrames={337}><Paradox/></Sequence>
-    <Sequence name="04 — Pregunta" from={769} durationInFrames={281}><Thesis/></Sequence>
-    {narration&&<Audio src={staticFile('brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3')} volume={0.86}/>}
+    <Sequence name="01 — La ciudad" from={0} durationInFrames={a}><City/></Sequence>
+    <Sequence name="02 — Recursos" from={a} durationInFrames={b-a}><Resources cues={resourceCues}/></Sequence>
+    <Sequence name="03 — Paradoja" from={b} durationInFrames={c-b}><Paradox/></Sequence>
+    <Sequence name="04 — Pregunta" from={c} durationInFrames={durationInFrames-c}><Thesis cues={thesisCues}/></Sequence>
+    {narration&&<Audio src={staticFile('brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3')} volume={0.90}/>}
     {narration&&<OpeningCaptions words={words}/>}
   </AbsoluteFill>;
 };

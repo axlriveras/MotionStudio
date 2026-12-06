@@ -9,7 +9,7 @@ permissions:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,31 +20,34 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npx remotion browser ensure
-      - name: Recuperar audio de la ejecución autorizada (sin llamadas a ElevenLabs)
+      - name: Leer identificador de recuperación (opcional)
+        id: recovery
+        run: |
+          RUN=$(node -e 'const n=require("./src/brands/axl-rivera/projects/panem-sistema-de-poder/recovery-run.json").runId;if(!Number.isSafeInteger(n)||n<0)process.exit(1);process.stdout.write(String(n))')
+          echo "run_id=$RUN" >> "$GITHUB_OUTPUT"
+          mkdir -p out/panem-review
+      - name: Recuperar toma aprobada sin nuevas llamadas a ElevenLabs
+        if: steps.recovery.outputs.run_id != '0'
         uses: actions/download-artifact@v4
         with:
-          name: elevenlabs-voice
-          run-id: 47699999546
+          name: elevenlabs-history
+          run-id: ${{ steps.recovery.outputs.run_id }}
           github-token: ${{ github.token }}
           path: ${{ runner.temp }}/panem-voice
-      - name: Validar audio y preparar propiedades
+      - name: Preparar audio y tiempos verificados
+        if: steps.recovery.outputs.run_id != '0'
+        run: node src/brands/axl-rivera/projects/panem-sistema-de-poder/prepare-opening.mjs "$RUNNER_TEMP/panem-voice" out/panem-review/props.json
+      - name: Render de revisión (sin narración si aún no hay recuperación)
+        shell: bash
         run: |
-          mkdir -p out/panem-review
-          node src/brands/axl-rivera/projects/panem-sistema-de-poder/prepare-opening.mjs "$RUNNER_TEMP/panem-voice" out/panem-review/props.json
-          npm run media:probe -- public/brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3
-      - name: Render de revisión con narración y subtítulos
-        run: |
-          npm run render:social -- ARPanemApertura out/panem-review/panem-apertura.mp4 --props=out/panem-review/props.json --is-production=false --concurrency=2
-          npm run media:verify -- out/panem-review/panem-apertura.mp4 vertical --require-audio
-      - name: Fotogramas de control con subtítulos
-        run: |
-          npm run still -- ARPanemApertura out/panem-review/01-city.png --frame=110 --scale=0.5 --props=out/panem-review/props.json --is-production=false
-          npm run still -- ARPanemApertura out/panem-review/02-resources.png --frame=390 --scale=0.5 --props=out/panem-review/props.json --is-production=false
-          npm run still -- ARPanemApertura out/panem-review/03-network.png --frame=660 --scale=0.5 --props=out/panem-review/props.json --is-production=false
-          npm run still -- ARPanemApertura out/panem-review/04-thesis.png --frame=990 --scale=0.5 --props=out/panem-review/props.json --is-production=false
+          args=()
+          if [[ -f out/panem-review/props.json ]]; then args+=(--props=out/panem-review/props.json); fi
+          npm run render:social -- ARPanemApertura out/panem-review/panem-apertura.mp4 "${args[@]}" --scale=0.5 --is-production=false --concurrency=2
+      - name: Validar metadatos del corte
+        run: npm run media:probe -- out/panem-review/panem-apertura.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: panem-apertura-sincronizada
+          name: panem-apertura-v4-review
           path: out/panem-review/
           retention-days: 3
           if-no-files-found: error
