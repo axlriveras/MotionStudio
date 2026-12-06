@@ -78,7 +78,7 @@ const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean;reference?:C
    <div style={{...at(54,graphic?749:archive?965:1030,230*p,5),background:red}}/>
    <DataGraphic shot={shot}/>
    <div style={{...at(54,1085,612),fontSize:25,lineHeight:1.2,fontWeight:700,color:gold,opacity:p}}>{shot.callout}</div>
-   {preview&&<div style={{...at(0,1220,720,60),background:ink,color:paper,fontFamily:mono,fontSize:16,display:'flex',alignItems:'center',justifyContent:'center'}}>REVISIÓN · {chapter.timing==='aligned-audio'?'VOZ ALINEADA':'TIEMPOS PROVISIONALES'} · {available?'PLACA DISPONIBLE':'RECURSO PENDIENTE'}</div>}
+   {preview&&<div style={{...at(0,1220,720,60),background:ink,color:paper,fontFamily:mono,fontSize:16,display:'flex',alignItems:'center',justifyContent:'center'}}>REVISIÓN · {chapter.timing==='aligned-audio'?'VOZ ALINEADA':chapter.timing.startsWith('observed-')?'VOZ REAL · REVISIÓN PENDIENTE':'TIEMPOS PROVISIONALES'} · {available?'PLACA DISPONIBLE':'RECURSO PENDIENTE'}</div>}
  </div>;
 };
 const ChapterCaptions:FC<{cues:Cue[]}>=({cues})=>{

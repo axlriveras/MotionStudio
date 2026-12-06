@@ -1,4 +1,3 @@
-import {createHash} from 'node:crypto';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve,dirname} from 'node:path';
@@ -14,26 +13,6 @@ export function evaluate(models,voice,subscription,characters=plan.voice.newScri
  const standardRateConfirmed=Boolean(filteredVoice);
  const checks={modelAvailable:model?.can_do_text_to_speech===true,voiceConfirmed:voice?.voice_id===voiceId&&/^George\b/i.test(voice?.name??''),voiceNoCustomRate:standardRateConfirmed||voice?.sharing?.rate===0||((voice?.category==='premade'||voice?.is_owner===true)&&voice?.sharing==null),subscriptionActive:subscription?.status==='active',overageDisabled:subscription?.max_credit_limit_extension===0,requestLengthConfirmed:Number.isInteger(model?.maximum_text_length_per_request)&&plan.chapters.every(c=>c.textCharacters<=model.maximum_text_length_per_request),budgetConfirmed:Number.isInteger(characters)&&characters>0&&characters<=10000&&cost!==null&&cost<=15000,includedCreditsSufficient:remaining!==null&&cost!==null&&remaining>=cost};
  return {operation:'read-only-preflight',readyForSeparateBoundedSynthesis:Object.values(checks).every(Boolean),checks,requestedCharacters:characters,estimatedCredits:cost,voiceRateEvidence:{standardRateConfirmed,standardFilterReturnedVoice:Boolean(filteredVoice),category:typeof voice?.category==='string'?voice.category:null,sharingRate:finite(voice?.sharing?.rate)?voice.sharing.rate:null}};
-}
-const recovery=JSON.parse(readFileSync(new URL('../src/brands/axl-rivera/projects/panem-sistema-de-poder/recovery-request.json',import.meta.url),'utf8'));
-const normText=s=>String(s??'').normalize('NFC').replace(/\s+/gu,' ').trim();
-// ID recuperado del manifiesto original del artefacto 16010273054 (hash del MP3 aprobado).
-const approvedHistoryId='gpv7ysQ0mp0vFDCx2IDj';
-export async function checkApprovedTakeCost(key,fetcher=fetch){
- const get=path=>fetcher('https://api.elevenlabs.io'+path,{method:'GET',headers:{'xi-api-key':key},signal:AbortSignal.timeout(30000),redirect:'error'});
- const detail=await get('/v1/history/'+encodeURIComponent(approvedHistoryId));
- if(!detail.ok)return {status:'history-unavailable',httpStatus:detail.status};
- const item=await detail.json();
- const metadataChecks={id:item.history_item_id===approvedHistoryId,voice:item.voice_id===voiceId,text:normText(item.text)===normText(recovery.text),v4:String(item.model_id).startsWith('eleven_v4')};
- const audio=await get('/v1/history/'+encodeURIComponent(approvedHistoryId)+'/audio');
- if(!audio.ok)return {status:'approved-audio-unavailable',httpStatus:audio.status};
- const hash=createHash('sha256').update(Buffer.from(await audio.arrayBuffer())).digest('hex');
- if(hash!==recovery.sha256)return {status:'approved-audio-hash-mismatch',metadataChecks};
- const from=item.character_count_change_from,to=item.character_count_change_to;
- const actual=Number.isInteger(from)&&Number.isInteger(to)&&to>from?to-from:null;
- const characters=Array.from(String(item.text).trim()).length;
- const spokenCharacters=Array.from(String(item.text).replace(/\[[^\]]*\]/gu,'').trim()).length;
- return {status:actual===null?'matched-audio-cost-unknown':'matched-audio-cost-observed',actualCredits:actual,characters,spokenCharacters,observedRatio:actual===null?null:Math.round(actual/characters*10000)/10000,modelMatchesV4:metadataChecks.v4,metadataChecks};
 }
 export async function preflight(key,fetcher=fetch){
  if(!key)throw Error('Credencial ausente');

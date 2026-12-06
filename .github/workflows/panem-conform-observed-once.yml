@@ -1,0 +1,38 @@
+name: Panem - Conformado observado sin regenerar voz
+on:
+  push:
+    branches:
+      - chore/panem-conform-observed-20261206
+permissions:
+  contents: write
+  actions: read
+jobs:
+  conform:
+    if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/chore/panem-conform-observed-20261206' && github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chore/panem-conform-observed-20261206
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v4
+        with:
+          name: panem-chapter-alignment
+          run-id: 47717968183
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/panem-alignment
+      - name: Pruebas y conformado a marcas reales
+        run: |
+          node --test scripts/panem-conform-observed.test.mjs
+          node scripts/panem-conform-observed.mjs "$RUNNER_TEMP/panem-alignment"
+          node --test scripts/panem-documentary.test.mjs scripts/panem-production-plan.test.mjs scripts/panem-generated-media.test.mjs
+      - name: Conservar exclusivamente línea de tiempo y evidencia
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src/brands/axl-rivera/projects/panem-sistema-de-poder/alignment src/brands/axl-rivera/projects/panem-sistema-de-poder/alignment-review.json src/brands/axl-rivera/projects/panem-sistema-de-poder/documentary-timeline.json src/brands/axl-rivera/projects/panem-sistema-de-poder/production-plan.json
+          git commit -m "Conformar siete capítulos a las marcas de voz observadas"
+          git push origin HEAD:refs/heads/chore/panem-conform-observed-20261206
