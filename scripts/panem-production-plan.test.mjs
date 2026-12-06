@@ -11,7 +11,7 @@ test('Panem: inventario y textos completos sin confundir planificación con acti
   assert.equal(new Set(paths).size,paths.length);
   assert.ok(ids.length>=40);
   assert.deepEqual(plan.chapters.flatMap(c=>c.assetIds),ids);
-  assert.ok(plan.assets.every(a=>a.status==='planned-not-generated'));
+  assert.ok(plan.assets.every(a=>['planned-not-generated','generated-local-preview-not-in-git'].includes(a.status)));
   assert.equal(plan.chapters.reduce((a,c)=>a+Array.from(read(c.voiceFile)).length,0),plan.voice.newScriptCharacters);
   assert.ok(plan.voice.newScriptCharacters<=10000);
   assert.equal(plan.voice.confirmedNewCredits,0);

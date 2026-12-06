@@ -30,7 +30,7 @@
       "number": 2,
       "slug": "origen",
       "title": "El origen del poder",
-      "voiceFile": "origen-voice-v4.txt",
+      "voiceFile": "origin-voice-v4.txt",
       "textCharacters": 730,
       "wordCount": 112,
       "sourceParagraphs": [],
@@ -184,37 +184,43 @@
       "id": "origen/relato",
       "path": "artwork/chapters/origen/relato.jpg",
       "brief": "Archivo del Capitolio con expedientes y pantalla vacía",
-      "status": "planned-not-generated"
+      "status": "generated-local-preview-not-in-git",
+      "previewSourceGenId": "5bca6036-49a6-430f-b501-b774f3fba057"
     },
     {
       "id": "origen/poscatastrofe",
       "path": "artwork/chapters/origen/poscatastrofe.jpg",
       "brief": "Paisaje norteamericano ficticio poscatástrofe, puente en ruinas, vegetación, bruma",
-      "status": "planned-not-generated"
+      "status": "generated-local-preview-not-in-git",
+      "previewSourceGenId": "5bca6036-49a6-430f-b501-b774f3fba057"
     },
     {
       "id": "origen/fundacion",
       "path": "artwork/chapters/origen/fundacion.jpg",
       "brief": "Ciudad naciente con periferia industrial, vías y andamios",
-      "status": "planned-not-generated"
+      "status": "generated-local-preview-not-in-git",
+      "previewSourceGenId": "5bca6036-49a6-430f-b501-b774f3fba057"
     },
     {
       "id": "origen/dias-oscuros",
       "path": "artwork/chapters/origen/dias-oscuros.jpg",
       "brief": "Plaza con siluetas lejanas de protesta no violenta, pancartas sin texto",
-      "status": "planned-not-generated"
+      "status": "generated-local-preview-not-in-git",
+      "previewSourceGenId": "5bca6036-49a6-430f-b501-b774f3fba057"
     },
     {
       "id": "origen/tratado",
       "path": "artwork/chapters/origen/tratado.jpg",
       "brief": "Escritorio institucional con papel vacío, sello neutro y lámpara",
-      "status": "planned-not-generated"
+      "status": "generated-local-preview-not-in-git",
+      "previewSourceGenId": "5bca6036-49a6-430f-b501-b774f3fba057"
     },
     {
       "id": "origen/ritual",
       "path": "artwork/chapters/origen/ritual.jpg",
       "brief": "Pantallas institucionales y plaza ceremonial con banderas lisas",
-      "status": "planned-not-generated"
+      "status": "generated-local-preview-not-in-git",
+      "previewSourceGenId": "5bca6036-49a6-430f-b501-b774f3fba057"
     },
     {
       "id": "economia/tecnologia",
