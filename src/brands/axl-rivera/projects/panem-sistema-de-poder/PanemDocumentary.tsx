@@ -81,14 +81,16 @@ const ChapterCaptions:FC<{cues:Cue[]}>=({cues})=>{
  </div>;
 };
 export const documentaryDuration=timeline.durationInFrames;
-export const PanemDocumentary:FC<{preview:boolean}>=({preview})=>{
+export const PanemDocumentary:FC<{preview:boolean;score:boolean}>=({preview,score})=>{
  const {width,height}=useVideoConfig();
  const available=new Set(getStaticFiles().map(x=>x.name));
  const scale=Math.min(width/720,height/1280);
+ const hasScore=available.has(root+'audio/score.wav');
  const missing=timeline.shots.filter(s=>!available.has(root+s.path));
  const voicesReady=timeline.chapters.every(c=>c.audio&&available.has(root+c.audio)&&c.timing==='aligned-audio'&&c.captions.length>0);
- if(!preview&&(!readiness.readyForCandidate||timeline.status!=='aligned-review'||missing.length||!voicesReady))throw Error('Panem no cumple los requisitos para render de candidato: faltan activos, voz alineada o revisión de sonido/arte.');
+ if(!preview&&(!readiness.readyForCandidate||timeline.status!=='aligned-review'||missing.length||!voicesReady||!score||!hasScore))throw Error('Panem no cumple los requisitos para render de candidato: faltan activos, voz alineada o revisión de sonido/arte.');
  return <AbsoluteFill style={{background:ink,overflow:'hidden'}}>
+    {score&&hasScore&&<Audio src={staticFile(root+'audio/score.wav')} volume={0.38}/>}
     <Sequence name="01 — Apertura aprobada" from={0} durationInFrames={timeline.openingFrames}><PanemHybridOpening narration={true} captions={true}/></Sequence>
     {timeline.chapters.map(c=><Sequence key={c.number} name={String(c.number).padStart(2,'0')+' — '+c.title} from={c.from} durationInFrames={c.duration}>
       <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>

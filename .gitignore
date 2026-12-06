@@ -13,3 +13,7 @@ Thumbs.db
 *.tsbuildinfo
 
 /Panem-recursos-direccion-hibrida.zip
+
+# Ambiente procedural derivado de la línea de tiempo de Panem (regenerable)
+/public/brands/axl-rivera/projects/panem-sistema-de-poder/audio/score.wav
+/public/brands/axl-rivera/projects/panem-sistema-de-poder/audio/score.wav.json
