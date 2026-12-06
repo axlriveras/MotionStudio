@@ -53,3 +53,10 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Ejecutar `npm test`, `npm run typecheck` y `npm run test:editorial` al modificar el framework. Las pruebas sintéticas son efímeras y no aparecen en Studio.
 
 - Para ElevenLabs en GitHub Actions, usar el workflow manual `elevenlabs.yml` desde main. Consultar voces en modo lectura; obtener autorización explícita por generación y no incluir claves o guiones confidenciales en inputs/logs. Descargar los artefactos y comprobar su contenido antes de añadirlos al proyecto; nunca hacer llamadas pagadas en CI.
+
+## Mantenimiento y entrega
+- Leer `docs/README.md`, `docs/maintenance.md` y `docs/first-production.md` antes de iniciar una producción o tarea de mantenimiento.
+- Trabajar sobre main actualizado; para cambios de código, crear una rama de alcance específico, validar con CI y fusionar mediante PR. Revisar las ramas fusionadas y retirar solo las que no tengan trabajo exclusivo ni PR abiertos. En squash merge, verificar el contenido de los commits, no solo la ancestralidad.
+- Conservar main y las dos ramas backup indicadas en `docs/maintenance.md`; no restaurar ni borrar respaldos sin autorización específica.
+- Tras cambiar arquitectura, dependencias, comandos o integraciones, actualizar su documentación y registrar resultados de pruebas y límites conocidos. Distinguir pruebas simuladas, renders técnicos y validación real de proveedores. Mantener `src/Root.tsx` vacío hasta la primera producción solicitada.
+- No activar automáticamente servicios de pago; leer la política de créditos de la producción y obtener autorización. Nunca acceder a un secreto para verificarlo mediante impresión ni conservarlo en archivos de proyecto.

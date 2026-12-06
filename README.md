@@ -66,7 +66,7 @@ Cuando existan composiciones, **Remotion Studio también las agrupará por marca
 ## Cómo iniciar
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -90,7 +90,12 @@ No generar proyectos de muestra ni traer composiciones del historial sin solicit
 
 ## Respaldo histórico
 
-La rama `backup/remotion-completo-antes-de-limpieza-2026-11-12` conserva el estado anterior a la limpieza, por si alguna vez necesitamos consultar archivos históricos. No es parte de este estudio limpio.
+Se conservan dos respaldos históricos, ajenos al desarrollo activo:
+
+- `backup/remotion-completo-antes-de-limpieza-2026-11-12`: estado anterior a la limpieza.
+- `backup/tigre-de-alica-antes-de-reiniciar`: estado del proyecto antes de reiniciarlo.
+
+No restaurar, modificar ni borrar estas ramas sin autorización expresa. Consulta la [política de mantenimiento](docs/maintenance.md).
 
 Las dependencias y las 13 Skills instaladas permanecen disponibles.
 
@@ -103,3 +108,15 @@ Consulta [el flujo audiovisual y los perfiles de entrega](docs/production.md). L
 El [framework audiovisual editorial](docs/editorial-framework.md) permite crear producciones parametrizadas, gráficos, tipografía cinética, subtítulos, mapas, animaciones Lottie y mezcla de audio. Incluye comandos de validación y adaptadores opt-in de voz, transcripción y efectos. No contiene composiciones ni identidades de ejemplo.
 
 La generación de narración y consulta de voces de ElevenLabs puede realizarse desde el workflow manual **ElevenLabs - Audio y voces**, con secreto de repositorio y selección dinámica de Voice ID. Consultar las instrucciones de [producción editorial](docs/editorial-framework.md).
+
+## Documentación del estudio
+
+| Documento | Propósito |
+| --- | --- |
+| [Índice y arquitectura](docs/README.md) | Mapa del sistema y decisiones técnicas |
+| [Flujo de producción](docs/production.md) | Instalación, renderizado y control de calidad |
+| [Framework editorial](docs/editorial-framework.md) | Componentes, contrato de escenas, audio y comandos |
+| [Primera producción y operación de ElevenLabs](docs/first-production.md) | Procedimiento desde el guion hasta la entrega |
+| [Mantenimiento y auditoría](docs/maintenance.md) | Ramas, historial, seguridad y verificaciones |
+
+Estado: el estudio está preparado técnicamente y no tiene composiciones registradas. El propietario confirmó la suscripción Creator y la configuración del secreto de ElevenLabs. La conexión real y la calidad artística de una producción todavía deben comprobarse. No se requiere una API de OpenAI para dirigir la producción desde ChatGPT/Codex; Whisper por API es opcional.

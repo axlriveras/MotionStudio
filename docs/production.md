@@ -4,7 +4,7 @@ El estudio conserva sus tres marcas y el registro vacío hasta que exista un pro
 
 ## Entorno
 
-- Node.js: usar la versión de `.nvmrc`; instalar con `npm ci`.
+- Node.js: usar la versión 22 fijada en `.nvmrc`; instalar con `npm ci`.
 - Todas las dependencias directas `remotion` / `@remotion/*` deben fijarse a la misma versión.
 - FFmpeg y FFprobe vienen con Remotion. No hace falta instalarlos por separado para el flujo habitual. La compilación incluida tiene menos formatos y filtros que FFmpeg completo; instalar este último solo si un proyecto necesita una función no disponible.
 - El toolkit de producción ya incluye `@remotion/transitions`, `@remotion/motion-blur`, `@remotion/google-fonts` y `@remotion/layout-utils`, fijados a la misma versión de Remotion. Para incorporar nuevas extensiones, fijar su versión exacta y actualizar el manifiesto y el lockfile juntos. Revisar el diff, correr `npm ci`, `npm test` y `npm run typecheck` antes de confirmarlos.
@@ -52,4 +52,4 @@ Son perfiles internos de entrega, no requisitos universales de plataformas. El v
 
 Utilizar proveedores de IA por proyecto, con credenciales de entorno y consentimiento para los materiales utilizados. No instalar servicios de pago sin necesidad. Comprobar la licencia de Remotion antes de renders comerciales y gestionar claves por variables de entorno, nunca en Git. Los renders finales viven en `out/`, ignorado por Git.
 
-Para producciones editoriales con narración, diagramas, escenas parametrizadas y subtítulos, consultar [el framework audiovisual](editorial-framework.md). Las API de audio son opt-in y no se ejecutan durante pruebas o renderizado.
+Para producciones editoriales con narración, diagramas, escenas parametrizadas y subtítulos, consultar [el framework audiovisual](editorial-framework.md). Las API de audio son opt-in y no se ejecutan durante pruebas o renderizado. La primera producción requiere validar la API real de ElevenLabs, seleccionar una voz autorizada y revisar el resultado visual y sonoro. Consulta [la guía operativa](first-production.md).
