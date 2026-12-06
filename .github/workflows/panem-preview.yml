@@ -1,0 +1,36 @@
+name: Panem - Revisión de apertura
+on:
+  push:
+    branches:
+      - feat/axl-rivera-panem
+permissions:
+  contents: read
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx remotion browser ensure
+      - name: Comprobar registro
+        run: npm run compositions
+      - name: Fotogramas de control no productivos
+        run: |
+          mkdir -p out/panem-review
+          npm run still -- ARPanemApertura out/panem-review/01-city.png --frame=110 --scale=0.5 --is-production=false
+          npm run still -- ARPanemApertura out/panem-review/02-resources.png --frame=390 --scale=0.5 --is-production=false
+          npm run still -- ARPanemApertura out/panem-review/03-network.png --frame=660 --scale=0.5 --is-production=false
+          npm run still -- ARPanemApertura out/panem-review/04-thesis.png --frame=870 --scale=0.5 --is-production=false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-apertura-fotogramas
+          path: out/panem-review/
+          retention-days: 3
+          if-no-files-found: error

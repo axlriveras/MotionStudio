@@ -1,0 +1,105 @@
+# ¿Cómo funciona el sistema de poder de Panem?
+
+**Marca:** Axl Rivera. **Proyecto:** panem-sistema-de-poder. **Estado:** producción iniciada, guion base aprobado por Axl, revisión editorial y animática de apertura preliminar. **Formato:** vertical 1080 × 1920, 30 fps. **Alcance:** ensayo cinematográfico, sin límite artificial de un minuto. Guion narrativo de 1186 palabras; duración estimada 7.7–8.8 min a 135–155 palabras/min, más pausas. No es duración final.
+
+## Tesis y enfoque
+
+Panem depende materialmente de los distritos que domina. El ensayo explica esa contradicción mediante economía extractiva (categoría de análisis), fragmentación, coerción, teselas, Juegos y propaganda. No se presenta como una explicación definitiva de todos los regímenes políticos reales. No revelar el desenlace de Amanecer en la cosecha.
+
+## Guion de narración — revisión editorial
+
+Se conserva el argumento y estructura aprobados; se incorporan agentes de la paz, ejemplo numérico canónico y la distinción entre historia oficial y hechos. Texto propio en español, sin reproducir diálogos literales. Las referencias no se leen en voz alta.
+
+En el universo de Los juegos del hambre existe una contradicción. El Capitolio necesita a los distritos para alimentarse, obtener energía, fabricar tecnología y mantener su infraestructura. Sin embargo, son esos mismos distritos quienes viven sometidos a su autoridad. ¿Cómo consigue una ciudad dominar a quienes producen lo que necesita para sobrevivir? La respuesta está en cómo Panem organiza su territorio, distribuye sus recursos y controla la percepción de sus habitantes.
+
+Para entenderlo, debemos regresar al origen de Panem. Según la historia que el Capitolio cuenta cada año durante la cosecha, una sucesión de catástrofes, crisis ambientales y guerras por los recursos dio lugar a una nueva nación en el territorio de la antigua Norteamérica. Surgió una capital rodeada por trece distritos. Pero esa estructura acabó en una guerra civil conocida como los Días Oscuros.
+
+Después de derrotar a doce distritos, el gobierno anunció la destrucción del decimotercero. El Tratado de la Traición estableció un nuevo orden y los Juegos del Hambre pasaron a ser su ritual anual. Conviene distinguir aquí lo que el Capitolio cuenta sobre su propia historia de lo que sabemos como lectores: esa versión oficial también forma parte de la propaganda.
+
+La primera pieza del sistema es económica. Los distritos están especializados. El tercero fabrica tecnología; el quinto produce energía; el sexto se dedica al transporte; el undécimo, a la agricultura; y el duodécimo, a la extracción de carbón. Una red productiva sostiene al país, pero producir un recurso no equivale a controlar su distribución.
+
+Pensemos en el Distrito Doce. Katniss describe una comunidad minera en la que muchas familias tienen dificultades para comer y la electricidad es intermitente. Esa escasez contrasta con la abundancia que vemos en el Capitolio. Podemos interpretar esta relación como una economía extractiva: el centro del poder se beneficia de la producción de la periferia sin que esa prosperidad llegue de la misma manera a quienes trabajan allí. No conocemos su producto interno bruto ni sus presupuestos; lo que la novela muestra son las condiciones de vida y la distribución desigual de los recursos.
+
+La segunda pieza es la fragmentación. Los distritos no ocupan la misma posición en el sistema. El primero produce artículos de lujo para el Capitolio. El segundo está vinculado a la construcción y a sus estructuras militares. En los distritos uno, dos y cuatro es habitual que algunos jóvenes entrenen para participar en los Juegos. En otros, ser seleccionado es una amenaza que la familia no puede evitar.
+
+No significa que todos los habitantes de un distrito privilegiado apoyen al gobierno. Significa que existen incentivos y condiciones distintos. Una sociedad dividida por su posición económica y territorial tiene más dificultades para desarrollar intereses comunes.
+
+Esa fragmentación también se mantiene mediante la fuerza. Los agentes de la paz hacen cumplir las leyes del Capitolio en los distritos. La novela abre con Katniss viviendo junto a una cerca que delimita el Distrito Doce y cazando fuera de ella, algo prohibido. Incluso teme que una conversación privada sobre el gobierno pueda llegar a oídos de las autoridades. No es solo una economía desigual: existe una estructura que limita la autonomía de las personas.
+
+Pero hay un mecanismo todavía más revelador: las teselas. A los doce años, cada joven entra una vez en el sorteo de la cosecha; a los trece, dos veces, hasta llegar a siete participaciones obligatorias a los dieciocho. Quienes necesitan alimentos pueden añadir entradas a cambio de una ración anual de cereal y aceite para sí mismos o para familiares. Las entradas adicionales se acumulan.
+
+Veamos el caso de Katniss. A los doce años tenía cuatro papeletas: una obligatoria y tres por las raciones de su hogar. A los dieciséis, después de solicitar esas raciones cada año, tenía veinte. Una joven de esa misma edad que nunca necesitó teselas tendría cinco. Cuatro veces más papeletas en el mismo sorteo, sin que eso permita calcular la probabilidad absoluta sin conocer el número total de entradas.
+
+Las reglas parecen iguales para todos, pero las circunstancias económicas cambian la exposición al riesgo. Además, la necesidad de sobrevivir divide a las propias comunidades. En vez de que todos miren hacia quienes diseñaron el sorteo, algunos terminan resentidos con quienes nunca tuvieron que solicitar ayuda.
+
+Esto nos lleva a la tercera pieza: los Juegos del Hambre como institución política. Después de la guerra, cada uno de los doce distritos sometidos debe aportar, en una edición ordinaria, una chica y un chico de entre doce y dieciocho años. Veinticuatro tributos. El gobierno convierte el castigo colectivo en un espectáculo que todo el país debe presenciar.
+
+Desfiles, entrevistas, patrocinadores y retransmisiones transforman a los tributos en figuras públicas. El vencedor recibe una vida materialmente privilegiada, y su distrito obtiene recompensas alimentarias. Incluso las comunidades que sufren la imposición de los Juegos tienen motivos para desear que gane su representante. El mismo acontecimiento funciona como entretenimiento, amenaza y distribución selectiva de recursos.
+
+El nombre de Panem remite a una expresión de la Roma antigua: panem et circenses, pan y circo. En su décima sátira, Juvenal criticaba que una población antes implicada en la vida política terminara concentrando sus deseos en el sustento y el espectáculo. No es una equivalencia histórica exacta entre Roma y Panem, pero permite entender el contraste de la saga. En el Capitolio, los Juegos son entretenimiento. En los distritos, una amenaza y una oportunidad desesperada de conseguir recursos.
+
+La cuarta pieza es el control de la información. El Capitolio no solo organiza los Juegos. También controla cómo se presenta la competición: qué imágenes se emiten, qué historias se cuentan y cómo se interpreta lo que ocurre. La capacidad de editar una transmisión permite que un acontecimiento tenga un significado para quienes lo vivieron y otro para quienes lo vieron en pantalla.
+
+Suzanne Collins explica que, al escribir Amanecer en la cosecha, retomó una pregunta del filósofo escocés David Hume: ¿cómo es posible que una minoría gobierne a una mayoría? Para Hume, hasta un gobierno que posee un ejército necesita que quienes ejercen y obedecen su autoridad tengan ciertas creencias sobre la legitimidad o conveniencia de ese orden. Collins vincula esa idea con la propaganda y la percepción de que las instituciones son inevitables.
+
+Por eso resulta tan importante repetir los Juegos. Cuanto más lejos queda la guerra, menos personas recuerdan directamente sus consecuencias. El ritual televisado renueva la versión oficial del pasado y ofrece al gobierno una justificación para el presente. En el universo de la saga, la violencia y la edición de la realidad se refuerzan mutuamente.
+
+Pero toda esta estructura contiene una gran contradicción. El Capitolio necesita a las personas que mantiene subordinadas. Necesita su energía, su alimento, su tecnología y su trabajo. Su superioridad militar no elimina esa dependencia. La autoridad parece concentrada en una ciudad, mientras que buena parte de las capacidades materiales que la hacen posible están repartidas por el territorio.
+
+Esta es la pregunta más interesante que plantea Los juegos del hambre. No solamente cómo una dictadura consigue mantenerse en el poder, sino cómo una sociedad llega a considerar inevitable un orden que, en realidad, depende de ella para seguir existiendo.
+
+## Fuentes y verificación
+
+| Fuente | Qué sustenta | Límite |
+| --- | --- | --- |
+| [Collins, Los juegos del hambre, cap. 1 (extracto oficial de Scholastic)](https://www.thehungergames.com/assets/pdf-books/HungerGames_excerpt_ch1.pdf) | pp. impresas 4–6, 13–14, 18–19: cerca, escasez, censura cotidiana, teselas, cosecha, relato oficial, recompensas. A los 16 años Katniss tiene 20 papeletas; sin teselas, 5. | No confundir proporción de papeletas con probabilidad absoluta de selección. El relato del alcalde representa la versión oficial del Capitolio. |
+| [Glosario oficial](https://www.thehungergames.com/glossary) | Distritos, agentes de la paz, tributos profesionales de 1, 2 y 4, arena, cosecha, Tratado de la Traición. | No aporta PIB, población total, distribución exacta de riqueza ni fronteras verificables. |
+| [Scholastic, lista de distritos](https://www.scholastic.com/content/dam/scholastic/kids/pdf/SOTR_Digital%20Activities.pdf), p. 2 del PDF | Actividad económica de los doce distritos; el 2 se describe como construcción y fortificación, vinculado a agentes de la paz. | No inferir porcentajes de producción. |
+| [Suzanne Collins, entrevista Scholastic de 2025](https://www.suzannecollinsbooks.com/sunrise_on_the_reaping_scholastic_interview.htm) | Influencia de Hume, sumisión, propaganda, repetición del ritual, edición televisiva y paso del tiempo. | La entrevista tiene spoilers; el guion no revela sus desenlaces. |
+| [Hume, Of the First Principles of Government](https://www.cambridge.org/core/books/abs/hume-political-essays/of-the-first-principles-of-government/BBE92D869625F80C032C0E85135C8041) | Papel de opinión, interés y autoridad, incluso entre quienes ejercen la fuerza. | Tesis del autor, no ley empírica universal. |
+| Juvenal, Sátira X, versos 77–81 ([texto y traducción](https://38thscroll.com/texts/juvenal-satire-10-77-81)) | Origen y contexto de panem et circenses. | Analogía interpretativa, no identidad histórica. |
+
+## Dirección visual
+
+- Estética propia de expediente documental: grabado geométrico, tinta y papel, contraste entre marfil y carbón, rojo como énfasis y no como ornamentación.
+- Paleta: #141414 (carbón), #E4DDCB (papel), #9E2226 (rojo), #B39A64 (latón), #777872 (gris).
+- Tipografía de partida: serif editorial de sistema + sans y monoespaciada de apoyo. No constituyen identidad definitiva de Axl Rivera. Usar jerarquías grandes y zonas seguras; reservar la parte inferior para subtítulos.
+- Ilustraciones originales mediante SVG/React, no fotogramas, rostros de actores, emblemas oficiales ni banda sonora de la película. La silueta urbana es conceptual, no una reproducción del Capitolio. Mapas sin fronteras inventadas; representar relaciones mediante esquemas sin ubicación geográfica cuando no haya mapa de referencia licenciado.
+- Narración: español de México, masculina, cercana, reflexiva, no tráiler ni comercial. Voz no seleccionada todavía. Música/ambiente únicamente originales o licenciados; no iniciar servicios de pago automáticamente.
+
+## Storyboard por capítulos (duración provisional, ajustar a voz)
+
+| Capítulo | Tratamiento visual | Concepto que debe quedar claro |
+| --- | --- | --- |
+| Apertura | Ciudad monumental en grabado, flujo de recursos, diagrama centro-periferia, tres conceptos en tipografía cinética | Dependencia económica frente a concentración de autoridad |
+| Origen | Mapa esquemático del continente sin fronteras de distritos, línea temporal, 13 → 12 bajo gobierno según relato oficial | Guerra y legitimación mediante relato oficial |
+| Economía | Catálogo de sectores 03, 05, 06, 11, 12; ilustración de mina, red eléctrica, transporte y agricultura; flujos cualitativos | Producir no equivale a distribuir |
+| Fragmentación y fuerza | Dos composiciones contrapuestas de condiciones materiales; cerca, vigilancia y documentación; sin emblemas oficiales | Incentivos diferentes, restricciones y coerción |
+| Teselas | Papel, urna y contadores 1 → 4, luego 5 frente a 20; etiquetas de edad y ración | Desigualdad de papeletas, no probabilidad absoluta |
+| Juegos | 12 pares de siluetas abstractas, arena esquemática y pantalla; contraste premio/amenaza | Castigo convertido en espectáculo e incentivo |
+| Pan y circo | Grabado original de anfiteatro, corte por forma a pantalla, contraste público capital/distritos | Doble función del espectáculo |
+| Información | Cinta de edición, dos encuadres del mismo símbolo, titulares ficticios identificados como ilustraciones; Hume en tipografía | La percepción sostiene la autoridad junto con la fuerza |
+| Cierre | Red dependiente del trabajo de los distritos, desvanecimiento del centro | La paradoja inicial resuelta |
+
+### Animática de apertura — 30 segundos, sin narración todavía
+
+| Tiempo | Acción | Diseño y movimiento |
+| --- | --- | --- |
+| 00:00–00:05 | Panem / contradicción | Ciudad abstracta monumental, sol rojo, grabado y parallax sutil |
+| 00:05–00:15 | Recursos | Cuatro paneles ilustrados (alimento, energía, tecnología, carbón); pulsos hacia la autoridad |
+| 00:15–00:24 | Paradoja | 12 nodos de producción, centro de autoridad, trazos de flujo cualitativo; texto PRODUCIR ≠ GOBERNAR |
+| 00:24–00:30 | Pregunta | Composición tipográfica, recursos / fuerza / información |
+ 
+No es una prueba sonora ni un resultado definitivo. La duración de cada plano y su corte deben reajustarse con marcas temporales reales; no se inventan subtítulos sincronizados. La composición usa módulos compartidos de movimiento y textura junto con SVG específico del proyecto. Las formas geométricas se generan por código; las cuatro escenas están declaradas explícitamente en la secuencia para edición. No se ha abierto Studio local en este entorno. Revisar fotogramas y animática antes de pasar al montaje completo.
+
+## Próxima puerta de producción: audio
+
+En [ElevenLabs - Audio y voces](https://github.com/axlriveras/Remotion/actions/workflows/elevenlabs.yml), ejecutar main con operation=list y allow_paid=false. Elegir Voice ID tras escuchar muestras; no asignarlo automáticamente. Autorizar la síntesis de la apertura (archivo `opening-voice.txt`) antes de ejecutar operation=voice. El texto es propio, 478 caracteres; no estimar como consumo real. Descargar MP3 y tiempos, verificar crédito y duración, revisar fonética de Panem, Capitolio, teselas y nombres de autores. Si se aprueba, producir por capítulos con el mismo Voice ID y parámetros, respetando el máximo de 5000 caracteres por solicitud. Ajustar timing a la voz y añadir diseño sonoro y subtítulos reales. No se ha usado API de pago para esta animática.
+
+## Recursos y derechos
+
+Solo gráficos SVG originales y fuentes de sistema en el prototipo; no archivos de terceros, música ni voces generadas. Referencias de canon son bibliográficas, no activos visuales. Si se incorporan imágenes/clips/música externos, registrar autorización y licencia, además de la procedencia. Antes de publicación, revisar marca, términos de ElevenLabs y licencia de Remotion.
+
+## Revisión
+
+Composición: ARPanemApertura. Abrir con npm run dev; consultar stills de control en el workflow temporal de revisión si se ejecutó. No publicar ni fusionar como versión final sin verificación visual y sonora.
