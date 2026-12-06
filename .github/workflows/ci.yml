@@ -24,6 +24,18 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Validar versiones y binarios multimedia
+        run: npm run doctor
+
+      - name: Pruebas de validación técnica
+        run: npm test
+
+      - name: Preparar navegador
+        run: npx remotion browser ensure
+
+      - name: Prueba de renderizado efímera
+        run: npm run test:render
+
       - name: Comprobar TypeScript
         run: npm run typecheck
 
@@ -31,7 +43,6 @@ jobs:
         shell: bash
         run: |
           if grep -Eq '<(Composition|Still)([[:space:]>])' src/Root.tsx; then
-            npx remotion browser ensure
             npm run compositions
           else
             echo "Estudio vacío: sin composiciones, como se solicitó."

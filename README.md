@@ -93,3 +93,7 @@ No generar proyectos de muestra ni traer composiciones del historial sin solicit
 La rama `backup/remotion-completo-antes-de-limpieza-2026-11-12` conserva el estado anterior a la limpieza, por si alguna vez necesitamos consultar archivos históricos. No es parte de este estudio limpio.
 
 Las dependencias y las 13 Skills instaladas permanecen disponibles.
+
+## Herramientas de producción
+
+Consulta [el flujo audiovisual y los perfiles de entrega](docs/production.md). Los comandos `npm run doctor`, `npm test`, `npm run test:render`, `npm run render:social`, `npm run media:probe` y `npm run media:verify` permiten comprobar el entorno, renderizar y verificar archivos. FFmpeg y FFprobe se usan a través de Remotion; las extensiones adicionales se instalan con `npm run setup:production`.
