@@ -1,7 +1,7 @@
 # Convenciones para el agente — Remotion
 
 ## Regla principal
-**Cada nuevo proyecto debe pertenecer a una marca.** La rama principal es un estudio vacío, sin producciones cargadas. No restaurar plantillas antiguas ni crear demos sin permiso.
+**Cada nuevo proyecto debe pertenecer a una marca.** El estudio base no registra demos; conservar las composiciones reales solicitadas en sus ramas de producción. No restaurar plantillas antiguas ni crear demos sin permiso.
 
 ## Marcas actuales
 - **Nayarit en Punto** → `nayarit-en-punto`
@@ -58,5 +58,9 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Leer `docs/README.md`, `docs/maintenance.md` y `docs/first-production.md` antes de iniciar una producción o tarea de mantenimiento.
 - Trabajar sobre main actualizado; para cambios de código, crear una rama de alcance específico, validar con CI y fusionar mediante PR. Revisar las ramas fusionadas y retirar solo las que no tengan trabajo exclusivo ni PR abiertos. En squash merge, verificar el contenido de los commits, no solo la ancestralidad.
 - Conservar main y las dos ramas backup indicadas en `docs/maintenance.md`; no restaurar ni borrar respaldos sin autorización específica.
-- Tras cambiar arquitectura, dependencias, comandos o integraciones, actualizar su documentación y registrar resultados de pruebas y límites conocidos. Distinguir pruebas simuladas, renders técnicos y validación real de proveedores. Mantener `src/Root.tsx` vacío hasta la primera producción solicitada.
+- Tras cambiar arquitectura, dependencias, comandos o integraciones, actualizar su documentación y registrar resultados de pruebas y límites conocidos. Distinguir pruebas simuladas, renders técnicos y validación real de proveedores. Conservar el registro de composiciones reales solicitadas; no añadir demos.
 - No activar automáticamente servicios de pago; leer la política de créditos de la producción y obtener autorización. Nunca acceder a un secreto para verificarlo mediante impresión ni conservarlo en archivos de proyecto.
+
+## Continuidad entre conversaciones
+- Antes de retomar trabajo en una producción, leer `docs/continuidad.md` si está presente, el documento del proyecto y las Skills pertinentes. Comprobar el estado actual de Git, PR y CI; los SHA y artefactos documentados son puntos de control.
+- Tras cada avance relevante y antes de cambiar de conversación, actualizar `docs/continuidad.md` con decisiones aprobadas, evidencia, rutas, pendientes y bloqueos. No pedir de nuevo información ya documentada, regenerar recursos aprobados ni repetir configuraciones. No afirmar que algo está aprobado artísticamente solo por pasar CI.

@@ -1,5 +1,7 @@
 # Guía operativa: primera producción audiovisual
 
+Esta guía conserva el procedimiento inicial. Para el estado vigente de la primera producción y para evitar repetir validaciones ya hechas, consultar [continuidad.md](continuidad.md). La conexión real de ElevenLabs y el render de apertura de Panem ya se verificaron en la rama de producción.
+
 ## 1. Estado previo y requisitos
 
 - El framework y la integración manual de ElevenLabs están en main.

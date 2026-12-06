@@ -1,0 +1,143 @@
+# Continuidad del estudio audiovisual Remotion
+
+**Última verificación:** 6 de diciembre de 2026.  
+**Repositorio privado:** [axlriveras/Remotion](https://github.com/axlriveras/Remotion).  
+**Propietario y director editorial:** Axl Rivera.  
+**Finalidad de este archivo:** retomar el trabajo desde una conversación nueva de ChatGPT, Codex o Codespaces sin depender del historial del chat. Es una fotografía verificada del estado, no un registro automático de cambios.
+
+## 1. Cómo retomar
+
+1. Leer este documento, AGENTS.md y las Skills de Remotion pertinentes. Revisar GitHub en vivo: rama activa, último commit, PR, CI y cambios externos. No asumir que los SHA de este punto de control siguen siendo los últimos.
+2. Para Panem, utilizar la rama `feat/axl-rivera-panem`, [PR #4](https://github.com/axlriveras/Remotion/pull/4), todavía borrador y no fusionado al momento de la verificación. Leer el guion y la dirección artística antes de editar.
+3. Continuar desde la siguiente tarea pendiente, sin recrear infraestructura, pedir otra vez decisiones aprobadas ni repetir generaciones de voz.
+4. Actualizar este documento y la documentación del proyecto después de cambios relevantes, especialmente antes de cambiar de conversación. Registrar el commit, pruebas, decisiones del propietario, pendientes y bloqueos. Distinguir aprobación del propietario, verificación técnica y revisión artística.
+
+## 2. Objetivo del estudio y forma de trabajo
+
+- Estudio de producción audiovisual asistida por IA, organizado por marcas: Axl Rivera, Stay See y Nayarit en Punto. Cada video conserva código, recursos y documentación propios. No recuperar proyectos de los respaldos ni crear composiciones de demostración sin solicitud.
+- ChatGPT: investigación, enfoque editorial, guiones, verificación de hechos, storyboard, dirección creativa y recursos gráficos. Codex: implementación React/TypeScript, animación, manejo de archivos binarios, pruebas, Git y render. Codespaces/Remotion Studio: previsualización y revisión de la línea de tiempo por el propietario.
+- Aspiración estética: ensayos documentales de alto nivel, con imágenes originales, ritmo, profundidad, tipografía y visualizaciones informativas. No reducir los videos a diapositivas animadas o iconos genéricos.
+- Remotion y extensiones oficiales 4.0.543, React 19.2, TypeScript, Node 22; dependencias fijadas en package-lock.json. FFmpeg/FFprobe están incluidos en el flujo de Remotion; no instalar otro binario sin necesidad concreta. Biblioteca compartida en `src/shared/editorial/` (11 tipos de escenas, textos, gráficos, transiciones, mezcla, subtítulos y validación de manifiestos).
+- No se necesita una API de OpenAI para la dirección asistida por ChatGPT/Codex. ElevenLabs Creator está contratado y la clave se guardó en GitHub Actions Secrets como `ELEVENLABS_API_KEY`; nunca pedir ni incluir su valor en documentos, código o logs. La autenticación y TTS real de V2 se comprobaron; también la lectura de historial de la toma V4. No hay validación real de síntesis por API con V4 todavía: PR #5 solo prueba su contrato con mocks. La versión de V4 observada en historial fue una variante interna, no un ID que deba usarse para sintetizar.
+- No generar audio pagado, música ni SFX sin autorización explícita de consumo. No regenerar tomas aprobadas. No guardar renders finales, ZIP temporales ni secretos en Git. Los archivos fuente aprobados y su procedencia sí se versionan.
+
+## 3. Estado de Git y validación técnica
+
+Punto de control **anterior a esta actualización de documentación**:
+
+| Rama o hito | Referencia verificada | Estado |
+| --- | --- | --- |
+| main | `593b497ba2e66b1b07148bd6403d9b908219706d` | Framework y Eleven v4/historial integrados |
+| feat/axl-rivera-panem | `40da30d6045325b710975b7e122bc6d32d6e44c4` | Activos reales de la apertura versionados; PR #4 borrador |
+| [PR #1](https://github.com/axlriveras/Remotion/pull/1) | `20578dcf` | Tooling de producción fusionado |
+| [PR #2](https://github.com/axlriveras/Remotion/pull/2) | `9d32f662` | Framework editorial fusionado |
+| [PR #3](https://github.com/axlriveras/Remotion/pull/3) | `23b130b` | ElevenLabs manual fusionado |
+| [PR #5](https://github.com/axlriveras/Remotion/pull/5) | `593b497b` | V4 e historial fusionados |
+| feat/elevenlabs-v4-history | `893bdddf0f771f8b11b11248792310c65a824f13` | Rama del PR #5 ya fusionado; candidata a limpieza |
+| chore/panem-recover-approved-v4 | `d78d48a2800008c9556c2deff99f64aeb90d2484` | Rama auxiliar, conservar hasta rescatar evidencia de alineación |
+| backup/remotion-completo-antes-de-limpieza-2026-11-12 y backup/tigre-de-alica-antes-de-reiniciar | Respaldos históricos | No modificar ni borrar |
+
+La rama de Panem estaba un commit detrás de main (integración V4 del PR #5) al verificarla. No sustituir el trabajo de producción ni forzar pushes. Antes de integrar la producción, actualizar respecto a main de forma segura, resolver los cambios documentales y volver a ejecutar CI. No fusionar PR #4 como entrega final sin revisión y autorización. La limpieza de ramas auxiliares se hará solo tras verificar ausencia de trabajo exclusivo necesario.
+
+Evidencia reciente de la rama de Panem:
+
+- [CI de PR #4](https://github.com/axlriveras/Remotion/actions/runs/47707236890): completada con éxito, **38 de 38 pruebas**, 0 fallos; TypeScript, entorno y render de integración verificados.
+- [Render real de la apertura híbrida](https://github.com/axlriveras/Remotion/actions/runs/47707233118): nueve activos comprobados por SHA-256, seis fotogramas de control, composición registrada a 1080×1920, 30 fps, 960 frames, codificación 960/960 y validación técnica del MP4 con audio aprobada. Artefacto `panem-review-real`, ID 16011389517; expira el 9 de diciembre de 2026 a las 22:02 UTC. El código y los activos fuente permanecen versionados y permiten volver a renderizar. No depende del artefacto.
+- No confundir CI verde con revisión artística: falta comprobar la reproducción de la apertura real en Studio por Axl, y aprobar el diseño y montaje antes de escalar.
+
+## 4. Producción activa: ¿Cómo funciona el sistema de poder de Panem?
+
+**Marca:** Axl Rivera. **Slug:** `panem-sistema-de-poder`. **Formato:** vertical 9:16, 1080×1920, 30 fps. **Apertura:** 32 segundos; el documental completo sigue pendiente. No fijar la duración final artificialmente.
+
+### Dirección editorial aprobada
+
+Axl rechazó el primer guion por breve, genérico y simplista. Quiere contenidos ricos, útiles, explicativos y con profundidad aunque duren más de un minuto. El cine y las series sirven para explicar economía, política, historia, ciencia, filosofía y sociedad, no solamente resumir películas o enumerar curiosidades. El guion base aprobado tiene 1186 palabras (aprox. 8–9 min a ritmo documental, duración no definitiva). Se enriqueció con canon y fuentes primarias; la apertura se adaptó después a lenguaje oral. El análisis de Panem aborda la dependencia del Capitolio, la economía extractiva, la fragmentación, los agentes de la paz, las teselas, los Juegos, pan y circo, propaganda y Hume. No revelar el desenlace de Amanecer en la cosecha. No inventar cifras ni fronteras del universo ficticio; distinguir canon de interpretación.
+
+- [Guion, investigación y storyboard](brands/axl-rivera/panem-sistema-de-poder.md). El primer párrafo del guion base es histórico: la apertura vigente está en `src/brands/axl-rivera/projects/panem-sistema-de-poder/opening-voice-v4.txt`.
+- El guion base completo existe; solo se ha producido la narración y animación de la apertura. No afirmar que ya existe el documental completo.
+
+### Voz y sonido
+
+| Parámetro | Aprobado |
+| --- | --- |
+| Voz | George — Spanish Friendly Narrator |
+| Voice ID | `vFfadXv092ei40kxCwlq` |
+| Modelo en interfaz | Eleven v4 |
+| Estabilidad / similitud / intensidad de clonación | 50 % / 75 % / 0 % |
+| Idioma / archivo | Automático; MP3 mono 44.1 kHz, 128 kbps |
+| Toma exacta | `public/brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3` |
+| Duración real | 31.242438 s |
+| SHA-256 | `738e4232808fb8cfad84b8e47bd4ff449c44789668580130e09a5bc3d1a10748` |
+
+La primera prueba Multilingual V2 (34.27 s) fue rechazada por pausas y falta de expresividad. Axl aprobó una toma V4 realizada directamente en ElevenLabs; no sustituirla ni cambiar su velocidad. Mantener la interpretación cercana, reflexiva, dinámica y natural, no estilo comercial o tráiler. Usar etiquetas expresivas solo si aportan; no imprimirlas en subtítulos.
+
+Recuperación exacta mediante historial: [run 47702158994](https://github.com/axlriveras/Remotion/actions/runs/47702158994). El archivo coincidió por SHA-256 y no contenía alineación utilizable. Se realizó una transcripción CPU con faster-whisper, sin API de pago: [run 47704671070](https://github.com/axlriveras/Remotion/actions/runs/47704671070), artefacto 16010273054, `elevenlabs-history`. Resultado: 79 de 80 palabras, falta «a» en la transcripción respecto al guion. Revisar el audio y ese resultado antes de consolidar tiempos. No copiar marcas V2, inventar la marca ausente ni presentar subtítulos falsamente exactos. El nuevo componente todavía no tiene captions definitivos. Música, SFX y mezcla editorial pendientes.
+
+### Dirección artística aprobada
+
+Axl encontró planos los primeros gráficos SVG. Eligió una estética **híbrida cinematográfica editorial**: fotografía/matte painting original, recortes de collage, dioramas y profundidad 2.5D simulada, expedientes distópicos, texturas de papel y película, sombras y luces atmosféricas, tipografía condensada y gráficos integrados en los planos. Carbón #111414, rojo #8D1C1C, marfil #E7DDC6 y latón #BD9B65. Evitar imágenes meramente decorativas, exceso de tarjetas, infografías planas, logos o fotogramas oficiales y mapas que parezcan canónicos sin evidencia.
+
+La dirección visual está aprobada, **no el montaje cinematográfico definitivo**. Se creó una prueba local FFmpeg/Pillow de 720×1280 y luego el componente real en Remotion. Los seis planos actuales: Capitolio, dependencia material, recursos, contradicción, red de poder, tesis. [Dirección artística y tiempos](brands/axl-rivera/panem-direccion-artistica.md).
+
+### Archivos activos
+
+| Recurso | Ubicación |
+| --- | --- |
+| Registro de Studio | `src/Root.tsx`, Axl-Rivera > ARPanemApertura |
+| Código vigente | `src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemHybridOpening.tsx` |
+| Código anterior | `PanemOpening.tsx` en la misma carpeta (histórico; no registrar de nuevo) |
+| Activos | `public/brands/axl-rivera/projects/panem-sistema-de-poder/` (siete JPG, provenance.json y MP3) |
+| Integridad / importación / Studio | `scripts/panem-assets.mjs`, `npm run panem:check`, `npm run panem:studio` |
+| Render de revisión | `.github/workflows/panem-preview.yml` |
+
+Los nueve archivos están en Git a partir de `40da30d`; el ZIP de la conversación ya no es necesario. No volver a solicitarlo ni regenerar las imágenes aprobadas para solucionar un problema de descarga.
+
+## 5. Abrir y verificar el proyecto
+
+En [la rama de producción](https://github.com/axlriveras/Remotion/tree/feat/axl-rivera-panem), abrir Code > Codespaces. Si ya hay un Codespace en esa rama, comprobar primero que no existan cambios locales que puedan perderse; actualizar solo si procede.
+
+```bash
+git status --short
+git branch --show-current
+git pull --ff-only
+npm ci
+npm run panem:check
+npm run panem:studio
+```
+
+Ejecutar pull únicamente estando en `feat/axl-rivera-panem` y con la copia limpia. Si el devcontainer ya instaló dependencias, no repetir npm ci sin necesidad. Abrir el puerto privado 3000 y seleccionar Axl-Rivera > ARPanemApertura. Para una revisión técnica reproducible:
+
+```bash
+npm run typecheck
+npm test
+npm run render:social -- ARPanemApertura out/panem-review/panem-apertura.mp4 --is-production=false
+npm run media:verify -- out/panem-review/panem-apertura.mp4 vertical --require-audio
+```
+
+El MP4 es una revisión, no material de publicación. Comprobar también fotogramas, audio, tipografía, safe zones, movimiento y derechos. Revisar la licencia de Remotion para producción comercial.
+
+## 6. Siguiente orden de trabajo
+
+- [x] Preparar infraestructura del estudio.
+- [x] Investigar y escribir el guion base de Panem.
+- [x] Aprobar la toma exacta de voz de la apertura.
+- [x] Elegir dirección artística híbrida.
+- [x] Incorporar al repositorio los nueve activos y registrar composición.
+- [x] Renderizar apertura real y verificar parámetros técnicos y CI.
+- [ ] Axl: visualizar la apertura de 32 s desde Studio o el artefacto real y evaluar si alcanza la dirección visual deseada. Revisar el resultado real, no solo el montaje local anterior.
+- [ ] Resolver discrepancia de una palabra del alineador, guardar tiempos revisados y añadir subtítulos legibles y sincronizados a la composición híbrida. Conservar evidencia y no inventar marcas.
+- [ ] Elevar composición y movimiento de la apertura según feedback; incorporar diseño sonoro original/licenciado, equilibrar mezcla y revisar el corte audiovisual.
+- [ ] Adaptar el resto del guion a narración expresiva por capítulos sin reducir profundidad, mantener fuentes y coherencia con la apertura V4. Autorizar cada generación de audio nueva y validar las tomas; no generar toda la voz de golpe sin revisión.
+- [ ] Desarrollar el storyboard plano a plano y el documental completo en Remotion, con imágenes, gráficos, subtítulos y música; validar técnica, derechos y arte; revisar publicación con Axl.
+- [ ] Integrar el trabajo aprobado a main, archivar evidencia duradera y retirar ramas/workflows temporales auditados.
+
+## 7. Mensaje para continuar en otro chat
+
+> Continúa el proyecto Remotion en el repositorio privado axlriveras/Remotion, rama feat/axl-rivera-panem. Lee docs/continuidad.md, AGENTS.md y los documentos de Panem; verifica el estado actual de Git y retoma la primera tarea pendiente. Conserva la profundidad del guion, la dirección híbrida y la voz exacta aprobada. Usa Codex para implementar y validar Remotion. No repitas configuraciones ni consumas créditos sin autorización. Actualiza el documento de continuidad con avances verificables.
+
+## 8. Índice de documentación
+
+- [Arquitectura general](README.md), [producción](production.md), [framework editorial](editorial-framework.md), [mantenimiento](maintenance.md).
+- [Guion y fuentes de Panem](brands/axl-rivera/panem-sistema-de-poder.md), [dirección artística](brands/axl-rivera/panem-direccion-artistica.md).
+- [Pull request de producción](https://github.com/axlriveras/Remotion/pull/4). La rama activa y la evidencia de CI tienen prioridad sobre notas históricas.
+

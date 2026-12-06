@@ -1,6 +1,10 @@
 # Remotion — Estudio organizado por marcas
 
-Entorno limpio para producir videos con **Remotion, React y TypeScript**. Los proyectos se agrupan primero por **marca** y, dentro de cada marca, por **video o campaña**. No hay composiciones de ejemplo ni videos cargados.
+Entorno limpio para producir videos con **Remotion, React y TypeScript**. Los proyectos se agrupan primero por **marca** y, dentro de cada marca, por **video o campaña**. No hay composiciones de ejemplo. La rama de producción contiene la apertura real de Panem.
+
+## Continuar el trabajo desde otro chat
+
+Leer primero [docs/continuidad.md](docs/continuidad.md), que contiene decisiones aprobadas, estado técnico comprobado, rutas, pruebas y tareas pendientes. Actualizarlo tras avances relevantes.
 
 ## Marcas iniciales
 
@@ -16,7 +20,7 @@ Se podrán incorporar más marcas creando nuevas carpetas con la misma convenci�
 
 ```text
 src/
-  Root.tsx                       # Registro de composiciones (vacío por ahora)
+  Root.tsx                       # Registro de composiciones por marca
   index.ts
   brands/
     nayarit-en-punto/
@@ -76,7 +80,7 @@ Validación:
 npm run typecheck
 ```
 
-Actualmente Studio **no registra composiciones**; es intencional, porque estamos empezando desde cero. `npm run compositions` se utiliza cuando ya hay composiciones registradas.
+En esta rama, Studio registra **Axl-Rivera > ARPanemApertura**. Los activos reales están versionados. Ejecutar `npm run panem:studio` para verificarlos y abrir Studio. Main conserva el estudio base hasta integrar la producción.
 
 ## Cómo trabajar
 
@@ -119,4 +123,4 @@ La generación de narración y consulta de voces de ElevenLabs puede realizarse 
 | [Primera producción y operación de ElevenLabs](docs/first-production.md) | Procedimiento desde el guion hasta la entrega |
 | [Mantenimiento y auditoría](docs/maintenance.md) | Ramas, historial, seguridad y verificaciones |
 
-Estado: el estudio está preparado técnicamente y no tiene composiciones registradas. El propietario confirmó la suscripción Creator y la configuración del secreto de ElevenLabs. La conexión real y la calidad artística de una producción todavía deben comprobarse. No se requiere una API de OpenAI para dirigir la producción desde ChatGPT/Codex; Whisper por API es opcional.
+Estado vigente en esta rama: apertura de Panem renderizada con activos reales, 38/38 pruebas aprobadas y revisión artística pendiente. Ver [continuidad del estudio](docs/continuidad.md). ElevenLabs está conectado; no se necesita una API de OpenAI para dirigir la producción desde ChatGPT/Codex.

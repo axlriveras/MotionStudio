@@ -1,6 +1,10 @@
 # ¿Cómo funciona el sistema de poder de Panem?
 
-**Marca:** Axl Rivera. **Proyecto:** panem-sistema-de-poder. **Estado:** producción iniciada, guion base aprobado por Axl, revisión editorial y animática de apertura preliminar. **Formato:** vertical 1080 × 1920, 30 fps. **Alcance:** ensayo cinematográfico, sin límite artificial de un minuto. Guion narrativo de 1186 palabras; duración estimada 7.7–8.8 min a 135–155 palabras/min, más pausas. No es duración final.
+**Marca:** Axl Rivera. **Proyecto:** panem-sistema-de-poder. **Estado:** guion base y voz de apertura aprobados; apertura híbrida real renderizada, revisión artística pendiente. **Formato:** vertical 1080 × 1920, 30 fps. **Alcance:** ensayo cinematográfico, sin límite artificial de un minuto. Guion narrativo de 1186 palabras; duración estimada 7.7–8.8 min a 135–155 palabras/min, más pausas. No es duración final.
+
+## Estado vigente y continuidad
+
+Consultar [docs/continuidad.md](../../continuidad.md) antes de retomar. La composición activa es ARPanemApertura (PanemHybridOpening.tsx), 1080×1920 a 30 fps, 32 s. Los nueve recursos ya están en Git y el render real pasó CI. No volver a importar el ZIP, generar la voz rechazada ni seguir las instrucciones históricas de la primera animática. La apertura V4 sustituye el primer párrafo del guion base en montaje; su texto vigente está en `opening-voice-v4.txt`. El resto de este documento conserva la investigación y el historial de decisiones.
 
 ## Tesis y enfoque
 
@@ -138,3 +142,7 @@ El propietario eligió la dirección híbrida y pidió continuar. Se desarrollar
 ### Apertura híbrida disponible en Studio
 
 ARPanemApertura registra ahora el componente cinematográfico de seis planos con voz aprobada. El ZIP de recursos se importa en Codespaces con `npm run panem:studio`. Ver [guía de dirección artística y Codespaces](panem-direccion-artistica.md). La transferencia inicial de binarios al entorno queda a cargo del propietario; no hay llamadas a ElevenLabs ni nuevas dependencias npm. La verificación final con recursos reales sigue pendiente.
+
+### Punto de control posterior a la integración de activos
+
+El commit [40da30d](https://github.com/axlriveras/Remotion/commit/40da30d6045325b710975b7e122bc6d32d6e44c4) incorporó los nueve recursos aprobados. El [render real de Remotion](https://github.com/axlriveras/Remotion/actions/runs/47707233118) verificó todos los hashes y codificó 960/960 frames, MP4 vertical con voz; [CI](https://github.com/axlriveras/Remotion/actions/runs/47707236890) 38/38 pruebas. Esto reemplaza la instrucción anterior de transferencia manual. Para Studio basta actualizar la rama de producción y usar `npm run panem:studio`. Pendientes: revisión de Axl de la apertura real, resolver la discrepancia del alineador (79/80 palabras), captions definitivos, diseño sonoro y documental completo. No se ha fusionado PR #4 ni se han aprobado nuevas generaciones de voz. Ver [dirección artística](panem-direccion-artistica.md) y [continuidad](../../continuidad.md).
