@@ -51,3 +51,5 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Validar manifiestos con `npm run project:validate`. Revisar fotogramas y audio reales, no solo tests o metadatos.
 - Las llamadas de IA externas requieren autorización de costes y materiales, credenciales por entorno y `--allow-paid`. Nunca llamar proveedores de pago durante CI o render. Mantener datos de cada marca en su carpeta.
 - Ejecutar `npm test`, `npm run typecheck` y `npm run test:editorial` al modificar el framework. Las pruebas sintéticas son efímeras y no aparecen en Studio.
+
+- Para ElevenLabs en GitHub Actions, usar el workflow manual `elevenlabs.yml` desde main. Consultar voces en modo lectura; obtener autorización explícita por generación y no incluir claves o guiones confidenciales en inputs/logs. Descargar los artefactos y comprobar su contenido antes de añadirlos al proyecto; nunca hacer llamadas pagadas en CI.
