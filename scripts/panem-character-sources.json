@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "status": "planned-source-verified-awaiting-binary",
+  "items": [
+    {
+      "id": "katniss",
+      "file": "katniss-2012.jpg",
+      "character": "Katniss Everdeen",
+      "film": "The Hunger Games (2012)",
+      "sourcePage": "https://www.cbsnews.com/pictures/the-hunger-games-character-posters/",
+      "sourceUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2011/10/28/a9540b1a-a643-11e2-a3f0-029118418759/thumbnail/620x955/c7b5d68706d04f42467fd020e26fdc9c/hunger-games-katniss.jpg",
+      "shot": "teselas/katniss",
+      "role": "Identificar a la protagonista del ejemplo numérico, no ilustrar el número de papeletas.",
+      "credit": "Lionsgate, vía CBS News",
+      "kind": "cartel promocional auténtico",
+      "rights": "revisión de derechos pendiente; solo montaje privado de evaluación; no licencia comercial verificada"
+    },
+    {
+      "id": "snow",
+      "file": "snow-2013.jpg",
+      "character": "Presidente Snow",
+      "film": "The Hunger Games: Catching Fire (2013)",
+      "sourcePage": "https://www.cbsnews.com/pictures/the-hunger-games-catching-fire-cast-portraits/",
+      "sourceUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2013/04/03/a5a69092-1c4c-11e3-9918-005056850598/thumbnail/620x918/064465a258ff7c63677d2593091854ba/ka5_300dpi.jpg",
+      "shot": "informacion/control",
+      "role": "Ilustrar la representación del poder del Capitolio; no afirmar que el retrato es un fotograma.",
+      "credit": "Lionsgate, vía CBS News",
+      "kind": "cartel promocional auténtico",
+      "rights": "revisión de derechos pendiente; solo montaje privado de evaluación; no licencia comercial verificada"
+    },
+    {
+      "id": "caesar",
+      "file": "caesar-2013.jpg",
+      "character": "Caesar Flickerman",
+      "film": "The Hunger Games: Catching Fire (2013)",
+      "sourcePage": "https://www.cbsnews.com/pictures/the-hunger-games-catching-fire-cast-portraits/",
+      "sourceUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2013/04/03/a589a2f6-1c4c-11e3-9918-005056850598/thumbnail/620x918/f550e7da85b5a38b5dce3d1d0c542cf1/ka12_300dpi.jpg",
+      "shot": "juegos/entrevista",
+      "role": "Identificar al presentador del espectáculo televisivo.",
+      "credit": "Lionsgate, vía CBS News",
+      "kind": "cartel promocional auténtico",
+      "rights": "revisión de derechos pendiente; solo montaje privado de evaluación; no licencia comercial verificada"
+    },
+    {
+      "id": "haymitch",
+      "file": "haymitch-2013.jpg",
+      "character": "Haymitch Abernathy",
+      "film": "The Hunger Games: Catching Fire (2013)",
+      "sourcePage": "https://www.cbsnews.com/pictures/the-hunger-games-catching-fire-cast-portraits/",
+      "sourceUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2013/04/03/a57b8cc2-1c4c-11e3-9918-005056850598/thumbnail/620x918/39c3989d28923e886232d039c10879db/ka14_300dpi.jpg",
+      "shot": "juegos/patrocinio",
+      "role": "Relacionar la mentoría con el patrocinio, sin atribuir hechos nuevos al guion.",
+      "credit": "Lionsgate, vía CBS News",
+      "kind": "cartel promocional auténtico",
+      "rights": "revisión de derechos pendiente; solo montaje privado de evaluación; no licencia comercial verificada"
+    },
+    {
+      "id": "katniss-capitolio",
+      "file": "katniss-2013.jpg",
+      "character": "Katniss Everdeen",
+      "film": "The Hunger Games: Catching Fire (2013)",
+      "sourcePage": "https://www.cbsnews.com/pictures/the-hunger-games-catching-fire-cast-portraits/",
+      "sourceUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2013/04/03/a5b3024d-1c4c-11e3-9918-005056850598/thumbnail/620x918/4b83a5f3b39536e39bfc88326f1da7b1/ka4_300dpi.jpg",
+      "shot": "juegos/vencedor",
+      "role": "Ejemplo de representación promocional de la ganadora y de su transformación mediática.",
+      "credit": "Lionsgate, vía CBS News",
+      "kind": "cartel promocional auténtico",
+      "rights": "revisión de derechos pendiente; solo montaje privado de evaluación; no licencia comercial verificada"
+    }
+  ]
+}

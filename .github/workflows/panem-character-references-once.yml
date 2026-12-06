@@ -1,0 +1,33 @@
+name: Panem - Referencias promocionales verificadas
+on:
+  push:
+    branches:
+      - chore/panem-character-references-20261206
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/chore/panem-character-references-20261206' && github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chore/panem-character-references-20261206
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Descargar cinco JPEG promocionales acreditados
+        run: node scripts/panem-import-character-references.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-character-references
+          path: public/brands/axl-rivera/projects/panem-sistema-de-poder/references/characters
+          retention-days: 7
+      - name: Conservar archivos privados solo en la rama auxiliar
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- public/brands/axl-rivera/projects/panem-sistema-de-poder/references/characters
+          git commit -m "Conservar cinco referencias promocionales Lionsgate con procedencia"
+          git push origin HEAD:refs/heads/chore/panem-character-references-20261206
