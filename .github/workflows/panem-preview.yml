@@ -5,10 +5,11 @@ on:
       - feat/axl-rivera-panem
 permissions:
   contents: read
+  actions: read
 jobs:
-  stills:
+  preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,18 +20,31 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npx remotion browser ensure
-      - name: Comprobar registro
-        run: npm run compositions
-      - name: Fotogramas de control no productivos
+      - name: Recuperar audio de la ejecución autorizada (sin llamadas a ElevenLabs)
+        uses: actions/download-artifact@v4
+        with:
+          name: elevenlabs-voice
+          run-id: 47699999546
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/panem-voice
+      - name: Validar audio y preparar propiedades
         run: |
           mkdir -p out/panem-review
-          npm run still -- ARPanemApertura out/panem-review/01-city.png --frame=110 --scale=0.5 --is-production=false
-          npm run still -- ARPanemApertura out/panem-review/02-resources.png --frame=390 --scale=0.5 --is-production=false
-          npm run still -- ARPanemApertura out/panem-review/03-network.png --frame=660 --scale=0.5 --is-production=false
-          npm run still -- ARPanemApertura out/panem-review/04-thesis.png --frame=870 --scale=0.5 --is-production=false
+          node src/brands/axl-rivera/projects/panem-sistema-de-poder/prepare-opening.mjs "$RUNNER_TEMP/panem-voice" out/panem-review/props.json
+          npm run media:probe -- public/brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3
+      - name: Render de revisión con narración y subtítulos
+        run: |
+          npm run render:social -- ARPanemApertura out/panem-review/panem-apertura.mp4 --props=out/panem-review/props.json --is-production=false --concurrency=2
+          npm run media:verify -- out/panem-review/panem-apertura.mp4 vertical --require-audio
+      - name: Fotogramas de control con subtítulos
+        run: |
+          npm run still -- ARPanemApertura out/panem-review/01-city.png --frame=110 --scale=0.5 --props=out/panem-review/props.json --is-production=false
+          npm run still -- ARPanemApertura out/panem-review/02-resources.png --frame=390 --scale=0.5 --props=out/panem-review/props.json --is-production=false
+          npm run still -- ARPanemApertura out/panem-review/03-network.png --frame=660 --scale=0.5 --props=out/panem-review/props.json --is-production=false
+          npm run still -- ARPanemApertura out/panem-review/04-thesis.png --frame=990 --scale=0.5 --props=out/panem-review/props.json --is-production=false
       - uses: actions/upload-artifact@v4
         with:
-          name: panem-apertura-fotogramas
+          name: panem-apertura-sincronizada
           path: out/panem-review/
           retention-days: 3
           if-no-files-found: error
