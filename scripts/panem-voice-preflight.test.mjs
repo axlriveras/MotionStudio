@@ -19,9 +19,10 @@ test('Preflight GET exclusivo, no devuelve datos privados',async()=>{
   if(url.includes('/v1/voices/'))return Response.json({...voice,email:'private@example.invalid'});
   return new Response('',{status:401});
  });
- assert.equal(count,4);
+ assert.equal(count,5);
  assert.equal(result.readyForSeparateBoundedSynthesis,false);
  assert.equal(result.endpointStatus[2],401);
+ assert.equal(result.historicalCost.status,'history-unavailable');
  assert.ok(!JSON.stringify(result).includes('mock-secret'));
  assert.ok(!JSON.stringify(result).includes('private@example.invalid'));
 });
