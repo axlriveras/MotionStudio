@@ -18,8 +18,8 @@ for segment in segments:
         token=w.word.strip()
         if not norm(token): continue
         raw.append({"text":token,"startMs":round(w.start*1000),"endMs":round(w.end*1000),"probability":w.probability})
-actual=[norm(w["text"]) for w in raw]
-target=[norm(w) for w in expected]
+actual=[tuple(norm(w["text"])) for w in raw]
+target=[tuple(norm(w)) for w in expected]
 meta=json.loads((folder/"metadata.json").read_text())
 if actual==target and all(w["endMs"]>w["startMs"]>=0 and w["endMs"]<=31243 and (i==0 or w["startMs"]>=raw[i-1]["startMs"]) for i,w in enumerate(raw)):
     aligned=[{"text":expected[i],"startMs":w["startMs"],"endMs":w["endMs"]} for i,w in enumerate(raw)]
