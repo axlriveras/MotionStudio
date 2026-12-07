@@ -1,0 +1,10 @@
+{
+  "runId": 47751074210,
+  "artifactId": 16029892918,
+  "sourceSha": "49417d25a7d0409f53cf941362793a8849a004ed",
+  "model": "eleven_v4",
+  "voiceId": "vFfadXv092ei40kxCwlq",
+  "actualCredits": 643,
+  "audioSha256": "cf912aca7db0cdf7844ff5dbec4a1aaae87607182604d922847c397eb1e133f3",
+  "status": "generated-needs-listening-review"
+}
