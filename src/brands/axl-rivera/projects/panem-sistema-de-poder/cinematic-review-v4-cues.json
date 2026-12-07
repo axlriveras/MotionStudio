@@ -1,0 +1,324 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "frames": 15308,
+  "clips": [
+    {
+      "id": "00000-base",
+      "from": 0,
+      "to": 960,
+      "frames": 960,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/00000-base.mp4"
+    },
+    {
+      "id": "00960-opening-question",
+      "from": 960,
+      "to": 1204,
+      "frames": 244,
+      "mode": "opening-question",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/00960-opening-question.mp4"
+    },
+    {
+      "id": "01204-base",
+      "from": 1204,
+      "to": 1541,
+      "frames": 337,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/01204-base.mp4"
+    },
+    {
+      "id": "01541-foundation",
+      "from": 1541,
+      "to": 1685,
+      "frames": 144,
+      "mode": "foundation",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/01541-foundation.mp4"
+    },
+    {
+      "id": "01685-base",
+      "from": 1685,
+      "to": 1864,
+      "frames": 179,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/01685-base.mp4"
+    },
+    {
+      "id": "01864-treaty",
+      "from": 1864,
+      "to": 2103,
+      "frames": 239,
+      "mode": "treaty",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/01864-treaty.mp4"
+    },
+    {
+      "id": "02103-base",
+      "from": 2103,
+      "to": 2412,
+      "frames": 309,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/02103-base.mp4"
+    },
+    {
+      "id": "02412-economy-intro",
+      "from": 2412,
+      "to": 2649,
+      "frames": 237,
+      "mode": "economy-intro",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/02412-economy-intro.mp4"
+    },
+    {
+      "id": "02649-base",
+      "from": 2649,
+      "to": 2932,
+      "frames": 283,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/02649-base.mp4"
+    },
+    {
+      "id": "02932-resources",
+      "from": 2932,
+      "to": 3137,
+      "frames": 205,
+      "mode": "resources",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/02932-resources.mp4"
+    },
+    {
+      "id": "03137-base",
+      "from": 3137,
+      "to": 3574,
+      "frames": 437,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/03137-base.mp4"
+    },
+    {
+      "id": "03574-extraction",
+      "from": 3574,
+      "to": 4239,
+      "frames": 665,
+      "mode": "extraction",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/03574-extraction.mp4"
+    },
+    {
+      "id": "04239-fragment-intro",
+      "from": 4239,
+      "to": 4400,
+      "frames": 161,
+      "mode": "fragment-intro",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/04239-fragment-intro.mp4"
+    },
+    {
+      "id": "04400-base",
+      "from": 4400,
+      "to": 5080,
+      "frames": 680,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/04400-base.mp4"
+    },
+    {
+      "id": "05080-fragmentation",
+      "from": 5080,
+      "to": 5635,
+      "frames": 555,
+      "mode": "fragmentation",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/05080-fragmentation.mp4"
+    },
+    {
+      "id": "05635-base",
+      "from": 5635,
+      "to": 6539,
+      "frames": 904,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/05635-base.mp4"
+    },
+    {
+      "id": "06539-tesserae-intro",
+      "from": 6539,
+      "to": 6686,
+      "frames": 147,
+      "mode": "tesserae-intro",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/06539-tesserae-intro.mp4"
+    },
+    {
+      "id": "06686-ages",
+      "from": 6686,
+      "to": 7032,
+      "frames": 346,
+      "mode": "ages",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/06686-ages.mp4"
+    },
+    {
+      "id": "07032-rations",
+      "from": 7032,
+      "to": 7357,
+      "frames": 325,
+      "mode": "rations",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/07032-rations.mp4"
+    },
+    {
+      "id": "07357-approved-tickets",
+      "from": 7357,
+      "to": 8245,
+      "frames": 888,
+      "mode": "approved-tickets",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/07357-approved-tickets.mp4"
+    },
+    {
+      "id": "08245-base",
+      "from": 8245,
+      "to": 8848,
+      "frames": 603,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/08245-base.mp4"
+    },
+    {
+      "id": "08848-games-intro",
+      "from": 8848,
+      "to": 9033,
+      "frames": 185,
+      "mode": "games-intro",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/08848-games-intro.mp4"
+    },
+    {
+      "id": "09033-tributes",
+      "from": 9033,
+      "to": 9618,
+      "frames": 585,
+      "mode": "tributes",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/09033-tributes.mp4"
+    },
+    {
+      "id": "09618-base",
+      "from": 9618,
+      "to": 10308,
+      "frames": 690,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/09618-base.mp4"
+    },
+    {
+      "id": "10308-three-roles",
+      "from": 10308,
+      "to": 10497,
+      "frames": 189,
+      "mode": "three-roles",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/10308-three-roles.mp4"
+    },
+    {
+      "id": "10497-base",
+      "from": 10497,
+      "to": 10655,
+      "frames": 158,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/10497-base.mp4"
+    },
+    {
+      "id": "10655-rome",
+      "from": 10655,
+      "to": 11324,
+      "frames": 669,
+      "mode": "rome",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/10655-rome.mp4"
+    },
+    {
+      "id": "11324-base",
+      "from": 11324,
+      "to": 11606,
+      "frames": 282,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/11324-base.mp4"
+    },
+    {
+      "id": "11606-information-intro",
+      "from": 11606,
+      "to": 11705,
+      "frames": 99,
+      "mode": "information-intro",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/11606-information-intro.mp4"
+    },
+    {
+      "id": "11705-broadcast",
+      "from": 11705,
+      "to": 12342,
+      "frames": 637,
+      "mode": "broadcast",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/11705-broadcast.mp4"
+    },
+    {
+      "id": "12342-base",
+      "from": 12342,
+      "to": 12618,
+      "frames": 276,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/12342-base.mp4"
+    },
+    {
+      "id": "12618-hume",
+      "from": 12618,
+      "to": 13100,
+      "frames": 482,
+      "mode": "hume",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/12618-hume.mp4"
+    },
+    {
+      "id": "13100-base",
+      "from": 13100,
+      "to": 13588,
+      "frames": 488,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/13100-base.mp4"
+    },
+    {
+      "id": "13588-ritual",
+      "from": 13588,
+      "to": 13992,
+      "frames": 404,
+      "mode": "ritual",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/13588-ritual.mp4"
+    },
+    {
+      "id": "13992-contradiction",
+      "from": 13992,
+      "to": 14237,
+      "frames": 245,
+      "mode": "contradiction",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/13992-contradiction.mp4"
+    },
+    {
+      "id": "14237-dependence",
+      "from": 14237,
+      "to": 14782,
+      "frames": 545,
+      "mode": "dependence",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/14237-dependence.mp4"
+    },
+    {
+      "id": "14782-base",
+      "from": 14782,
+      "to": 15054,
+      "frames": 272,
+      "mode": "base",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/14782-base.mp4"
+    },
+    {
+      "id": "15054-ending",
+      "from": 15054,
+      "to": 15308,
+      "frames": 254,
+      "mode": "ending",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/15054-ending.mp4"
+    }
+  ],
+  "audio": {
+    "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/cinematic-review-v4/review-audio.m4a",
+    "packetSha256": "9652ccfc4631c2eba47735d915989f559c06e3d003dd2b600e7f5e0820de948a"
+  },
+  "package": {
+    "file": "Panem-cuarto-corte-remotion.zip",
+    "bytes": 49504792,
+    "sha256": "8343040dc287eb6f32061dd7515f1643b04088143594ff8b7318dfb1140f1527",
+    "manifestSha256": "3c8d51292c381396b5387686c3fa3bf598d5286a4fec598cce5d38e21bb59a16"
+  }
+}
