@@ -60,35 +60,69 @@ function Fence({m}:{m:Mats}){
   {[.23,2.54].map(y=><mesh key={y} material={m.steel} position={[0,y,-13.8]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.018,.018,47.5,8]}/></mesh>)}
  </group>;
 }
+// Alpha-tested needle cards are crossed in 3D at each radial branch,
+// not camera-facing billboards. Their shadows use the same cutout.
+function useNeedles(){
+ return useMemo(()=>{
+  const c=document.createElement('canvas');c.width=512;c.height=256;const ctx=c.getContext('2d')!,r=rng(854);
+  ctx.clearRect(0,0,512,256);
+  ctx.lineCap='round';
+  const stroke=(x:number,y:number,x1:number,y1:number,color:string,width:number)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.stroke();};
+  stroke(12,128,503,128,'#555546',3);
+  for(let i=0;i<27;i++){
+   const x=22+i*17.6,t=x/512,span=105*(Math.sin(Math.PI*t)**.65)*(1-t*.47);
+   for(const side of [-1,1]){
+    const tipX=x+34+r()*35,tipY=128+side*span*(.66+r()*.34);
+    stroke(x,128,tipX,tipY,'#434e3a',1.6);
+    for(let j=0;j<14;j++){
+     const u=j/14,bx=mix(x,tipX,u),by=mix(128,tipY,u),l=11+r()*22*(1-u*.42);
+     for(const side2 of [-1,1])stroke(bx,by,bx+side2*l*.84+5,by+side*l*.75,['#525e43','#697557','#344832','#819071'][Math.floor(r()*4)],1.35+r()*1.25);
+    }
+   }
+  }
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;
+  const mat=new THREE.MeshStandardMaterial({map:t,alphaTest:.31,side:THREE.DoubleSide,roughness:1,color:'#bac5a8'});
+  const geo=new THREE.BufferGeometry();
+  // Two intersecting quads; length runs along local X; UV origin is at the base.
+  const positions=[0,0,-.5,1,-.10,-.5,1,-.10,.5,0,0,.5,0,-.28,0,1,-.30,0,1,.18,0,0,.28,0];
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1,0,0,1,0,1,1,0,1],2));geo.setIndex([0,1,2,0,2,3,4,5,6,4,6,7]);geo.computeVertexNormals();
+  return {mat,geo};
+ },[]);
+}
 function Forest({m}:{m:Mats}){
  const trunks=useRef<THREE.InstancedMesh>(null),crowns=useRef<THREE.InstancedMesh>(null),branches=useRef<THREE.InstancedMesh>(null);
+ const needles=useNeedles(),tiers=9,radials=7,branchCount=tiers*radials;
  const forest=useMemo(()=>{
-  const r=rng(617);return Array.from({length:112},(_,i)=>{
-   const x=i<13?-3.5-r()*4:-4-r()*36,z=7-r()*94,h=6+r()*8;
-   return {x,z,y:heightAt(x,z),h,r:.10+r()*.16,w:1+r()*1.2,rot:r()*6.28,green:r()};
+  const r=rng(617);return Array.from({length:96},(_,i)=>{
+   const x=i<12?-3.5-r()*5:-4-r()*33,z=7-r()*86,h=6.8+r()*8.8;
+   return {x,z,y:heightAt(x,z),h,r:.10+r()*.15,w:1.5+r()*1.2,rot:r()*6.28,green:r()};
   });
  },[]);
  useLayoutEffect(()=>{
   const a=trunks.current,b=crowns.current,c=branches.current;if(!a||!b||!c)return;
   const o=new THREE.Object3D(),r=rng(433),color=new THREE.Color();let j=0,k=0;
   forest.forEach((q,i)=>{
-   o.position.set(q.x,q.y+q.h*.5,q.z);o.rotation.set(.026*Math.sin(i),q.rot,.023*Math.cos(i));o.scale.set(q.r,q.h,q.r);o.updateMatrix();a.setMatrixAt(i,o.matrix);
-   for(let n=0;n<5;n++){
-    const h=q.h*(.42+n*.135),spread=q.w*(1-n*.13);
-    o.position.set(q.x+(r()-.5)*spread*.35,q.y+h,q.z+(r()-.5)*spread*.35);o.rotation.set(.06*(r()-.5),q.rot+n*.77,.08*(r()-.5));o.scale.set(spread*(.9+r()*.2),q.h*.30,spread*(.9+r()*.25));o.updateMatrix();b.setMatrixAt(j,o.matrix);
-    color.setRGB(.38+q.green*.20+r()*.05,.45+q.green*.20,.35+q.green*.13);b.setColorAt(j++,color);
+   o.position.set(q.x,q.y+q.h*.5,q.z);o.rotation.set(.018*Math.sin(i),q.rot,.015*Math.cos(i));o.scale.set(q.r,q.h,q.r);o.updateMatrix();a.setMatrixAt(i,o.matrix);
+   for(let n=0;n<tiers;n++){
+    const h=q.h*(.30+n*.080),spread=q.w*(1-n*.091);
+    for(let v=0;v<radials;v++){
+     const angle=q.rot+v*2*Math.PI/radials+n*.91+(r()-.5)*.30,len=spread*(.80+r()*.36);
+     o.position.set(q.x+(r()-.5)*.08,q.y+h+(r()-.5)*.27,q.z+(r()-.5)*.08);o.rotation.set(.10*(r()-.5),angle,-.09-r()*.14);o.scale.set(len,1.10+r()*.38,Math.max(.38,len*.65));o.updateMatrix();b.setMatrixAt(j,o.matrix);
+     color.setRGB(.62+q.green*.26+r()*.09,.70+q.green*.18,.56+q.green*.24);b.setColorAt(j++,color);
+    }
    }
-   for(let n=0;n<3;n++){
-    const angle=q.rot+n*2.2,from=new THREE.Vector3(q.x,q.y+q.h*(.35+n*.10),q.z),to=from.clone().add(new THREE.Vector3(Math.cos(angle)*q.w*.81,.3,Math.sin(angle)*q.w*.81));
-    o.position.copy(from.clone().add(to).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),to.clone().sub(from).normalize());o.scale.set(q.r*.34,from.distanceTo(to),q.r*.34);o.updateMatrix();c.setMatrixAt(k++,o.matrix);
+   for(let n=0;n<5;n++){
+    const angle=q.rot+n*2.23,from=new THREE.Vector3(q.x,q.y+q.h*(.33+n*.095),q.z),to=from.clone().add(new THREE.Vector3(Math.cos(angle)*q.w*.75,-.21,Math.sin(angle)*q.w*.75));
+    o.position.copy(from.clone().add(to).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),to.clone().sub(from).normalize());o.scale.set(q.r*.27,from.distanceTo(to),q.r*.27);o.updateMatrix();c.setMatrixAt(k++,o.matrix);
    }
   });
   for(const mesh of [a,b,c]){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();}
- },[forest]);
+ },[forest,branchCount]);
  return <group>
-  <instancedMesh ref={trunks} args={[undefined,m.bark,forest.length]} castShadow receiveShadow><cylinderGeometry args={[.36,1,1,9]}/></instancedMesh>
-  <instancedMesh ref={branches} args={[undefined,m.bark,forest.length*3]} castShadow><cylinderGeometry args={[.20,1,1,6]}/></instancedMesh>
-  <instancedMesh ref={crowns} args={[undefined,m.leaf,forest.length*5]} castShadow receiveShadow><coneGeometry args={[1,1,9,3]}/></instancedMesh>
+  <instancedMesh ref={trunks} args={[undefined,m.bark,forest.length]} castShadow receiveShadow><cylinderGeometry args={[.22,1,1,12]}/></instancedMesh>
+  <instancedMesh ref={branches} args={[undefined,m.bark,forest.length*5]} castShadow><cylinderGeometry args={[.18,1,1,6]}/></instancedMesh>
+  <instancedMesh ref={crowns} args={[needles.geo,needles.mat,forest.length*branchCount]} castShadow receiveShadow/>
  </group>;
 }
 function Grass({m,frame}:{m:Mats;frame:number}){
@@ -103,12 +137,14 @@ function Grass({m,frame}:{m:Mats;frame:number}){
 }
 function Houses({m}:{m:Mats}){
  const windows=useMemo(()=>new THREE.MeshStandardMaterial({color:'#8e8b72',emissive:'#6c5234',emissiveIntensity:.35,roughness:.8}),[]);
- return <group>{[[-14,-26],[-20,-20],[-30,-31],[-19,-38]].map(([z,x],i)=><group key={i} position={[-x*.35,heightAt(-x*.35,z),z]} rotation={[0,.08*(i-1),0]}>
+ return <group>{[[-11,3.8],[-19,6.5],[-27,4.8],[-34,8.8]].map(([z,x],i)=><group key={i} position={[x,heightAt(x,z),z]} rotation={[0,.08*(i-1),0]}>
    <Box at={[0,1.05,0]} size={[3.8,2.2,3.2]} mat={m.wood}/>
    <Box at={[0,2.55,-.81]} size={[4.15,.12,2.03]} rotation={[.42,0,0]} mat={m.roof}/>
    <Box at={[0,2.55,.81]} size={[4.15,.12,2.03]} rotation={[-.42,0,0]} mat={m.roof}/>
    <Box at={[-1.18,1.27,1.61]} size={[.72,.64,.045]} mat={windows}/>
    <Box at={[.36,.80,1.61]} size={[.85,1.62,.08]} mat={m.roof}/>
+   {Array.from({length:10},(_,j)=><Box key={j} at={[0,.19+j*.20,1.63]} size={[3.8,.028,.035]} mat={m.wood}/>)}
+   <Box at={[-1.18,1.27,1.67]} size={[.055,.64,.035]} mat={m.roof}/><Box at={[-1.18,1.27,1.67]} size={[.72,.055,.035]} mat={m.roof}/>
    <Box at={[1.25,2.62,-.7]} size={[.30,1.18,.31]} mat={m.roof}/>
   </group>)}</group>;
 }
@@ -116,7 +152,7 @@ function Distance(){
  return <group>{Array.from({length:11},(_,i)=><mesh key={i} position={[(i-5)*16,-2,-90-i%3*11]} scale={[17,9+i%4*2,16]} rotation={[0,i,0]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={i%2?'#667873':'#788680'} roughness={1} flatShading/></mesh>)}</group>;
 }
 function cameraAt(f:number):{p:V;target:V;fov:number}{
- if(f<75){const t=smooth(f/74);return {p:lerp([4.1,1.95,7.4],[3.2,1.85,4.8],t),target:lerp([.2,1.25,-10],[.1,1.3,-13],t),fov:54};}
+ if(f<75){const t=smooth(f/74);return {p:lerp([4.9,2.08,7.4],[3.8,1.90,4.8],t),target:lerp([2.0,1.42,-10],[1.8,1.35,-13],t),fov:56};}
  if(f<152){const t=smooth((f-75)/76);return {p:lerp([1.8,1.63,3.3],[1.25,1.57,.55],t),target:lerp([-.7,1.25,-6.0],[-.6,1.3,-9.0],t),fov:58};}
  const t=smooth((f-152)/105);return {p:lerp([-3.8,1.54,1.9],[-4.2,1.72,-2.2],t),target:lerp([-8.1,1.4,-17],[-11.1,1.7,-23],t),fov:55};
 }
@@ -127,10 +163,10 @@ function Camera({f}:{f:number}){
 function World({frame}:{frame:number}){
  const m=useMaterials();
  return <>
-  <color attach="background" args={['#9faeaa']}/><fogExp2 attach="fog" args={['#a0afaa',.037]}/>
+  <color attach="background" args={['#9faeaa']}/><fogExp2 attach="fog" args={['#a0afaa',.026]}/>
   <Camera f={frame}/>
   <hemisphereLight args={['#c5dce1','#555442',1.65]}/>
-  <directionalLight position={[-12,14,5]} color="#f6e3bb" intensity={2.4} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-bias={-.0005}/>
+  <directionalLight position={[-12,14,5]} color="#f6e3bb" intensity={1.95} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-22} shadow-camera-right={22} shadow-camera-top={22} shadow-camera-bottom={-22} shadow-bias={-.0005}/>
   <Land m={m}/><Distance/><Forest m={m}/><Houses m={m}/><Fence m={m}/><Grass m={m} frame={frame}/>
  </>;
 }
