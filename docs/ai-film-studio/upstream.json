@@ -1,0 +1,198 @@
+{
+  "version": 1,
+  "policy": "Referencias fijadas; no ejecutar ni importar automáticamente. Las licencias de assets y pesos se revisan por separado.",
+  "repositories": [
+    {
+      "repository": "iart-ai/motion-design-skills",
+      "commit": "b85e50c4cef5ff17aa2187a10d49d2dae9226c74",
+      "license": "MIT",
+      "mode": "reference",
+      "purpose": "Dirección, timing, composición, color, marca",
+      "url": "https://github.com/iart-ai/motion-design-skills/tree/b85e50c4cef5ff17aa2187a10d49d2dae9226c74"
+    },
+    {
+      "repository": "haidrrrry/claude-remotion-skill",
+      "commit": "1dcbe5e3fc6cf970bd10d3cc05f0a8a5d19d0383",
+      "license": "MIT",
+      "mode": "reference",
+      "purpose": "Motion design y render-review",
+      "url": "https://github.com/haidrrrry/claude-remotion-skill/tree/1dcbe5e3fc6cf970bd10d3cc05f0a8a5d19d0383"
+    },
+    {
+      "repository": "iamaanahmad/agents-video-editing-skills",
+      "commit": "46b6dc3e4f8a5e2104d18ac13190d0d8a2fea932",
+      "license": "MIT",
+      "mode": "reference",
+      "purpose": "Planificación, mezcla, QA y exportación",
+      "url": "https://github.com/iamaanahmad/agents-video-editing-skills/tree/46b6dc3e4f8a5e2104d18ac13190d0d8a2fea932"
+    },
+    {
+      "repository": "iart-ai/motion-skills",
+      "commit": "e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f",
+      "license": "MIT",
+      "mode": "catalog",
+      "purpose": "Hub de 19 paquetes; no contiene las skills de todos los paquetes",
+      "url": "https://github.com/iart-ai/motion-skills/tree/e8ba1f4eb2bcca3d1639d7545b9cd2bcfe4a3c6f"
+    },
+    {
+      "repository": "OpenMontageInc/OpenMontage",
+      "commit": "ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745",
+      "license": "AGPL-3.0",
+      "mode": "architecture-reference",
+      "purpose": "Referencia arquitectónica, sin copiar ni enlazar código AGPL",
+      "url": "https://github.com/OpenMontageInc/OpenMontage/tree/ba0f204eabf9e9e7ecbc7ad2f14a0c4988e39745"
+    },
+    {
+      "repository": "sub-level/marketing-videos",
+      "commit": "696073f596079c137cb8dffa00c4bb56dc508308",
+      "license": "MIT",
+      "mode": "reference",
+      "purpose": "Cinematografía, referencias, 3D y audio",
+      "url": "https://github.com/sub-level/marketing-videos/tree/696073f596079c137cb8dffa00c4bb56dc508308"
+    },
+    {
+      "repository": "Alisa0808/vox-director",
+      "commit": "6a85a7c341610442a6a5b1885e6e0217ab82a11f",
+      "license": "MIT",
+      "mode": "reference",
+      "purpose": "Collage editorial; Atlas Cloud no habilitado",
+      "url": "https://github.com/Alisa0808/vox-director/tree/6a85a7c341610442a6a5b1885e6e0217ab82a11f"
+    },
+    {
+      "repository": "karekin/video-shotcraft",
+      "commit": "db0fbf91b8bedc8b24531c225585289581aa625f",
+      "license": "Apache-2.0",
+      "mode": "reference",
+      "purpose": "Recetas de plano y 2.5D; no incorporar demos/assets indiscriminadamente",
+      "url": "https://github.com/karekin/video-shotcraft/tree/db0fbf91b8bedc8b24531c225585289581aa625f"
+    },
+    {
+      "repository": "Remocn/remocn",
+      "commit": "dcb684f238c6217c7e6e6e96195d1b25def9a998",
+      "license": "MIT",
+      "mode": "catalog",
+      "purpose": "Componentes copiados bajo demanda, revisar cada archivo",
+      "url": "https://github.com/Remocn/remocn/tree/dcb684f238c6217c7e6e6e96195d1b25def9a998"
+    },
+    {
+      "repository": "Comfy-Org/ComfyUI",
+      "commit": "43fe2cb065644a654adbefc5d06f60b0cf098b73",
+      "license": "GPL-3.0",
+      "mode": "local-api",
+      "purpose": "Proceso separado, no distribuir código ni modelos con el estudio",
+      "url": "https://github.com/Comfy-Org/ComfyUI/tree/43fe2cb065644a654adbefc5d06f60b0cf098b73"
+    },
+    {
+      "repository": "DepthAnything/Depth-Anything-V2",
+      "commit": "a561b849ebae10a6f5ef49e26c83cbbcd36c71bf",
+      "license": "Apache-2.0",
+      "mode": "optional-external",
+      "purpose": "Solo modelo Small Apache-2.0 para trabajo comercial; Base/Large/Giant CC-BY-NC",
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2/tree/a561b849ebae10a6f5ef49e26c83cbbcd36c71bf"
+    },
+    {
+      "repository": "remotion-dev/skills",
+      "commit": "95b307d6c8b2de01548b5c8f8a1e396c18c83bbd",
+      "license": "not-verified",
+      "mode": "reference",
+      "purpose": "Elements: adaptar comandos a Remotion 4.0.543",
+      "url": "https://github.com/remotion-dev/skills/tree/95b307d6c8b2de01548b5c8f8a1e396c18c83bbd"
+    },
+    {
+      "repository": "iart-ai/explainer-video-skills",
+      "commit": "3c13a1bc360c08503f24f9c9a99fda6d3d35de56",
+      "license": "not-verified",
+      "mode": "catalog",
+      "purpose": "Explicadores",
+      "url": "https://github.com/iart-ai/explainer-video-skills/tree/3c13a1bc360c08503f24f9c9a99fda6d3d35de56"
+    },
+    {
+      "repository": "iart-ai/kinetic-typography-skills",
+      "commit": "2b79c81230c6647a344844f9ed53b6fa07f3f1f9",
+      "license": "not-verified",
+      "mode": "catalog",
+      "purpose": "Tipografía",
+      "url": "https://github.com/iart-ai/kinetic-typography-skills/tree/2b79c81230c6647a344844f9ed53b6fa07f3f1f9"
+    },
+    {
+      "repository": "iart-ai/b-roll-skills",
+      "commit": "bcd56742a8a99edaa699a6f7bc5a45922a8ec567",
+      "license": "not-verified",
+      "mode": "catalog",
+      "purpose": "B-roll",
+      "url": "https://github.com/iart-ai/b-roll-skills/tree/bcd56742a8a99edaa699a6f7bc5a45922a8ec567"
+    },
+    {
+      "repository": "iart-ai/map-animation-skills",
+      "commit": "c8ef8463f5a4a8aa35ff0c6c17f42e52bbf588a5",
+      "license": "not-verified",
+      "mode": "catalog",
+      "purpose": "Mapas",
+      "url": "https://github.com/iart-ai/map-animation-skills/tree/c8ef8463f5a4a8aa35ff0c6c17f42e52bbf588a5"
+    },
+    {
+      "repository": "iart-ai/data-animation-skills",
+      "commit": "6570c0c4fbc9daa8d7ac1f1163a890352344206b",
+      "license": "not-verified",
+      "mode": "catalog",
+      "purpose": "Datos",
+      "url": "https://github.com/iart-ai/data-animation-skills/tree/6570c0c4fbc9daa8d7ac1f1163a890352344206b"
+    },
+    {
+      "repository": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "license": "not-verified",
+      "mode": "catalog",
+      "purpose": "3D",
+      "url": "https://github.com/iart-ai/webgl-animation-skills/tree/0041933813688c357804f7b13dcb85095c5a3210"
+    },
+    {
+      "repository": "iart-ai/ad-video-skills",
+      "commit": "cc8071678f4225ee7bdccc4506f2468722bb3515",
+      "license": "not-verified",
+      "mode": "catalog",
+      "purpose": "Publicidad",
+      "url": "https://github.com/iart-ai/ad-video-skills/tree/cc8071678f4225ee7bdccc4506f2468722bb3515"
+    }
+  ],
+  "registries": [
+    {
+      "name": "Remotion Elements",
+      "url": "https://www.remotion.dev/docs/elements",
+      "mode": "component-source"
+    },
+    {
+      "name": "RemotionUI",
+      "url": "https://remotionui.com/docs",
+      "mode": "component-source",
+      "license": "review-per-component"
+    },
+    {
+      "name": "Remocn",
+      "url": "https://remocn.dev",
+      "mode": "component-source"
+    }
+  ],
+  "libraries": [
+    {
+      "name": "@remotion/three",
+      "mode": "npm-pinned",
+      "version": "4.0.543"
+    },
+    {
+      "name": "three",
+      "mode": "npm-pinned",
+      "version": "0.187.0"
+    },
+    {
+      "name": "@react-three/fiber",
+      "mode": "npm-pinned",
+      "version": "9.8.2"
+    },
+    {
+      "name": "@types/three",
+      "mode": "npm-pinned-dev",
+      "version": "0.187.0"
+    }
+  ]
+}
