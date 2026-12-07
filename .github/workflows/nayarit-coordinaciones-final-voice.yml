@@ -1,4 +1,4 @@
-name: Nayarit en Punto - Locucion definitiva
+name: Nayarit en Punto - George V4 alineacion y montaje
 on:
   push:
     branches: [feat/nayarit-en-punto-coordinaciones-voz-final]
@@ -7,40 +7,64 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: nayarit-final-voice-render
+  cancel-in-progress: false
 jobs:
   final-voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - name: Comprobar origen de toma aprobada
+      - name: Verificar procedencia de la unica toma autorizada
         id: source
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           RUN_ID=$(node -p 'JSON.parse(require("fs").readFileSync("src/brands/nayarit-en-punto/projects/coordinaciones-morena/voice-source.json","utf8")).runId')
-          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
-          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" | jq -e '.conclusion=="success" and .head_branch=="main" and .path==".github/workflows/elevenlabs.yml" and .event=="workflow_dispatch"'
+          [[ "$RUN_ID" == "47751074210" ]]
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" | jq -e '.conclusion=="success" and .head_branch=="chore/nayarit-voice-authorized-20261206" and .head_sha=="49417d25a7d0409f53cf941362793a8849a004ed" and .event=="push" and .run_attempt==1'
           echo "run-id=$RUN_ID" >> "$GITHUB_OUTPUT"
       - uses: actions/download-artifact@v4
         with:
-          name: elevenlabs-voice
+          name: nayarit-george-v4-authorized-20261206
           run-id: ${{ steps.source.outputs.run-id }}
           github-token: ${{ github.token }}
           path: .cache/nayarit-approved-voice
-      - name: Preparar montaje con la locucion existente
-        run: |
-          command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
-          node src/brands/nayarit-en-punto/projects/coordinaciones-morena/prepare-final-voice.mjs .cache/nayarit-approved-voice
+      - run: python -m pip install faster-whisper==1.2.1
+      - name: Alinear la toma real en CPU sin nuevos creditos
+        run: python scripts/nayarit-align-george.py .cache/nayarit-approved-voice
+      - name: Preservar evidencia de alineacion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nayarit-alineacion-george-v4
+          path: |
+            out/nayarit-alignment-evidence.json
+            out/nayarit-voice-qa.json
+            out/coordinaciones-final-props.json
+          if-no-files-found: warn
+          retention-days: 7
       - run: npx remotion browser ensure
-      - name: Renderizar primer montaje con locucion definitiva
+      - name: Renderizar fotogramas de control
+        run: |
+          mkdir -p out/stills
+          for frame in $(node -e 'let p=require("./out/coordinaciones-final-props.json"),o=0;console.log(p.timings.map(n=>{let f=o+Math.floor(n*.63);o+=n;return f}).join(" "))'); do
+            npx remotion still src/index.ts NayaritEnPunto-CoordinacionesMorena out/stills/frame-${frame}.png --frame=${frame} --props=out/coordinaciones-final-props.json --is-production=false
+          done
+      - name: Renderizar montaje George V4
         run: npm run render:social -- NayaritEnPunto-CoordinacionesMorena out/coordinaciones-morena-voz-final.mp4 --props=out/coordinaciones-final-props.json --is-production=false --concurrency=4
       - run: npm run media:verify -- out/coordinaciones-morena-voz-final.mp4 vertical --require-audio
       - uses: actions/upload-artifact@v4
@@ -48,6 +72,8 @@ jobs:
           name: nayarit-en-punto-coordinaciones-voz-final
           path: |
             out/coordinaciones-morena-voz-final.mp4
+            out/nayarit-voice-qa.json
             out/coordinaciones-final-props.json
+            out/stills/
           if-no-files-found: error
           retention-days: 7
