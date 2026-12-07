@@ -1,0 +1,38 @@
+name: Nayarit en Punto - George V4 toma autorizada unica
+on:
+  push:
+    branches:
+      - chore/nayarit-voice-authorized-20261206
+permissions:
+  contents: read
+concurrency:
+  group: nayarit-george-authorized-20261206
+  cancel-in-progress: false
+jobs:
+  synthesis:
+    if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/chore/nayarit-voice-authorized-20261206' && github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Pruebas sin credenciales
+        run: node --test scripts/nayarit-synthesize-authorized.test.mjs
+      - name: Preflight y una sola toma George V4
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          NAYARIT_SYNTHESIS_AUTHORIZED: nayarit-20261206-single-1461
+          NAYARIT_VOICE_OUTPUT: ${{ runner.temp }}/nayarit-voice-output
+        run: node scripts/nayarit-synthesize-authorized.mjs
+      - name: Conservar audio y manifiesto sin regeneracion
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nayarit-george-v4-authorized-20261206
+          path: ${{ runner.temp }}/nayarit-voice-output
+          retention-days: 7
+          if-no-files-found: warn
