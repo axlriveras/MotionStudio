@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "status": "review-only-local-assets",
+  "archive": "Panem-V8-Economia-placas.zip",
+  "assets": [
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/economia/carbon.jpg",
+      "sha256": "f48fb02685fc232b9d2f5aef480978a1f89c250669126788673434133c92ecc0",
+      "bytes": 400051,
+      "width": 1024,
+      "height": 1536,
+      "generationId": "965bfee9-0f2b-4df5-b7cd-d24ffeb37766",
+      "source": "ChatGPT ImageGen original conceptual recreation",
+      "rights": "review-only"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/economia/escasez.jpg",
+      "sha256": "31ccce41e89af8dd138f018a5a50dc4b3171e6dad0e2550df56d0c82c40d67f6",
+      "bytes": 328732,
+      "width": 1024,
+      "height": 1536,
+      "generationId": "fe6db31e-0dfb-41a8-84f2-ae1d5e402a69",
+      "source": "ChatGPT ImageGen original conceptual recreation",
+      "rights": "review-only"
+    }
+  ]
+}
