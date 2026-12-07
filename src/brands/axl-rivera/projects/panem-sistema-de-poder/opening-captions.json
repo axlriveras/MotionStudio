@@ -1,0 +1,130 @@
+[
+  {
+    "text": "En Los juegos del hambre\nhay una contradicción",
+    "startMs": 0,
+    "endMs": 2060,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "que resulta fascinante.",
+    "startMs": 2060,
+    "endMs": 3460,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "El Capitolio necesita\na los distritos",
+    "startMs": 4000,
+    "endMs": 5920,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "para alimentarse,\ngenerar energía",
+    "startMs": 5920,
+    "endMs": 8000,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "y fabricar prácticamente",
+    "startMs": 8000,
+    "endMs": 9660,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "todo lo que utiliza.",
+    "startMs": 9660,
+    "endMs": 10860,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Sin embargo, son esos\nmismos distritos",
+    "startMs": 11500,
+    "endMs": 13860,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "los que viven sometidos\na su autoridad.",
+    "startMs": 13860,
+    "endMs": 15820,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "Entonces, ¿cómo consigue\nuna sola ciudad",
+    "startMs": 16500,
+    "endMs": 19160,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "dominar a quienes\nproducen todo",
+    "startMs": 19160,
+    "endMs": 20800,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "lo que necesita\npara sobrevivir?",
+    "startMs": 20800,
+    "endMs": 22400,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "La respuesta está",
+    "startMs": 23160,
+    "endMs": 24080,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "en la propia estructura\nde Panem:",
+    "startMs": 24080,
+    "endMs": 25600,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "su economía,\nsus instituciones",
+    "startMs": 25980,
+    "endMs": 27960,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "y su capacidad para",
+    "startMs": 27960,
+    "endMs": 29300,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  },
+  {
+    "text": "controlar lo que\nlas personas creen.",
+    "startMs": 29300,
+    "endMs": 31060,
+    "timestampMs": null,
+    "confidence": null,
+    "pageBreakAfter": true
+  }
+]

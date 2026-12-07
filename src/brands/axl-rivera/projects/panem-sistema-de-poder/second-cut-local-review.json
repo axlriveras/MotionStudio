@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "status": "complete-local-second-cut-review-only",
+  "firstCutRevision": "2b6ca093cfe4107269f32fb8939525fdc2cad71a",
+  "output": {
+    "file": "Panem-segundo-corte.mp4",
+    "bytes": 468330496,
+    "sha256": "4b1ef1b68b1a76002832dc822db22ad63260d42e8784f10882da48b5441f9174",
+    "frames": 15308,
+    "durationSeconds": 510.26666666666665,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "audioPacketSha256": "9652ccfc4631c2eba47735d915989f559c06e3d003dd2b600e7f5e0820de948a",
+    "audioIdenticalToFirstCut": true
+  },
+  "beatsAfterOpening": 121,
+  "originalBeatsAfterOpening": 46,
+  "segments": 105,
+  "insertSegments": 70,
+  "uniqueSelectedNewAiImages": 22,
+  "inspectedOutputFrames": 34,
+  "package": {
+    "file": "Panem-segundo-corte-recursos.zip",
+    "bytes": 21207393,
+    "sha256": "804c0541dff574b0bc7c31711c99e9cf1c9e8060ffd33651146989cd69efb44f",
+    "includes": "edit-decisions.json, 70 prepared images, ASS caption files, original documentary timeline",
+    "status": "conversation-local-not-imported"
+  },
+  "renderer": "FFmpeg/Pillow local over existing first cut; not a complete native Remotion export",
+  "newElevenLabsCredits": 0,
+  "limitations": "Sampling-based QA only; seven existing ASR discrepancies remain; conceptual imagery not literal canon, promotional rights unresolved; complete native Remotion integration pending."
+}

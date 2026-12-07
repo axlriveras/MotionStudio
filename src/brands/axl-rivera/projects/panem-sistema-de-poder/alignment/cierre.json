@@ -1,0 +1,609 @@
+{
+  "version": 1,
+  "chapter": "cierre",
+  "audioSha256": "470b244a91a05f837eddca042d68ecd3ac40403b0ad0ae106131fed44f17c003",
+  "scriptSha256": "e097702feffe9bce98e365b3d42d81433fc72d78c78e9b7e2ed4f26704d394f6",
+  "durationMs": 43840,
+  "method": "faster-whisper small CPU, word timestamps",
+  "status": "matched",
+  "expectedWords": 99,
+  "detectedWords": 99,
+  "matchRatio": 1.0,
+  "words": [
+    {
+      "text": "Pero",
+      "startMs": 0,
+      "endMs": 180,
+      "probability": 0.6103811264038086
+    },
+    {
+      "text": "toda",
+      "startMs": 180,
+      "endMs": 560,
+      "probability": 0.9359548687934875
+    },
+    {
+      "text": "esta",
+      "startMs": 560,
+      "endMs": 880,
+      "probability": 0.9799261689186096
+    },
+    {
+      "text": "estructura",
+      "startMs": 880,
+      "endMs": 1500,
+      "probability": 0.9981808662414551
+    },
+    {
+      "text": "contiene",
+      "startMs": 1500,
+      "endMs": 2060,
+      "probability": 0.9950302839279175
+    },
+    {
+      "text": "una",
+      "startMs": 2060,
+      "endMs": 2280,
+      "probability": 0.990056574344635
+    },
+    {
+      "text": "gran",
+      "startMs": 2280,
+      "endMs": 2640,
+      "probability": 0.9975541234016418
+    },
+    {
+      "text": "contradicción.",
+      "startMs": 2640,
+      "endMs": 3460,
+      "probability": 0.984539528687795
+    },
+    {
+      "text": "El",
+      "startMs": 3920,
+      "endMs": 4120,
+      "probability": 0.9774687886238098
+    },
+    {
+      "text": "Capitolio",
+      "startMs": 4120,
+      "endMs": 4720,
+      "probability": 0.904945969581604
+    },
+    {
+      "text": "necesita",
+      "startMs": 4720,
+      "endMs": 5080,
+      "probability": 0.9823703765869141
+    },
+    {
+      "text": "a",
+      "startMs": 5080,
+      "endMs": 5620,
+      "probability": 0.968400776386261
+    },
+    {
+      "text": "las",
+      "startMs": 5620,
+      "endMs": 5740,
+      "probability": 0.994458794593811
+    },
+    {
+      "text": "personas",
+      "startMs": 5740,
+      "endMs": 6180,
+      "probability": 0.9981127977371216
+    },
+    {
+      "text": "que",
+      "startMs": 6180,
+      "endMs": 6420,
+      "probability": 0.9974608421325684
+    },
+    {
+      "text": "mantiene",
+      "startMs": 6420,
+      "endMs": 6840,
+      "probability": 0.8983801007270813
+    },
+    {
+      "text": "subordinadas.",
+      "startMs": 6840,
+      "endMs": 7620,
+      "probability": 0.9306499163309733
+    },
+    {
+      "text": "Necesita",
+      "startMs": 8160,
+      "endMs": 8740,
+      "probability": 0.9722342689832052
+    },
+    {
+      "text": "su",
+      "startMs": 8740,
+      "endMs": 8920,
+      "probability": 0.9835729002952576
+    },
+    {
+      "text": "energía,",
+      "startMs": 8920,
+      "endMs": 9400,
+      "probability": 0.9990692734718323
+    },
+    {
+      "text": "su",
+      "startMs": 9840,
+      "endMs": 9900,
+      "probability": 0.9853045344352722
+    },
+    {
+      "text": "alimento,",
+      "startMs": 9900,
+      "endMs": 10320,
+      "probability": 0.9942126274108887
+    },
+    {
+      "text": "su",
+      "startMs": 10760,
+      "endMs": 10860,
+      "probability": 0.9955612421035767
+    },
+    {
+      "text": "tecnología",
+      "startMs": 10860,
+      "endMs": 11380,
+      "probability": 0.9974082112312317
+    },
+    {
+      "text": "y",
+      "startMs": 11380,
+      "endMs": 11840,
+      "probability": 0.9516590237617493
+    },
+    {
+      "text": "su",
+      "startMs": 11840,
+      "endMs": 11960,
+      "probability": 0.9927882552146912
+    },
+    {
+      "text": "trabajo.",
+      "startMs": 11960,
+      "endMs": 12380,
+      "probability": 0.999171257019043
+    },
+    {
+      "text": "Su",
+      "startMs": 13040,
+      "endMs": 13160,
+      "probability": 0.9792063236236572
+    },
+    {
+      "text": "superioridad",
+      "startMs": 13160,
+      "endMs": 13800,
+      "probability": 0.9970357418060303
+    },
+    {
+      "text": "militar",
+      "startMs": 13800,
+      "endMs": 14260,
+      "probability": 0.9986311793327332
+    },
+    {
+      "text": "no",
+      "startMs": 14260,
+      "endMs": 14720,
+      "probability": 0.986302375793457
+    },
+    {
+      "text": "elimina",
+      "startMs": 14720,
+      "endMs": 15260,
+      "probability": 0.9968888461589813
+    },
+    {
+      "text": "esa",
+      "startMs": 15260,
+      "endMs": 15500,
+      "probability": 0.9908702969551086
+    },
+    {
+      "text": "dependencia.",
+      "startMs": 15500,
+      "endMs": 16200,
+      "probability": 0.9931001663208008
+    },
+    {
+      "text": "La",
+      "startMs": 16760,
+      "endMs": 16960,
+      "probability": 0.9899791479110718
+    },
+    {
+      "text": "autoridad",
+      "startMs": 16960,
+      "endMs": 17400,
+      "probability": 0.9518511593341827
+    },
+    {
+      "text": "parece",
+      "startMs": 17400,
+      "endMs": 17780,
+      "probability": 0.9982740879058838
+    },
+    {
+      "text": "concentrada",
+      "startMs": 17780,
+      "endMs": 18540,
+      "probability": 0.9979466497898102
+    },
+    {
+      "text": "en",
+      "startMs": 18540,
+      "endMs": 18900,
+      "probability": 0.9985461235046387
+    },
+    {
+      "text": "una",
+      "startMs": 18900,
+      "endMs": 19100,
+      "probability": 0.9955647587776184
+    },
+    {
+      "text": "ciudad,",
+      "startMs": 19100,
+      "endMs": 19580,
+      "probability": 0.9974746108055115
+    },
+    {
+      "text": "mientras",
+      "startMs": 19900,
+      "endMs": 20200,
+      "probability": 0.9945628046989441
+    },
+    {
+      "text": "que",
+      "startMs": 20200,
+      "endMs": 20480,
+      "probability": 0.9920976161956787
+    },
+    {
+      "text": "buena",
+      "startMs": 20480,
+      "endMs": 20760,
+      "probability": 0.977814257144928
+    },
+    {
+      "text": "parte",
+      "startMs": 20760,
+      "endMs": 21160,
+      "probability": 0.998715877532959
+    },
+    {
+      "text": "de",
+      "startMs": 21160,
+      "endMs": 21360,
+      "probability": 0.9982607960700989
+    },
+    {
+      "text": "las",
+      "startMs": 21360,
+      "endMs": 21500,
+      "probability": 0.9932947754859924
+    },
+    {
+      "text": "capacidades",
+      "startMs": 21500,
+      "endMs": 22100,
+      "probability": 0.9842048287391663
+    },
+    {
+      "text": "materiales",
+      "startMs": 22100,
+      "endMs": 22900,
+      "probability": 0.9986308217048645
+    },
+    {
+      "text": "que",
+      "startMs": 22900,
+      "endMs": 23040,
+      "probability": 0.9756292104721069
+    },
+    {
+      "text": "la",
+      "startMs": 23040,
+      "endMs": 23200,
+      "probability": 0.9857429265975952
+    },
+    {
+      "text": "hacen",
+      "startMs": 23200,
+      "endMs": 23440,
+      "probability": 0.9961162805557251
+    },
+    {
+      "text": "posible",
+      "startMs": 23440,
+      "endMs": 23980,
+      "probability": 0.9986348748207092
+    },
+    {
+      "text": "están",
+      "startMs": 23980,
+      "endMs": 24640,
+      "probability": 0.4907664358615875
+    },
+    {
+      "text": "repartidas",
+      "startMs": 24640,
+      "endMs": 25300,
+      "probability": 0.9924156069755554
+    },
+    {
+      "text": "por",
+      "startMs": 25300,
+      "endMs": 25580,
+      "probability": 0.9978023171424866
+    },
+    {
+      "text": "el",
+      "startMs": 25580,
+      "endMs": 25700,
+      "probability": 0.9970097541809082
+    },
+    {
+      "text": "territorio.",
+      "startMs": 25700,
+      "endMs": 26320,
+      "probability": 0.997272253036499
+    },
+    {
+      "text": "Esta",
+      "startMs": 26320,
+      "endMs": 27260,
+      "probability": 0.8799779415130615
+    },
+    {
+      "text": "es",
+      "startMs": 27260,
+      "endMs": 27420,
+      "probability": 0.9966132044792175
+    },
+    {
+      "text": "la",
+      "startMs": 27420,
+      "endMs": 27500,
+      "probability": 0.996799111366272
+    },
+    {
+      "text": "pregunta",
+      "startMs": 27500,
+      "endMs": 27820,
+      "probability": 0.9983683228492737
+    },
+    {
+      "text": "más",
+      "startMs": 27820,
+      "endMs": 28340,
+      "probability": 0.9643698930740356
+    },
+    {
+      "text": "interesante",
+      "startMs": 28340,
+      "endMs": 28960,
+      "probability": 0.9951404333114624
+    },
+    {
+      "text": "que",
+      "startMs": 28960,
+      "endMs": 29260,
+      "probability": 0.9884082674980164
+    },
+    {
+      "text": "plantea",
+      "startMs": 29260,
+      "endMs": 29780,
+      "probability": 0.9893429577350616
+    },
+    {
+      "text": "los",
+      "startMs": 29780,
+      "endMs": 29920,
+      "probability": 0.7380564212799072
+    },
+    {
+      "text": "juegos",
+      "startMs": 29920,
+      "endMs": 30200,
+      "probability": 0.8692842721939087
+    },
+    {
+      "text": "del",
+      "startMs": 30200,
+      "endMs": 30440,
+      "probability": 0.8882061839103699
+    },
+    {
+      "text": "hambre,",
+      "startMs": 30440,
+      "endMs": 30740,
+      "probability": 0.9450324475765228
+    },
+    {
+      "text": "no",
+      "startMs": 31220,
+      "endMs": 31320,
+      "probability": 0.9909130334854126
+    },
+    {
+      "text": "solamente",
+      "startMs": 31320,
+      "endMs": 31680,
+      "probability": 0.9801881313323975
+    },
+    {
+      "text": "como",
+      "startMs": 31680,
+      "endMs": 32320,
+      "probability": 0.3313455283641815
+    },
+    {
+      "text": "una",
+      "startMs": 32320,
+      "endMs": 32600,
+      "probability": 0.9963298439979553
+    },
+    {
+      "text": "dictadura",
+      "startMs": 32600,
+      "endMs": 33140,
+      "probability": 0.9941246211528778
+    },
+    {
+      "text": "consigue",
+      "startMs": 33140,
+      "endMs": 33680,
+      "probability": 0.9898635745048523
+    },
+    {
+      "text": "mantenerse",
+      "startMs": 33680,
+      "endMs": 34340,
+      "probability": 0.9987766146659851
+    },
+    {
+      "text": "en",
+      "startMs": 34340,
+      "endMs": 34460,
+      "probability": 0.9970356225967407
+    },
+    {
+      "text": "el",
+      "startMs": 34460,
+      "endMs": 34580,
+      "probability": 0.9764318466186523
+    },
+    {
+      "text": "poder,",
+      "startMs": 34580,
+      "endMs": 34900,
+      "probability": 0.9976701140403748
+    },
+    {
+      "text": "sino",
+      "startMs": 35400,
+      "endMs": 35640,
+      "probability": 0.972777783870697
+    },
+    {
+      "text": "como",
+      "startMs": 35640,
+      "endMs": 36160,
+      "probability": 0.8756458163261414
+    },
+    {
+      "text": "una",
+      "startMs": 36160,
+      "endMs": 36440,
+      "probability": 0.9959152340888977
+    },
+    {
+      "text": "sociedad",
+      "startMs": 36440,
+      "endMs": 36940,
+      "probability": 0.995686411857605
+    },
+    {
+      "text": "llega",
+      "startMs": 36940,
+      "endMs": 37460,
+      "probability": 0.9648361802101135
+    },
+    {
+      "text": "a",
+      "startMs": 37460,
+      "endMs": 37640,
+      "probability": 0.9949960708618164
+    },
+    {
+      "text": "considerar",
+      "startMs": 37640,
+      "endMs": 38320,
+      "probability": 0.9988662004470825
+    },
+    {
+      "text": "inevitable",
+      "startMs": 38320,
+      "endMs": 39040,
+      "probability": 0.9654331207275391
+    },
+    {
+      "text": "un",
+      "startMs": 39040,
+      "endMs": 39540,
+      "probability": 0.9786784052848816
+    },
+    {
+      "text": "orden",
+      "startMs": 39540,
+      "endMs": 39820,
+      "probability": 0.993457019329071
+    },
+    {
+      "text": "que,",
+      "startMs": 39820,
+      "endMs": 40140,
+      "probability": 0.9825606942176819
+    },
+    {
+      "text": "en",
+      "startMs": 40340,
+      "endMs": 40500,
+      "probability": 0.9973898530006409
+    },
+    {
+      "text": "realidad,",
+      "startMs": 40500,
+      "endMs": 40940,
+      "probability": 0.9971936345100403
+    },
+    {
+      "text": "depende",
+      "startMs": 41640,
+      "endMs": 41820,
+      "probability": 0.9869667291641235
+    },
+    {
+      "text": "de",
+      "startMs": 41820,
+      "endMs": 42120,
+      "probability": 0.9982200264930725
+    },
+    {
+      "text": "ella",
+      "startMs": 42120,
+      "endMs": 42380,
+      "probability": 0.9951006770133972
+    },
+    {
+      "text": "para",
+      "startMs": 42380,
+      "endMs": 42620,
+      "probability": 0.9949929118156433
+    },
+    {
+      "text": "seguir",
+      "startMs": 42620,
+      "endMs": 42920,
+      "probability": 0.9966409206390381
+    },
+    {
+      "text": "existiendo.",
+      "startMs": 42920,
+      "endMs": 43640,
+      "probability": 0.9959614276885986
+    }
+  ],
+  "differences": []
+}

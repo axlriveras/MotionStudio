@@ -1,0 +1,433 @@
+{
+  "version": 1,
+  "sourceRun": 47717968183,
+  "sourceArtifact": 16015838853,
+  "status": "timed-needs-audiovisual-review",
+  "openingFrames": 960,
+  "durationInFrames": 15308,
+  "chapters": [
+    {
+      "slug": "origen",
+      "status": "observed-text-normalized",
+      "durationMs": 48400,
+      "frames": 1452,
+      "captionCount": 22,
+      "rawStatus": "needs-review",
+      "matchRatio": 0.968889,
+      "issues": [
+        {
+          "expected": [
+            "trece"
+          ],
+          "detected": [
+            "13"
+          ],
+          "startMs": 23180,
+          "endMs": 23540,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "doce"
+          ],
+          "detected": [
+            "12"
+          ],
+          "startMs": 31440,
+          "endMs": 31740,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "decimotercero"
+          ],
+          "detected": [
+            "décimo",
+            "tercero"
+          ],
+          "startMs": 34180,
+          "endMs": 35180,
+          "reason": "segmentación del ordinal",
+          "requiresListening": false
+        }
+      ]
+    },
+    {
+      "slug": "economia",
+      "status": "observed-needs-listening",
+      "durationMs": 60880,
+      "frames": 1827,
+      "captionCount": 29,
+      "rawStatus": "needs-review",
+      "matchRatio": 0.972973,
+      "issues": [
+        {
+          "expected": [
+            "undécimo,"
+          ],
+          "detected": [
+            "hundécimo"
+          ],
+          "startMs": 12460,
+          "endMs": 13020,
+          "reason": "ortografía fonética del ordinal",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "duodécimo,"
+          ],
+          "detected": [
+            "dúo",
+            "décimo"
+          ],
+          "startMs": 14640,
+          "endMs": 15260,
+          "reason": "segmentación del ordinal; revisar pronunciación",
+          "requiresListening": true
+        },
+        {
+          "expected": [
+            "red",
+            "productiva"
+          ],
+          "detected": [
+            "reproductiva"
+          ],
+          "startMs": 17540,
+          "endMs": 18380,
+          "reason": "grupo ambiguo; revisar contra audio",
+          "requiresListening": true
+        }
+      ]
+    },
+    {
+      "slug": "fragmentacion",
+      "status": "observed-text-normalized",
+      "durationMs": 76640,
+      "frames": 2300,
+      "captionCount": 36,
+      "rawStatus": "needs-review",
+      "matchRatio": 0.977778,
+      "issues": [
+        {
+          "expected": [
+            "uno,"
+          ],
+          "detected": [
+            "1,"
+          ],
+          "startMs": 16340,
+          "endMs": 16900,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "dos"
+          ],
+          "detected": [
+            "2"
+          ],
+          "startMs": 17160,
+          "endMs": 17520,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "cuatro"
+          ],
+          "detected": [
+            "4,"
+          ],
+          "startMs": 17820,
+          "endMs": 18220,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "Doce"
+          ],
+          "detected": [
+            "12"
+          ],
+          "startMs": 60000,
+          "endMs": 60320,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        }
+      ]
+    },
+    {
+      "slug": "teselas",
+      "status": "observed-needs-listening",
+      "durationMs": 76960,
+      "frames": 2309,
+      "captionCount": 37,
+      "rawStatus": "needs-review",
+      "matchRatio": 0.944444,
+      "issues": [
+        {
+          "expected": [
+            "doce"
+          ],
+          "detected": [
+            "12"
+          ],
+          "startMs": 5220,
+          "endMs": 5420,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "trece,"
+          ],
+          "detected": [
+            "13,"
+          ],
+          "startMs": 10080,
+          "endMs": 10400,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "dieciocho."
+          ],
+          "detected": [
+            "18."
+          ],
+          "startMs": 15280,
+          "endMs": 15740,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "Katniss."
+          ],
+          "detected": [
+            "Katmiss."
+          ],
+          "startMs": 29020,
+          "endMs": 29560,
+          "reason": "nombre propio; revisar pronunciación",
+          "requiresListening": true
+        },
+        {
+          "expected": [
+            "doce"
+          ],
+          "detected": [
+            "12"
+          ],
+          "startMs": 30340,
+          "endMs": 30600,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "cuatro"
+          ],
+          "detected": [
+            "4"
+          ],
+          "startMs": 31360,
+          "endMs": 31860,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "tres"
+          ],
+          "detected": [
+            "3"
+          ],
+          "startMs": 34340,
+          "endMs": 34600,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "dieciséis,"
+          ],
+          "detected": [
+            "16,"
+          ],
+          "startMs": 36760,
+          "endMs": 37240,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "veinte."
+          ],
+          "detected": [
+            "20."
+          ],
+          "startMs": 40940,
+          "endMs": 41480,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "cinco."
+          ],
+          "detected": [
+            "5."
+          ],
+          "startMs": 46180,
+          "endMs": 46620,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        }
+      ]
+    },
+    {
+      "slug": "juegos",
+      "status": "observed-needs-listening",
+      "durationMs": 91920,
+      "frames": 2758,
+      "captionCount": 43,
+      "rawStatus": "needs-review",
+      "matchRatio": 0.974227,
+      "issues": [
+        {
+          "expected": [
+            "doce"
+          ],
+          "detected": [
+            "12"
+          ],
+          "startMs": 8460,
+          "endMs": 8780,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "doce"
+          ],
+          "detected": [
+            "12"
+          ],
+          "startMs": 15040,
+          "endMs": 15440,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "dieciocho"
+          ],
+          "detected": [
+            "18"
+          ],
+          "startMs": 15760,
+          "endMs": 16240,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "Veinticuatro"
+          ],
+          "detected": [
+            "24"
+          ],
+          "startMs": 17300,
+          "endMs": 17920,
+          "reason": "normalización de cifra escrita",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "circenses,"
+          ],
+          "detected": [
+            "cirsences,"
+          ],
+          "startMs": 61020,
+          "endMs": 61660,
+          "reason": "locución latina; revisar pronunciación",
+          "requiresListening": true
+        }
+      ]
+    },
+    {
+      "slug": "informacion",
+      "status": "observed-needs-listening",
+      "durationMs": 79520,
+      "frames": 2386,
+      "captionCount": 37,
+      "rawStatus": "needs-review",
+      "matchRatio": 0.984293,
+      "issues": [
+        {
+          "expected": [
+            "Suzanne"
+          ],
+          "detected": [
+            "Susanne"
+          ],
+          "startMs": 24540,
+          "endMs": 25600,
+          "reason": "ortografía de nombre propio",
+          "requiresListening": false
+        },
+        {
+          "expected": [
+            "inevitables."
+          ],
+          "detected": [
+            "inevitable."
+          ],
+          "startMs": 55160,
+          "endMs": 55480,
+          "reason": "plural no confirmado",
+          "requiresListening": true
+        },
+        {
+          "expected": [],
+          "detected": [
+            "a"
+          ],
+          "startMs": 67860,
+          "endMs": 67980,
+          "reason": "inserción detectada entre renueva y la; escuchar",
+          "requiresListening": true
+        },
+        {
+          "expected": [],
+          "detected": [
+            "¡Suscríbete!"
+          ],
+          "startMs": 79180,
+          "endMs": 79240,
+          "reason": "detección final inesperada de 60 ms; escuchar antes de decidir si es alucinación ASR",
+          "requiresListening": true
+        }
+      ]
+    },
+    {
+      "slug": "cierre",
+      "status": "aligned-audio",
+      "durationMs": 43840,
+      "frames": 1316,
+      "captionCount": 21,
+      "rawStatus": "matched",
+      "matchRatio": 1,
+      "issues": []
+    }
+  ]
+}

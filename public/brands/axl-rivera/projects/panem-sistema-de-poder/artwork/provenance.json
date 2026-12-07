@@ -1,0 +1,54 @@
+{
+  "project": "panem-sistema-de-poder",
+  "status": "direction-art-review",
+  "files": [
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/capital-detail.jpg",
+      "bytes": 319043,
+      "sha256": "4218f911b211b672c334fe7bf2626eff056bd59a6d7ebc700347320f303cae65",
+      "source": "Recorte de capitol.jpg"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/capitol.jpg",
+      "bytes": 743937,
+      "sha256": "4de8ac43b0de56092866e516b58beb98da7a390c566bdb613803bb79c3f1b1ce",
+      "source": "Imagen generada: panorama cinematografico de la capital, vertical 9:16"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/district-collage.jpg",
+      "bytes": 505880,
+      "sha256": "cf21d2401219fe9843c6d351346ba72919b3c1fc931d7ba6d959f4652af4d6ba",
+      "source": "Recorte de collage cinematografico generado para Panem"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/industrial-wide.jpg",
+      "bytes": 349176,
+      "sha256": "1383cfc02e85c8ef5f3601fe13b80eb3a946067d361cec7caa2b210dc46b0be4",
+      "source": "Recorte panoramico del collage industrial"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/industry.jpg",
+      "bytes": 568243,
+      "sha256": "46be968c5448828ffbc5503ffddd7a3dc7072005df70bfbc9436f3230f3c478e",
+      "source": "Recorte de collage editorial industrial generado para Panem"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/paper.jpg",
+      "bytes": 105970,
+      "sha256": "5ef1f8c680fe9869806b639b0a6cc67bcf59d1e80579a4c3c8a237639ba7a581",
+      "source": "Textura procedural de papel"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/workers.jpg",
+      "bytes": 312385,
+      "sha256": "d5d6004f9a7f2c424d3f57033b832f02fa4bf192097de33ed6453eda32c48e74",
+      "source": "Recorte de collage editorial de trabajadores generado para Panem"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3",
+      "bytes": 516816,
+      "sha256": "738e4232808fb8cfad84b8e47bd4ff449c44789668580130e09a5bc3d1a10748",
+      "source": "Toma Eleven v4 aprobada, aportada por Axl; sin modificar"
+    }
+  ]
+}

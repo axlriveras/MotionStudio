@@ -2,6 +2,10 @@
 
 Fecha de consolidación: 2026-12-06.
 
+## Continuidad de producción
+
+[Estado y punto de continuidad del estudio](continuidad.md): leer primero al retomar desde otro chat. Incluye el estado vigente de Panem y la siguiente acción.
+
 ## Punto de entrada
 
 Remotion es el motor de composición y render, no un generador autónomo de escenas. ChatGPT/Codex puede dirigir la investigación, el guion, el storyboard y el desarrollo de componentes en una conversación; no se requiere una API de OpenAI para esa modalidad. Las llamadas programáticas a modelos externos son opt-in y se gestionan fuera del render.
@@ -52,4 +56,4 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - [Mantenimiento, ramas y evidencias](maintenance.md).
 - [Nayarit en Punto](brands/nayarit-en-punto/README.md), [Axl Rivera](brands/axl-rivera/README.md) y [Stay See](brands/stay-see/README.md).
 
-El estudio se conserva vacío hasta una producción real. Los renders de prueba son efímeros y no se publican ni registran en Studio.
+El estudio base se conserva sin demos. Esta rama contiene una producción real de Axl Rivera. Los renders de prueba se almacenan fuera de Git; los recursos fuente aprobados permanecen versionados.

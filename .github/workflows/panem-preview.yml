@@ -1,0 +1,73 @@
+name: Panem - Revisión de apertura híbrida
+on:
+  push:
+    branches:
+      - feat/axl-rivera-panem
+    paths:
+      - 'src/Root.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemHybridOpening.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemOrigin.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/OpeningCaptions.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/opening-*.json'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/origin-chapter.json'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/narration.mp3'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/references/**'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/*.jpg'
+      - 'scripts/panem-assets.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/panem-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run compositions
+      - run: npx remotion browser ensure
+      - name: Distinguir activos reales de la prueba técnica
+        id: assets
+        shell: bash
+        run: |
+          path=public/brands/axl-rivera/projects/panem-sistema-de-poder
+          if [[ -d "$path/artwork" || -f "$path/narration.mp3" ]]; then
+            npm run panem:check
+            echo "kind=real" >> "$GITHUB_OUTPUT"
+            echo "public_dir=public" >> "$GITHUB_OUTPUT"
+          else
+            dest="$RUNNER_TEMP/panem-fixture-public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork"
+            mkdir -p "$dest"
+            node -e 'const fs=require("node:fs"),p=process.argv[1],b=Buffer.from("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAgACADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAX/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFgEBAQEAAAAAAAAAAAAAAAAAAAID/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8AgAM1AAAAAAP/2Q==","base64");for(const name of ["capitol","capital-detail","workers","industry","industrial-wide","district-collage","paper"])fs.writeFileSync(p+"/"+name+".jpg",b);' "$dest"
+            echo "kind=fixture" >> "$GITHUB_OUTPUT"
+            echo "public_dir=$RUNNER_TEMP/panem-fixture-public" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Validar escenas y revelación del título con el navegador de Remotion
+        shell: bash
+        env:
+          PUBLIC_DIR: ${{ steps.assets.outputs.public_dir }}
+        run: |
+          mkdir -p out/panem-review
+          npm run render -- ARPanemApertura out/panem-review/frames --frames=30,56,64,90,190,300,460,630,920 --image-format=png --sequence --scale=0.5 --is-production=false --public-dir="$PUBLIC_DIR" --props='{"narration":false,"captions":true}'
+      - name: Revisar seis planos del capítulo Origen (preproducción sin voz)
+        if: steps.assets.outputs.kind == 'real'
+        run: npm run render -- ARPanemOrigen out/panem-review/origen-frames --frames=130,500,700,850,1180,1480 --image-format=png --sequence --scale=0.5 --is-production=false
+      - name: Render real con voz aprobada (solo con los nueve recursos)
+        if: steps.assets.outputs.kind == 'real'
+        run: |
+          npm run render:social -- ARPanemApertura out/panem-review/panem-apertura.mp4 --is-production=false --concurrency=2
+          npm run media:verify -- out/panem-review/panem-apertura.mp4 vertical --require-audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-review-${{ steps.assets.outputs.kind }}
+          path: out/panem-review/
+          retention-days: 3
+          if-no-files-found: error

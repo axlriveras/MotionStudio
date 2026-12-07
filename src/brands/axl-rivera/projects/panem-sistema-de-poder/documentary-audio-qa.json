@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "revision": "7696cb12a81a1e3deb4459231791d1611ef05adb",
+  "frames": 15308,
+  "durationSeconds": 510.26666666666665,
+  "voiceSources": 8,
+  "sourceHashesVerified": true,
+  "chapterCaptions": 225,
+  "openingCaptions": 16,
+  "discrepanciesRequiringListening": 7,
+  "sourceRun": 47717968183,
+  "stillsRun": 47719064424,
+  "stillsCount": 46,
+  "stillsInspected": true,
+  "scoreRun": 47719064367,
+  "scoreSha256": "81553b5f2f69487b29c42c233fc336b7735b2173ca77a190a44056e1ca1e1fb9",
+  "scoreGain": 0.38,
+  "localMixPeakDbFS": -1.04,
+  "voicePeakDbFSRange": [
+    -1.35,
+    -0.92
+  ],
+  "voiceRmsDbFSRange": [
+    -19.44,
+    -18.02
+  ],
+  "audioReview": "technical only; listening pending",
+  "visualReview": "46 stills: layout and 5 character posters present, backgrounds still missing; no claim of final visual approval",
+  "originLocalPreview": {
+    "frames": 1452,
+    "durationSeconds": 48.4,
+    "width": 540,
+    "height": 960,
+    "fps": 30,
+    "plates": 6,
+    "captionCount": 22,
+    "renderer": "FFmpeg/Pillow (not Remotion)",
+    "assetStatus": "generated local; not yet in Git",
+    "review": "six sampled stills inspected; visual draft only"
+  },
+  "creditsNew": 0
+}

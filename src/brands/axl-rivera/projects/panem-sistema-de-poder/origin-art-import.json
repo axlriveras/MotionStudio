@@ -1,0 +1,61 @@
+{
+  "chapter": "origen",
+  "sourceGenId": "5bca6036-49a6-430f-b501-b774f3fba057",
+  "archive": "Panem-placas-origen.zip",
+  "archiveState": "generated-in-conversation-not-in-git",
+  "resolution": "375–376 x 676; preview only, replace or approve quality before final",
+  "assets": [
+    {
+      "id": "origen/relato",
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/origen/relato.jpg",
+      "sha256": "9a92b02ab0f763cfc880f3912a2f460dc769a91bf59ebdd8d6a82ea020ea2ae6",
+      "bytes": 90835,
+      "width": 375,
+      "height": 676
+    },
+    {
+      "id": "origen/poscatastrofe",
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/origen/poscatastrofe.jpg",
+      "sha256": "18e9e57fbbd407107d4f9e83150465531ca350c4f1eb14b1146faff77f6000a8",
+      "bytes": 112050,
+      "width": 376,
+      "height": 676
+    },
+    {
+      "id": "origen/fundacion",
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/origen/fundacion.jpg",
+      "sha256": "8243c025b8289f62f067f272402989550b7f8d1dbf658f7fde0d8cf2ed92ad02",
+      "bytes": 103402,
+      "width": 375,
+      "height": 676
+    },
+    {
+      "id": "origen/dias-oscuros",
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/origen/dias-oscuros.jpg",
+      "sha256": "c0e1c41c8fe42b02cb109d648e76421d89657bcd7650be8456917a49a7bb84f8",
+      "bytes": 70370,
+      "width": 375,
+      "height": 676
+    },
+    {
+      "id": "origen/tratado",
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/origen/tratado.jpg",
+      "sha256": "b99670f20da3cf52b153d2d1f9df14829c35ac512f08c5ed864b6574a9bd5ac0",
+      "bytes": 73749,
+      "width": 376,
+      "height": 676
+    },
+    {
+      "id": "origen/ritual",
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/origen/ritual.jpg",
+      "sha256": "005e6f2a67977761e8828635ec0a04a6861986de4718802a36838d83ac3caacb",
+      "bytes": 93605,
+      "width": 375,
+      "height": 676
+    }
+  ],
+  "provenance": {
+    "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/origen/provenance.json",
+    "sha256": "c74c5ec194d8a15ab51675bc40134458e877282ac7c392500fd5f2330426bd51"
+  }
+}

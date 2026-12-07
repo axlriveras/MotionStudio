@@ -27,7 +27,11 @@
     "audio:sfx": "node scripts/audio.mjs sfx",
     "test:editorial": "node scripts/editorial-smoke.mjs",
     "project:plan": "node --experimental-strip-types scripts/project.mjs --plan",
-    "audio:local": "node scripts/local-sfx.mjs"
+    "audio:local": "node scripts/local-sfx.mjs",
+    "panem:import": "node scripts/panem-assets.mjs import",
+    "panem:check": "node scripts/panem-assets.mjs check",
+    "panem:studio": "node scripts/panem-assets.mjs studio",
+    "panem:score": "node scripts/panem-score.mjs"
   },
   "dependencies": {
     "@remotion/captions": "4.0.543",

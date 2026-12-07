@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "status": "not-ready",
+  "readyForCandidate": false,
+  "artworkReview": "pending",
+  "audioReview": "pending",
+  "soundMix": "pending",
+  "note": "Solo pasar a readyForCandidate tras comprobar los activos reales de los 46 planos, las voces completas, la sincronía, el sonido y la calidad visual. No es autorización para publicación."
+}

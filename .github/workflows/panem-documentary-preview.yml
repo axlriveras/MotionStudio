@@ -1,0 +1,42 @@
+name: Panem - Revisión de línea de tiempo integral
+on:
+  push:
+    branches:
+      - feat/axl-rivera-panem
+    paths:
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemDocumentary.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/documentary-*.json'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/**'
+      - 'public/brands/axl-rivera/projects/panem-sistema-de-poder/voice/**'
+      - '.github/workflows/panem-documentary-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: panem-documentary-preview
+  cancel-in-progress: true
+jobs:
+  stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx remotion browser ensure
+      - name: Fotogramas de todos los planos, no render final
+        shell: bash
+        run: |
+          mkdir -p out/panem-documentary
+          frames=$(node -e 'const p=require("./src/brands/axl-rivera/projects/panem-sistema-de-poder/documentary-timeline.json");console.log(p.shots.map(s=>s.from+Math.floor(s.duration*0.65)).join(","))')
+          npm run render -- ARPanemDocumental out/panem-documentary/frames --frames="$frames" --image-format=png --sequence --scale=0.5 --is-production=false --props='{"preview":true}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-documentary-stills-preview
+          path: out/panem-documentary
+          retention-days: 5
+          if-no-files-found: error

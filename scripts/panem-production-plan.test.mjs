@@ -1,0 +1,21 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const dir=new URL('../src/brands/axl-rivera/projects/panem-sistema-de-poder/',import.meta.url);
+const read=p=>readFileSync(new URL(p,dir),'utf8').trim();
+const plan=JSON.parse(read('production-plan.json'));
+test('Panem: inventario y textos completos sin confundir planificación con activos reales',()=>{
+  assert.deepEqual(plan.chapters.map(x=>x.number),[2,3,4,5,6,7,8]);
+  const ids=plan.assets.map(a=>a.id),paths=plan.assets.map(a=>a.path);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.equal(new Set(paths).size,paths.length);
+  assert.ok(ids.length>=40);
+  assert.deepEqual(plan.chapters.flatMap(c=>c.assetIds),ids);
+  assert.ok(plan.assets.every(a=>['planned-not-generated','generated-local-preview-not-in-git'].includes(a.status)));
+  assert.equal(plan.chapters.reduce((a,c)=>a+Array.from(read(c.voiceFile)).length,0),plan.voice.newScriptCharacters);
+  assert.ok(plan.voice.newScriptCharacters<=10000);
+  assert.equal(plan.voice.confirmedNewCredits,3094);
+  assert.equal(plan.voice.confirmedNewSynthesisCharacters,7033);
+  const text=plan.chapters.map(c=>read(c.voiceFile)).join(' ');
+  for(const phrase of ['economía extractiva','electricidad es intermitente','agentes de la paz','veinte','cinco','probabilidad absoluta','Veinticuatro tributos','panem et circenses','David Hume','orden que, en realidad, depende de ella'])assert.ok(text.includes(phrase),phrase);
+});
