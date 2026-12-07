@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "id": "fragmentacion/cerca",
+  "globalFrom": 5897,
+  "chapterFrom": 1658,
+  "duration": 258,
+  "fps": 30,
+  "audio": "voice/fragmentacion.mp3",
+  "cues": [
+    {
+      "from": 0,
+      "to": 75,
+      "text": "La novela abre con Katniss viviendo junto"
+    },
+    {
+      "from": 75,
+      "to": 152,
+      "text": "a una cerca que delimita el Distrito Doce"
+    },
+    {
+      "from": 152,
+      "to": 206,
+      "text": "y cazando fuera de ella,"
+    },
+    {
+      "from": 217,
+      "to": 246,
+      "text": "algo prohibido."
+    }
+  ],
+  "shots": [
+    {
+      "id": "settlement",
+      "from": 0,
+      "to": 75
+    },
+    {
+      "id": "boundary",
+      "from": 75,
+      "to": 152
+    },
+    {
+      "id": "forest",
+      "from": 152,
+      "to": 258
+    }
+  ]
+}

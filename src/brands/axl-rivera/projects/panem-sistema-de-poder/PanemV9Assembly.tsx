@@ -3,7 +3,10 @@ import {AbsoluteFill,Sequence} from 'remotion';
 import {PanemV8Assembly} from './PanemV8Assembly';
 import {PanemV9Mine,mineDuration} from './PanemV9Mine';
 import mine from './v9-mine-plan.json';
+import {PanemV9Fence,fenceDuration} from './PanemV9Fence';
+import fence from './v9-fence-plan.json';
 export const PanemV9Assembly:FC<{photography:boolean;finish:boolean}>=({photography,finish})=><AbsoluteFill>
  <PanemV8Assembly photography={photography} finish={finish}/>
  <Sequence name="V9 · Distrito 12 / mina" from={mine.globalFrom} durationInFrames={mineDuration}><PanemV9Mine voice={false} sound={true}/></Sequence>
+ <Sequence name="V9 · Distrito 12 / perímetro" from={fence.globalFrom} durationInFrames={fenceDuration}><PanemV9Fence voice={false} sound={true}/></Sequence>
 </AbsoluteFill>;

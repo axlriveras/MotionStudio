@@ -46,8 +46,15 @@ function useWorldMaterials(){
   const floorMat=new THREE.MeshStandardMaterial({map:floor,bumpMap:floorBump,bumpScale:.19,roughness:.72,color:'#b3b6ae'});
   const timber=new THREE.MeshStandardMaterial({map:woodT,bumpMap:woodT,bumpScale:.055,roughness:.94,color:'#a59884'});
   const metal=new THREE.MeshStandardMaterial({map:steelT,bumpMap:steelT,bumpScale:.018,roughness:.72,metalness:.38,color:'#b8b5a9'});
-  const coal=new THREE.MeshStandardMaterial({map:rockT,bumpMap:bump,bumpScale:.11,roughness:.77,color:'#a4aca6',flatShading:true});
-  return {rockMat,floorMat,timber,metal,coal};
+  // Coal is not light-colored host rock: a separate dark, fractured material.
+  const coalCanvas=canvas(256),cc=coalCanvas.getContext('2d')!,cr=seed(1448);
+  cc.fillStyle='#181c1d';cc.fillRect(0,0,256,256);
+  for(let i=0;i<18000;i++){const v=13+Math.floor(cr()*32);cc.fillStyle='rgba('+v+','+(v+3)+','+(v+5)+',.6)';cc.fillRect(cr()*256,cr()*256,1+cr()*4,1+cr()*2);}
+  for(let i=0;i<200;i++){const x=cr()*256,y=cr()*256;cc.strokeStyle='rgba(110,122,125,.16)';cc.lineWidth=.5;cc.beginPath();cc.moveTo(x,y);cc.lineTo(x+cr()*24,y-cr()*12);cc.stroke();}
+  const coalT=tex(coalCanvas);
+  const coal=new THREE.MeshStandardMaterial({map:coalT,roughness:.69,metalness:.10,color:'#b2b9b8',flatShading:true});
+  const rail=new THREE.MeshStandardMaterial({color:'#666b69',metalness:.58,roughness:.39,map:steelT});
+  return {rockMat,floorMat,timber,metal,coal,rail};
  },[]);
 }
 type Materials=ReturnType<typeof useWorldMaterials>;
@@ -77,8 +84,8 @@ function Tunnel({m}:{m:Materials}){
     <Box at={[0,2.66,0]} size={[4.34,.28,.32]} mat={m.timber}/>
    </group>;})}
   {[-.57,.57].map(x=><group key={x}>
-   <Box at={[x,.075,-16]} size={[.13,.10,42]} mat={m.metal} shadow={false}/>
-   <Box at={[x,.151,-16]} size={[.165,.055,42]} mat={m.metal} shadow={false}/>
+   <Box at={[x,.075,-16]} size={[.13,.10,42]} mat={m.rail} shadow={false}/>
+   <Box at={[x,.151,-16]} size={[.165,.055,42]} mat={m.rail} shadow={false}/>
   </group>)}
   {Array.from({length:58},(_,i)=><Box key={i} at={[0,.028,4-i*.71]} size={[1.89,.105,.22]} mat={m.timber} shadow={false}/>)}
   <Box at={[-2.19,1.94,-16]} size={[.07,.07,42]} mat={m.metal} shadow={false}/>
@@ -102,7 +109,7 @@ function Cart({m,z}:{m:Materials;z:number}){
     {[-.75,0,.75].map(k=><Box key={k} at={[s*.735,.89,k]} size={[.095,.67,.08]} mat={m.metal}/>)}
     {[-.75,.75].map(k=><mesh key={k} position={[s*.60,.25,k]} rotation={[0,0,Math.PI/2]} material={m.metal} castShadow receiveShadow><cylinderGeometry args={[.25,.25,.19,24]}/></mesh>)}
    </group>)}
-   {r.map((v,i)=><mesh key={i} material={m.coal} position={[v.x,v.y,v.z]} rotation={[v.angle,v.angle*.7,v.angle*1.2]} scale={[v.s*1.2,v.s*.75,v.s]} castShadow receiveShadow><icosahedronGeometry args={[1,1]}/></mesh>)}
+   {r.map((v,i)=><mesh key={i} material={m.coal} position={[v.x,v.y,v.z]} rotation={[v.angle,v.angle*.7,v.angle*1.2]} scale={[v.s*1.2,v.s*.75,v.s]} castShadow receiveShadow><icosahedronGeometry args={[1,0]}/></mesh>)}
  </group>;
 }
 function Lamp({z,index}:{z:number;index:number}){

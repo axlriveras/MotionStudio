@@ -260,3 +260,6 @@ V7 descartada como dirección artística principal por el propietario; aprobó l
 
 
 V9.1: revisados seis fotogramas reales de 47945645437 (artefacto 16116657226). Se corrige oscuridad, uniformidad de roca, carbón oculto y cámara bloqueada por la vagoneta. Conservados narración y montaje. La ejecución corregida debe inspeccionarse antes de extender el escenario. No hay nuevas llamadas pagadas, ni fusión con main.
+
+
+V9.2: la cámara corregida se verificó visualmente en 16117486187; carga completa, pero carbón demasiado claro. Se crea material propio de carbón y raíles, y nueva cinemática de perímetro en la rama feat/panem-v9-cinematics, con 258 frames, tres tomas, bosque y niebla; integrada como reemplazo silencioso de voz. Mantener versión de revisión. Renders nuevos aún por inspeccionar; no se ha aprobado ni exportado el documental íntegro.
