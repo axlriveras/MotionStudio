@@ -24,8 +24,8 @@ function useWorldMaterials(){
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
    const i=(y*n+x)*4;
    const strata=Math.sin(y*.068+Math.sin(x*.035)*2.6)*.5+Math.sin(x*.018+y*.021)*.35+Math.sin(x*.28-y*.083)*.09;
-   const v=THREE.MathUtils.clamp(64+strata*31+(r()-.5)*35,19,111);
-   im.data.set([v*.91,v*.94,v,255],i);const b=128+strata*44+(r()-.5)*34;hm.data.set([b,b,b,255],i);
+   const v=THREE.MathUtils.clamp(84+strata*41+(r()-.5)*45,24,153);
+   im.data.set([v*.91,v*.98,v,255],i);const b=128+strata*44+(r()-.5)*34;hm.data.set([b,b,b,255],i);
   }
   ctx.putImageData(im,0,0);hc.putImageData(hm,0,0);
   for(let i=0;i<180;i++){
@@ -41,11 +41,11 @@ function useWorldMaterials(){
   const rockT=tex(rock),bump=tex(h,false),woodT=tex(wood),steelT=tex(steel);
   const floor=rockT.clone();floor.repeat.set(4,12);floor.needsUpdate=true;
   const floorBump=bump.clone();floorBump.repeat.set(4,12);floorBump.needsUpdate=true;
-  const rockMat=new THREE.MeshStandardMaterial({map:rockT,bumpMap:bump,bumpScale:.14,roughness:.94,color:'#a2a6a0',side:THREE.DoubleSide});
-  const floorMat=new THREE.MeshStandardMaterial({map:floor,bumpMap:floorBump,bumpScale:.14,roughness:.54,color:'#969b96'});
+  const rockMat=new THREE.MeshStandardMaterial({map:rockT,bumpMap:bump,bumpScale:.22,roughness:.88,color:'#b9bcb7',side:THREE.DoubleSide});
+  const floorMat=new THREE.MeshStandardMaterial({map:floor,bumpMap:floorBump,bumpScale:.19,roughness:.72,color:'#b3b6ae'});
   const timber=new THREE.MeshStandardMaterial({map:woodT,bumpMap:woodT,bumpScale:.055,roughness:.94,color:'#a59884'});
-  const metal=new THREE.MeshStandardMaterial({map:steelT,roughness:.54,metalness:.68,color:'#a6a39b'});
-  const coal=new THREE.MeshStandardMaterial({map:rockT,bumpMap:bump,bumpScale:.065,roughness:.62,color:'#9a9c95'});
+  const metal=new THREE.MeshStandardMaterial({map:steelT,bumpMap:steelT,bumpScale:.018,roughness:.72,metalness:.38,color:'#b8b5a9'});
+  const coal=new THREE.MeshStandardMaterial({map:rockT,bumpMap:bump,bumpScale:.11,roughness:.77,color:'#a4aca6',flatShading:true});
   return {rockMat,floorMat,timber,metal,coal};
  },[]);
 }
@@ -55,14 +55,14 @@ function Box({at=[0,0,0],size,mat,rotation=[0,0,0],shadow=true}:{at?:V;size:V;ma
 }
 function Tunnel({m}:{m:Materials}){
  const shell=useMemo(()=>{
-  const seg=28,rings=43,positions:number[]=[],uv:number[]=[],indices:number[]=[],r=seed(107);
+  const seg=48,rings=86,positions:number[]=[],uv:number[]=[],indices:number[]=[],r=seed(107);
   for(let k=0;k<=rings;k++){
-   const z=5-k*1.03;
+   const z=5-k*.515;
    for(let i=0;i<=seg;i++){
     const a=i/seg*Math.PI*2;
-    const radius=1+.085*Math.sin(a*7+z*.85)+.07*Math.sin(a*13-z*.52)+.06*(r()-.5);
+    const radius=1+.105*Math.sin(a*7+z*.85)+.095*Math.sin(a*13-z*.52)+.12*(r()-.5);
     const x=2.72*Math.cos(a)*radius,y=Math.max(-.20,1.41+1.93*Math.sin(a)*radius);
-    positions.push(x,y,z);uv.push(i/seg*3,k/4.5);
+    positions.push(x,y,z);uv.push(i/seg*3,k/9);
    }
   }
   for(let k=0;k<rings;k++)for(let i=0;i<seg;i++){const a=k*(seg+1)+i,b=a+seg+1;indices.push(a,b,a+1,b,b+1,a+1);}
@@ -87,13 +87,13 @@ function Tunnel({m}:{m:Materials}){
 function Rubble({m}:{m:Materials}){
  const ref=useRef<THREE.InstancedMesh>(null);
  useLayoutEffect(()=>{const mesh=ref.current;if(!mesh)return;const r=seed(440),o=new THREE.Object3D(),color=new THREE.Color();
- for(let i=0;i<300;i++){const side=i%2?1:-1;o.position.set(side*(1.2+r()*1.28),.02+r()*.15,4-r()*42);o.rotation.set(r()*6,r()*6,r()*6);const s=.07+Math.pow(r(),2)*.30;o.scale.set(s*(1+r()),s*(.4+r()),s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);color.setRGB(.47+r()*.26,.48+r()*.26,.47+r()*.26);mesh.setColorAt(i,color);}
+ for(let i=0;i<300;i++){const side=i%2?1:-1;o.position.set(side*(1.2+r()*1.28),.02+r()*.15,4-r()*42);o.rotation.set(r()*6,r()*6,r()*6);const s=.06+Math.pow(r(),2)*.23;o.scale.set(s*(1+r()),s*(.4+r()),s);o.updateMatrix();mesh.setMatrixAt(i,o.matrix);color.setRGB(.64+r()*.28,.65+r()*.28,.64+r()*.28);mesh.setColorAt(i,color);}
  mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();
  },[]);
- return <instancedMesh ref={ref} args={[undefined,m.coal,300]} receiveShadow><icosahedronGeometry args={[1,1]}/></instancedMesh>;
+ return <instancedMesh ref={ref} args={[undefined,m.coal,300]} receiveShadow><icosahedronGeometry args={[1,0]}/></instancedMesh>;
 }
 function Cart({m,z}:{m:Materials;z:number}){
- const r=useMemo(()=>{const a=seed(56);return Array.from({length:38},()=>({x:(a()-.5)*1.13,z:(a()-.5)*1.62,y:.82+a()*.23,s:.13+a()*.13,angle:a()*6}));},[]);
+ const r=useMemo(()=>{const a=seed(56);return Array.from({length:64},()=>({x:(a()-.5)*1.10,z:(a()-.5)*1.60,y:1.14+a()*.20,s:.11+a()*.12,angle:a()*6}));},[]);
  return <group position={[0,0,z]}>
   <Box at={[0,.45,0]} size={[1.58,.16,2.18]} mat={m.metal}/>
   <Box at={[0,.60,0]} size={[1.40,.15,1.91]} mat={m.metal}/>
@@ -108,8 +108,8 @@ function Lamp({z,index}:{z:number;index:number}){
  return <group position={[-1.76,2.34,z]}>
   <mesh><sphereGeometry args={[.095,12,10]}/><meshStandardMaterial color="#fbdab1" emissive="#ffc47e" emissiveIntensity={4}/></mesh>
   <mesh position={[0,.13,0]}><cylinderGeometry args={[.17,.21,.13,14]}/><meshStandardMaterial color="#393a32" roughness={.8} metalness={.55}/></mesh>
-  <pointLight color="#ffd4a0" intensity={index===0?31:22} distance={8.5} decay={2}/>
-  <mesh position={[.13,-.84,0]} rotation={[0,0,.14]}><coneGeometry args={[.67,1.75,24,1,true]}/><meshBasicMaterial color="#e9bb84" transparent opacity={.027} depthWrite={false} side={THREE.DoubleSide} blending={THREE.AdditiveBlending}/></mesh>
+  <pointLight color="#ffd4a0" intensity={index===0?46:33} distance={8.5} decay={2}/>
+  <mesh position={[.13,-.84,0]} rotation={[0,0,.14]}><coneGeometry args={[.67,1.75,24,1,true]}/><meshBasicMaterial color="#e9bb84" transparent opacity={.013} depthWrite={false} side={THREE.DoubleSide} blending={THREE.AdditiveBlending}/></mesh>
  </group>;
 }
 function Air({frame}:{frame:number}){
@@ -120,9 +120,9 @@ function Air({frame}:{frame:number}){
  return <points geometry={geo}><pointsMaterial color="#e8c498" size={.022} sizeAttenuation transparent opacity={.32} depthWrite={false}/></points>;
 }
 function cameraAt(f:number):{pos:V;look:V;fov:number}{
- if(f<90){const t=smooth(f/89);return {pos:vec([.24,1.42,3.65],[.02,1.38,.85],t),look:vec([0,1.17,-8.4],[0,1.22,-11],t),fov:51};}
- if(f<169){const t=smooth((f-90)/78);return {pos:vec([1.66,1.29,-3.30],[1.29,1.21,-4.48],t),look:vec([-.15,.80,-6.1],[.06,.86,-6.7],t),fov:52};}
- const t=smooth((f-169)/125);return {pos:vec([.25,.80,-1.1],[.18,1.18,-5.5],t),look:vec([0,.94,-12],[0,1.24,-20],t),fov:50};
+ if(f<90){const t=smooth(f/89);return {pos:vec([.48,1.66,3.65],[.22,1.56,1.1],t),look:vec([0,1.26,-8.4],[0,1.28,-11],t),fov:54};}
+ if(f<169){const t=smooth((f-90)/78);return {pos:vec([1.86,2.35,-3.85],[1.45,2.45,-4.95],t),look:vec([0,1.05,-7.55],[0,1.24,-7.55],t),fov:57};}
+ const t=smooth((f-169)/125);return {pos:vec([-.92,1.30,-1.1],[-.74,1.42,-5.1],t),look:vec([.10,1.22,-17],[.18,1.25,-23],t),fov:56};
 }
 function Rig({frame}:{frame:number}){
  const camera=useThree(s=>s.camera) as THREE.PerspectiveCamera;
@@ -133,13 +133,14 @@ function Rig({frame}:{frame:number}){
 function World({frame}:{frame:number}){
  const m=useWorldMaterials();
  // Authored positions describe a fictional set, not an actual mining site.
- const cartZ=-6.25-(frame>=169?(frame-169)*.017:0);
+ const cartZ=frame<169?-7.45:-12.6-(frame-169)*.032;
  return <>
   <color attach="background" args={['#111719']}/><fogExp2 attach="fog" args={['#1e2628',.076]}/>
   <Rig frame={frame}/>
-  <ambientLight intensity={.46} color="#b8c9c7"/>
-  <directionalLight position={[1.4,3.1,5]} intensity={1.0} color="#c9dadd"/>
-  <spotLight position={[1.15,2.45,-3.1]} target-position={[0,.55,-6.1]} color="#ffe1b3" angle={.68} penumbra={.72} intensity={41} distance={11} castShadow shadow-mapSize-width={512} shadow-mapSize-height={512} shadow-bias={-.0007}/>
+  <ambientLight intensity={.72} color="#b8c9c7"/>
+  <directionalLight position={[1.4,3.1,5]} intensity={1.45} color="#c9dadd"/>
+  <pointLight position={[.40,2.32,-6.35]} color="#e4bc90" intensity={17} distance={5.8}/>
+  <spotLight position={[1.15,2.45,-3.1]} target-position={[0,1.10,-7.45]} color="#ffe1b3" angle={.68} penumbra={.72} intensity={56} distance={12} castShadow shadow-mapSize-width={512} shadow-mapSize-height={512} shadow-bias={-.0007}/>
   <Tunnel m={m}/><Rubble m={m}/><Cart m={m} z={cartZ}/><Cart m={m} z={-17.8}/>
   {[1,-4.6,-10.2,-15.8,-21.4,-27,-32.6].map((z,i)=><Lamp key={z} z={z} index={i}/>)}
   <Air frame={frame}/>
@@ -148,8 +149,8 @@ function World({frame}:{frame:number}){
 function Finish(){
  const f=useCurrentFrame();
  return <AbsoluteFill style={{pointerEvents:'none'}}>
-  <AbsoluteFill style={{background:'radial-gradient(ellipse at 49% 47%,transparent 36%,rgba(3,7,9,.63) 100%)'}}/>
-  <AbsoluteFill style={{background:'linear-gradient(180deg,#080c0d8c,transparent 24%,transparent 73%,#080b0dd9 100%)'}}/>
+  <AbsoluteFill style={{background:'radial-gradient(ellipse at 49% 47%,transparent 36%,rgba(3,7,9,.43) 100%)'}}/>
+  <AbsoluteFill style={{background:'linear-gradient(180deg,#080c0d8c,transparent 24%,transparent 75%,#080b0db5 100%)'}}/>
   <svg width="100%" height="100%" viewBox="0 0 720 1280" preserveAspectRatio="none"><defs><filter id="minegrain"><feTurbulence type="fractalNoise" baseFrequency=".83" numOctaves="2" seed={11+Math.floor(f/2)%19}/></filter></defs><rect width="720" height="1280" opacity=".035" filter="url(#minegrain)" style={{mixBlendMode:'soft-light'}}/></svg>
  </AbsoluteFill>;
 }

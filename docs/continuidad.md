@@ -257,3 +257,6 @@ Selección local actualizada en panem-v6-work/revise.py: 35 intervalos de edici�
 ## V7/V8 y nueva rama V9
 
 V7 descartada como dirección artística principal por el propietario; aprobó la dirección del piloto V8 y solicitó más textura, VFX y profundidad. V8 FX usa Three.js y efectos deterministas; CI de 47943322617 produjo fotogramas y comparación animada nativa. V8 economía conserva ocho intervalos y 1827 frames, con dos placas locales (mina y escasez) y reconstrucciones conceptuales. Corrección de cámara en c3c76ce6e2bb48f00826bad45bcae3411220b4cd; CI general superado, revisión nativa en 47945126636. V9 desarrolla un entorno continuo tipo cinemática de motor 3D, tres planos en la mina del Distrito 12. Se conserva V8 y se abre feat/panem-v9-cinematics. No se toca main, ni se publican recreaciones o referencias de terceros; sigue pendiente render integral y escucha/ASR, derechos y activos de los otros capítulos. Consultar docs/brands/axl-rivera/panem-v9-cinematics.md. No confundir render técnico con aprobación artística.
+
+
+V9.1: revisados seis fotogramas reales de 47945645437 (artefacto 16116657226). Se corrige oscuridad, uniformidad de roca, carbón oculto y cámara bloqueada por la vagoneta. Conservados narración y montaje. La ejecución corregida debe inspeccionarse antes de extender el escenario. No hay nuevas llamadas pagadas, ni fusión con main.
