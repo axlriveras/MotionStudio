@@ -23,6 +23,7 @@ try{
   mkdirSync(assets,{recursive:true});
   writeFileSync(join(assets,'tone.wav'),wav(8,220));writeFileSync(join(assets,'music.wav'),wav(8,110));
   writeFileSync(join(assets,'image.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#123456"/><circle cx="50" cy="50" r="30" fill="#eab543"/></svg>');
+  writeFileSync(join(assets,'overlay.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="65" cy="45" r="17" fill="#dc9f40"/></svg>');
   const clipEntry=join(dir,'clip.tsx');
   writeFileSync(clipEntry,"import React from 'react'; import {AbsoluteFill,Composition,registerRoot} from 'remotion'; const Clip=()=> <AbsoluteFill style={{backgroundColor:'#86c5d8'}}/>; registerRoot(()=> <Composition id='Clip' component={Clip} width={360} height={640} fps={30} durationInFrames={24}/>);");
   run(['render',clipEntry,'Clip',join(assets,'clip.mp4'),'--codec=h264','--is-production=false','--concurrency=1']);
@@ -37,7 +38,9 @@ try{
     {kind:'timeline',events:[{date:'01',label:'First'},{date:'02',label:'Second'}]},
     {kind:'map',paths:['M100 100L900 120L750 530L210 500Z'],markers:[{x:400,y:300,label:'Point'}]},
     {kind:'image',src:'image.svg'},
+    {kind:'image',src:'image.svg',fit:'cover',layout:'full-bleed',camera:{move:'push',intensity:.7,layers:[{src:'overlay.svg',depth:1}]},grade:{contrast:1.1,saturation:.8}},
     {kind:'video',src:'clip.mp4'},
+    {kind:'video',src:'clip.mp4',fit:'cover',layout:'full-bleed',showTitle:true,grade:{vignette:.2}},
     {kind:'lottie',src:'motion.json'},
   ];
   const projectData={version:1,brand:'ci-technical',project,width:360,height:640,fps:30,
@@ -51,6 +54,6 @@ try{
   const m=JSON.parse(run(['ffprobe','-v','error','-show_format','-show_streams','-of','json',out],true));
   const errors=checkMedia(m,{width:360,height:640,fps:30},{requireAudio:true});
   if(errors.length)throw Error(errors.join('\n'));
-  if(Math.abs(Number(m.format.duration)-(154-20)/30)>.12)throw Error('Duración editorial incorrecta: '+m.format.duration);
-  console.log('Prueba editorial aprobada: 11 tipos de escenas, transiciones, audio AAC, subtítulos y duración.');
+  if(Math.abs(Number(m.format.duration)-(specs.length*14-(specs.length-1)*2)/30)>.12)throw Error('Duración editorial incorrecta: '+m.format.duration);
+  console.log('Prueba editorial aprobada: 11 tipos de escenas y 2 variantes cinematográficas, transiciones, audio AAC, subtítulos y duración.');
 }finally{rmSync(dir,{recursive:true,force:true});rmSync(assets,{recursive:true,force:true});}

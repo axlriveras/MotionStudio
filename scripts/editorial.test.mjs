@@ -11,3 +11,17 @@ test('invalid gauge rejected',()=>{const p=base();p.scenes=[{id:'g',kind:'gauge'
 test('invalid edge rejected',()=>{const p=base();p.scenes=[{id:'d',kind:'diagram',title:'Diagram',frames:50,nodes:[{id:'a',x:100,y:100,label:'A'}],edges:[{from:'a',to:'b'}]}];assert.equal(projectSchema.safeParse(p).success,false);});
 test('audio and captions must fit timeline',()=>{const p=base();p.audio=[{src:'voice.mp3',role:'voice',from:100,frames:20}];p.captions=[{text:'test',startMs:3900,endMs:4000}];assert.equal(projectSchema.safeParse(p).success,false);});
 test('project assets cannot escape brand namespace',()=>{assert.throws(()=>assetPath({brand:'test',project:'test'},'../other.mp3'));assert.throws(()=>assetPath({brand:'test',project:'test'},'https://example.com/a'));const p=base();p.audio=[{src:'audio/voice.mp3',role:'voice',from:0,frames:30}];assert.deepEqual(projectAssets(projectSchema.parse(p)),['brands/test/projects/test/audio/voice.mp3']);});
+
+test('camera layers are validated and included in project assets',()=>{
+  const p=base();p.scenes=[{id:'cinematic',kind:'image',title:'Cinematic',frames:50,src:'background.png',layout:'full-bleed',fit:'cover',camera:{move:'push',layers:[{src:'foreground.png',depth:1}]},grade:{contrast:1.2}}];
+  const parsed=projectSchema.parse(p);
+  assert.deepEqual(projectAssets(parsed),['brands/test/projects/test/background.png','brands/test/projects/test/foreground.png']);
+  p.scenes[0].camera.layers[0].src='../outside.png';
+  assert.equal(projectSchema.safeParse(p).success,false);
+});
+test('camera and grade reject out-of-range parameters',()=>{
+  const p=base();p.scenes=[{id:'cinematic',kind:'image',title:'Cinematic',frames:50,src:'background.png',camera:{move:'push',intensity:2}}];
+  assert.equal(projectSchema.safeParse(p).success,false);
+  delete p.scenes[0].camera;p.scenes[0].grade={contrast:5};
+  assert.equal(projectSchema.safeParse(p).success,false);
+});

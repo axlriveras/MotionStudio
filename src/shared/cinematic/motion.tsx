@@ -16,15 +16,15 @@ export function cameraPose(progress:number,move:CameraMove,intensity=1){
   }
 }
 export function CinematicShot({layers,move='static',intensity=1,frames,children,style}:{layers:readonly CinematicLayer[];move?:CameraMove;intensity?:number;frames?:number;children?:ReactNode;style?:CSSProperties}){
-  const frame=useCurrentFrame(),{durationInFrames,width}=useVideoConfig();
+  const frame=useCurrentFrame(),{durationInFrames}=useVideoConfig();
   const t=interpolate(frame,[0,Math.max(1,(frames??durationInFrames)-1)],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.inOut(Easing.sin)});
   const pose=cameraPose(t,move,intensity);
   return <AbsoluteFill style={{background:'#101010',overflow:'hidden',...style}}>
     {layers.map((layer,index)=>{
       const depth=clamp(layer.depth,0,1);
       const scale=1+(pose.scale-1)*(0.45+depth*.55);
-      const x=pose.x*width*(0.45+depth*.55);
-      return <AbsoluteFill key={index} style={{opacity:clamp(layer.opacity??1,0,1),transform:`translateX(${x}px) scale(${scale})`}}>
+      const x=pose.x*100*(0.45+depth*.55);
+      return <AbsoluteFill key={index} style={{opacity:clamp(layer.opacity??1,0,1),transform:`translateX(${x}%) scale(${scale})`}}>
         <Img src={layer.src} style={{width:'100%',height:'100%',objectFit:layer.fit??'cover'}}/>
       </AbsoluteFill>;
     })}

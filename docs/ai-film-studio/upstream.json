@@ -176,17 +176,23 @@
   "libraries": [
     {
       "name": "@remotion/three",
-      "mode": "optional-npm",
-      "version": "match-remotion"
+      "mode": "npm-pinned",
+      "version": "4.0.543"
     },
     {
       "name": "three",
-      "mode": "optional-npm"
+      "mode": "npm-pinned",
+      "version": "0.187.0"
     },
     {
       "name": "@react-three/fiber",
-      "mode": "optional-npm",
-      "major": 9
+      "mode": "npm-pinned",
+      "version": "9.8.2"
+    },
+    {
+      "name": "@types/three",
+      "mode": "npm-pinned-dev",
+      "version": "0.187.0"
     }
   ]
 }

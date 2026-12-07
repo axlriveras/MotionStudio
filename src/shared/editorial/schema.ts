@@ -25,6 +25,24 @@ const base = {
 const point = z.object({x: finite.min(0).max(1000), y: finite.min(0).max(650)}).strict();
 const node = point.extend({id: slug, label: z.string().min(1).max(48), icon: z.enum(['server','chip','fan','database','globe','bolt','clock','box']).default('box')});
 const edge = z.object({from: slug, to: slug}).strict();
+const mediaLayout = {
+  layout: z.enum(['editorial','full-bleed']).optional(),
+  showTitle: z.boolean().optional(),
+  grade: z.object({
+    contrast: finite.min(.5).max(1.5).optional(),
+    saturation: finite.min(0).max(2).optional(),
+    warmth: finite.min(0).max(.35).optional(),
+    vignette: finite.min(0).max(.75).optional(),
+  }).strict().optional(),
+};
+const camera = z.object({
+  move: z.enum(['static','push','pull','pan-left','pan-right']).default('static'),
+  intensity: finite.min(0).max(1).default(1),
+  layers: z.array(z.object({
+    src: asset, depth: finite.min(0).max(1), opacity: finite.min(0).max(1).default(1),
+    fit: z.enum(['contain','cover']).default('cover'),
+  }).strict()).max(8).default([]),
+}).strict();
 const scene = z.discriminatedUnion('kind', [
   z.object({...base, kind: z.literal('title'), emphasis: text.optional(), treatment: z.enum(['underline','strike','highlight']).default('underline')}).strict(),
   z.object({...base, kind: z.literal('stat'), value: finite, unit: z.string().max(24).default(''), decimals: integer.max(3).default(0), label: text}).strict(),
@@ -34,8 +52,8 @@ const scene = z.discriminatedUnion('kind', [
   z.object({...base, kind: z.literal('diagram'), nodes: z.array(node).min(1).max(12), edges: z.array(edge).max(30)}).strict(),
   z.object({...base, kind: z.literal('timeline'), events: z.array(z.object({date: z.string().min(1).max(30), label: text}).strict()).min(1).max(6)}).strict(),
   z.object({...base, kind: z.literal('map'), paths: z.array(z.string().min(1).max(50000)).min(1).max(200), markers: z.array(point.extend({label: z.string().min(1).max(48)})).max(12).default([])}).strict(),
-  z.object({...base, kind: z.literal('image'), src: asset, fit: z.enum(['contain','cover']).default('contain')}).strict(),
-  z.object({...base, kind: z.literal('video'), src: asset, fit: z.enum(['contain','cover']).default('contain'), trimBefore: integer.default(0)}).strict(),
+  z.object({...base, ...mediaLayout, kind: z.literal('image'), src: asset, fit: z.enum(['contain','cover']).default('contain'), camera: camera.optional()}).strict(),
+  z.object({...base, ...mediaLayout, kind: z.literal('video'), src: asset, fit: z.enum(['contain','cover']).default('contain'), trimBefore: integer.default(0)}).strict(),
   z.object({...base, kind: z.literal('lottie'), src: asset}).strict(),
 ]);
 const audioTrack = z.object({
@@ -92,5 +110,5 @@ export function assetPath(project: Pick<EditorialProject,'brand'|'project'>, src
   return 'brands/'+slug.parse(project.brand)+'/projects/'+slug.parse(project.project)+'/'+asset.parse(src);
 }
 export function projectAssets(p: EditorialProject) {
-  return [...new Set([...(p.brandMark?[p.brandMark]:[]),...p.scenes.flatMap(s=>'src' in s?[s.src]:[]),...p.audio.map(a=>a.src),...p.sources.flatMap(s=>s.asset?[s.asset]:[])])].map(src=>assetPath(p,src));
+  return [...new Set([...(p.brandMark?[p.brandMark]:[]),...p.scenes.flatMap(s=>'src' in s?[s.src,...(s.kind==='image'?(s.camera?.layers.map(l=>l.src)??[]):[])]:[]),...p.audio.map(a=>a.src),...p.sources.flatMap(s=>s.asset?[s.asset]:[])])].map(src=>assetPath(p,src));
 }
