@@ -1,6 +1,7 @@
 import {createContext, useContext, useId, type ReactNode, type FC, type SVGProps} from 'react';
 import {staticFile} from 'remotion';
 import {nepTheme as P} from './theme';
+import {LogoArtwork, LogoPaper} from './BrandLogo';
 import {BOARD_WIDTH as W, BOARD_HEIGHT as H, clamp01, type CameraPose} from './motion';
 
 const BoardIds = createContext('nep-board');
@@ -115,8 +116,8 @@ export const PinnedNote: FC<Omit<PaperProps,'children'> & {label:string;lines:re
     {lines.map((line,i)=><BoardText key={i} x={24} y={88+i*31} fontSize={23} fontWeight={600}>{line}</BoardText>)}
     <Pin x={paper.width/2} y={3}/>
   </Paper>;
-export const DocumentCard: FC<Omit<PaperProps,'children'> & {label:string;title:string;subtitle?:string;source:string;excerpt:readonly string[];highlightIndex?:number;highlightProgress?:number;status?:string}> =
-  ({label,title,subtitle,source,excerpt,highlightIndex,highlightProgress=1,status,...paper}) => <Paper {...paper}>
+export const DocumentCard: FC<Omit<PaperProps,'children'> & {label:string;title:string;subtitle?:string;source:string;excerpt:readonly string[];highlightIndex?:number;highlightProgress?:number;status?:string;editorialLogo?:boolean}> =
+  ({label,title,subtitle,source,excerpt,highlightIndex,highlightProgress=1,status,editorialLogo=false,...paper}) => <Paper {...paper}>
     <CardHeader label={label} width={paper.width}/>
     <BoardText x={24} y={102} fontSize={39} fontWeight={800}>{title}</BoardText>
     {subtitle&&<BoardText x={24} y={138} fontSize={21} fill="#5c615a" fontWeight={500}>{subtitle}</BoardText>}
@@ -126,6 +127,7 @@ export const DocumentCard: FC<Omit<PaperProps,'children'> & {label:string;title:
       {i===highlightIndex&&<Marker x={33} y={199+i*22} width={paper.width-80} progress={highlightProgress}/>}
       <BoardText x={38} y={212+i*22} fontSize={16} fontWeight={i===highlightIndex?600:400}>{text}</BoardText>
     </g>)}
+    {editorialLogo&&<LogoArtwork x={24} y={paper.height-75} width={92}/>}
     {status&&<Stamp x={paper.width-195} y={paper.height-59} label={status} width={158}/>}
     <Tape x={paper.width/2-50} y={-17} angle={4}/>
   </Paper>;
@@ -157,8 +159,8 @@ export const MapCard: FC<Omit<PaperProps,'children'> & {label:string;source:stri
     </svg>
     <Mono x={24} y={paper.height-20} fontSize={12}>{source}</Mono>
   </Paper>;
-export const EditorialOverlay: FC<{label?:string;series?:string;range?:string;completion:number;children:ReactNode}> =
-  ({label='NAYARIT EN PUNTO',series='INVESTIGACIÓN VISUAL',range,completion,children}) => {
+export const EditorialOverlay: FC<{label?:string;series?:string;range?:string;completion:number;children:ReactNode;logoOpacity?:number}> =
+  ({label='NAYARIT EN PUNTO',series='INVESTIGACIÓN VISUAL',range,completion,children,logoOpacity=1}) => {
     const top=usePaint('top'),footer=usePaint('footer');
     return <g>
       <rect width={W} height={170} fill={top}/>
@@ -166,7 +168,8 @@ export const EditorialOverlay: FC<{label?:string;series?:string;range?:string;co
       <rect x={42} y={51} width={5} height={24} fill={P.red}/>
       <Mono x={58} y={68} fontSize={14} fill="#e2e2d8" fontWeight={700}>{label}</Mono>
       <Mono x={42} y={102} fontSize={12} fill="#a2a9a5">{series}</Mono>
-      {range&&<Mono x={678} y={102} fontSize={13} fill="#a2a9a5" textAnchor="end">{range}</Mono>}
+      {range&&<Mono x={520} y={102} fontSize={13} fill="#a2a9a5" textAnchor="end">{range}</Mono>}
+      <LogoPaper x={544} y={25} width={134} padding={10} opacity={logoOpacity}/>
       <Rule x1={42} y1={118} x2={678} y2={118} stroke="#9ca39e" opacity=".35"/>
       <rect x={42} y={1216} width={636} height={3} fill="#555d59"/>
       <rect x={42} y={1216} width={636*clamp01(completion)} height={3} fill={P.red}/>
@@ -179,9 +182,10 @@ export const EditorialCaption: FC<{number:string;label:string;title:string;detai
     <BoardText x={42} y={1083} fontSize={42} fill={P.paper} fontWeight={800}>{title}</BoardText>
     {detail&&<BoardText x={43} y={1131} fontSize={24} fill="#c1c5bd" fontWeight={500}>{detail}</BoardText>}
   </g>;
-export const ClosingSignature: FC<{label:string;lines:readonly [string,string];progress:number}> =
-  ({label,lines,progress}) => <g opacity={clamp01(progress)} transform={'translate(0 '+18*(1-clamp01(progress))+')'}>
+export const ClosingSignature: FC<{label:string;lines:readonly [string,string];progress:number;showLogo?:boolean}> =
+  ({label,lines,progress,showLogo=true}) => <g opacity={clamp01(progress)} transform={'translate(0 '+18*(1-clamp01(progress))+')'}>
     <rect width={W} height={H} fill="#0d1112" opacity=".20"/>
+    {showLogo&&<LogoPaper x={42} y={814} width={238} padding={18}/>}
     <rect x={42} y={984} width={56} height={5} fill={P.red}/>
     <Mono x={42} y={1025} fontSize={14} fill={P.gold}>{label}</Mono>
     <BoardText x={40} y={1096} fontSize={58} fill={P.paper} fontWeight={800}>{lines[0]}</BoardText>
