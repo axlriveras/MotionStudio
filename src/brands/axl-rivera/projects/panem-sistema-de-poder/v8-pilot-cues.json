@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "from": 7357,
+  "duration": 888,
+  "fps": 30,
+  "audio": "voice/teselas.mp3",
+  "audioStartFrame": 818,
+  "cues": [
+    {
+      "from": 0,
+      "to": 69,
+      "text": "Veamos el caso de Katniss."
+    },
+    {
+      "from": 84,
+      "to": 162,
+      "text": "A los doce años tenía cuatro papeletas:"
+    },
+    {
+      "from": 174,
+      "to": 249,
+      "text": "una obligatoria y tres por las raciones de"
+    },
+    {
+      "from": 249,
+      "to": 261,
+      "text": "su hogar."
+    },
+    {
+      "from": 276,
+      "to": 299,
+      "text": "A los dieciséis,"
+    },
+    {
+      "from": 312,
+      "to": 382,
+      "text": "después de solicitar esas raciones cada"
+    },
+    {
+      "from": 382,
+      "to": 426,
+      "text": "año, tenía veinte."
+    },
+    {
+      "from": 444,
+      "to": 513,
+      "text": "Una joven de esa misma edad que nunca"
+    },
+    {
+      "from": 513,
+      "to": 581,
+      "text": "necesitó teselas tendría cinco."
+    },
+    {
+      "from": 596,
+      "to": 674,
+      "text": "Cuatro veces más papeletas en el mismo"
+    },
+    {
+      "from": 674,
+      "to": 749,
+      "text": "sorteo, sin que eso permita calcular"
+    },
+    {
+      "from": 749,
+      "to": 827,
+      "text": "la probabilidad absoluta sin conocer el"
+    },
+    {
+      "from": 827,
+      "to": 868,
+      "text": "número total de entradas."
+    }
+  ],
+  "beats": [
+    {
+      "from": 0,
+      "to": 84,
+      "id": "reaping"
+    },
+    {
+      "from": 84,
+      "to": 174,
+      "id": "four"
+    },
+    {
+      "from": 174,
+      "to": 276,
+      "id": "one-plus-three"
+    },
+    {
+      "from": 276,
+      "to": 382,
+      "id": "years"
+    },
+    {
+      "from": 382,
+      "to": 444,
+      "id": "twenty"
+    },
+    {
+      "from": 444,
+      "to": 596,
+      "id": "comparison"
+    },
+    {
+      "from": 596,
+      "to": 674,
+      "id": "ratio"
+    },
+    {
+      "from": 674,
+      "to": 888,
+      "id": "uncertainty"
+    }
+  ]
+}
