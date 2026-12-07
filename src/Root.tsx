@@ -1,4 +1,6 @@
 import type {FC} from 'react';
+import {PanemV9Mine,mineDuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemV9Mine';
+import {PanemV9Assembly} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemV9Assembly';
 import {PanemV8Economy,economyDuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemV8Economy';
 import {PanemV8Assembly} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemV8Assembly';
 import {PanemV8Pilot} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemV8Pilot';
@@ -16,6 +18,8 @@ export const RemotionRoot: FC = () => (
     <Composition id="ARPanemApertura" component={PanemHybridOpening} durationInFrames={960} fps={30} width={1080} height={1920} defaultProps={{narration:true,captions:true}}/>
     <Composition id="ARPanemOrigen" component={PanemOrigin} durationInFrames={originDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemCorte4Revision" component={PanemCinematicReview} durationInFrames={cinematicReviewDuration} fps={30} width={540} height={960}/>
+    <Composition id="ARPanemV9Mina" component={PanemV9Mine} durationInFrames={mineDuration} fps={30} width={1080} height={1920} defaultProps={{voice:true,sound:true}}/>
+    <Composition id="ARPanemDocumentalV9Revision" component={PanemV9Assembly} durationInFrames={documentaryDuration} fps={30} width={1080} height={1920} defaultProps={{photography:true,finish:true}}/>
     <Composition id="ARPanemDocumentalV8Revision" component={PanemV8Assembly} durationInFrames={documentaryDuration} fps={30} width={1080} height={1920} defaultProps={{photography:true,finish:true}}/>
     <Composition id="ARPanemV8Economia" component={PanemV8Economy} durationInFrames={economyDuration} fps={30} width={1080} height={1920} defaultProps={{photography:true,finish:true}}/>
     <Composition id="ARPanemV8FX" component={PanemV8Pilot} durationInFrames={888} fps={30} width={1080} height={1920} defaultProps={{sound:true,photography:true,finish:true}}/>

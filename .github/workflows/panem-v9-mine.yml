@@ -1,0 +1,41 @@
+name: Panem V9 - cinemática Distrito 12
+on:
+  push:
+    branches: [feat/panem-v9-cinematics]
+permissions:
+  contents: read
+jobs:
+  mine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --test scripts/panem-v9-mine.test.mjs scripts/panem-v8-economy.test.mjs
+      - run: node scripts/panem-v9-mine-sound.mjs
+      - run: npx remotion browser ensure
+      - name: Render three camera angles and safe areas
+        run: |
+          mkdir -p out/panem-v9
+          npm run render -- ARPanemV9Mina out/panem-v9/stills --frames=20,70,100,145,185,265 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-mine-stills
+          path: out/panem-v9/stills
+          retention-days: 5
+          if-no-files-found: error
+      - name: Render complete native scene with original narration
+        run: npm run render -- ARPanemV9Mina out/panem-v9/mine-cinematic.mp4 --scale=0.3333333333333333 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac
+      - run: npm run media:probe -- out/panem-v9/mine-cinematic.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-mine-review
+          path: out/panem-v9
+          retention-days: 5
+          if-no-files-found: error

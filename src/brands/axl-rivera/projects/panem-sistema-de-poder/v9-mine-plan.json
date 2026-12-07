@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "id": "economia/carbon",
+  "globalFrom": 2842,
+  "chapterFrom": 430,
+  "duration": 295,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "cues": [
+    {
+      "from": 0,
+      "to": 72,
+      "text": "y el duodécimo, a la extracción de carbón."
+    },
+    {
+      "from": 90,
+      "to": 154,
+      "text": "Una red productiva sostiene al país,"
+    },
+    {
+      "from": 169,
+      "to": 240,
+      "text": "pero producir un recurso no equivale a"
+    },
+    {
+      "from": 240,
+      "to": 279,
+      "text": "controlar su distribución."
+    }
+  ],
+  "shots": [
+    {
+      "id": "tunnel",
+      "from": 0,
+      "to": 90,
+      "description": "Travelling a altura humana entre soportes de madera, raíles y luz de seguridad."
+    },
+    {
+      "id": "coal",
+      "from": 90,
+      "to": 169,
+      "description": "Plano de detalle de vagoneta de carbón, cámara baja y desplazamiento lateral."
+    },
+    {
+      "id": "network",
+      "from": 169,
+      "to": 295,
+      "description": "Plano de seguimiento de la vía hacia el túnel distante, con profundidad de campo atmosférica."
+    }
+  ]
+}
