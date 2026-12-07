@@ -1,4 +1,4 @@
-name: Panem V8 - piloto 3D
+name: Panem V8 - textura y profundidad
 on:
   push:
     branches: [feat/panem-v8-pilot]
@@ -21,13 +21,13 @@ jobs:
       - run: npx remotion browser ensure
       - name: Render 3D reference frames
         run: |
-          mkdir -p out/panem-v8
-          npm run render -- ARPanemV8PilotoTeselas out/panem-v8/stills --frames=100,225,350,420,580,650,800 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1 --props='{"sound":false,"photography":false}'
+          mkdir -p out/panem-v8-fx
+          npm run render -- ARPanemV8FX out/panem-v8-fx/stills --frames=100,225,350,420,580,650,800 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1 --props='{"sound":false,"photography":false,"finish":true}'
       - name: Render motion and original voice (comparison only)
-        run: npm run render -- ARPanemV8PilotoTeselas out/panem-v8/3d-comparison.mp4 --frames=444-673 --scale=0.5 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac --props='{"sound":false,"photography":false}'
+        run: npm run render -- ARPanemV8FX out/panem-v8-fx/3d-comparison.mp4 --frames=444-673 --scale=0.5 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac --props='{"sound":false,"photography":false,"finish":true}'
       - uses: actions/upload-artifact@v4
         with:
-          name: panem-v8-native-3d
-          path: out/panem-v8
+          name: panem-v8-fx-native
+          path: out/panem-v8-fx
           retention-days: 5
           if-no-files-found: error
