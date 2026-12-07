@@ -7,3 +7,5 @@ ARPanemDocumentalV9Revision conserva la composición V8 y sustituye exactamente 
 
 ## V9.1 — revisión de los seis fotogramas nativos
 El artefacto 16116657226 de la ejecución 47945645437 mostró un primer túnel funcional, pero iluminación demasiado oscura, roca demasiado uniforme y vagoneta que bloqueaba los planos 2 y 3. Se corrigen luz, material y relieve; los fragmentos de carbón se elevan hasta el borde visible, la cámara de detalle se eleva para mostrar la carga y el último plano conserva distancia con la vagoneta desplazándose en profundidad. Se inspeccionará la nueva salida; no afirmar fotorrealismo ni aprobación artística. El montaje conserva exactamente los 295 frames y la voz.
+
+La cámara de detalle queda parametrizada en v9-mine-camera.json. Prueba de proyección del volumen envolvente de la vagoneta en los 79 fotogramas, con la oscilación incluida, para proteger el encuadre vertical. Se cancela la ejecución sustituida cuando se sube una corrección nueva en la misma rama; se prioriza la revisión actual.

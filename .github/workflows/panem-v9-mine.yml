@@ -4,6 +4,9 @@ on:
     branches: [feat/panem-v9-cinematics]
 permissions:
   contents: read
+concurrency:
+  group: panem-v9-mine-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   mine:
     runs-on: ubuntu-latest

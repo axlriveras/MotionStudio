@@ -5,6 +5,7 @@ import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import plan from './v9-mine-plan.json';
+import detailCamera from './v9-mine-camera.json';
 
 type V=[number,number,number];
 const root='brands/axl-rivera/projects/panem-sistema-de-poder/';
@@ -121,7 +122,7 @@ function Air({frame}:{frame:number}){
 }
 function cameraAt(f:number):{pos:V;look:V;fov:number}{
  if(f<90){const t=smooth(f/89);return {pos:vec([.48,1.66,3.65],[.22,1.56,1.1],t),look:vec([0,1.26,-8.4],[0,1.28,-11],t),fov:54};}
- if(f<169){const t=smooth((f-90)/78);return {pos:vec([1.86,2.35,-3.85],[1.45,2.45,-4.95],t),look:vec([0,1.05,-7.55],[0,1.24,-7.55],t),fov:57};}
+ if(f<169){const t=smooth((f-90)/78);return {pos:vec(detailCamera.start as V,detailCamera.end as V,t),look:vec(detailCamera.targetStart as V,detailCamera.targetEnd as V,t),fov:detailCamera.fov};}
  const t=smooth((f-169)/125);return {pos:vec([-.92,1.30,-1.1],[-.74,1.42,-5.1],t),look:vec([.10,1.22,-17],[.18,1.25,-23],t),fov:56};
 }
 function Rig({frame}:{frame:number}){
@@ -133,7 +134,7 @@ function Rig({frame}:{frame:number}){
 function World({frame}:{frame:number}){
  const m=useWorldMaterials();
  // Authored positions describe a fictional set, not an actual mining site.
- const cartZ=frame<169?-7.45:-12.6-(frame-169)*.032;
+ const cartZ=frame<169?detailCamera.cartZ:-12.6-(frame-169)*.032;
  return <>
   <color attach="background" args={['#111719']}/><fogExp2 attach="fog" args={['#1e2628',.076]}/>
   <Rig frame={frame}/>
