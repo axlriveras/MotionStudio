@@ -1,8 +1,12 @@
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {mkdirSync,mkdtempSync,readFileSync,rmSync,copyFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
+const logo=readFileSync(join(root,'public','brands','nayarit-en-punto','identity','logo-black.png'));
+if(createHash('sha256').update(logo).digest('hex')!=='ed44c61ff15e9deffd50bcf3103e6f1f3bf437774d064fed7978a9c4eb5afe18')throw new Error('NEP official logo integrity mismatch');
+if(logo.readUInt32BE(16)!==720||logo.readUInt32BE(20)!==417)throw new Error('NEP logo dimensions mismatch');
 const cache=join(root,'.cache');mkdirSync(cache,{recursive:true});
 const dir=mkdtempSync(join(cache,'nep-brand-'));
 const cli=join(root,'node_modules','@remotion','cli','remotion-cli.js');

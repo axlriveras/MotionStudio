@@ -1,4 +1,4 @@
-# Nayarit en Punto — Motion branding / Tablero editorial v1
+# Nayarit en Punto — Motion branding / Tablero editorial v1.1
 
 Dirección visual aprobada por el propietario a partir de «Las piezas se conectan», prueba vertical de 16 s. Esta implementación reconstruye el concepto en React/SVG, con contenido ilustrativo y sin sustituir la identidad corporativa oficial. **No es una noticia ni una publicación final.**
 
@@ -12,7 +12,15 @@ Dirección visual aprobada por el propietario a partir de «Las piezas se conect
 | Rojo | #bc382e | Hilos, conexiones y énfasis |
 | Dorado | #d8b05d | Marcadores y etiquetas secundarias |
 
-Tipografía de la prueba: Inter con fallback DejaVu Sans/Arial; etiquetas DejaVu Sans Mono. No se empaquetaron archivos tipográficos. Fijar fuentes con licencia y validar sus métricas antes de publicar. El nombre escrito no constituye un logo nuevo; incorporar únicamente el logotipo real autorizado.
+Tipografía de la prueba: Inter con fallback DejaVu Sans/Arial; etiquetas DejaVu Sans Mono. No se empaquetaron archivos tipográficos. Fijar fuentes con licencia y validar sus métricas antes de publicar. El logotipo oficial negro, recibido como PNG transparente de 5000 × 2686, se incorpora en v1.1. Usar la imagen de marca sin reescribir, deformar ni recolorear el emblema.
+
+## Logotipo oficial (v1.1)
+
+- Fuente: archivo «Nayarit en punto I Logo con texto(1).PNG» aportado por el propietario. SHA-256 del original: `c3962eedb441df5f9a64c3adad8b89c7270982cb748d4a7f7b85a68734900906`.
+- Activo local de render: `public/brands/nayarit-en-punto/identity/logo-black.png`. Derivado de 720 × 417 px: recorte exclusivo de márgenes transparentes, reducción proporcional y optimización de transparencia a cuatro niveles, manteniendo ambos colores originales. No es el archivo maestro de 5000 px; usar el original para tamaños superiores cuando se incorpore. SHA-256 del derivado: `ed44c61ff15e9deffd50bcf3103e6f1f3bf437774d064fed7978a9c4eb5afe18`.
+- `LogoArtwork` conserva la relación de aspecto sobre superficies claras. `LogoPaper` lo sitúa sobre papel marfil cuando el fondo es oscuro. Ambos cargan el PNG local mediante Remotion Img.
+- El encabezado lleva una marca de agua fija; se desvanece durante la firma final animada, que muestra una placa mayor. En fichas editoriales propias puede aparecer como firma mediante `editorialLogo`; nunca añadirlo a documentos originales de terceros ni implicar que son emitidos por la marca.
+- Mantener contraste, área de respeto y legibilidad. No cambiar colores corporativos ni crear una versión blanca sin aprobación. La prueba de referencia usa una versión negra sobre papel.
 
 ## Dirección de arte
 
@@ -29,6 +37,7 @@ Código en `src/brands/nayarit-en-punto/identity/`:
 
 - `theme.ts`: colores y familias tipográficas.
 - `motion.ts`: revelados, cámara por keyframes, ritmo de titulares determinista en segundos.
+- `BrandLogo.tsx`: LogoArtwork, LogoPaper y ruta local del logotipo.
 - `ResearchBoard.tsx`: ResearchBoard, Paper, Tape, Pin, Thread, Stamp, Marker, Underline, CardHeader, PhotoCard, DocumentCard, TimelineCard, PinnedNote, MapCard, EditorialOverlay, EditorialCaption, ClosingSignature.
 - `ResearchBoardPreview.tsx`: recreación visual de referencia, independiente de una noticia.
 - `preview-entry.tsx`: Studio independiente, opt-in. No se registra en Root.tsx ni en proyectos de otras marcas.

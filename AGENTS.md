@@ -64,3 +64,5 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 ## Identidad de Nayarit en Punto
 - Para videos de Nayarit en Punto, leer `docs/brands/nayarit-en-punto/motion-brand.md` y reutilizar `src/brands/nayarit-en-punto/identity/` según la dirección editorial. No aplicar esta identidad a otras marcas. No inventar fuentes ni conexiones.
 - La prueba visual aprobada es opt-in mediante su entrada de Studio independiente; conservar el registro central para producciones solicitadas. No versionar renders ni invocar servicios de pago en pruebas.
+
+- Para Nayarit en Punto utilizar el logotipo autorizado en `public/brands/nayarit-en-punto/identity/logo-black.png` mediante `BrandLogo.tsx`; respetar proporciones, colores, contraste y área de seguridad. No añadir la marca a documentos de terceros.

@@ -4,7 +4,7 @@ import {nepTheme as P} from './theme';
 import {beatAt,cameraAt,progress,reveal,previewCamera,previewBeats,PREVIEW_SECONDS} from './motion';
 import {ResearchBoard,Paper,BoardText,Mono,Rule,Tape,Pin,Thread,Underline,DocumentCard,TimelineCard,EditorialOverlay,EditorialCaption,ClosingSignature} from './ResearchBoard';
 
-/** Opt-in visual reference: not a published story; no official logo, third-party assets or paid audio. */
+/** Opt-in visual reference: not a published story; owner-supplied logo, no third-party assets or paid audio. */
 export const ResearchBoardPreview: FC = () => {
   const frame=useCurrentFrame(),{fps}=useVideoConfig(),time=frame/fps;
   const caption=beatAt(time,previewBeats);
@@ -12,7 +12,7 @@ export const ResearchBoardPreview: FC = () => {
   const c=progress(time,10,11.1);
   return <AbsoluteFill style={{backgroundColor:P.ink}}>
     <ResearchBoard camera={cameraAt(time,previewCamera)} overlay={
-      <EditorialOverlay label="NAYARIT EN PUNTO  /  PRUEBA VISUAL" series="DISEÑO EDITORIAL EN MOVIMIENTO" range="01—05" completion={time/PREVIEW_SECONDS}>
+      <EditorialOverlay label="NAYARIT EN PUNTO  /  PRUEBA VISUAL" series="DISEÑO EDITORIAL EN MOVIMIENTO" range="01—05" completion={time/PREVIEW_SECONDS} logoOpacity={1-final}>
         {caption&&<EditorialCaption {...caption.beat} opacity={caption.opacity}/>}
         <ClosingSignature label="NUESTRA FORMA DE INFORMAR" lines={['Las piezas','se conectan.']} progress={final}/>
       </EditorialOverlay>}>
@@ -33,7 +33,7 @@ export const ResearchBoardPreview: FC = () => {
       <DocumentCard x={110} y={565} width={410} height={405} angle={-4} {...reveal(time,2.6,3.3)}
         label="FICHA 01 / HECHOS" title="La evidencia" subtitle="Antes de afirmar, verificar."
         source="DOCUMENTO DE MUESTRA" excerpt={['Consultar el documento original','Fuente y fecha comprobables','Separar hechos de opiniones','Contrastar lo que falta']}
-        highlightIndex={1} highlightProgress={progress(time,3.8,4.5)} status="COMPROBAR"/>
+        highlightIndex={1} highlightProgress={progress(time,3.8,4.5)} status="COMPROBAR" editorialLogo/>
       <TimelineCard x={560} y={557} width={387} height={405} angle={4} {...reveal(time,5.8,6.6)}
         label="FICHA 02 / CONTEXTO" titleLines={['¿Qué pasó','antes?']}
         events={[{date:'01 / ANTECEDENTE',title:'Antes'},{date:'02 / HECHO',title:'Ahora'},{date:'03 / CONSECUENCIA',title:'Después'}]} progress={progress(time,7,7.8)}/>
