@@ -1,5 +1,5 @@
 import type {FC} from 'react';
-import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {LogoPaper} from '../../identity/BrandLogo';
 import plan from './plan.json';
 
@@ -8,7 +8,7 @@ const W=720,H=1280;
 type Shot=(typeof plan.shots)[number];
 export const DURATION=plan.durationFrames;
 export const FPS=plan.fps;
-export type LastEmbraceProps={narrationSrc?:string;ambienceSrc?:string;guide?:boolean};
+export type LastEmbraceProps={narrationSrc?:string;ambienceSrc?:string;guide?:boolean;cinematicPlates?:boolean};
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const ease=(x:number)=>1-Math.pow(1-clamp(x),3);
 const font='Arial, DejaVu Sans, sans-serif';
@@ -135,14 +135,18 @@ const Visual:FC<{shot:Shot;p:number}>=({shot,p})=>{
  default:return <g><path d="M360 300V800" stroke="#858e85" opacity=".5" strokeDasharray="3 10"/><circle cx="360" cy="544" r="140" fill="none" stroke="#839087" opacity=".35"/><circle cx="360" cy="544" r="156" fill="none" stroke={P.gold} opacity=".25"/><LogoPaper x={238} y={482} width={244} padding={18}/></g>;
  }
 };
-const Scene:FC<{shot:Shot;index:number;guide?:boolean}>=({shot,index,guide})=>{
+const plates:Record<string,string>={gancho:'exterior',vecinos:'ventana',umbral:'pasillo',silencio:'silencio','cierre-umbral':'umbral'};
+const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>=({shot,index,guide,cinematicPlates})=>{
  const f=useCurrentFrame(),len=shot.end-shot.from,p=clamp(f/Math.max(1,len-1));
  const rise=interpolate(f,[0,16],[20,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const alpha=shot.id==='gancho'?1:interpolate(f,[0,10],[.18,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const isFirst=shot.id==='gancho',isLast=shot.id==='cierre';
+ const plate=cinematicPlates?plates[shot.id]:undefined;
+ const scale=shot.id==='silencio'?1.09-.055*p:1.025+.075*ease(p);
  const size=shot.title.length>25?42:shot.title.length>17?49:62;
  return <AbsoluteFill style={{background:P.bg}}>
- <svg viewBox="0 0 720 1280" width="100%" height="100%" aria-label={shot.title}>
+ {plate&&<Img src={staticFile('brands/nayarit-en-punto/projects/el-ultimo-abrazo/generated-preview/plates/'+plate+'.png')} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',transform:'scale('+scale+')',filter:'contrast(1.04) saturate(.82)'}}/>}
+ <svg viewBox="0 0 720 1280" width="100%" height="100%" aria-label={shot.title} style={{position:'absolute',inset:0}}>
   <defs>
    <radialGradient id="light"><stop stopColor="#34433c"/><stop offset=".68" stopColor="#171f20"/><stop offset="1" stopColor="#0b1114"/></radialGradient>
    <linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#253330"/><stop offset="1" stopColor="#070e11"/></linearGradient>
@@ -153,10 +157,11 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean}>=({shot,index,guide})=>{
    <pattern id="grain" width="113" height="107" patternUnits="userSpaceOnUse">{Array.from({length:85},(_,i)=><rect key={i} x={seed(i+900)*113} y={seed(i+1200)*107} width={.5+seed(i+2200)*1.1} height={.5+seed(i+3000)*1.2} fill={i%3===0?'#dfdfd2':'#06090a'} opacity={.08+seed(i+1900)*.17}/>)}</pattern>
    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" stroke="#87948c" strokeWidth=".5" opacity=".17" fill="none"/></pattern>
   </defs>
-  <rect width={W} height={H} fill="url(#light)"/><rect width={W} height={H} fill="url(#grid)"/>
-  <g opacity={alpha}><Visual shot={shot} p={p}/></g>
+  {!plate&&<><rect width={W} height={H} fill="url(#light)"/><rect width={W} height={H} fill="url(#grid)"/></>}
+  {!plate&&<g opacity={alpha}><Visual shot={shot} p={p}/></g>}
   <rect width={W} height={H} fill="url(#vignette)" opacity=".7" pointerEvents="none"/><rect width={W} height={H} fill="url(#shade)" pointerEvents="none"/><rect width={W} height={H} fill="url(#grain)" opacity=".55" pointerEvents="none"/>
   <g opacity=".12" pointerEvents="none">{Array.from({length:95},(_,i)=><circle key={i} cx={seed(i+1)*W} cy={(seed(i+115)*H+f*(.12+seed(i+88)*.17))%H} r={.35+seed(i+220)*1.5} fill="#d4d4b9"/>)}</g>
+  {plate&&<Text x={52} y={900} size={15} fill={P.ivory} family={mono}>ILUSTRACIÓN 3D · NO ES EL INMUEBLE REAL</Text>}
   <g transform={'translate(0 '+rise+')'} opacity={alpha}>
    <Text x={52} y={124} size={16} fill={P.gold} spacing={2} family={mono}>EXPEDIENTE 001</Text>
    <path d="M52 145H668" stroke={P.gold} strokeOpacity=".45"/>
@@ -176,8 +181,8 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean}>=({shot,index,guide})=>{
  </svg>
  </AbsoluteFill>;
 };
-export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide})=><AbsoluteFill style={{background:P.bg}}>
- {plan.shots.map((shot,index)=><Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}><Scene shot={shot} index={index} guide={guide}/></Sequence>)}
+export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates})=><AbsoluteFill style={{background:P.bg}}>
+ {plan.shots.map((shot,index)=><Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}><Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/></Sequence>)}
  {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.7}/>:null}
  {narrationSrc?<Audio src={staticFile(narrationSrc)} volume={.94}/>:null}
 </AbsoluteFill>;
