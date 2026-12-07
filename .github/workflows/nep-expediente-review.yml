@@ -1,0 +1,39 @@
+name: NEP - Revision Expediente 001
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/**'
+      - 'src/Root.tsx'
+      - '.github/workflows/nep-expediente-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json
+      - run: npx remotion browser ensure
+      - name: Render visual proof (no narration)
+        run: |
+          mkdir -p out/nep-expediente-review
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura.mp4 --frames=0-449 --scale=0.5 --codec=h264 --concurrency=2
+          for frame in 120 540 950 1500 2020 2340 2700 3060 3480; do
+            npx remotion still src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/frame-$frame.png --frame=$frame --scale=0.5
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-expediente-001-review
+          path: out/nep-expediente-review
+          retention-days: 7
+          if-no-files-found: error
