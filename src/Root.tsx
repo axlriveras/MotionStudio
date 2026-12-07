@@ -13,6 +13,7 @@ export const RemotionRoot: FC = () => (
     <Composition id="ARPanemApertura" component={PanemHybridOpening} durationInFrames={960} fps={30} width={1080} height={1920} defaultProps={{narration:true,captions:true}}/>
     <Composition id="ARPanemOrigen" component={PanemOrigin} durationInFrames={originDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemCorte4Revision" component={PanemCinematicReview} durationInFrames={cinematicReviewDuration} fps={30} width={540} height={960}/>
+    <Composition id="ARPanemDocumentalV6" component={PanemDocumentary} durationInFrames={documentaryDuration} fps={30} width={1080} height={1920} defaultProps={{preview:true,score:false,native:true,localReferences:false}}/>
     <Composition id="ARPanemDocumental" component={PanemDocumentary} durationInFrames={documentaryDuration} fps={30} width={1080} height={1920} defaultProps={{preview:true,score:true}}/>
   </Folder>
 );

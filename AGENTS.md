@@ -66,3 +66,7 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Tras cada avance relevante y antes de cambiar de conversación, actualizar `docs/continuidad.md` con decisiones aprobadas, evidencia, rutas, pendientes y bloqueos. No pedir de nuevo información ya documentada, regenerar recursos aprobados ni repetir configuraciones. No afirmar que algo está aprobado artísticamente solo por pasar CI.
 
 - Decisión del propietario: continuar en ChatGPT y GitHub Actions; no transferir tareas a Codex salvo solicitud explícita posterior. Si una operación no puede realizarse mediante la conexión al repo, explicar el bloqueo concreto y proponer la acción mínima. Evitar rerenders o síntesis innecesarios.
+
+## Revisión nativa Panem V6
+- Para esta producción leer docs/ai-film-studio.md y las skills creative-director, visual-storytelling, storyboard-director, advanced-motion-design y visual-quality-control. Conservar apertura, voces y línea de tiempo aprobadas; no fusionar Panem a main ni publicar referencias promocionales sin permiso.
+- ARPanemDocumentalV6 es una revisión independiente, nativa y no candidata. Las referencias promocionales solo se admiten en revisión local explícita; nunca se incluyen en CI público. No suplir fotografías inexistentes con recreaciones genéricas presentadas como material final.

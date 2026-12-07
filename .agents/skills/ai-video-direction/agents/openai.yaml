@@ -1,0 +1,3 @@
+interface:
+  display_name: "Dirección de video IA"
+  short_description: "Planifica generación e importación de clips con modelos externos o ComfyUI local."

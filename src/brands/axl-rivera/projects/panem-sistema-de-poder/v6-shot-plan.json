@@ -1,0 +1,676 @@
+{
+  "version": 1,
+  "brand": "axl-rivera",
+  "project": "panem-sistema-de-poder",
+  "fps": 30,
+  "durationFrames": 15308,
+  "shots": [
+    {
+      "id": "opening",
+      "from": 0,
+      "end": 960,
+      "purpose": "Preservar apertura aprobada",
+      "visual": "Apertura existente con su propia composición y narración",
+      "kind": "footage",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Es una secuencia de apertura existente con cortes internos; no es un plano estático."
+    },
+    {
+      "id": "origen-relato",
+      "from": 960,
+      "end": 1204,
+      "purpose": "VERSIÓN OFICIAL",
+      "visual": "Archivo del Capitolio con expedientes y pantalla vacía",
+      "kind": "document",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/origen/relato.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "origen-poscatastrofe",
+      "from": 1204,
+      "end": 1541,
+      "purpose": "Catástrofes · recursos · crisis",
+      "visual": "Paisaje norteamericano ficticio poscatástrofe, puente en ruinas, vegetación, bruma",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/origen/poscatastrofe.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "origen-fundacion",
+      "from": 1541,
+      "end": 1685,
+      "purpose": "Organización inicial",
+      "visual": "Gráfico original de revisión, relacionado con la narración: UNA CAPITAL, TRECE DISTRITOS",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": []
+    },
+    {
+      "id": "origen-dias-oscuros",
+      "from": 1685,
+      "end": 1864,
+      "purpose": "Ruptura del orden",
+      "visual": "Plaza con siluetas lejanas de protesta no violenta, pancartas sin texto",
+      "kind": "detail",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/origen/dias-oscuros.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "origen-tratado",
+      "from": 1864,
+      "end": 2103,
+      "purpose": "Destrucción anunciada del Distrito 13",
+      "visual": "Gráfico original de revisión, relacionado con la narración: TRATADO DE LA TRAICIÓN",
+      "kind": "document",
+      "move": "graphic",
+      "assets": []
+    },
+    {
+      "id": "origen-ritual",
+      "from": 2103,
+      "end": 2412,
+      "purpose": "Pasado → autoridad",
+      "visual": "Gráfico original de revisión, relacionado con la narración: EL RITUAL ANUAL",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "economia-tecnologia",
+      "from": 2412,
+      "end": 2649,
+      "purpose": "Distrito 03 · Tecnología",
+      "visual": "Taller de instrumentación y circuitos del Distrito Tres, manos adultas y herramientas",
+      "kind": "document",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/economia/tecnologia.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "economia-energia",
+      "from": 2649,
+      "end": 2710,
+      "purpose": "Distrito 05",
+      "visual": "Central eléctrica monumental del Distrito Cinco, turbinas y luz brumosa",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/economia/energia.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "economia-transporte",
+      "from": 2710,
+      "end": 2784,
+      "purpose": "Distrito 06",
+      "visual": "Estación de carga ferroviaria del Distrito Seis, vías en perspectiva",
+      "kind": "wide",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/economia/transporte.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "economia-agricultura",
+      "from": 2784,
+      "end": 2842,
+      "purpose": "Distrito 11",
+      "visual": "Campos de cultivo del Distrito Once, cuadrillas lejanas y surcos al amanecer",
+      "kind": "detail",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/economia/agricultura.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "economia-carbon",
+      "from": 2842,
+      "end": 3137,
+      "purpose": "Distrito 12",
+      "visual": "Mina de carbón del Distrito Doce, lámparas y trabajadores anónimos",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/economia/carbon.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "economia-escasez",
+      "from": 3137,
+      "end": 3446,
+      "purpose": "El trabajo no garantiza el bienestar",
+      "visual": "Vivienda minera austera, mesa con un plato casi vacío",
+      "kind": "document",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/economia/escasez.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "economia-abundancia",
+      "from": 3446,
+      "end": 3574,
+      "purpose": "El Capitolio",
+      "visual": "Salón de banquete monumental, abundancia de alimentos y mármol",
+      "kind": "detail",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/economia/abundancia.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "economia-distribucion",
+      "from": 3574,
+      "end": 4239,
+      "purpose": "Economía extractiva · análisis cualitativo",
+      "visual": "Gráfico original de revisión, relacionado con la narración: PRODUCIR NO ES DISTRIBUIR",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "fragmentacion-lujo",
+      "from": 4239,
+      "end": 4555,
+      "purpose": "Distrito 01 · Lujo",
+      "visual": "Taller de joyería del Distrito Uno, manos anónimas labrando metal",
+      "kind": "document",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/fragmentacion/lujo.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "fragmentacion-construccion",
+      "from": 4555,
+      "end": 4707,
+      "purpose": "Distrito 02",
+      "visual": "Cantera y fortificación del Distrito Dos, grúas y trabajadores adultos",
+      "kind": "detail",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/fragmentacion/construccion.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "fragmentacion-incentivos",
+      "from": 4707,
+      "end": 5080,
+      "purpose": "La experiencia de los Juegos no es uniforme",
+      "visual": "Centro deportivo institucional vacío, equipamiento y luz fría",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/fragmentacion/incentivos.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "fragmentacion-comunidades",
+      "from": 5080,
+      "end": 5635,
+      "purpose": "No equivale a apoyo unánime",
+      "visual": "Gráfico original de revisión, relacionado con la narración: INTERESES DIVIDIDOS",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "fragmentacion-vigilancia",
+      "from": 5635,
+      "end": 5897,
+      "purpose": "Control institucional",
+      "visual": "Puesto de control con guardias distantes, arquitectura y barreras protagonistas",
+      "kind": "detail",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/fragmentacion/vigilancia.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "fragmentacion-cerca",
+      "from": 5897,
+      "end": 6155,
+      "purpose": "Distrito 12 · cerca",
+      "visual": "Cerca metálica junto a bosque y viviendas mineras al atardecer",
+      "kind": "document",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/fragmentacion/cerca.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "fragmentacion-susurro",
+      "from": 6155,
+      "end": 6539,
+      "purpose": "Vigilancia y percepción",
+      "visual": "Dos figuras adultas de espaldas en interior modesto, conversación privada",
+      "kind": "wide",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/fragmentacion/susurro.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "teselas-papeletas",
+      "from": 6539,
+      "end": 6686,
+      "purpose": "El mecanismo de la cosecha",
+      "visual": "Urna de vidrio con papeletas marfil sin letras sobre madera oscura",
+      "kind": "detail",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/teselas/papeletas.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "teselas-edad",
+      "from": 6686,
+      "end": 7032,
+      "purpose": "Participaciones obligatorias: 1 a 7, sin teselas",
+      "visual": "Gráfico original de revisión, relacionado con la narración: DE 12 A 18 AÑOS",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "teselas-raciones",
+      "from": 7032,
+      "end": 7357,
+      "purpose": "Cereal y aceite",
+      "visual": "Gráfico original de revisión, relacionado con la narración: ALIMENTO A CAMBIO DE ENTRADAS",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "teselas-katniss",
+      "from": 7357,
+      "end": 8245,
+      "purpose": "Papeletas a los 16 años, no probabilidad absoluta",
+      "visual": "Gráfico original de revisión, relacionado con la narración: 20 FRENTE A 5",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "teselas-pobreza",
+      "from": 8245,
+      "end": 8451,
+      "purpose": "Condiciones económicas",
+      "visual": "Cuenco con cereal y recipientes escasos, luz natural",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/teselas/pobreza.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "teselas-division",
+      "from": 8451,
+      "end": 8848,
+      "purpose": "Competencia por sobrevivir",
+      "visual": "Cola de distribución alimentaria con adultos anónimos y bolsas",
+      "kind": "document",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/teselas/division.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "juegos-cosecha",
+      "from": 8848,
+      "end": 9033,
+      "purpose": "Castigo colectivo convertido en espectáculo",
+      "visual": "Plaza ceremonial con podio vacío y audiencia distante, bandera roja lisa",
+      "kind": "detail",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/juegos/cosecha.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "juegos-tributos",
+      "from": 9033,
+      "end": 9618,
+      "purpose": "12 distritos × 2 · edición ordinaria",
+      "visual": "Gráfico original de revisión, relacionado con la narración: 24 TRIBUTOS",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "juegos-desfile",
+      "from": 9618,
+      "end": 9665,
+      "purpose": "Desfiles y exposición pública",
+      "visual": "Avenida ceremonial monumental con gradas, luces y siluetas lejanas",
+      "kind": "wide",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/juegos/desfile.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "juegos-entrevista",
+      "from": 9665,
+      "end": 9696,
+      "purpose": "Entrevistas y retransmisiones",
+      "visual": "Estudio ficticio de televisión con dos sillones vacíos y cámaras",
+      "kind": "document",
+      "move": "static",
+      "assets": [
+        {
+          "path": "artwork/chapters/juegos/entrevista.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "juegos-patrocinio",
+      "from": 9696,
+      "end": 9864,
+      "purpose": "Recursos y visibilidad",
+      "visual": "Mesa de control con paquetes de suministros y monitor neutro",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/juegos/patrocinio.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "juegos-vencedor",
+      "from": 9864,
+      "end": 10497,
+      "purpose": "Privilegios y alimento",
+      "visual": "Gráfico original de revisión, relacionado con la narración: RECOMPENSAS SELECTIVAS",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "juegos-roma",
+      "from": 10497,
+      "end": 11324,
+      "purpose": "Juvenal · Sátira X · analogía",
+      "visual": "Gráfico original de revisión, relacionado con la narración: PANEM ET CIRCENSES",
+      "kind": "typography",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "juegos-audiencia",
+      "from": 11324,
+      "end": 11432,
+      "purpose": "Perspectiva del Capitolio",
+      "visual": "Salón opulento con asistentes adultos frente a pantalla",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/juegos/audiencia.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "juegos-familias",
+      "from": 11432,
+      "end": 11606,
+      "purpose": "Perspectiva de los distritos",
+      "visual": "Familia anónima de espaldas frente a televisor en cuarto humilde",
+      "kind": "wide",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/juegos/familias.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ]
+    },
+    {
+      "id": "informacion-control",
+      "from": 11606,
+      "end": 12070,
+      "purpose": "Quién decide lo que se emite",
+      "visual": "Gráfico original de revisión, relacionado con la narración: CONTROL DE LA INFORMACIÓN",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "informacion-edicion",
+      "from": 12070,
+      "end": 12342,
+      "purpose": "Una transmisión, distintas interpretaciones",
+      "visual": "Gráfico original de revisión, relacionado con la narración: EDITAR LA REALIDAD",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "informacion-percepcion",
+      "from": 12342,
+      "end": 12742,
+      "purpose": "Suzanne Collins · Amanecer en la cosecha",
+      "visual": "Dos entornos de visualización contrastados, pantalla grande y aparato pequeño",
+      "kind": "document",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/informacion/percepcion.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "informacion-hume",
+      "from": 12742,
+      "end": 13100,
+      "purpose": "Autoridad y creencias",
+      "visual": "Gráfico original de revisión, relacionado con la narración: DAVID HUME",
+      "kind": "typography",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "informacion-opinion",
+      "from": 13100,
+      "end": 13294,
+      "purpose": "Opinión, legitimidad y propaganda",
+      "visual": "Gráfico original de revisión, relacionado con la narración: LO QUE PARECE INEVITABLE",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": []
+    },
+    {
+      "id": "informacion-propaganda",
+      "from": 13294,
+      "end": 13588,
+      "purpose": "La memoria de la guerra se aleja",
+      "visual": "Torre de comunicación y pantallas en calle distópica",
+      "kind": "wide",
+      "move": "pan-left",
+      "assets": [
+        {
+          "path": "artwork/chapters/informacion/propaganda.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "informacion-repeticion",
+      "from": 13588,
+      "end": 13992,
+      "purpose": "Repetición y control de la información",
+      "visual": "Gráfico original de revisión, relacionado con la narración: EL PASADO LEGITIMA EL PRESENTE",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "cierre-interdependencia",
+      "from": 13992,
+      "end": 14237,
+      "purpose": "El poder depende de los distritos",
+      "visual": "Ciudad central monumental y campo, industria y vías en primer plano",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "artwork/chapters/cierre/interdependencia.jpg",
+          "source": "Storyboard fotográfico de Panem; activo previsto, no recuperado en Git",
+          "rights": "pending-review"
+        }
+      ],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "cierre-trabajo",
+      "from": 14237,
+      "end": 14782,
+      "purpose": "Alimento · energía · tecnología · trabajo",
+      "visual": "Gráfico original de revisión, relacionado con la narración: QUIENES SOSTIENEN EL SISTEMA",
+      "kind": "diagram",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    },
+    {
+      "id": "cierre-inevitable",
+      "from": 14782,
+      "end": 15308,
+      "purpose": "Un orden que depende de la sociedad",
+      "visual": "Gráfico original de revisión, relacionado con la narración: ¿POR QUÉ PARECE INEVITABLE?",
+      "kind": "typography",
+      "move": "graphic",
+      "assets": [],
+      "holdReason": "Mantener voz existente; subdividir internamente por beats y revisar duración visual."
+    }
+  ]
+}

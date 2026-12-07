@@ -28,12 +28,19 @@
     "test:editorial": "node scripts/editorial-smoke.mjs",
     "project:plan": "node --experimental-strip-types scripts/project.mjs --plan",
     "audio:local": "node scripts/local-sfx.mjs",
+    "film:plan": "node scripts/film-plan.mjs",
+    "film:review": "node scripts/film-review.mjs",
+    "film:integrations": "node scripts/studio-integrations.mjs",
+    "film:comfy": "node scripts/comfy-local.mjs",
+    "test:film-3d": "node scripts/film-3d-smoke.mjs",
     "panem:import": "node scripts/panem-assets.mjs import",
     "panem:check": "node scripts/panem-assets.mjs check",
     "panem:studio": "node scripts/panem-assets.mjs studio",
-    "panem:score": "node scripts/panem-score.mjs"
+    "panem:score": "node scripts/panem-score.mjs",
+    "panem:v6:plan": "node scripts/panem-v6-plan.mjs"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/captions": "4.0.543",
     "@remotion/google-fonts": "4.0.543",
     "@remotion/layout-utils": "4.0.543",
@@ -43,12 +50,14 @@
     "@remotion/noise": "4.0.543",
     "@remotion/paths": "4.0.543",
     "@remotion/shapes": "4.0.543",
+    "@remotion/three": "4.0.543",
     "@remotion/transitions": "4.0.543",
     "lottie-web": "5.13.0",
     "lucide-react": "1.88.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "remotion": "4.0.543",
+    "three": "0.187.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -56,6 +65,7 @@
     "@types/node": "^22.15.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "@types/three": "0.187.0",
     "typescript": "~5.9.3"
   }
 }

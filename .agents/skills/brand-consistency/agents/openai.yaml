@@ -1,0 +1,3 @@
+interface:
+  display_name: "Consistencia de marca"
+  short_description: "Mantiene las identidades, logos, tipografías, colores y separación de recursos por marca."
