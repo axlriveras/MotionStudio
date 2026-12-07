@@ -32,12 +32,14 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y espeak-ng
+          node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
+          npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json --check-assets
       - name: Render opening and representative frames
         run: |
           npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura.mp4 --frames=0-449 --scale=0.5 --codec=h264 --concurrency=2 --props=out/nep-expediente-review/guide-props.json
           for frame in 90 540 950 1500 2020 2340 2700 3060 3800; do
-            npx remotion still src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/frame-$frame.png --frame=$frame --scale=0.5
+            npx remotion still src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/frame-$frame.png --frame=$frame --scale=0.5 --props=out/nep-expediente-review/guide-props.json
           done
       - uses: actions/upload-artifact@v4
         with:
