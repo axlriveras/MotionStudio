@@ -11,10 +11,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: nep-expediente-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -24,16 +28,31 @@ jobs:
       - run: npm run typecheck
       - run: npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json
       - run: npx remotion browser ensure
-      - name: Render visual proof (no narration)
+      - name: Prepare temporary offline guide and original sound bed
         run: |
-          mkdir -p out/nep-expediente-review
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura.mp4 --frames=0-449 --scale=0.5 --codec=h264 --concurrency=2
-          for frame in 120 540 950 1500 2020 2340 2700 3060 3480; do
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng
+          node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
+      - name: Render opening and representative frames
+        run: |
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura.mp4 --frames=0-449 --scale=0.5 --codec=h264 --concurrency=2 --props=out/nep-expediente-review/guide-props.json
+          for frame in 90 540 950 1500 2020 2340 2700 3060 3800; do
             npx remotion still src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/frame-$frame.png --frame=$frame --scale=0.5
           done
       - uses: actions/upload-artifact@v4
         with:
           name: nep-expediente-001-review
           path: out/nep-expediente-review
+          retention-days: 7
+          if-no-files-found: error
+      - name: Render full guide cut
+        run: |
+          mkdir -p out/nep-expediente-full
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-full/el-ultimo-abrazo-guia.mp4 --scale=0.3333333333333333 --codec=h264 --concurrency=4 --props=out/nep-expediente-review/guide-props.json
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json out/nep-expediente-full/el-ultimo-abrazo-guia.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-expediente-001-corte-guia
+          path: out/nep-expediente-full
           retention-days: 7
           if-no-files-found: error
