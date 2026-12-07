@@ -51,10 +51,11 @@ jobs:
         run: |
           mkdir -p out/nep-expediente-full
           npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-full/el-ultimo-abrazo-guia.mp4 --scale=0.3333333333333333 --codec=h264 --concurrency=4 --props=out/nep-expediente-review/guide-props.json
-          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height -of json out/nep-expediente-full/el-ultimo-abrazo-guia.mp4
       - uses: actions/upload-artifact@v4
         with:
           name: nep-expediente-001-corte-guia
           path: out/nep-expediente-full
           retention-days: 7
           if-no-files-found: error
+      - name: Probe guide cut with Remotion-bundled FFprobe
+        run: npm run media:probe -- out/nep-expediente-full/el-ultimo-abrazo-guia.mp4
