@@ -75,9 +75,19 @@ bounds.append(math.ceil(duration*30/1000)+9)
 timings=[b-a for a,b in zip(bounds,bounds[1:])]
 if any(t<30 for t in timings): raise ValueError("Escena demasiado breve")
 aligned=[[{k:w[k] for k in ("text","startMs","endMs")} for w in words[a:b]] for a,b in zip(starts,starts[1:])]
+# Corrección editorial única, acotada al guion y evidencia de la toma original.
+# No altera los tiempos observados ni declara aprobada la pronunciación.
+corrections=[]
+if manifest.get("sha256")=="cf912aca7db0cdf7844ff5dbec4a1aaae87607182604d922847c397eb1e133f3" and diffs==[{"kind":"replace","expected":["cargo"],"detected":["calgo"]}]:
+    for w in aligned[0]:
+        if norm(w["text"])==["calgo"]:
+            original=w["text"]
+            w["text"]=re.sub(r"calgo","cargo",original,flags=re.IGNORECASE)
+            corrections.append({"observed":original,"display":w["text"],"startMs":w["startMs"],"endMs":w["endMs"],"requiresListening":True})
+    if len(corrections)!=1: raise ValueError("Corrección editorial ambigua")
 props={"timings":timings,"voice":False,"finalVoice":True,"alignedWords":aligned}
 write(OUT/"coordinaciones-final-props.json",props)
-write(OUT/"nayarit-voice-qa.json",{"actualCredits":credits,"durationMs":duration,"renderFrames":sum(timings),"alignmentStatus":evidence["status"],"matchRatio":evidence["matchRatio"],"differences":diffs,"sourceAudioSha256":manifest["sha256"],"model":manifest["model"],"voiceId":manifest["voiceId"]})
+write(OUT/"nayarit-voice-qa.json",{"actualCredits":credits,"durationMs":duration,"renderFrames":sum(timings),"alignmentStatus":evidence["status"],"matchRatio":evidence["matchRatio"],"differences":diffs,"captionCorrections":corrections,"sourceAudioSha256":manifest["sha256"],"model":manifest["model"],"voiceId":manifest["voiceId"]})
 MEDIA.mkdir(parents=True,exist_ok=True)
 shutil.copyfile(audio,MEDIA/"narration.mp3")
 print("Escenas:",len(timings),"Duración total:",sum(timings)/30,"segundos")

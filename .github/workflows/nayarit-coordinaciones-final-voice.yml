@@ -4,6 +4,7 @@ on:
     branches: [feat/nayarit-en-punto-coordinaciones-voz-final]
     paths:
       - 'src/brands/nayarit-en-punto/projects/coordinaciones-morena/voice-source.json'
+      - 'scripts/nayarit-align-george.py'
 permissions:
   contents: read
   actions: read
