@@ -22,9 +22,9 @@ jobs:
       - name: Render 3D reference frames
         run: |
           mkdir -p out/panem-v8
-          npm run render -- ARPanemV8PilotoTeselas out/panem-v8/stills --frames=100,225,350,420,580,650,800 --sequence --image-format=png --scale=0.5 --gl=angle --concurrency=2 --props='{"sound":false,"photography":false}'
+          npm run render -- ARPanemV8PilotoTeselas out/panem-v8/stills --frames=100,225,350,420,580,650,800 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1 --props='{"sound":false,"photography":false}'
       - name: Render motion and original voice (comparison only)
-        run: npm run render -- ARPanemV8PilotoTeselas out/panem-v8/3d-comparison.mp4 --frames=444-673 --scale=0.5 --gl=angle --concurrency=2 --codec=h264 --audio-codec=aac --props='{"sound":false,"photography":false}'
+        run: npm run render -- ARPanemV8PilotoTeselas out/panem-v8/3d-comparison.mp4 --frames=444-673 --scale=0.5 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac --props='{"sound":false,"photography":false}'
       - uses: actions/upload-artifact@v4
         with:
           name: panem-v8-native-3d
