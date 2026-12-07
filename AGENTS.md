@@ -60,3 +60,7 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Conservar main y las dos ramas backup indicadas en `docs/maintenance.md`; no restaurar ni borrar respaldos sin autorización específica.
 - Tras cambiar arquitectura, dependencias, comandos o integraciones, actualizar su documentación y registrar resultados de pruebas y límites conocidos. Distinguir pruebas simuladas, renders técnicos y validación real de proveedores. Mantener `src/Root.tsx` vacío hasta la primera producción solicitada.
 - No activar automáticamente servicios de pago; leer la política de créditos de la producción y obtener autorización. Nunca acceder a un secreto para verificarlo mediante impresión ni conservarlo en archivos de proyecto.
+
+## Identidad de Nayarit en Punto
+- Para videos de Nayarit en Punto, leer `docs/brands/nayarit-en-punto/motion-brand.md` y reutilizar `src/brands/nayarit-en-punto/identity/` según la dirección editorial. No aplicar esta identidad a otras marcas. No inventar fuentes ni conexiones.
+- La prueba visual aprobada es opt-in mediante su entrada de Studio independiente; conservar el registro central para producciones solicitadas. No versionar renders ni invocar servicios de pago en pruebas.

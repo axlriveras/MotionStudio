@@ -42,6 +42,21 @@ jobs:
       - name: Render de integración del framework editorial
         run: npm run test:editorial
 
+      - name: Comprobar fotogramas de identidad Nayarit en Punto
+        env:
+          NEP_KEEP_REVIEW: '1'
+        run: node scripts/nep-brand-smoke.mjs
+
+      - name: Guardar fotogramas para revisión visual
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nep-motion-review
+          path: .cache/nep-review/frame-*.png
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
+
       - name: Comprobar composiciones cuando existan
         shell: bash
         run: |
