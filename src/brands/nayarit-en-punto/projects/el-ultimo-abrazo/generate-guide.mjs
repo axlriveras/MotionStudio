@@ -1,5 +1,5 @@
 // Temporary, offline guide audio. No external API, no music samples, no secrets.
-import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,mkdtempSync,rmSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,dirname} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -88,7 +88,7 @@ try{
   bed[i]=f*(drift*low+air+swell);
  }
  saveWav(join(output,'guide.wav'),guide);saveWav(join(output,'ambience.wav'),bed);
- writeFileSync(join(propsDir,'guide-props.json'),JSON.stringify({narrationSrc:rel+'/guide.wav',ambienceSrc:rel+'/ambience.wav',guide:true},null,2));
+ writeFileSync(join(propsDir,'guide-props.json'),JSON.stringify({narrationSrc:rel+'/guide.wav',ambienceSrc:rel+'/ambience.wav',guide:true,cinematicPlates:['exterior','ventana','pasillo','silencio','umbral'].every(name=>existsSync(join(output,'plates',name+'.png')))},null,2));
  writeFileSync(join(propsDir,'guide-timings.json'),JSON.stringify({notice:'Locución sintética temporal y banda original procedural. No publicar.',engine,voice,duration:total/SR,timings},null,2));
  console.log(JSON.stringify({seconds:total/SR,shots:timings.length,engine,output},null,2));
 }finally{rmSync(temp,{recursive:true,force:true});}
