@@ -10,10 +10,16 @@
       "from": 0,
       "end": 240,
       "purpose": "TEPIC, NAYARIT",
-      "visual": "Fachada abstracta nocturna; sin reproducir el inmueble.",
+      "visual": "Fachada abstracta nocturna; sin reproducir el inmueble. Placa 3D original, identificada como ilustración.",
       "kind": "wide",
       "move": "push",
-      "assets": [],
+      "assets": [
+        {
+          "path": "generated-preview/plates/exterior.png",
+          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
+          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
+        }
+      ],
       "title": "TEPIC, NAYARIT",
       "subtitle": "Una pareja, sin vida y abrazada",
       "narration": "En Tepic, Nayarit, una pareja de origen alemán fue encontrada muerta y abrazada dentro de su propia casa.",
@@ -53,10 +59,16 @@
       "from": 750,
       "end": 930,
       "purpose": "Alerta vecinal",
-      "visual": "Detalle gráfico de ventana y luz, sin identificar vivienda.",
+      "visual": "Detalle gráfico de ventana y luz, sin identificar vivienda. Placa 3D original, identificada como ilustración.",
       "kind": "detail",
       "move": "pan-right",
-      "assets": [],
+      "assets": [
+        {
+          "path": "generated-preview/plates/ventana.png",
+          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
+          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
+        }
+      ],
       "title": "ALERTA VECINAL",
       "subtitle": "Un olor llamó la atención",
       "narration": "cuando un extraño olor proveniente de una vivienda comenzó a inquietar a los vecinos.",
@@ -67,10 +79,16 @@
       "from": 930,
       "end": 1110,
       "purpose": "EL HALLAZGO",
-      "visual": "Umbral y perspectiva arquitectónica, recreación gráfica.",
+      "visual": "Umbral y perspectiva arquitectónica, recreación gráfica. Placa 3D original, identificada como ilustración.",
       "kind": "detail",
       "move": "push",
-      "assets": [],
+      "assets": [
+        {
+          "path": "generated-preview/plates/pasillo.png",
+          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
+          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
+        }
+      ],
       "title": "EL HALLAZGO",
       "subtitle": "Una investigación comenzó",
       "narration": "Lo que encontraron las autoridades al ingresar al domicilio abrió una investigación criminal.",
@@ -194,10 +212,16 @@
       "from": 2580,
       "end": 2760,
       "purpose": "ANTES DEL HALLAZGO",
-      "visual": "Pasillo abstracto vacío. Pregunta, no insinuación visual de terceros.",
+      "visual": "Pasillo abstracto vacío. Pregunta, no insinuación visual de terceros. Placa 3D original, identificada como ilustración.",
       "kind": "wide",
       "move": "pull",
-      "assets": [],
+      "assets": [
+        {
+          "path": "generated-preview/plates/silencio.png",
+          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
+          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
+        }
+      ],
       "title": "ANTES DEL HALLAZGO",
       "subtitle": "Preguntas sin respuesta pública",
       "narration": "¿Qué ocurrió antes de aquel último abrazo? ¿Hubo una tercera persona involucrada?",
@@ -251,10 +275,16 @@
       "from": 3390,
       "end": 3540,
       "purpose": "Apertura de la vivienda",
-      "visual": "Silueta de umbral, transición al negro; ilustración.",
+      "visual": "Silueta de umbral, transición al negro; ilustración. Placa 3D original, identificada como ilustración.",
       "kind": "detail",
       "move": "push",
-      "assets": [],
+      "assets": [
+        {
+          "path": "generated-preview/plates/umbral.png",
+          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
+          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
+        }
+      ],
       "title": "LAS PUERTAS SE ABRIERON",
       "subtitle": "El hallazgo fue documentado",
       "narration": "Las autoridades consiguieron abrir las puertas de aquella vivienda…",
