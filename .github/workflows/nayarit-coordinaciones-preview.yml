@@ -1,4 +1,4 @@
-name: Nayarit en Punto - Coordinaciones Morena - Primer corte
+name: Nayarit en Punto - Coordinaciones Morena - Motion V2
 on:
   push:
     branches: [feat/nayarit-en-punto-coordinaciones-morena]
@@ -30,18 +30,18 @@ jobs:
       - name: Renderizar fotogramas de control
         run: |
           mkdir -p out/stills
-          for frame in 90 450 900 1450 1900; do
+          for frame in $(node -e 'let p=require("./out/coordinaciones-preview-props.json"),o=0;console.log(p.timings.map(n=>{let f=o+Math.floor(n*.63);o+=n;return f}).join(" "))'); do
             npx remotion still src/index.ts NayaritEnPunto-CoordinacionesMorena out/stills/frame-${frame}.png --frame=${frame} --props=out/coordinaciones-preview-props.json --is-production=false
           done
       - name: Renderizar montaje preliminar
-        run: npm run render:social -- NayaritEnPunto-CoordinacionesMorena out/coordinaciones-morena-primer-corte.mp4 --props=out/coordinaciones-preview-props.json --is-production=false --concurrency=4
+        run: npm run render:social -- NayaritEnPunto-CoordinacionesMorena out/coordinaciones-morena-motion-v2.mp4 --props=out/coordinaciones-preview-props.json --is-production=false --concurrency=4
       - name: Verificar medio
-        run: npm run media:verify -- out/coordinaciones-morena-primer-corte.mp4 vertical --require-audio
+        run: npm run media:verify -- out/coordinaciones-morena-motion-v2.mp4 vertical --require-audio
       - uses: actions/upload-artifact@v4
         with:
-          name: nayarit-en-punto-coordinaciones-primer-corte
+          name: nayarit-en-punto-coordinaciones-motion-v2
           path: |
-            out/coordinaciones-morena-primer-corte.mp4
+            out/coordinaciones-morena-motion-v2.mp4
             out/coordinaciones-preview-props.json
             out/stills/
           if-no-files-found: error
