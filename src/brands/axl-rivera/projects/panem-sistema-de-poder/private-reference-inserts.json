@@ -1,0 +1,22 @@
+{
+  "teselas/katniss": {
+    "from": 0,
+    "to": 72
+  },
+  "juegos/entrevista": {
+    "from": 0,
+    "to": 31
+  },
+  "juegos/patrocinio": {
+    "from": 0,
+    "to": 95
+  },
+  "juegos/vencedor": {
+    "from": 0,
+    "to": 115
+  },
+  "informacion/control": {
+    "from": 0,
+    "to": 95
+  }
+}

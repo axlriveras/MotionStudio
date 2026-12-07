@@ -6,6 +6,7 @@ import motionReview from './motion-review-cues.json';
 import timelineData from './documentary-timeline.json';
 import readiness from './documentary-release-readiness.json';
 import characterReferences from './character-reference-map.json';
+import referenceWindows from './private-reference-inserts.json';
 import {CinematicShot,CinematicGrade,type CameraMove} from '../../../../shared/cinematic/motion';
 import {NativePanemGraphic,hasNative} from './PanemNativeGraphics';
 import {CinematicPanemGraphic,hasCinematic} from './PanemCinematicGraphics';
@@ -66,12 +67,26 @@ const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean;reference?:C
  const longestWord=Math.max(...shot.title.split(/\s+/).map(w=>w.length));
  const titleSize=Math.min(graphic?54:shot.title.length>29?60:70,Math.floor(580/Math.max(1,longestWord)/.67));
  const chapter=timeline.chapters.find(c=>c.number===shot.chapter)!;
+ // Official promotional images are optional editorial identifiers for private review only.
+ const window: {from:number;to:number}|undefined=(referenceWindows as Record<string,{from:number;to:number}>)[shot.id];
+ if(cinematic&&reference&&window&&f>=window.from&&f<window.to){
+   const v=progress(f-window.from,12);
+   return <AbsoluteFill style={{background:'#141715',color:paper,fontFamily:display,overflow:'hidden'}}>
+     <AbsoluteFill style={{opacity:.13,filter:'blur(28px)',transform:'scale(1.12)'}}><Img src={staticFile(root+reference.path)} style={{width:'100%',height:'100%',objectFit:'cover'}}/></AbsoluteFill>
+     <div style={{...at(48,52,624),fontFamily:mono,fontSize:18,color:gold,letterSpacing:1}}>PANEM / REFERENCIA DE PERSONAJE</div>
+     <div style={{...at(68,130,584,800),display:'flex',alignItems:'center',justifyContent:'center',opacity:.85+.15*v,transform:'scale('+(.975+.025*v)+')'}}>
+       <Img src={staticFile(root+reference.path)} alt={reference.label+' — cartel promocional'} style={{width:'100%',height:'100%',objectFit:'contain'}}/>
+     </div>
+     <div style={{...at(48,940,624),fontSize:48,fontWeight:800,lineHeight:1.02}}>{reference.label}</div>
+     <div style={{...at(48,1002,624),fontFamily:mono,fontSize:17,color:gold,lineHeight:1.3}}>CARTEL PROMOCIONAL · {reference.credit}<br/>REVISIÓN PRIVADA / DERECHOS PENDIENTES</div>
+   </AbsoluteFill>;
+ }
  if(cinematic&&hasCinematic(shot.id))return <CinematicPanemGraphic id={shot.id}/>;
  if(native&&hasNative(shot.id))return <NativePanemGraphic id={shot.id}/>;
  // V7 leaves the photography full bleed; the narration captions remain on top at chapter level.
  if(cinematic&&available){
    const move:CameraMove=shot.duration<90?'static':shot.id==='fragmentacion/cerca'?'push':archive?'pull':shot.chapter%2===0?'pan-left':'pan-right';
-   const label=shot.id==='fragmentacion/cerca'?'DISTRITO 12 / PERÍMETRO':shot.callout;
+   const label=shot.id==='fragmentacion/cerca'?'DISTRITO 12 / PERÍMETRO':shot.id==='economia/carbon'?'DISTRITO 12 / CARBÓN':shot.callout;
    return <AbsoluteFill style={{overflow:'hidden',background:ink,color:paper,fontFamily:display}}>
      <CinematicGrade contrast={1.02} saturation={.92} vignette={.08}><CinematicShot layers={[{src:staticFile(root+shot.path),depth:1}]} move={move} frames={shot.duration} intensity={.65}/></CinematicGrade>
      <AbsoluteFill style={{pointerEvents:'none',background:'linear-gradient(180deg,#0a0c0bb5 0%,transparent 18%,transparent 78%,#0a0c0bd0 100%)'}}/>

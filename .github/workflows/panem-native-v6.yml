@@ -21,7 +21,7 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: npm run typecheck
-      - run: node --test scripts/panem-native-v6.test.mjs scripts/panem-cinematic-v7.test.mjs scripts/film-plan.test.mjs
+      - run: node --test scripts/panem-native-v6.test.mjs scripts/panem-cinematic-v7.test.mjs scripts/panem-v7-photo.test.mjs scripts/film-plan.test.mjs
       - run: npx remotion browser ensure
       - name: Validar storyboard y recursos pendientes
         run: |
