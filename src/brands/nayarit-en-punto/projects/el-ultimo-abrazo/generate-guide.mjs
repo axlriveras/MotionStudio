@@ -85,7 +85,11 @@ try{
   const low=(Math.sin(twopi*(43*t+.16*Math.sin(t*.23)))+.46*Math.sin(twopi*62.5*t))*.021;
   const air=lo*.095+slower*.11;
   const swell=emphasis*pulse*(Math.sin(twopi*53*t)*.036+lo*.04);
-  bed[i]=f*(drift*low+air+swell);
+  // Original subtle lamp hum and filament tick; fade as the camera leaves the board.
+  const lampGate=t<25?Math.min(1,t/.22,(25-t)/1.5):0;
+  const lamp=lampGate*(.008*Math.sin(twopi*120*t)+.0028*Math.sin(twopi*240*t)+lo*.016);
+  const tick=t<.19?Math.exp(-t*45)*n*.026:0;
+  bed[i]=f*(drift*low+air+swell)+lamp+tick;
  }
  saveWav(join(output,'guide.wav'),guide);saveWav(join(output,'ambience.wav'),bed);
  writeFileSync(join(propsDir,'guide-props.json'),JSON.stringify({narrationSrc:rel+'/guide.wav',ambienceSrc:rel+'/ambience.wav',guide:true,cinematicPlates:['exterior','ventana','pasillo','silencio','umbral'].every(name=>existsSync(join(output,'plates',name+'.png')))},null,2));
