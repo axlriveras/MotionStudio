@@ -1,0 +1,48 @@
+name: Nayarit en Punto - Coordinaciones Morena - Primer corte
+on:
+  push:
+    branches: [feat/nayarit-en-punto-coordinaciones-morena]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nayarit-coordinaciones-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npx remotion browser ensure
+      - name: Preparar voz guía sin API ni créditos
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          node src/brands/nayarit-en-punto/projects/coordinaciones-morena/prepare-preview.mjs
+      - name: Renderizar fotogramas de control
+        run: |
+          mkdir -p out/stills
+          for frame in 90 450 900 1450 1900; do
+            npx remotion still src/index.ts NayaritEnPunto-CoordinacionesMorena out/stills/frame-${frame}.png --frame=${frame} --props=out/coordinaciones-preview-props.json --is-production=false
+          done
+      - name: Renderizar montaje preliminar
+        run: npm run render:social -- NayaritEnPunto-CoordinacionesMorena out/coordinaciones-morena-primer-corte.mp4 --props=out/coordinaciones-preview-props.json --is-production=false --concurrency=4
+      - name: Verificar medio
+        run: npm run media:verify -- out/coordinaciones-morena-primer-corte.mp4 vertical --require-audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nayarit-en-punto-coordinaciones-primer-corte
+          path: |
+            out/coordinaciones-morena-primer-corte.mp4
+            out/coordinaciones-preview-props.json
+            out/stills/
+          if-no-files-found: error
+          retention-days: 7
