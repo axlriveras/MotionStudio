@@ -1,0 +1,53 @@
+name: Nayarit en Punto - Locucion definitiva
+on:
+  push:
+    branches: [feat/nayarit-en-punto-coordinaciones-voz-final]
+    paths:
+      - 'src/brands/nayarit-en-punto/projects/coordinaciones-morena/voice-source.json'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  final-voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Comprobar origen de toma aprobada
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN_ID=$(node -p 'JSON.parse(require("fs").readFileSync("src/brands/nayarit-en-punto/projects/coordinaciones-morena/voice-source.json","utf8")).runId')
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${RUN_ID}" | jq -e '.conclusion=="success" and .head_branch=="main" and .path==".github/workflows/elevenlabs.yml" and .event=="workflow_dispatch"'
+          echo "run-id=$RUN_ID" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          name: elevenlabs-voice
+          run-id: ${{ steps.source.outputs.run-id }}
+          github-token: ${{ github.token }}
+          path: .cache/nayarit-approved-voice
+      - name: Preparar montaje con la locucion existente
+        run: |
+          command -v ffprobe >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          node src/brands/nayarit-en-punto/projects/coordinaciones-morena/prepare-final-voice.mjs .cache/nayarit-approved-voice
+      - run: npx remotion browser ensure
+      - name: Renderizar primer montaje con locucion definitiva
+        run: npm run render:social -- NayaritEnPunto-CoordinacionesMorena out/coordinaciones-morena-voz-final.mp4 --props=out/coordinaciones-final-props.json --is-production=false --concurrency=4
+      - run: npm run media:verify -- out/coordinaciones-morena-voz-final.mp4 vertical --require-audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nayarit-en-punto-coordinaciones-voz-final
+          path: |
+            out/coordinaciones-morena-voz-final.mp4
+            out/coordinaciones-final-props.json
+          if-no-files-found: error
+          retention-days: 7

@@ -2,7 +2,8 @@ import React from 'react';
 import {AbsoluteFill,Audio,Img,Easing,Sequence,interpolate,useCurrentFrame,useVideoConfig,staticFile,spring} from 'remotion';
 import scenes from './scenes.json';
 
-export type ReelProps={timings:number[];voice:boolean};
+export type AlignedWord={text:string;startMs:number;endMs:number};
+export type ReelProps={timings:number[];voice:boolean;finalVoice?:boolean;alignedWords?:AlignedWord[][]};
 const accent='#ef3f52', ink='#15161a', paper='#f4f5f7', gray='#71747c';
 const assetDir='brands/nayarit-en-punto/projects/coordinaciones-morena/audio';
 export const defaultTimings=scenes.map(s=>Math.ceil((s.voice.split(/\s+/).length/2.75+.35)*30));
@@ -207,29 +208,33 @@ const chunks=(text:string):Chunk[]=>{
   result.push({words:words.slice(start,end),start,end});start=end;
  }return result;
 };
-const Captions:React.FC<{scene:typeof scenes[number];frames:number;index:number;voice:boolean;offset:number;total:number}>=({scene,frames,index,voice,offset,total})=>{
+const Captions:React.FC<{scene:typeof scenes[number];frames:number;index:number;voice:boolean;offset:number;total:number;aligned?:AlignedWord[]}>=({scene,frames,index,voice,offset,total,aligned})=>{
  const f=useCurrentFrame();const {fps}=useVideoConfig();const dark=darkIndices.has(index);
- const list=chunks(scene.voice),n=list[list.length-1].end;
- const wordFloat=p01(f/Math.max(1,frames-10))*n;const c=list.find(x=>wordFloat<x.end)||list[list.length-1];
- const startFrame=c.start/n*Math.max(1,frames-10);
+ const list=chunks(aligned?.length?aligned.map(w=>w.text).join(' '):scene.voice),n=list[list.length-1].end;
+ const ms=(offset+f)*1000/fps;
+ const wordFloat=p01(f/Math.max(1,frames-10))*n;
+ const c=aligned?.length?(list.find((_,i)=>i===list.length-1||ms<aligned[list[i+1].start].startMs)||list[list.length-1]):(list.find(x=>wordFloat<x.end)||list[list.length-1]);
+ const startFrame=aligned?.length?aligned[c.start].startMs*fps/1000-offset:c.start/n*Math.max(1,frames-10);
+ const isActive=(i:number)=>aligned?.length?ms>=aligned[c.start+i].startMs&&ms<aligned[c.start+i].endMs:wordFloat>=c.start+i&&wordFloat<c.start+i+1;
  const enter=interpolate(f-startFrame,[0,Math.max(1,.12*fps)],[.60,1],{...clamp,easing:ease});
  const pct=(offset+f)/Math.max(1,total-1)*100;
  return <AbsoluteFill style={{pointerEvents:'none',fontFamily:font}}>
   <div style={{position:'absolute',left:80,right:110,top:1455,minHeight:153,borderLeft:'7px solid '+accent,background:dark?'#24262f':'#fff',borderRadius:17,display:'flex',alignItems:'center',justifyContent:'center',padding:'20px 28px',boxShadow:dark?'0 14px 28px #0003':'0 12px 28px #15161a10'}}>
-   <div style={{fontSize:44,lineHeight:1.17,fontWeight:750,color:dark?paper:ink,textAlign:'center',opacity:enter,translate:'0px '+(1-enter)*8+'px'}}>{c.words.map((w,i)=><React.Fragment key={i}><span style={{color:wordFloat>=c.start+i&&wordFloat<c.start+i+1?(dark?'#ff6c7d':'#c82f42'):undefined}}>{w}</span>{i<c.words.length-1?' ':''}</React.Fragment>)}</div>
+   <div style={{fontSize:44,lineHeight:1.17,fontWeight:750,color:dark?paper:ink,textAlign:'center',opacity:enter,translate:'0px '+(1-enter)*8+'px'}}>{c.words.map((w,i)=><React.Fragment key={i}><span style={{color:isActive(i)?(dark?'#ff6c7d':'#c82f42'):undefined}}>{w}</span>{i<c.words.length-1?' ':''}</React.Fragment>)}</div>
   </div>
   <div style={{position:'absolute',left:80,right:100,top:1718,height:5,background:border(dark)}}><div style={{height:5,width:pct+'%',background:accent}}/></div>
   {voice&&<Audio src={staticFile(assetDir+'/'+String(index).padStart(2,'0')+'.wav')} volume={.93}/>}
  </AbsoluteFill>;
 };
 
-export const Coordinaciones:React.FC<ReelProps>=({timings,voice})=>{
+export const Coordinaciones:React.FC<ReelProps>=({timings,voice,finalVoice,alignedWords})=>{
  const effective=scenes.map((_,i)=>timings[i]||defaultTimings[i]);let offset=0;
  const parts=scenes.map((scene,i)=>{const start=offset,frames=effective[i];offset+=frames;return {scene,i,start,frames};});
  const total=totalFrames(effective);
  const {fps}=useVideoConfig();
  return <AbsoluteFill style={{background:ink}}>
   {parts.map(({scene,i,start,frames})=>{const lead=i===0?0:Math.min(Math.round(fps*.37),start);return <Sequence key={scene.kind} name={scene.kicker+' '+scene.title} from={start-lead} durationInFrames={frames+lead}><SceneVisual scene={scene} index={i} frames={frames} lead={lead}/></Sequence>})}
-  {parts.map(({scene,i,start,frames})=><Sequence key={scene.kind+'-audio'} name={'Locución · '+scene.kind} from={start} durationInFrames={frames}><Captions scene={scene} frames={frames} index={i} offset={start} total={total} voice={voice}/></Sequence>)}
+  {parts.map(({scene,i,start,frames})=><Sequence key={scene.kind+'-audio'} name={'Locución · '+scene.kind} from={start} durationInFrames={frames}><Captions scene={scene} frames={frames} index={i} offset={start} total={total} voice={voice&&!finalVoice} aligned={alignedWords?.[i]}/></Sequence>)}
+  {finalVoice&&<Audio src={staticFile(assetDir+'/narration.mp3')} volume={.93}/>}
  </AbsoluteFill>;
 };
