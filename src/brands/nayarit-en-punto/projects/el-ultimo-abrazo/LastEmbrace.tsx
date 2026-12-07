@@ -1,10 +1,13 @@
 import type {FC} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
-import {LogoPaper} from '../../identity/BrandLogo';
+import {NEP_LOGO_PATH,NEP_LOGO_RATIO} from '../../identity/BrandLogo';
+import {InvestigationBoard} from './InvestigationBoard';
 import plan from './plan.json';
 
 const P={bg:'#101415', ink:'#171a1b', paper:'#f4f0e7', ivory:'#eae3d5', red:'#bc382e', gold:'#d8b05d', muted:'#9da4a1'};
 const W=720,H=1280;
+// Project-specific monochrome treatment authorized for dark backgrounds; preserve original alpha and proportions.
+const CleanLogo:FC<{x:number;y:number;width:number}>=({x,y,width})=><foreignObject x={x} y={y} width={width} height={width/NEP_LOGO_RATIO}><Img src={staticFile(NEP_LOGO_PATH)} alt="Nayarit en Punto" style={{width:'100%',height:'100%',objectFit:'contain',display:'block',filter:'brightness(0) invert(1)'}}/></foreignObject>;
 type Shot=(typeof plan.shots)[number];
 export const DURATION=plan.durationFrames;
 export const FPS=plan.fps;
@@ -132,10 +135,10 @@ const Visual:FC<{shot:Shot;p:number}>=({shot,p})=>{
    <path d="M96 653H620" stroke="#84938b" opacity=".5"/>
    <Text x={96} y={700} size={18} fill={P.muted}>No equivale a una resolución oficial.</Text></g>;
  case 'recap':return <g>{['Dos personas','Una vivienda','Doce días de ausencia','Intoxicación'].map((t,i)=><g key={t} opacity={ease(p*5-i*.65)}><Text x={54} y={366+i*120} size={17} fill={P.gold} family={mono}>{'0'+(i+1)}</Text><Text x={110} y={373+i*120} size={37} weight={800}>{t}</Text><path d={'M54 '+(401+i*120)+'H666'} stroke="#728078" opacity=".4"/></g>)}</g>;
- default:return <g><path d="M360 300V800" stroke="#858e85" opacity=".5" strokeDasharray="3 10"/><circle cx="360" cy="544" r="140" fill="none" stroke="#839087" opacity=".35"/><circle cx="360" cy="544" r="156" fill="none" stroke={P.gold} opacity=".25"/><LogoPaper x={238} y={482} width={244} padding={18}/></g>;
+ default:return <g><path d="M360 300V800" stroke="#858e85" opacity=".5" strokeDasharray="3 10"/><circle cx="360" cy="544" r="140" fill="none" stroke="#839087" opacity=".35"/><circle cx="360" cy="544" r="156" fill="none" stroke={P.gold} opacity=".25"/><CleanLogo x={221} y={461} width={278}/></g>;
  }
 };
-const plates:Record<string,string>={gancho:'exterior',vecinos:'ventana',umbral:'pasillo',silencio:'silencio','cierre-umbral':'umbral'};
+const plates:Record<string,string>={vecinos:'ventana',umbral:'pasillo',silencio:'silencio','cierre-umbral':'umbral'};
 const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>=({shot,index,guide,cinematicPlates})=>{
  const f=useCurrentFrame(),len=shot.end-shot.from,p=clamp(f/Math.max(1,len-1));
  const rise=interpolate(f,[0,16],[20,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
@@ -175,14 +178,23 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>
   </g>
   <path d="M52 1130H668" stroke="#b8c1b4" opacity=".22"/>
   <rect x="52" y="1130" width={616*(shot.from+f)/DURATION} height="3" fill={P.red}/>
-  {!isLast&&<LogoPaper x={52} y={1140} width={115} padding={8}/>}
+  {!isLast&&<Text x={52} y={1180} size={15} fill={P.muted} family={mono}>EXPEDIENTE 001</Text>}
   {guide&&<Text x={360} y={1225} size={14} anchor="middle" fill={P.gold} family={mono}>LOCUCIÓN GUÍA · NO PUBLICAR</Text>}
   <Text x={668} y={1180} size={15} fill={P.muted} family={mono} anchor="end">TEPIC · 04.11.2026</Text>
  </svg>
  </AbsoluteFill>;
 };
 export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates})=><AbsoluteFill style={{background:P.bg}}>
- {plan.shots.map((shot,index)=><Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}><Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/></Sequence>)}
+ <Sequence from={0} durationInFrames={750} name="Apertura continua - tablero de investigacion">
+  <InvestigationBoard mode="opening" duration={750} guide={guide} plates={cinematicPlates}/>
+ </Sequence>
+ {plan.shots.map((shot,index)=>{
+  if(shot.from<750)return null;
+  const boardMode=shot.id==='indicios'||shot.id==='causa'||shot.id==='lineas'||shot.id==='estado'||shot.id==='recap'?shot.id:undefined;
+  return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
+   {boardMode?<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
+  </Sequence>;
+ })}
  {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.7}/>:null}
  {narrationSrc?<Audio src={staticFile(narrationSrc)} volume={.94}/>:null}
 </AbsoluteFill>;
