@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "status": "local-fifth-cut-review-only",
+  "sourceRevision": "6f06aeb7c48b187092946f1ccdf95d5c541de3b9",
+  "file": "Panem-quinto-corte-pulido.mp4",
+  "sha256": "7c0b7776e2e701eb871276458f830e80870ea5ab31052b13569fc196a3fbe285",
+  "bytes": 57439279,
+  "frames": 15308,
+  "fps": 30,
+  "width": 540,
+  "height": 960,
+  "durationSeconds": 510.266667,
+  "patchedFrames": 9063,
+  "segments": 30,
+  "patches": [
+    {
+      "id": "origin",
+      "from": 960,
+      "to": 1541
+    },
+    {
+      "id": "foundation",
+      "from": 1541,
+      "to": 1685
+    },
+    {
+      "id": "treaty",
+      "from": 1864,
+      "to": 2103
+    },
+    {
+      "id": "network",
+      "from": 2932,
+      "to": 3137
+    },
+    {
+      "id": "separation",
+      "from": 5080,
+      "to": 6539
+    },
+    {
+      "id": "tesserae-rules",
+      "from": 6686,
+      "to": 7357
+    },
+    {
+      "id": "inequality",
+      "from": 8245,
+      "to": 8848
+    },
+    {
+      "id": "tributes",
+      "from": 9033,
+      "to": 9618
+    },
+    {
+      "id": "public-show",
+      "from": 9618,
+      "to": 10497
+    },
+    {
+      "id": "rome",
+      "from": 10497,
+      "to": 11324
+    },
+    {
+      "id": "broadcast",
+      "from": 11705,
+      "to": 12342
+    },
+    {
+      "id": "collins-hume",
+      "from": 12342,
+      "to": 13100
+    },
+    {
+      "id": "ritual",
+      "from": 13588,
+      "to": 13992
+    },
+    {
+      "id": "conclusion",
+      "from": 14237,
+      "to": 15308
+    }
+  ],
+  "audioPacketSha256": "9652ccfc4631c2eba47735d915989f559c06e3d003dd2b600e7f5e0820de948a",
+  "audioIdenticalToV4": true,
+  "newElevenLabsCredits": 0,
+  "visualReview": "19 sampled output frames inspected; not playback/listening review",
+  "limits": "Local PIL/FFmpeg revision; native editable Remotion integration, Full HD, seven ASR issues and rights checks still pending."
+}
