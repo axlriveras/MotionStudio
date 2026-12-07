@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "status": "complete-local-first-cut-review-only",
+  "sourceCommit": "a21608c77086c0e97fa2acf3c0014266e7c360a9",
+  "sourcePackageRun": 47722575981,
+  "sourcePackageArtifact": 16018098228,
+  "localOutput": {
+    "file": "Panem-primer-corte.mp4",
+    "sha256": "597509892a94a5c5e4384ce63cd5c3db266b9f940701906cfdbfbe9f7198f28f",
+    "bytes": 207995140,
+    "frames": 15308,
+    "durationSeconds": 510.266667,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "videoCodec": "h264",
+    "audioCodec": "aac",
+    "audioSampleRate": 48000,
+    "audioChannels": 1,
+    "samplePeakDbFS": -1.4,
+    "meanDbFS": -19.5,
+    "renderer": "Approved Remotion opening + local FFmpeg/Pillow edit from repository timeline"
+  },
+  "artPackage": {
+    "file": "Panem-recursos-primer-corte.zip",
+    "sha256": "b091daf55fb1ad7d348bb9ccd83ddffb116e452fdfc203fdad92a4fefaa63cb1",
+    "manifestSha256": "476c442e56f65ea0f0dc49fe1c3f02ba565d9cf41f8aa2a25e650acaa7049790",
+    "assets": 46,
+    "aiPhotoPlates": 14,
+    "aiConceptCrop": 1,
+    "proceduralEditorialPlates": 31,
+    "status": "local-not-in-git"
+  },
+  "visualReview": "46 distinct plate hashes, 10 sampled frames from completed MP4 inspected, no pending-asset placeholders",
+  "soundReview": "technical audio verification only; listening and seven ASR differences pending",
+  "rights": "Third-party references already present in public repo. Not cleared for publication. No new third-party assets added.",
+  "newCredits": 0
+}
