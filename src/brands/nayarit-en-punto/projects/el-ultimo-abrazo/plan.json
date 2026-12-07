@@ -10,9 +10,9 @@
       "from": 0,
       "end": 240,
       "purpose": "TEPIC, NAYARIT",
-      "visual": "Fachada abstracta nocturna; sin reproducir el inmueble. Placa 3D original, identificada como ilustración.",
-      "kind": "wide",
-      "move": "push",
+      "visual": "Plano general de tablero editorial de corcho bajo foco colgante; acercamiento de cámara sin corte hacia Tepic y ficha central. Texturas y sombras físicas ilustradas.",
+      "kind": "document",
+      "move": "parallax",
       "assets": [
         {
           "path": "generated-preview/plates/exterior.png",
@@ -23,36 +23,41 @@
       "title": "TEPIC, NAYARIT",
       "subtitle": "Una pareja, sin vida y abrazada",
       "narration": "En Tepic, Nayarit, una pareja de origen alemán fue encontrada muerta y abrazada dentro de su propia casa.",
-      "source": "Nayarit.tv · 4 nov 2026"
+      "source": "Nayarit.tv · 4 nov 2026",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida.",
+      "holdReason": "La apertura de tres segmentos de voz comparte una única toma de cámara de 25 s."
     },
     {
       "id": "ausencia",
       "from": 240,
       "end": 540,
       "purpose": "12 DÍAS",
-      "visual": "Calendario y doce marcas, sin simular evidencia.",
-      "kind": "typography",
-      "move": "graphic",
+      "visual": "Continuación del recorrido sobre el mismo tablero, siguiendo los hilos hacia los indicios y la referencia vecinal de doce días.",
+      "kind": "document",
+      "move": "parallax",
       "assets": [],
       "title": "12 DÍAS",
       "subtitle": "de ausencia",
       "narration": "No había señales de robo. No había indicios de una entrada forzada. Y durante casi doce días, sus vecinos no habían vuelto a verlos.",
       "source": "Nayarit Noticias · 4 nov; Sentido Común · 10 nov",
-      "holdReason": "Lectura y locución de una frase larga; revisar tras grabar."
+      "holdReason": "La apertura de tres segmentos de voz comparte una única toma de cámara de 25 s.",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida."
     },
     {
       "id": "fecha",
       "from": 540,
       "end": 750,
       "purpose": "04 NOV 2026",
-      "visual": "Ficha editorial con fecha y ubicación general.",
+      "visual": "Sin corte: cámara recorre el tablero hacia la ficha de fecha 04 NOV 2026. Fin del recorrido a 00:25.",
       "kind": "document",
-      "move": "pan-left",
+      "move": "parallax",
       "assets": [],
       "title": "04 NOV 2026",
       "subtitle": "Lomas del Encanto, Tepic",
       "narration": "Todo salió a la luz el 4 de noviembre de 2026, en el fraccionamiento Lomas del Encanto,",
-      "source": "Meridiano · 4 nov 2026"
+      "source": "Meridiano · 4 nov 2026",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida.",
+      "holdReason": "La apertura de tres segmentos de voz comparte una única toma de cámara de 25 s."
     },
     {
       "id": "vecinos",
@@ -127,7 +132,7 @@
       "from": 1470,
       "end": 1770,
       "purpose": "SIN SEÑALES",
-      "visual": "Tres fichas de hechos atribuidos a Fiscalía.",
+      "visual": "Regreso a la ficha de indicios en el tablero, con foco selectivo y acercamiento.",
       "kind": "document",
       "move": "graphic",
       "assets": [],
@@ -135,7 +140,8 @@
       "subtitle": "de saqueo o ingreso forzado",
       "narration": "Sus documentos y pertenencias permanecían dentro de la vivienda. No había señales evidentes de saqueo ni indicios de que alguien hubiera ingresado por la fuerza.",
       "source": "Sentido Común · 10 nov 2026",
-      "holdReason": "Lectura y locución de una frase larga; revisar tras grabar."
+      "holdReason": "Lectura y locución de una frase larga; revisar tras grabar.",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida."
     },
     {
       "id": "pregunta",
@@ -170,14 +176,15 @@
       "from": 2100,
       "end": 2220,
       "purpose": "INTOXICACIÓN",
-      "visual": "Tipografía y anillos abstractos; sin representar método.",
+      "visual": "Regreso a la nota del tablero, ahora con causa de muerte informada.",
       "kind": "macro",
       "move": "push",
       "assets": [],
       "title": "INTOXICACIÓN",
       "subtitle": "Causa de muerte informada",
       "narration": "Ambos habían fallecido por intoxicación.",
-      "source": "Sentido Común · 10 nov 2026"
+      "source": "Sentido Común · 10 nov 2026",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida."
     },
     {
       "id": "incognita",
@@ -198,14 +205,15 @@
       "from": 2430,
       "end": 2580,
       "purpose": "DOS LÍNEAS",
-      "visual": "Ramas del mismo tamaño, sin asignar probabilidad ni culpables.",
+      "visual": "Foco en la nota de circunstancias: líneas reportadas sin asignar responsabilidad.",
       "kind": "diagram",
       "move": "pan-left",
       "assets": [],
       "title": "DOS LÍNEAS",
       "subtitle": "Suicidio / homicidio",
       "narration": "Las autoridades investigaban dos posibilidades: suicidio… u homicidio.",
-      "source": "Reporteros MX · 9 nov 2026"
+      "source": "Reporteros MX · 9 nov 2026",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida."
     },
     {
       "id": "silencio",
@@ -246,7 +254,7 @@
       "from": 2940,
       "end": 3210,
       "purpose": "SIN RESOLUCIÓN PÚBLICA",
-      "visual": "Estado de cobertura, no declaración de expediente abierto.",
+      "visual": "Tablero y rótulo editorial de ausencia de resolución pública localizada.",
       "kind": "typography",
       "move": "graphic",
       "assets": [],
@@ -254,21 +262,23 @@
       "subtitle": "Consulta editorial · 7 dic 2026",
       "narration": "Y a más de un mes del hallazgo, la información pública consultada no ofrece una respuesta definitiva sobre lo sucedido.",
       "source": "Consulta editorial · 7 dic 2026",
-      "holdReason": "Lectura y locución de una frase larga; revisar tras grabar."
+      "holdReason": "Lectura y locución de una frase larga; revisar tras grabar.",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida."
     },
     {
       "id": "recap",
       "from": 3210,
       "end": 3390,
       "purpose": "DOS PERSONAS",
-      "visual": "Recapitulación con cuatro datos, no imágenes repetidas.",
+      "visual": "Regreso a plano general del tablero ya actualizado.",
       "kind": "collage",
       "move": "graphic",
       "assets": [],
       "title": "DOS PERSONAS",
       "subtitle": "Una casa. Doce días de ausencia.",
       "narration": "Dos personas. Una casa. Doce días de ausencia. Una misma causa de muerte.",
-      "source": "Nayarit Noticias · 4 nov; Sentido Común · 10 nov"
+      "source": "Nayarit Noticias · 4 nov; Sentido Común · 10 nov",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida."
     },
     {
       "id": "cierre-umbral",
@@ -309,14 +319,15 @@
       "from": 3750,
       "end": 3900,
       "purpose": "EL ÚLTIMO ABRAZO",
-      "visual": "Firma final sobre fondo oscuro; logotipo oficial sin alteraciones.",
+      "visual": "Firma monocromática blanca del PNG oficial, sobre fondo oscuro y sin caja ni marco.",
       "kind": "typography",
       "move": "pull",
       "assets": [],
       "title": "EL ÚLTIMO ABRAZO",
       "subtitle": "Un expediente de Nayarit en Punto",
       "narration": "Esta es la historia del último abrazo. Un expediente de Nayarit en Punto.",
-      "source": "Consulta editorial · 7 dic 2026"
+      "source": "Consulta editorial · 7 dic 2026",
+      "intentionalRepeat": "Continuidad física del mismo expediente editorial, no fotografía repetida."
     }
   ]
 }
