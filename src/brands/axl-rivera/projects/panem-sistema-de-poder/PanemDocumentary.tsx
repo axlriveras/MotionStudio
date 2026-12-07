@@ -68,6 +68,17 @@ const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean;reference?:C
  const chapter=timeline.chapters.find(c=>c.number===shot.chapter)!;
  if(cinematic&&hasCinematic(shot.id))return <CinematicPanemGraphic id={shot.id}/>;
  if(native&&hasNative(shot.id))return <NativePanemGraphic id={shot.id}/>;
+ // V7 leaves the photography full bleed; the narration captions remain on top at chapter level.
+ if(cinematic&&available){
+   const move:CameraMove=shot.duration<90?'static':shot.id==='fragmentacion/cerca'?'push':archive?'pull':shot.chapter%2===0?'pan-left':'pan-right';
+   const label=shot.id==='fragmentacion/cerca'?'DISTRITO 12 / PERÍMETRO':shot.callout;
+   return <AbsoluteFill style={{overflow:'hidden',background:ink,color:paper,fontFamily:display}}>
+     <CinematicGrade contrast={1.02} saturation={.92} vignette={.08}><CinematicShot layers={[{src:staticFile(root+shot.path),depth:1}]} move={move} frames={shot.duration} intensity={.65}/></CinematicGrade>
+     <AbsoluteFill style={{pointerEvents:'none',background:'linear-gradient(180deg,#0a0c0bb5 0%,transparent 18%,transparent 78%,#0a0c0bd0 100%)'}}/>
+     <div style={{...at(48,53,624),fontSize:23,fontWeight:800,letterSpacing:1,textShadow:'0 2px 6px #000'}}>{label.toUpperCase()}</div>
+     <div style={{...at(48,87,624),fontSize:16,fontFamily:mono,letterSpacing:.5,textShadow:'0 2px 6px #000'}}>RECREACIÓN CONCEPTUAL · REVISIÓN</div>
+   </AbsoluteFill>;
+ }
  const motion:CameraMove=shot.duration<90?'static':archive?'static':shot.chapter%2===0?'pan-left':'pull';
  return <div style={{...fill,background:ink,color:paper,fontFamily:display,overflow:'hidden'}}>
    {available?<div style={{...at(0,0,720,photoHeight),overflow:'hidden'}}>

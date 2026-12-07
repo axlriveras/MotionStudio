@@ -7,3 +7,7 @@ Revisión independiente de V6. Conserva la composición anterior, la línea de t
 - Se conserva la cronología de 4 / 20 / 5 papeletas y la advertencia sobre probabilidades. No se usa material de terceros en el render de CI.
 - Render de muestra de teselas, fotogramas y reporte de faltantes; requiere revisión visual y auditiva.
 - Las 28 fotografías del storyboard continúan pendientes. No se considera resuelto el problema fotográfico mediante estos gráficos. La paleta y símbolos son decisiones editoriales propias, no reproducciones de la iconografía canónica. No se modifica main ni se reemplaza un corte aprobado.
+
+## Revisión fotográfica 01
+
+La placa `fragmentacion/cerca` fue generada como una imagen independiente (no es fotograma de película). La huella y procedencia están en `v7-photo-import.json`; el archivo de alta resolución queda en el paquete local `Panem-V7-placas-fotograficas-01.zip`, no en Git. Se descartaron dos resultados de collage: no se incorporan ni se consideran placas. Importar con `npm run panem:v7:import -- /ruta/Panem-V7-placas-fotograficas-01.zip`; no sobreescribe imágenes distintas. En V7 los activos disponibles se muestran a pantalla completa, con identificación pequeña de recreación y subtítulos existentes. Si faltan, se mantiene la indicación de placa pendiente. La prueba fotográfica local FFmpeg reutiliza el tramo autorizado de voz original y sus cues; es una prueba de estilo y no el render nativo de Remotion. 27 fotografías todavía por producir/recuperar más la importación de la placa local; no hay publicación.

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "status": "generated-in-conversation-not-in-git",
+  "archive": "Panem-V7-placas-fotograficas-01.zip",
+  "assets": [
+    {
+      "shotId": "fragmentacion/cerca",
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/chapters/fragmentacion/cerca.jpg",
+      "sha256": "a847db42fd7d3fa974b912d760d2134e71319c355dfbc254654307f64dc14995",
+      "width": 1024,
+      "height": 1536,
+      "bytes": 744414,
+      "source": "ChatGPT ImageGen; original conceptual recreation; not a film still",
+      "generationId": "f9c3ae65-740e-4cc6-8537-6a93dfc73c38",
+      "rights": "review-only",
+      "visualReview": "One original photo selected; fits fence and forest context; not an exact canonical set. Pending whole-film review."
+    }
+  ]
+}

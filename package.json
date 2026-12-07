@@ -37,7 +37,8 @@
     "panem:check": "node scripts/panem-assets.mjs check",
     "panem:studio": "node scripts/panem-assets.mjs studio",
     "panem:score": "node scripts/panem-score.mjs",
-    "panem:v6:plan": "node scripts/panem-v6-plan.mjs"
+    "panem:v6:plan": "node scripts/panem-v6-plan.mjs",
+    "panem:v7:import": "node scripts/panem-v7-import.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

@@ -129,10 +129,10 @@ function ResourceNetwork({closing=false}:{closing?:boolean}){
 }
 function Fragmentation(){
  const f=useCurrentFrame();
- return <Canvas chapter={4} section="FRAGMENTACIÓN" note="Condiciones e incentivos distintos; no equivale a apoyo unánime.">
+ return <Canvas chapter={4} section="FRAGMENTACIÓN" note="Agrupación conceptual sin asignar posiciones a distritos concretos.">
   <Head>Intereses divididos</Head>
   <svg width="720" height="760" viewBox="0 0 720 760" style={abs(0,300)}>
-   {Array.from({length:12},(_,i)=>{const group=i%3,x=group*200+160,y=105+Math.floor(i/3)*123,v=ease(f,22+i*9),shift=ease(f,130,60);return <g key={i} opacity={v} transform={'translate('+((group-1)*25*shift)+' 0)'}><rect x={x-52} y={y-40} width="104" height="80" fill={group===0?'#463f30':group===1?'#35413b':'#64352c'} stroke={gold} strokeOpacity=".8"/><path d={'M'+(x-23)+' '+(y+20)+'v-32l23-19 23 19v32'} stroke={paper} fill="none" strokeWidth="2"/><text x={x} y={y+62} textAnchor="middle" fill={paper} fontFamily={mono} fontSize="15">D{String(i+1).padStart(2,'0')}</text></g>;})}
+   {Array.from({length:12},(_,i)=>{const group=i%3,x=group*200+160,y=105+Math.floor(i/3)*123,v=ease(f,22+i*9),shift=ease(f,130,60);return <g key={i} opacity={v} transform={'translate('+((group-1)*25*shift)+' 0)'}><rect x={x-52} y={y-40} width="104" height="80" fill={group===0?'#463f30':group===1?'#35413b':'#64352c'} stroke={gold} strokeOpacity=".8"/><path d={'M'+(x-23)+' '+(y+20)+'v-32l23-19 23 19v32'} stroke={paper} fill="none" strokeWidth="2"/><path d={'M'+(x-20)+' '+(y+58)+'H'+(x+20)} stroke={paper} opacity='.6'/></g>;})}
    <g opacity={ease(f,130)} stroke={gold} strokeWidth="1.5" strokeDasharray="5 8"><path d="M260 10V555M460 10V555"/></g>
    <g opacity={ease(f,315)}><path d="M160 568L360 642M560 568L360 642" stroke={gold} strokeDasharray="6 8" strokeOpacity=".6" strokeWidth="2"/><rect x="120" y="625" width="480" height="94" fill={red}/><text x="360" y="682" textAnchor="middle" fill={paper} fontSize="29" fontWeight="bold">MENOS INTERESES COMUNES</text></g>
   </svg>
@@ -171,7 +171,13 @@ function BroadcastFilm({mode}:{mode:'control'|'edition'|'repeat'|'ritual'|'opini
    <defs><pattern id="scan" width="5" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H5" stroke="#0e1b12" strokeWidth="2" opacity=".4"/></pattern><radialGradient id="crt"><stop stopColor="#a5a488"/><stop offset="1" stopColor="#44483b"/></radialGradient></defs>
    <g transform={'translate(58 10) scale('+blend(.95,1,ease(f,0,35))+')'}>
     <rect width="604" height="357" rx="20" fill="#3c4038" stroke="#736b51" strokeWidth="3"/><rect x="25" y="25" width="554" height="292" rx="15" fill="url(#crt)"/>
-    <g opacity={.75}><path d="M80 248H525M160 249V145L219 112L259 133V89L302 65L347 89V133L387 112L446 145V249Z" fill="#252a23"/><path d="M110 249L300 176L493 249" stroke="#d7c9a7" strokeWidth="1" fill="none" opacity=".6"/></g>
+    <g opacity={.78}>
+     {mode==='control'&&<><path d="M80 248H525M160 249V145L219 112L259 133V89L302 65L347 89V133L387 112L446 145V249Z" fill="#252a23"/><path d="M110 249L300 176L493 249" stroke="#d7c9a7" strokeWidth="1" fill="none" opacity=".6"/></>}
+     {mode==='edition'&&<><rect x="74" y="102" width="216" height="154" fill="#2b332b" stroke={paper}/><rect x="314" y="102" width="216" height="154" fill="#414437" stroke={paper}/><circle cx="182" cy="153" r="24" fill={paper}/><path d="M124 230V208Q124 175 182 175Q240 175 240 208V230Z" fill={paper}/><rect x="366" y="128" width="112" height="105" fill={paper} opacity=".6"/><path d="M302 88V270" stroke={red} strokeWidth="5"/><text x="182" y="281" textAnchor="middle" fontSize="15" fontFamily={mono} fill={paper}>A</text><text x="422" y="281" textAnchor="middle" fontSize="15" fontFamily={mono} fill={paper}>B</text></>}
+     {mode==='repeat'&&<>{[0,1,2].map(i=><g key={i} transform={'translate('+(67+i*166)+' 110)'}><rect width="143" height="133" rx="5" fill="#292f27" stroke={paper}/><path d="M20 99L71 45L123 99Z" fill={paper} opacity={.32+i*.18}/><path d="M14 117H129" stroke={paper} strokeDasharray="3 5"/></g>)}<path d="M91 268H511M498 256L511 268L498 280" stroke={paper} strokeWidth="3" fill="none"/></>}
+     {mode==='ritual'&&<><path d="M93 252H510M123 252V134H474V252M153 134V100H445V134" fill="#30362c" stroke={paper}/><path d="M245 250V173H356V250Z" fill={red}/><circle cx="300" cy="149" r="13" fill={paper}/>{[0,1,2,3,4,5].map(i=><circle key={i} cx={120+i*72} cy="273" r="9" fill={paper}/>)}</>}
+     {mode==='opinion'&&<><circle cx="298" cy="171" r="90" fill="#384137" stroke={paper} strokeWidth="3"/><path d="M237 171L280 202L364 135" stroke={paper} strokeWidth="12" fill="none"/><path d="M135 267H463" stroke={paper} strokeDasharray="6 7"/></>}
+    </g>
     <rect x="25" y="25" width="554" height="292" rx="15" fill="url(#scan)"/><path d={'M26 '+(35+(f*3)%265)+'H578'} stroke={paper} opacity=".45" strokeWidth="3"/>
     <rect x="43" y="42" width="93" height="29" fill={red}/><text x="89" y="63" fontSize="16" fontFamily={mono} fill={paper} textAnchor="middle">EMISIÓN</text><circle cx="560" cy="337" r="7" fill="#d6af5e"/>
    </g>
