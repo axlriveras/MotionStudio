@@ -1,4 +1,4 @@
-name: Nayarit en Punto - Coordinaciones Morena - Motion V2
+name: Nayarit en Punto - Coordinaciones Morena - Motion V3 - Logo y ritmo
 on:
   push:
     branches: [feat/nayarit-en-punto-coordinaciones-morena]
@@ -34,14 +34,14 @@ jobs:
             npx remotion still src/index.ts NayaritEnPunto-CoordinacionesMorena out/stills/frame-${frame}.png --frame=${frame} --props=out/coordinaciones-preview-props.json --is-production=false
           done
       - name: Renderizar montaje preliminar
-        run: npm run render:social -- NayaritEnPunto-CoordinacionesMorena out/coordinaciones-morena-motion-v2.mp4 --props=out/coordinaciones-preview-props.json --is-production=false --concurrency=4
+        run: npm run render:social -- NayaritEnPunto-CoordinacionesMorena out/coordinaciones-morena-motion-v3.mp4 --props=out/coordinaciones-preview-props.json --is-production=false --concurrency=4
       - name: Verificar medio
-        run: npm run media:verify -- out/coordinaciones-morena-motion-v2.mp4 vertical --require-audio
+        run: npm run media:verify -- out/coordinaciones-morena-motion-v3.mp4 vertical --require-audio
       - uses: actions/upload-artifact@v4
         with:
-          name: nayarit-en-punto-coordinaciones-motion-v2
+          name: nayarit-en-punto-coordinaciones-motion-v3
           path: |
-            out/coordinaciones-morena-motion-v2.mp4
+            out/coordinaciones-morena-motion-v3.mp4
             out/coordinaciones-preview-props.json
             out/stills/
           if-no-files-found: error

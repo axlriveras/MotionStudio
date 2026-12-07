@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill,Audio,Easing,Sequence,interpolate,useCurrentFrame,useVideoConfig,staticFile,spring} from 'remotion';
+import {AbsoluteFill,Audio,Img,Easing,Sequence,interpolate,useCurrentFrame,useVideoConfig,staticFile,spring} from 'remotion';
 import scenes from './scenes.json';
 
 export type ReelProps={timings:number[];voice:boolean};
@@ -14,6 +14,7 @@ const ramp=(p:number,a:number,b:number)=>interpolate(p,[a,b],[0,1],{...clamp,eas
 const mix=(a:number,b:number,p:number)=>a+(b-a)*p;
 const cx=440;
 const font='Arial, Helvetica, sans-serif';
+const BrandLogo:React.FC<{dark:boolean;width:number;style?:React.CSSProperties}>=({dark,width,style})=><Img src={staticFile('brands/nayarit-en-punto/identity/logo-original-vector.svg')} alt="Nayarit en Punto" style={{width,height:width*2462/4253,objectFit:'contain',display:'block',filter:dark?'brightness(0) invert(1)':'none',...style}}/>;
 type S=React.CSSProperties;
 const type=(size:number,weight=800):S=>({fontSize:size,fontWeight:weight,letterSpacing:-size*.048,lineHeight:.99});
 const abs=(left:number,top:number,width?:number,height?:number):S=>({position:'absolute',left,top,width,height});
@@ -170,7 +171,7 @@ const End:React.FC<ArtProps>=({p,f,dark})=>{
   <div style={{...abs(0,390,880,8),background:'#444750'}}><div style={{height:8,width:880*t,background:accent}}/></div>
   <Slide p={p} at={.40} style={abs(0,452,880)}><Text size={83} style={{color:accent}}>¿Y dónde empieza<br/>una campaña<br/>anticipada?</Text></Slide>
   <div style={{...abs(710,690,160,210),opacity:.20*ramp(p,.42,.65),translate:'0px '+(10*Math.sin(f*.05))+'px',color:accent}}><Text size={250}>?</Text></div>
-  <Slide p={p} at={.78} style={abs(0,965,880)}><div style={{borderTop:'2px solid #4a4c55',paddingTop:26}}><div style={{fontSize:59,fontWeight:850,letterSpacing:-3}}>Nayarit en Punto<span style={{color:accent}}> ●</span></div><Note dark={dark} style={{fontSize:28,marginTop:10}}>Información y contexto.</Note></div></Slide>
+  <Slide p={p} at={.74} style={abs(0,862,880)}><div style={{borderTop:'2px solid #4a4c55',paddingTop:20,display:'flex',alignItems:'center',gap:32}}><BrandLogo dark={dark} width={350}/><Note dark={dark} style={{fontSize:28}}>Información<br/>y contexto.</Note></div></Slide>
  </>;
 };
 
@@ -187,12 +188,12 @@ const SceneVisual:React.FC<{scene:typeof scenes[number];index:number;frames:numb
  return <AbsoluteFill style={{background:dark?ink:paper,color:dark?paper:ink,fontFamily:font,clipPath:mask,overflow:'hidden'}}>
   <AbsoluteFill style={{backgroundImage:'linear-gradient(90deg,#8a8d9916 1px,transparent 1px),linear-gradient(0deg,#8a8d9916 1px,transparent 1px)',backgroundSize:'80px 80px',backgroundPosition:(p*24)+'px '+(p*38)+'px',opacity:dark?.40:.35}}/>
   <div style={{position:'absolute',left:-350,top:210,width:970,height:1200,background:'radial-gradient(ellipse at center,'+(dark?'#ef3f5211':'#ef3f5209')+' 0%,transparent 67%)',translate:Math.sin(p*2)*180+'px 0px'}}/>
-  <div style={{position:'absolute',left:80,right:100,top:100,height:97,display:'flex',alignItems:'center',justifyContent:'space-between',borderBottom:'2px solid '+border(dark),paddingBottom:19}}>
-   <div style={{fontSize:35,fontWeight:900,letterSpacing:-1.7}}>Nayarit en Punto<span style={{color:accent}}> ●</span></div><div style={{fontSize:25,fontWeight:800,letterSpacing:2,color:muted(dark)}}>EXPLICADOR</div>
+  <div style={{position:'absolute',left:80,right:100,top:76,height:137,display:'flex',alignItems:'center',justifyContent:'space-between',borderBottom:'2px solid '+border(dark),paddingBottom:19}}>
+   <BrandLogo dark={dark} width={205}/><div style={{fontSize:25,fontWeight:800,letterSpacing:2,color:muted(dark)}}>EXPLICADOR</div>
   </div>
   <div style={{...abs(80,235,880),opacity:Math.min(1,pulse*1.8+.25)}}><Kicker dark={dark}>{scene.kicker}</Kicker></div>
   <div style={{...abs(80,292,880,1160)}}><Art p={p} f={frame} dark={dark}/></div>
-  <div style={{position:'absolute',left:80,right:115,top:1640,fontSize:24,lineHeight:1.22,fontWeight:600,color:muted(dark)}}>{scene.source||'Nayarit en Punto · Información y contexto'}</div>
+  <div style={{position:'absolute',left:80,right:115,top:1640,fontSize:24,lineHeight:1.22,fontWeight:600,color:muted(dark)}}>{scene.source||'Información y contexto'}</div>
   {entry<1&&lead>0&&<div style={{position:'absolute',background:accent,...(mode===0?{left:0,right:0,top:(1-entry)*1920,height:12}:mode===1?{top:0,bottom:0,left:(1-entry)*1080,width:12}:{top:0,bottom:0,right:(1-entry)*1080,width:12}),opacity:interpolate(entry,[0,.15,.88,1],[0,1,1,0],clamp)}}/>}
  </AbsoluteFill>;
 };
