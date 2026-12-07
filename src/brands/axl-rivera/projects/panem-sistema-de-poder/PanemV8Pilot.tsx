@@ -69,7 +69,7 @@ function Scene({finish}:{finish:boolean}){
 function Type({children,opacity=1,style}:{children:ReactNode;opacity?:number;style?:React.CSSProperties}){
  return <div style={{position:'absolute',opacity,color:paper,fontFamily:font,...style}}>{children}</div>;
 }
-export const PanemV8Pilot:FC<{sound:boolean;photography:boolean;finish?:boolean}>=({sound,photography,finish=false})=>{
+export const PanemV8Pilot:FC<{sound:boolean;photography:boolean;finish?:boolean;voice?:boolean}>=({sound,photography,finish=false,voice=true})=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig(),s=width/720;
  const files=new Set(getStaticFiles().map(x=>x.name)),selectedPhoto=finish&&files.has(fxPhotoPath)?fxPhotoPath:photoPath,hasPhoto=photography&&files.has(selectedPhoto),hasSound=sound&&files.has(soundPath);
  const intro=1-smooth(f,68,16),out=smooth(f,674,30),young=f<276,comparison=f>=444;
@@ -98,7 +98,7 @@ export const PanemV8Pilot:FC<{sound:boolean;photography:boolean;finish?:boolean}
    {cue&&<div style={{position:'absolute',left:44,right:44,top:1134,height:99,display:'flex',alignItems:'center',justifyContent:'center',textAlign:'center',color:'#fff9ec',fontFamily:'Arial,sans-serif',fontSize:28,fontWeight:600,lineHeight:1.16,textShadow:'0 2px 5px #000,0 0 10px #000'}}>{cue.text}</div>}
    {hasPhoto&&photoOpacity>.1&&<Type style={{bottom:25,left:48,fontSize:14,color:muted,letterSpacing:.8}}>RECREACIÓN CONCEPTUAL</Type>}
   </div>
-  {files.has(root+plan.audio)&&<Audio src={staticFile(root+plan.audio)} trimBefore={plan.audioStartFrame} volume={1}/>}
+  {voice&&files.has(root+plan.audio)&&<Audio src={staticFile(root+plan.audio)} trimBefore={plan.audioStartFrame} volume={1}/>}
   {hasSound&&<Audio src={staticFile(soundPath)} volume={.23}/>}
  </AbsoluteFill>;
 };

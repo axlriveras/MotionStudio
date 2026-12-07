@@ -1,0 +1,7 @@
+# Panem V8 — capítulo de economía
+
+Capítulo 03: 1827 frames / 30 fps = 60.9 s. Conserva los 8 intervalos y todos los cues de voz existentes. ARPanemV8Economia: 8 reconstrucciones conceptuales originales en Three.js: circuitos, turbina, ferrocarril, cultivos, mina, plato austero, mesa abundante y red de distribución. Cámara, sombras, material y OpticalFinish reutilizados de V8 FX; se alternan escalas y composición, no se reutilizan carteles ni placas de apertura. Las rutas animadas son ilustrativas: no expresan volúmenes, distancias ni ubicaciones reales. La foto local de carbón ya producida es opcional en el intervalo exacto. Los demás recursos fotográficos específicos siguen pendientes; la revisión de CI fuerza photography=false para probar las reconstrucciones nativas, no presume fotografía integrada.
+
+ARPanemDocumentalV8Revision conserva apertura, voz y tiempos de la base. Sustituye exactamente 2412–4238 y 7357–8244 por capítulo 03 y teselas V8 con voice=false; no duplica narración. Los restantes capítulos permanecen en V7 con recursos pendientes. Es una composición de trabajo, no entrega completa. No mezcla música nueva ni activa proveedores. No se modifica main.
+
+CI prueba fotogramas de los ocho planos y dos extractos animados, no el minuto completo. Revisión de voz/ASR y derechos pendiente. La estética de maqueta industrial es una decisión editorial para esta prueba, no fotorealismo ni referencia cinematográfica canónica. Requiere evaluación del propietario antes de extenderla.

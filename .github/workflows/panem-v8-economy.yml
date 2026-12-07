@@ -1,0 +1,41 @@
+name: Panem V8 - capítulo economía
+on:
+  push:
+    branches: [feat/panem-v8-pilot]
+    paths:
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV8Economy.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV8Assembly.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/v8-economy-plan.json'
+      - '.github/workflows/panem-v8-economy.yml'
+      - 'scripts/panem-v8-economy.test.mjs'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --test scripts/panem-v8-economy.test.mjs scripts/panem-v8-pilot.test.mjs
+      - run: npx remotion browser ensure
+      - name: Render eight sector and contrast frames plus three logistics frames
+        run: |
+          mkdir -p out/panem-v8-economy
+          npm run render -- ARPanemV8Economia out/panem-v8-economy/stills --frames=150,270,345,405,550,850,1100,1300,1500,1760 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1 --props='{"photography":false,"finish":true}'
+      - name: Native animated montage with original chapter audio (short excerpt)
+        run: npm run render -- ARPanemV8Economia out/panem-v8-economy/industria.mp4 --frames=170-449 --scale=0.5 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac --props='{"photography":false,"finish":true}'
+      - name: Native distribution excerpt
+        run: npm run render -- ARPanemV8Economia out/panem-v8-economy/distribucion.mp4 --frames=1280-1459 --scale=0.5 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac --props='{"photography":false,"finish":true}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v8-economy-native
+          path: out/panem-v8-economy
+          retention-days: 5
+          if-no-files-found: error

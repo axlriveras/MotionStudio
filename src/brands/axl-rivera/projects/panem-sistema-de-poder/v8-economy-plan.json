@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "chapter": 3,
+  "from": 2412,
+  "duration": 1827,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "timing": "observed-needs-listening",
+  "shots": [
+    {
+      "id": "economia/tecnologia",
+      "from": 0,
+      "duration": 237,
+      "path": "artwork/chapters/economia/tecnologia.jpg"
+    },
+    {
+      "id": "economia/energia",
+      "from": 237,
+      "duration": 61,
+      "path": "artwork/chapters/economia/energia.jpg"
+    },
+    {
+      "id": "economia/transporte",
+      "from": 298,
+      "duration": 74,
+      "path": "artwork/chapters/economia/transporte.jpg"
+    },
+    {
+      "id": "economia/agricultura",
+      "from": 372,
+      "duration": 58,
+      "path": "artwork/chapters/economia/agricultura.jpg"
+    },
+    {
+      "id": "economia/carbon",
+      "from": 430,
+      "duration": 295,
+      "path": "artwork/chapters/economia/carbon.jpg"
+    },
+    {
+      "id": "economia/escasez",
+      "from": 725,
+      "duration": 309,
+      "path": "artwork/chapters/economia/escasez.jpg"
+    },
+    {
+      "id": "economia/abundancia",
+      "from": 1034,
+      "duration": 128,
+      "path": "artwork/chapters/economia/abundancia.jpg"
+    },
+    {
+      "id": "economia/distribucion",
+      "from": 1162,
+      "duration": 665,
+      "path": "artwork/chapters/economia/distribucion.jpg"
+    }
+  ],
+  "cues": [
+    {
+      "from": 0,
+      "to": 58,
+      "text": "La primera pieza del sistema es"
+    },
+    {
+      "from": 58,
+      "to": 82,
+      "text": "económica."
+    },
+    {
+      "from": 96,
+      "to": 153,
+      "text": "Los distritos están especializados."
+    },
+    {
+      "from": 170,
+      "to": 218,
+      "text": "El tercero fabrica tecnología;"
+    },
+    {
+      "from": 237,
+      "to": 278,
+      "text": "el quinto produce energía;"
+    },
+    {
+      "from": 298,
+      "to": 362,
+      "text": "el sexto se dedica al transporte;"
+    },
+    {
+      "from": 372,
+      "to": 421,
+      "text": "el undécimo, a la agricultura;"
+    },
+    {
+      "from": 430,
+      "to": 502,
+      "text": "y el duodécimo, a la extracción de carbón."
+    },
+    {
+      "from": 520,
+      "to": 584,
+      "text": "Una red productiva sostiene al país,"
+    },
+    {
+      "from": 599,
+      "to": 670,
+      "text": "pero producir un recurso no equivale a"
+    },
+    {
+      "from": 670,
+      "to": 709,
+      "text": "controlar su distribución."
+    },
+    {
+      "from": 725,
+      "to": 774,
+      "text": "Pensemos en el Distrito Doce."
+    },
+    {
+      "from": 774,
+      "to": 853,
+      "text": "Katniss describe una comunidad minera"
+    },
+    {
+      "from": 853,
+      "to": 930,
+      "text": "en la que muchas familias tienen dificultades"
+    },
+    {
+      "from": 930,
+      "to": 997,
+      "text": "para comer y la electricidad es"
+    },
+    {
+      "from": 997,
+      "to": 1021,
+      "text": "intermitente."
+    },
+    {
+      "from": 1034,
+      "to": 1110,
+      "text": "Esa escasez contrasta con la abundancia"
+    },
+    {
+      "from": 1110,
+      "to": 1151,
+      "text": "que vemos en el Capitolio."
+    },
+    {
+      "from": 1162,
+      "to": 1238,
+      "text": "Podemos interpretar esta relación como una"
+    },
+    {
+      "from": 1238,
+      "to": 1276,
+      "text": "economía extractiva:"
+    },
+    {
+      "from": 1291,
+      "to": 1355,
+      "text": "el centro del poder se beneficia de la"
+    },
+    {
+      "from": 1355,
+      "to": 1424,
+      "text": "producción de la periferia sin que esa"
+    },
+    {
+      "from": 1424,
+      "to": 1502,
+      "text": "prosperidad llegue de la misma manera a quienes"
+    },
+    {
+      "from": 1502,
+      "to": 1528,
+      "text": "trabajan allí."
+    },
+    {
+      "from": 1542,
+      "to": 1621,
+      "text": "No conocemos su producto interno bruto ni sus"
+    },
+    {
+      "from": 1621,
+      "to": 1643,
+      "text": "presupuestos;"
+    },
+    {
+      "from": 1643,
+      "to": 1708,
+      "text": "lo que la novela muestra son las"
+    },
+    {
+      "from": 1708,
+      "to": 1774,
+      "text": "condiciones de vida y la distribución"
+    },
+    {
+      "from": 1774,
+      "to": 1814,
+      "text": "desigual de los recursos."
+    }
+  ]
+}
