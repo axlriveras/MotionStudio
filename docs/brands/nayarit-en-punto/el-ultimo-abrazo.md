@@ -28,3 +28,9 @@ Tras grabar: render:social, media:verify y film:review. No incorporar renders fi
 - Ventana, umbral final y pregunta de cierre con gráficos originales y grano/vignette. Sin fotografías falsas ni recreaciones de personas.
 - `node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs` crea localmente dos WAV (espeak-ng/espeak offline y ambiente procedural), tiempos y props de Remotion. No API, ni muestras musicales, ni claves. El audio generado se excluye de Git. Instalar el sintetizador local si no existe. La marca de locución guía identifica el MP4 de revisión; no publicar. La locución definitiva requerirá voz autorizada y realineación.
 - Actions de PR genera el MP4 de apertura, fotogramas, timings y corte guía de baja resolución. No se afirma render exitoso hasta revisar el resultado del job ni aprobación estética hasta inspeccionar el artefacto.
+
+## Tercera iteración: placas 3D
+- Cinco placas originales de exterior, ventana y pasillo/umbrales mediante ray casting de geometrías, luces, sombras y texturas procedurales. No se utilizaron fotografías ni reconstrucciones verificadas del domicilio.
+- El generador `node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs` escribe PNG de 540×960 en la carpeta temporal del proyecto. Se comprobó la generación local y se revisaron visualmente las placas. Esta resolución es de prueba, no de entrega final.
+- `generate-guide.mjs` activa las placas automáticamente cuando todas existen; el montaje usa cámara digital y rotula las escenas ilustrativas. Ejecutar ambos generadores antes de usar `--props=out/nep-expediente-review/guide-props.json`.
+- Render anterior (17 planos sin audio) corregido y comprobado: https://github.com/axlriveras/Remotion/actions/runs/47947832170. Se inspeccionaron nueve fotogramas y se observó exceso de fichas y geometría plana; el corte 3D con locución guía aún requiere render y QA. No confundir esta prueba con la versión final.
