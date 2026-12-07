@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "status": "review-only-local-assets",
+  "archive": "Panem-V8-FX-recursos.zip",
+  "assets": [
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/v8/reaping-bowl-fx.jpg",
+      "sha256": "b5c7702b1276f81fe35f93da2fe195af693a3b4cfd0546cdb7e4e1138566302e",
+      "bytes": 436870,
+      "width": 941,
+      "height": 1672,
+      "source": "ChatGPT ImageGen original conceptual recreation",
+      "generationId": "6af0aa2d-23f8-4a0d-8d71-17db98fad19c",
+      "rights": "review-only"
+    },
+    {
+      "path": "public/brands/axl-rivera/projects/panem-sistema-de-poder/audio/v8-pilot-bed.wav",
+      "sha256": "8b54b6350e09b1a1357a34f18ea3f6243b3c98ca89a2d3f451625b8ba65be099",
+      "bytes": 2841644,
+      "source": "Original local synthesized room tone and paper accents",
+      "rights": "review-only"
+    }
+  ]
+}
