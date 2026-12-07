@@ -8,6 +8,7 @@ import readiness from './documentary-release-readiness.json';
 import characterReferences from './character-reference-map.json';
 import {CinematicShot,CinematicGrade,type CameraMove} from '../../../../shared/cinematic/motion';
 import {NativePanemGraphic,hasNative} from './PanemNativeGraphics';
+import {CinematicPanemGraphic,hasCinematic} from './PanemCinematicGraphics';
 type CharacterReference={path:string;label:string;film:string;credit:string;rights:string};
 const refByShot:Record<string,CharacterReference>=characterReferences;
 
@@ -59,12 +60,13 @@ const DataGraphic:FC<{shot:Shot}>=({shot})=>{
  }
  return null;
 };
-const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean;reference?:CharacterReference;native?:boolean}>=({shot,available,preview,reference,native=false})=>{
+const EditorialShot:FC<{shot:Shot;available:boolean;preview:boolean;reference?:CharacterReference;native?:boolean;cinematic?:boolean}>=({shot,available,preview,reference,native=false,cinematic=false})=>{
  const f=useCurrentFrame(),p=progress(f,20),graphic=['districts','tributes','tickets','age','flow','signal'].includes(shot.layout),archive=shot.layout==='archive';
  const photoHeight=graphic?690:archive?780:1280;
  const longestWord=Math.max(...shot.title.split(/\s+/).map(w=>w.length));
  const titleSize=Math.min(graphic?54:shot.title.length>29?60:70,Math.floor(580/Math.max(1,longestWord)/.67));
  const chapter=timeline.chapters.find(c=>c.number===shot.chapter)!;
+ if(cinematic&&hasCinematic(shot.id))return <CinematicPanemGraphic id={shot.id}/>;
  if(native&&hasNative(shot.id))return <NativePanemGraphic id={shot.id}/>;
  const motion:CameraMove=shot.duration<90?'static':archive?'static':shot.chapter%2===0?'pan-left':'pull';
  return <div style={{...fill,background:ink,color:paper,fontFamily:display,overflow:'hidden'}}>
@@ -95,21 +97,22 @@ const ChapterCaptions:FC<{cues:Cue[]}>=({cues})=>{
  </div>;
 };
 export const documentaryDuration=timeline.durationInFrames;
-export const PanemDocumentary:FC<{preview:boolean;score:boolean;native?:boolean;localReferences?:boolean}>=({preview,score,native=false,localReferences=false})=>{
+export const PanemDocumentary:FC<{preview:boolean;score:boolean;native?:boolean;localReferences?:boolean;cinematic?:boolean}>=({preview,score,native=false,localReferences=false,cinematic=false})=>{
  const {width,height}=useVideoConfig();
  const available=new Set(getStaticFiles().map(x=>x.name));
  const scale=Math.min(width/720,height/1280);
  const hasScore=available.has(root+'audio/score.wav');
  const missing=timeline.shots.filter(s=>!available.has(root+s.path));
  const voicesReady=timeline.chapters.every(c=>c.audio&&available.has(root+c.audio)&&c.timing==='aligned-audio'&&c.captions.length>0);
- if(native&&!preview)throw Error('V6 es una revisión nativa, no una entrega final.');
+ if(native&&!preview)throw Error('V6/V7 son revisiones nativas, no una entrega final.');
+ if(cinematic&&(!native||!preview))throw Error('La revisión cinematográfica exige native y preview.');
  if(!preview&&(!readiness.readyForCandidate||timeline.status!=='aligned-review'||missing.length||!voicesReady||!score||!hasScore))throw Error('Panem no cumple los requisitos para render de candidato: faltan activos, voz alineada o revisión de sonido/arte.');
  return <AbsoluteFill style={{background:ink,overflow:'hidden'}}>
     {score&&hasScore&&<Audio src={staticFile(root+'audio/score.wav')} volume={0.38}/>}
     <Sequence name="01 — Apertura aprobada" from={0} durationInFrames={timeline.openingFrames}><PanemHybridOpening narration={true} captions={true}/></Sequence>
     {timeline.chapters.map(c=><Sequence key={c.number} name={String(c.number).padStart(2,'0')+' — '+c.title} from={c.from} durationInFrames={c.duration}>
       <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
-        {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)} preview={preview} native={native} reference={preview&&(!native||localReferences)&&refByShot[shot.id]&&available.has(root+refByShot[shot.id].path)?refByShot[shot.id]:undefined}/></Sequence>)}
+        {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)} preview={preview} native={native} cinematic={cinematic} reference={preview&&(!native||localReferences)&&refByShot[shot.id]&&available.has(root+refByShot[shot.id].path)?refByShot[shot.id]:undefined}/></Sequence>)}
         {c.captions.length>0&&<ChapterCaptions cues={c.captions}/>}
         {preview&&!native&&motionReview.clips.filter(clip=>clip.from>=c.from&&clip.to<=c.from+c.duration&&available.has(clip.file.slice('public/'.length))).map(clip=><Sequence key={clip.id} name={'Motion review — '+clip.id} from={clip.from-c.from} durationInFrames={clip.frames}>
           <AbsoluteFill style={{background:ink}}><Video src={staticFile(clip.file.slice('public/'.length))} volume={0} style={{width:'100%',height:'100%',objectFit:'cover'}}/></AbsoluteFill>

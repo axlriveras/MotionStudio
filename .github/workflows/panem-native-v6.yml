@@ -1,4 +1,4 @@
-name: Panem V6 - prueba nativa
+name: Panem V7 - prueba cinematográfica
 on:
   push:
     branches:
@@ -21,21 +21,21 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: npm run typecheck
-      - run: node --test scripts/panem-native-v6.test.mjs scripts/film-plan.test.mjs
+      - run: node --test scripts/panem-native-v6.test.mjs scripts/panem-cinematic-v7.test.mjs scripts/film-plan.test.mjs
       - run: npx remotion browser ensure
       - name: Validar storyboard y recursos pendientes
         run: |
-          mkdir -p out/panem-v6
-          npm run --silent panem:v6:plan > out/panem-v6/plan-report.json
+          mkdir -p out/panem-v7
+          npm run --silent panem:v6:plan > out/panem-v7/plan-report.json
       - name: Renderizar fragmento nativo de teselas con voz existente
-        run: npm run render -- ARPanemDocumentalV6 out/panem-v6/teselas-preview.mp4 --frames=7357-8244 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --is-production=false --concurrency=2 --props='{"preview":true,"score":false,"native":true,"localReferences":false}'
+        run: npm run render -- ARPanemDocumentalV7 out/panem-v7/teselas-preview.mp4 --frames=7357-8244 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --is-production=false --concurrency=2 --props='{"preview":true,"score":false,"native":true,"localReferences":false,"cinematic":true}'
       - name: Fotogramas representativos de los gráficos nativos
-        run: npm run render -- ARPanemDocumentalV6 out/panem-v6/stills --frames=1620,2010,3850,5450,6920,7270,7590,7980,9470,10380,11050,11980,12880,13800,14600,15200 --image-format=png --sequence --scale=0.5 --is-production=false --concurrency=2 --props='{"preview":true,"score":false,"native":true,"localReferences":false}'
+        run: npm run render -- ARPanemDocumentalV7 out/panem-v7/stills --frames=1620,2010,3850,5450,6990,7270,7590,7790,7980,8170,9470,10380,11050,11980,12280,12990,13800,14600,15200 --image-format=png --sequence --scale=0.5 --is-production=false --concurrency=2 --props='{"preview":true,"score":false,"native":true,"localReferences":false,"cinematic":true}'
       - name: Comprobar video
-        run: npm run media:probe -- out/panem-v6/teselas-preview.mp4
+        run: npm run media:probe -- out/panem-v7/teselas-preview.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: panem-v6-native-review
-          path: out/panem-v6/
+          name: panem-v7-cinematic-review
+          path: out/panem-v7/
           if-no-files-found: error
           retention-days: 5
