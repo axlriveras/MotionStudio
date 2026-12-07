@@ -1,0 +1,30 @@
+name: Panem - Paquete de fuentes para primer corte
+on:
+  push:
+    branches:
+      - chore/panem-first-cut-package-20261206
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'axlriveras/Remotion' && github.event.created == true && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preparar fuentes de montaje (sin síntesis ni datos privados)
+        run: |
+          mkdir -p out/first-cut-sources
+          cp src/brands/axl-rivera/projects/panem-sistema-de-poder/documentary-timeline.json out/first-cut-sources/
+          cp src/brands/axl-rivera/projects/panem-sistema-de-poder/production-plan.json out/first-cut-sources/
+          cp src/brands/axl-rivera/projects/panem-sistema-de-poder/character-reference-map.json out/first-cut-sources/
+          cp -R public/brands/axl-rivera/projects/panem-sistema-de-poder/references out/first-cut-sources/
+          cp src/brands/axl-rivera/projects/panem-sistema-de-poder/alignment-review.json out/first-cut-sources/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-first-cut-sources
+          path: out/first-cut-sources/
+          retention-days: 5
+          if-no-files-found: error
