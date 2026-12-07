@@ -8,7 +8,7 @@ const W=720,H=1280;
 type Shot=(typeof plan.shots)[number];
 export const DURATION=plan.durationFrames;
 export const FPS=plan.fps;
-export type LastEmbraceProps={narrationSrc?:string};
+export type LastEmbraceProps={narrationSrc?:string;ambienceSrc?:string;guide?:boolean};
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const ease=(x:number)=>1-Math.pow(1-clamp(x),3);
 const font='Arial, DejaVu Sans, sans-serif';
@@ -80,6 +80,23 @@ const Visual:FC<{shot:Shot;p:number}>=({shot,p})=>{
    <path d="M95 799H625" stroke={P.gold} strokeWidth="2"/>
    <circle cx="360" cy="799" r={8+4*Math.sin(p*4)} fill={P.red}/>
    <Text x={360} y={851} size={20} anchor="middle" fill={P.muted}>Reporte de vecinos</Text></g>;
+ case 'vecinos':return <g transform={'translate('+((1-e)*-30)+' 0)'}>
+   <rect x="94" y="342" width="530" height="493" rx="2" fill="#11191a" stroke="#56645d" strokeWidth="6"/>
+   <rect x="113" y="360" width="492" height="456" fill="url(#windowLight)"/>
+   {[0,1,2,3,4,5,6].map(i=><g key={i} transform={'translate(0 '+(i*64)+')'}><path d="M113 365H605L589 390H130Z" fill="#212d2c"/><path d="M113 365H605" stroke="#69766b" opacity=".5"/></g>)}
+   <path d="M360 358V817" stroke="#122020" strokeWidth="10"/>
+   <Corners x={77} y={325} w={564} h={527}/>
+   <Text x={52} y={891} size={15} fill={P.muted} family={mono}>ILUSTRACIÓN · NO ES EL INMUEBLE REAL</Text></g>;
+ case 'cierre-umbral':return <g>
+   <rect x="164" y="307" width="392" height="546" fill="#202b28" stroke="#5b6b60" strokeWidth="4"/>
+   <rect x="187" y="326" width="346" height="507" fill="#070d10"/>
+   <path d={'M187 326 L'+(465-e*134)+' '+(370+e*42)+' L'+(465-e*134)+' '+(798-e*28)+' L187 833 Z'} fill="#34423c" stroke="#52675b" strokeWidth="3"/>
+   <path d={'M'+(465-e*134)+' '+(370+e*42)+'V'+(798-e*28)} stroke={P.gold} strokeOpacity=".45"/>
+   <Text x={52} y={891} size={15} fill={P.muted} family={mono}>UMBRAL ILUSTRATIVO</Text></g>;
+ case 'cierre-pregunta':return <g>
+   <path d="M80 360H640M80 846H640" stroke="#778a7e" opacity=".45"/>
+   <g opacity={.45+.55*enter}><Text x={360} y={681} size={260} weight={800} anchor="middle" fill="#5a6b60">?</Text></g>
+   <Text x={360} y={805} size={17} anchor="middle" fill={P.muted}>Corte editorial · 7 de diciembre de 2026</Text></g>;
  case 'umbral':case 'pregunta':case 'silencio':return <><Architecture p={p} interior reverse={shot.id!=='umbral'}/><Corners x={194} y={375} w={332} h={478}/><Text x={52} y={891} size={15} fill={P.muted} family={mono}>RECREACIÓN GRÁFICA · ESPACIO ILUSTRATIVO</Text></>;
  case 'identidad':return <g>
    <Paper x={66+(1-enter)*-38} y={325} w={560} h={220} angle={-3} label="VÍCTIMA / 01" value="Jürgen · 70 años" detail="Origen alemán"/>
@@ -118,7 +135,7 @@ const Visual:FC<{shot:Shot;p:number}>=({shot,p})=>{
  default:return <g><path d="M360 300V800" stroke="#858e85" opacity=".5" strokeDasharray="3 10"/><circle cx="360" cy="544" r="140" fill="none" stroke="#839087" opacity=".35"/><circle cx="360" cy="544" r="156" fill="none" stroke={P.gold} opacity=".25"/><LogoPaper x={238} y={482} width={244} padding={18}/></g>;
  }
 };
-const Scene:FC<{shot:Shot;index:number}>=({shot,index})=>{
+const Scene:FC<{shot:Shot;index:number;guide?:boolean}>=({shot,index,guide})=>{
  const f=useCurrentFrame(),len=shot.end-shot.from,p=clamp(f/Math.max(1,len-1));
  const rise=interpolate(f,[0,16],[20,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const alpha=shot.id==='gancho'?1:interpolate(f,[0,10],[.18,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
@@ -131,11 +148,14 @@ const Scene:FC<{shot:Shot;index:number}>=({shot,index})=>{
    <linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#253330"/><stop offset="1" stopColor="#070e11"/></linearGradient>
    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#b4ac76"/><stop offset="1" stopColor="#b4ac76" stopOpacity="0"/></linearGradient>
    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#0a1012" stopOpacity=".9"/><stop offset=".30" stopColor="#0a1012" stopOpacity="0"/><stop offset=".68" stopColor="#0a1012" stopOpacity="0"/><stop offset="1" stopColor="#0a1012" stopOpacity=".96"/></linearGradient>
+   <radialGradient id="windowLight" cx=".68" cy=".3" r=".85"><stop stopColor="#a09570"/><stop offset=".42" stopColor="#586557"/><stop offset="1" stopColor="#10191b"/></radialGradient>
+   <radialGradient id="vignette"><stop offset=".45" stopColor="#000" stopOpacity="0"/><stop offset="1" stopColor="#000" stopOpacity=".72"/></radialGradient>
+   <pattern id="grain" width="113" height="107" patternUnits="userSpaceOnUse">{Array.from({length:85},(_,i)=><rect key={i} x={seed(i+900)*113} y={seed(i+1200)*107} width={.5+seed(i+2200)*1.1} height={.5+seed(i+3000)*1.2} fill={i%3===0?'#dfdfd2':'#06090a'} opacity={.08+seed(i+1900)*.17}/>)}</pattern>
    <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" stroke="#87948c" strokeWidth=".5" opacity=".17" fill="none"/></pattern>
   </defs>
   <rect width={W} height={H} fill="url(#light)"/><rect width={W} height={H} fill="url(#grid)"/>
   <g opacity={alpha}><Visual shot={shot} p={p}/></g>
-  <rect width={W} height={H} fill="url(#shade)" pointerEvents="none"/>
+  <rect width={W} height={H} fill="url(#vignette)" opacity=".7" pointerEvents="none"/><rect width={W} height={H} fill="url(#shade)" pointerEvents="none"/><rect width={W} height={H} fill="url(#grain)" opacity=".55" pointerEvents="none"/>
   <g opacity=".12" pointerEvents="none">{Array.from({length:95},(_,i)=><circle key={i} cx={seed(i+1)*W} cy={(seed(i+115)*H+f*(.12+seed(i+88)*.17))%H} r={.35+seed(i+220)*1.5} fill="#d4d4b9"/>)}</g>
   <g transform={'translate(0 '+rise+')'} opacity={alpha}>
    <Text x={52} y={124} size={16} fill={P.gold} spacing={2} family={mono}>EXPEDIENTE 001</Text>
@@ -146,16 +166,18 @@ const Scene:FC<{shot:Shot;index:number}>=({shot,index})=>{
     <rect width="54" height="4" fill={P.red}/>
     {wrap(shot.subtitle,33).map((line,i)=><Text key={i} x={0} y={55+i*42} size={34} weight={700}>{line}</Text>)}
    </g>
-   {shot.source&&<Text x={52} y={1095} size={16} fill={P.muted}>{shot.source}</Text>}
+   {shot.source&&<Text x={52} y={1080} size={16} fill={P.muted}>{shot.source}</Text>}
   </g>
   <path d="M52 1130H668" stroke="#b8c1b4" opacity=".22"/>
   <rect x="52" y="1130" width={616*(shot.from+f)/DURATION} height="3" fill={P.red}/>
-  {!isLast&&<LogoPaper x={52} y={1150} width={115} padding={8}/>}
+  {!isLast&&<LogoPaper x={52} y={1140} width={115} padding={8}/>}
+  {guide&&<Text x={360} y={1225} size={14} anchor="middle" fill={P.gold} family={mono}>LOCUCIÓN GUÍA · NO PUBLICAR</Text>}
   <Text x={668} y={1180} size={15} fill={P.muted} family={mono} anchor="end">TEPIC · 04.11.2026</Text>
  </svg>
  </AbsoluteFill>;
 };
-export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc})=><AbsoluteFill style={{background:P.bg}}>
- {plan.shots.map((shot,index)=><Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}><Scene shot={shot} index={index}/></Sequence>)}
- {narrationSrc?<Audio src={staticFile(narrationSrc)}/>:null}
+export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide})=><AbsoluteFill style={{background:P.bg}}>
+ {plan.shots.map((shot,index)=><Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}><Scene shot={shot} index={index} guide={guide}/></Sequence>)}
+ {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.7}/>:null}
+ {narrationSrc?<Audio src={staticFile(narrationSrc)} volume={.94}/>:null}
 </AbsoluteFill>;
