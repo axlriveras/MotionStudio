@@ -35,6 +35,10 @@ Código en `src/brands/nayarit-en-punto/identity/`:
 
 En nuevas producciones importar las piezas necesarias y proporcionar datos, trazados, fotografías y cronología propios. Los textos SVG requieren ajuste manual de longitud y revisión visual; no hay ajuste automático ni detección de colisiones. PhotoCard requiere un recurso local autorizado y atribución. MapCard requiere geometría real documentada. No usar extractos de ejemplo como si fueran fuentes.
 
+## Revisión visual desde GitHub
+
+CI renderiza cinco fotogramas nativos de Remotion (frames 50, 140, 230, 330, 450), verifica sus dimensiones y conserva los PNG durante siete días como artefacto `nep-motion-review` en las ejecuciones de pull request. Abrir Checks / Actions, seleccionar una ejecución exitosa y descargar el artefacto. Comparar apertura, fichas, cronología, conexiones y cierre con la referencia aprobada, revisando legibilidad, encuadre y contraste. Los PNG no se versionan. Para conservarlos localmente, ejecutar `NEP_KEEP_REVIEW=1 node scripts/nep-brand-smoke.mjs`; se copian a `.cache/nep-review/`. Sin esa opción la prueba sigue siendo efímera. No confundir las comprobaciones automáticas con aprobación artística.
+
 ## Abrir la prueba
 
 Desde la raíz del repositorio, con Node 22 y dependencias instaladas:
