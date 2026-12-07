@@ -17,3 +17,19 @@ test('V8 assembly preserves base narration without duplicated replacement audio'
  assert.match(read('PanemV8Pilot.tsx'),/voice&&files\.has/);
  assert.match(read('PanemV8Economy.tsx'),/voice&&files\.has/);
 });
+
+import * as THREE from 'three';
+test('All distribution node bounds stay inside the vertical camera safe area',()=>{
+ const c=JSON.parse(read('v8-economy-camera.json'));
+ for(const t of [0,.25,.5,.75,1]){
+  const d=c.farScale+(c.nearScale-c.farScale)*t;
+  const camera=new THREE.PerspectiveCamera(c.fov,9/16,.1,1000);
+  camera.position.set(c.position[0]*d+Math.sin(t*Math.PI)*c.drift,c.position[1]*d,c.position[2]*d);
+  camera.lookAt(...c.target);camera.updateMatrixWorld(true);
+  const a=-c.rotation+2*c.rotation*t;
+  for(const n of [...c.nodes,{id:'center',p:[0,0,0]}])for(const dx of [-.8,.8])for(const dy of [0,1.7])for(const dz of [-.8,.8]){
+   const q=new THREE.Vector3(n.p[0]+dx,dy,n.p[2]+dz).applyAxisAngle(new THREE.Vector3(0,1,0),a).project(camera);
+   assert.ok(Math.abs(q.x)<.95&&Math.abs(q.y)<.85,`Out of safe frame: ${n.id}, t=${t}, x=${q.x}, y=${q.y}`);
+  }
+ }
+});

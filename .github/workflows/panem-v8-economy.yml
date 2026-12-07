@@ -6,6 +6,7 @@ on:
       - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV8Economy.tsx'
       - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV8Assembly.tsx'
       - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/v8-economy-plan.json'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/v8-economy-camera.json'
       - '.github/workflows/panem-v8-economy.yml'
       - 'scripts/panem-v8-economy.test.mjs'
 permissions:
@@ -29,6 +30,12 @@ jobs:
         run: |
           mkdir -p out/panem-v8-economy
           npm run render -- ARPanemV8Economia out/panem-v8-economy/stills --frames=150,270,345,405,550,850,1100,1300,1500,1760 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1 --props='{"photography":false,"finish":true}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v8-economy-camera-stills
+          path: out/panem-v8-economy/stills
+          retention-days: 5
+          if-no-files-found: error
       - name: Native animated montage with original chapter audio (short excerpt)
         run: npm run render -- ARPanemV8Economia out/panem-v8-economy/industria.mp4 --frames=170-449 --scale=0.5 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac --props='{"photography":false,"finish":true}'
       - name: Native distribution excerpt

@@ -9,3 +9,7 @@ CI prueba fotogramas de los ocho planos y dos extractos animados, no el minuto c
 
 ## Placas de la muestra fotográfica
 `Panem-V8-Economia-placas.zip` contiene mina y escasez, dos recreaciones originales. `npm run panem:v8:economia:import -- /ruta/Panem-V8-Economia-placas.zip` valida los SHA-256 antes de copiar. Se descartó la generación de banquete porque produjo un collage. La muestra de 604 frames, 20.13 s, cubre exactamente los frames locales 430–1033 del capítulo, con voz original. Se produjo localmente con OpenCV/FFmpeg: perspectiva 2.5D aproximada, grano, viñeta, polvo discreto y subtítulos sincronizados. No equivale al render nativo de la composición de Remotion. Las otras cinco placas de industria/abundancia siguen pendientes; el diagrama final tiene su propio diseño conceptual.
+
+
+## QA del primer render
+La primera revisión nativa produjo diez fotogramas y dos vídeos con voz. La red de distribución recortaba nodos periféricos en el formato 9:16. Se ajusta cámara, FOV y orientación, se añaden etiquetas proyectadas en pantalla y una prueba geométrica de las esquinas de cada nodo para que estén dentro del área segura en cinco momentos del movimiento. Las maquetas son recursos conceptuales, no equivalentes a fotografías reales de la saga. El workflow publica primero los fotogramas para comprobar la corrección antes de los extractos animados.

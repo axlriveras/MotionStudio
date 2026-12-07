@@ -6,6 +6,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import {OpticalFinish,useMaterialTextures} from './PanemV8Atmosphere';
 import plan from './v8-economy-plan.json';
+import flowCamera from './v8-economy-camera.json';
 
 const root='brands/axl-rivera/projects/panem-sistema-de-poder/';
 const paper='#e5dac0',warm='#c5a276',dark='#101513',rust='#b26d4c',font='"Arial Narrow","Liberation Sans Narrow",Arial,sans-serif';
@@ -22,7 +23,7 @@ const meta:Record<Kind,{id:string;title:string;label:string;camera:V;target:V}> 
  carbon:{id:'12',title:'Carbón',label:'DISTRITO 12',camera:[1.2,2.8,8.1],target:[0,1.2,-.8]},
  escasez:{id:'12',title:'Lo indispensable',label:'DISTRITO 12',camera:[3.5,5,6.9],target:[0,.35,0]},
  abundancia:{id:'00',title:'La abundancia',label:'EL CAPITOLIO',camera:[3.9,5.4,7.6],target:[0,.35,0]},
- distribucion:{id:'00',title:'Producir no es distribuir',label:'ECONOMÍA EXTRACTIVA',camera:[5.3,11.7,13.6],target:[0,.45,0]}
+ distribucion:{id:'00',title:'Producir no es distribuir',label:'ECONOMÍA EXTRACTIVA',camera:flowCamera.position as V,target:flowCamera.target as V}
 };
 function Camera({position,target}:{position:V;target:V}){
  const camera=useThree(s=>s.camera);
@@ -107,7 +108,9 @@ function Tableware({full}:{full:boolean}){
   </>:<mesh position={[.27,.10,-.18]} scale={[1.4,.6,.65]} rotation={[0,.3,0]} castShadow><dodecahedronGeometry args={[.12,0]}/><meshStandardMaterial color="#90704c" roughness={1}/></mesh>}
  </group>;
 }
-const nodes=[{kind:'tecnologia',id:'03',p:[-3.35,0,-2.15] as V},{kind:'energia',id:'05',p:[3.35,0,-2.15] as V},{kind:'transporte',id:'06',p:[-3.5,0,.85] as V},{kind:'agricultura',id:'11',p:[3.5,0,.85] as V},{kind:'carbon',id:'12',p:[0,0,3.2] as V}];
+const nodes=flowCamera.nodes.map(n=>({...n,p:n.p as V}));
+function flowPose(t:number){const d=mix(flowCamera.farScale,flowCamera.nearScale,t);const p=flowCamera.position;return {position:[p[0]*d+Math.sin(t*Math.PI)*flowCamera.drift,p[1]*d,p[2]*d] as V,rotation:mix(-flowCamera.rotation,flowCamera.rotation,t)};}
+function projectFlowLabels(t:number){const pose=flowPose(t),camera=new THREE.PerspectiveCamera(flowCamera.fov,720/1280,.1,1000);camera.position.set(...pose.position);camera.lookAt(...flowCamera.target as V);camera.updateMatrixWorld(true);const yAxis=new THREE.Vector3(0,1,0);return [...nodes.map(n=>({id:n.id,point:new THREE.Vector3(n.p[0],.05,n.p[2]+.72)})),{id:'CAPITOLIO',point:new THREE.Vector3(0,2.0,0)}].map(n=>{const q=n.point.applyAxisAngle(yAxis,pose.rotation).project(camera);return {id:n.id,x:(q.x+1)*360,y:(1-q.y)*640};});}
 function Mini({kind}:{kind:string}){
  return <group>{kind==='tecnologia'?<><Block size={[1.1,.24,.9]} position={[0,.12,0]} color="#314e40"/><Block size={[.48,.18,.45]} position={[0,.33,0]} color="#8d8f78"/></>:kind==='energia'?<Cylinder r={.45} h={.75} position={[0,.4,0]} color="#7b8277"/>:kind==='transporte'?<Block position={[0,.23,0]} size={[1.18,.45,.62]} color="#827057"/>:kind==='agricultura'?<>{[-.35,0,.35].map(x=><Block key={x} position={[x,.13,0]} size={[.22,.24,1.05]} color="#92925d"/>)}</>:<mesh position={[0,.36,0]}><dodecahedronGeometry args={[.51,0]}/><meshStandardMaterial color="#464943" roughness={.94}/></mesh>}</group>;
 }
@@ -128,14 +131,14 @@ function Logistics({frame}:{frame:number}){
 function Stage({kind,frames}:{kind:Kind;frames:number}){
  const f=useCurrentFrame(),{width,height}=useVideoConfig(),m=meta[kind],tex=useMaterialTextures();
  const t=ease(f,0,frames),isTable=kind==='escasez'||kind==='abundancia',isFlow=kind==='distribucion',isMine=kind==='carbon';
- const distance=isFlow?mix(1.04,.94,t):mix(1.05,.92,t),position:V=[m.camera[0]*distance+Math.sin(t*Math.PI)*.27,m.camera[1]*distance,m.camera[2]*distance];
- return <ThreeCanvas width={width} height={height} shadows camera={{position,fov:isFlow?41:39}} gl={{antialias:true}}>
+ const distance=mix(1.05,.92,t),position:V=isFlow?flowPose(t).position:[m.camera[0]*distance+Math.sin(t*Math.PI)*.27,m.camera[1]*distance,m.camera[2]*distance];
+ return <ThreeCanvas width={width} height={height} shadows camera={{position,fov:isFlow?flowCamera.fov:39}} gl={{antialias:true}}>
   <Camera position={position} target={m.target}/>
   <color attach="background" args={['#111614']}/>
   <ambientLight intensity={isMine?.29:.54}/><directionalLight position={[-4,7,5]} color={isTable&&kind==='abundancia'?'#ffe0af':'#e1e7db'} intensity={isMine?1.45:2.6} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-bias={-.0002}/>
   <directionalLight position={[4,3,-4]} intensity={.65} color="#adc4c3"/>
   <mesh rotation={[-Math.PI/2,0,0]} receiveShadow><planeGeometry args={[80,80]}/><meshStandardMaterial color={isTable?'#9b8a75':isMine?'#333632':'#454a40'} map={isTable||kind==='transporte'?tex.wood:undefined} bumpMap={tex.bump} bumpScale={.036} roughness={.96}/></mesh>
-  <group rotation={[0,isFlow?mix(-.035,.035,t):Math.sin(t*Math.PI)*.04,0]}>
+  <group rotation={[0,isFlow?flowPose(t).rotation:Math.sin(t*Math.PI)*.04,0]}>
    {kind==='tecnologia'?<Circuit/>:kind==='energia'?<Power frame={f}/>:kind==='transporte'?<Transport frame={f}/>:kind==='agricultura'?<Agriculture/>:kind==='carbon'?<Mine/>:kind==='escasez'?<Tableware full={false}/>:kind==='abundancia'?<Tableware full/>:<Logistics frame={f}/>}
   </group>
  </ThreeCanvas>;
@@ -164,6 +167,7 @@ function Shot({kind,frames,path,photography,finish}:{kind:Kind;frames:number;pat
    {isFlow&&<>
     <Title style={{left:48,top:135,width:624,fontSize:63,fontWeight:900,lineHeight:1.01,letterSpacing:-1.4,opacity:v}}>Producir no<br/>es distribuir.</Title>
     <Title style={{left:48,top:292,fontSize:21,letterSpacing:1.5,color:warm,opacity:reveal}}>ECONOMÍA EXTRACTIVA</Title>
+    {projectFlowLabels(ease(f,0,frames)).map(n=><Title key={n.id} style={{left:n.x,top:n.y,transform:'translate(-50%,-50%)',fontSize:n.id==='CAPITOLIO'?21:23,fontWeight:900,letterSpacing:n.id==='CAPITOLIO'?1.1:.5,color:n.id==='CAPITOLIO'?paper:warm,opacity:reveal,background:'#111614d9',padding:'3px 7px',borderRadius:2}}>{n.id}</Title>)}
     <Title style={{left:48,top:893,width:624,fontSize:36,fontWeight:800,lineHeight:1.08,opacity:inequality*(1-caution)}}>Recursos de la periferia.<br/><span style={{color:rust}}>Beneficios en el centro.</span></Title>
     <Title style={{left:48,top:881,width:624,fontSize:29,lineHeight:1.17,color:warm,opacity:caution}}>Lectura cualitativa.<br/>La novela no ofrece PIB ni presupuestos.</Title>
    </>}
