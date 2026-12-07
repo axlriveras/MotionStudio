@@ -1,7 +1,8 @@
 import type {FC, CSSProperties} from 'react';
 import {AbsoluteFill, Sequence, Img, staticFile, getStaticFiles, useCurrentFrame, useVideoConfig, interpolate} from 'remotion';
 import {PanemHybridOpening} from './PanemHybridOpening';
-import {Audio} from '@remotion/media';
+import {Audio, Video} from '@remotion/media';
+import motionReview from './motion-review-cues.json';
 import timelineData from './documentary-timeline.json';
 import readiness from './documentary-release-readiness.json';
 import characterReferences from './character-reference-map.json';
@@ -105,6 +106,9 @@ export const PanemDocumentary:FC<{preview:boolean;score:boolean}>=({preview,scor
       <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
         {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)} preview={preview} reference={preview&&refByShot[shot.id]&&available.has(root+refByShot[shot.id].path)?refByShot[shot.id]:undefined}/></Sequence>)}
         {c.captions.length>0&&<ChapterCaptions cues={c.captions}/>}
+        {preview&&motionReview.clips.filter(clip=>clip.from>=c.from&&clip.to<=c.from+c.duration&&available.has(clip.file.slice('public/'.length))).map(clip=><Sequence key={clip.id} name={'Motion review — '+clip.id} from={clip.from-c.from} durationInFrames={clip.frames}>
+          <AbsoluteFill style={{background:ink}}><Video src={staticFile(clip.file.slice('public/'.length))} volume={0} style={{width:'100%',height:'100%',objectFit:'cover'}}/></AbsoluteFill>
+        </Sequence>)}
       </div>
       {c.audio&&available.has(root+c.audio)&&<Audio src={staticFile(root+c.audio)} volume={1}/>}
     </Sequence>)}

@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "status": "review-only",
+  "fps": 30,
+  "canvas": [
+    540,
+    960
+  ],
+  "sourceTimelineFrames": 15308,
+  "sourceMasterSha256": "4b1ef1b68b1a76002832dc822db22ad63260d42e8784f10882da48b5441f9174",
+  "containsBurnedCaptions": true,
+  "durationInFrames": 6809,
+  "clips": [
+    {
+      "id": "origin",
+      "from": 1541,
+      "to": 1685,
+      "frames": 144,
+      "chapter": "01 / ORIGEN",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/origin.mp4",
+      "sha256": "dee0d10adcc464a011a2ecb6d725fe9cea41b85544c93c8185f41b360e6401df",
+      "bytes": 163437
+    },
+    {
+      "id": "network",
+      "from": 2932,
+      "to": 3137,
+      "frames": 205,
+      "chapter": "02 / ECONOMÍA",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/network.mp4",
+      "sha256": "7b2c9b9963573142fd7e039f5674e0ab51728323a024dfcda59a4e600ae5e0fc",
+      "bytes": 224234
+    },
+    {
+      "id": "extraction",
+      "from": 3574,
+      "to": 4239,
+      "frames": 665,
+      "chapter": "02 / ECONOMÍA",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/extraction.mp4",
+      "sha256": "0ae65176a175afd1c9ad1ceb418ccc6073b03250494482663291351b145e8824",
+      "bytes": 1091481
+    },
+    {
+      "id": "fragment",
+      "from": 5080,
+      "to": 5635,
+      "frames": 555,
+      "chapter": "03 / FRAGMENTACIÓN",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/fragment.mp4",
+      "sha256": "80079e73c6ca4e1c089d80cb841deb807ecc0974180dc1ecddf8b4da028ef3ed",
+      "bytes": 624410
+    },
+    {
+      "id": "age",
+      "from": 6686,
+      "to": 7032,
+      "frames": 346,
+      "chapter": "04 / TESELAS",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/age.mp4",
+      "sha256": "aa114860b63eab5744850a8ab76ea7efffbe01034d1fbb4c9749cb4d6b551649",
+      "bytes": 123334
+    },
+    {
+      "id": "ration",
+      "from": 7032,
+      "to": 7357,
+      "frames": 325,
+      "chapter": "04 / TESELAS",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/ration.mp4",
+      "sha256": "37000771d7338ee35f4b2accf97a4ebd3899a20c00f8ecc9846060b8e9896f6b",
+      "bytes": 390703
+    },
+    {
+      "id": "tickets",
+      "from": 7441,
+      "to": 8245,
+      "frames": 804,
+      "chapter": "04 / TESELAS",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/tickets.mp4",
+      "sha256": "b25e35ea5f9c23be997c38fbd18e5b1939c357e1dd3e2dcc07659f7227b33e5a",
+      "bytes": 720786
+    },
+    {
+      "id": "tributes",
+      "from": 9033,
+      "to": 9618,
+      "frames": 585,
+      "chapter": "05 / LOS JUEGOS",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/tributes.mp4",
+      "sha256": "e3db9a7c95d24678e1e4bbeafc3802b27b0bcfd1c49767d1d579b5a0710928f7",
+      "bytes": 536176
+    },
+    {
+      "id": "roles",
+      "from": 10308,
+      "to": 10497,
+      "frames": 189,
+      "chapter": "05 / LOS JUEGOS",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/roles.mp4",
+      "sha256": "1881e1be02d675173a187578d2d4c5da057b766ef0ff59543d1cd11d4bafed8c",
+      "bytes": 236189
+    },
+    {
+      "id": "rome",
+      "from": 10655,
+      "to": 11324,
+      "frames": 669,
+      "chapter": "05 / PAN Y CIRCO",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/rome.mp4",
+      "sha256": "f0f35d9aca3287ca040f1dfd16ed9be85c2e173525057e996adad1cf83a4ec1d",
+      "bytes": 488890
+    },
+    {
+      "id": "broadcast",
+      "from": 11705,
+      "to": 12342,
+      "frames": 637,
+      "chapter": "06 / INFORMACIÓN",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/broadcast.mp4",
+      "sha256": "e96031c938b291ae81850b283b7d95bb86882752a0efaefec069f294bd9cb5fd",
+      "bytes": 936519
+    },
+    {
+      "id": "hume",
+      "from": 12618,
+      "to": 13100,
+      "frames": 482,
+      "chapter": "06 / INFORMACIÓN",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/hume.mp4",
+      "sha256": "509ddd001e1259aee8241b2dc5523583316d2885c8074e82d378abcecef39136",
+      "bytes": 225252
+    },
+    {
+      "id": "ritual",
+      "from": 13588,
+      "to": 13992,
+      "frames": 404,
+      "chapter": "06 / INFORMACIÓN",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/ritual.mp4",
+      "sha256": "3028007af3cec33938dd874ca246e817e95e966a4b35ae20d7f8c9be09820fed",
+      "bytes": 379347
+    },
+    {
+      "id": "dependence",
+      "from": 14237,
+      "to": 14782,
+      "frames": 545,
+      "chapter": "07 / LA CONTRADICCIÓN",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/dependence.mp4",
+      "sha256": "51c3bbf49b92d46866de34768c6b81a7b3f63e13491b7ef6ea12e85fcde2b6fb",
+      "bytes": 565022
+    },
+    {
+      "id": "end",
+      "from": 15054,
+      "to": 15308,
+      "frames": 254,
+      "chapter": "07 / CONCLUSIÓN",
+      "file": "public/brands/axl-rivera/projects/panem-sistema-de-poder/motion-review/end.mp4",
+      "sha256": "507310d8e8bf59d6a2ebe47808d82b751b4a538a2c5a78b248c35ede5088513a",
+      "bytes": 471600
+    }
+  ]
+}
