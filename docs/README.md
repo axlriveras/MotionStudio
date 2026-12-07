@@ -53,3 +53,5 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - [Nayarit en Punto](brands/nayarit-en-punto/README.md), [Axl Rivera](brands/axl-rivera/README.md) y [Stay See](brands/stay-see/README.md).
 
 El estudio se conserva vacío hasta una producción real. Los renders de prueba son efímeros y no se publican ni registran en Studio.
+
+- [Producción coordinada, auditoría de recursos y revisión visual por lotes](production-kit.md).
