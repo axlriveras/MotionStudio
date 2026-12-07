@@ -1,0 +1,3 @@
+interface:
+  display_name: "Control de calidad audiovisual"
+  short_description: "Evalúa storyboard y renders de video, continuidad, composición, ritmo, legibilidad, assets,…"

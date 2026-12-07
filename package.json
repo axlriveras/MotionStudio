@@ -27,7 +27,11 @@
     "audio:sfx": "node scripts/audio.mjs sfx",
     "test:editorial": "node scripts/editorial-smoke.mjs",
     "project:plan": "node --experimental-strip-types scripts/project.mjs --plan",
-    "audio:local": "node scripts/local-sfx.mjs"
+    "audio:local": "node scripts/local-sfx.mjs",
+    "film:plan": "node scripts/film-plan.mjs",
+    "film:review": "node scripts/film-review.mjs",
+    "film:integrations": "node scripts/studio-integrations.mjs",
+    "film:comfy": "node scripts/comfy-local.mjs"
   },
   "dependencies": {
     "@remotion/captions": "4.0.543",
