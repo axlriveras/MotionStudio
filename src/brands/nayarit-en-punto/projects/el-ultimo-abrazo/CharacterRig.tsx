@@ -29,16 +29,17 @@ export function bodyPose(seconds:number,role:Role,phase=0):BodyPose{
 const segment=(a:Point,b:Point,w1:number,w2:number)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,px=-dy/n,py=dx/n;return 'M'+(a[0]+px*w1)+' '+(a[1]+py*w1)+'L'+(b[0]+px*w2)+' '+(b[1]+py*w2)+'Q'+(b[0]+dx/n*w2*.35)+' '+(b[1]+dy/n*w2*.35)+' '+(b[0]-px*w2)+' '+(b[1]-py*w2)+'L'+(a[0]-px*w1)+' '+(a[1]-py*w1)+'Z';};
 export const Arm:FC<{side:1|-1;pose:BodyPose;fill:string;active?:boolean;skin?:string;children?:ReactNode}>=({side,pose,fill,active=false,skin='#81745c',children})=>{
  const q=active?pose.raise:0;
- const shoulder:Point=[side*96,121-pose.shoulder];
+ const shoulder:Point=[side*86,121-pose.shoulder];
  // Forward kinematics: arc movement with constant upper/forearm length.
- const upper=radians(9+q*20),fore=radians(-6+q*145+pose.wrist*.3);
- const elbow:Point=[shoulder[0]+side*125*Math.sin(upper),shoulder[1]+125*Math.cos(upper)];
- const wrist:Point=[elbow[0]+side*112*Math.sin(fore),elbow[1]+112*Math.cos(fore)];
+ const upper=radians(8+q*15),fore=radians(-5+q*132+pose.wrist*.3);
+ const elbow:Point=[shoulder[0]+side*118*Math.sin(upper),shoulder[1]+118*Math.cos(upper)];
+ const wrist:Point=[elbow[0]+side*106*Math.sin(fore),elbow[1]+106*Math.cos(fore)];
  const angle=Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])*180/Math.PI-90;
  return <g>
-  <path d={segment(shoulder,elbow,30,24)} fill={fill} stroke="#b1a489" strokeOpacity=".18" strokeWidth="1.2"/>
-  <circle cx={elbow[0]} cy={elbow[1]} r="23.8" fill={fill}/>
-  <path d={segment(elbow,wrist,24,14)} fill={fill} stroke="#b1a489" strokeOpacity=".22" strokeWidth="1.2"/>
+  <path d={segment(shoulder,elbow,30,23)} fill={fill}/>
+  <circle cx={elbow[0]} cy={elbow[1]} r="23.3" fill={fill}/>
+  <path d={segment(elbow,wrist,23,15)} fill={fill}/>
+  <path d={'M'+shoulder[0]+' '+shoulder[1]+'L'+elbow[0]+' '+elbow[1]+'L'+wrist[0]+' '+wrist[1]} stroke="#b1a489" strokeOpacity=".09" strokeWidth="2.3" fill="none"/>
   <g transform={'translate('+wrist[0]+' '+wrist[1]+') rotate('+(angle+pose.wrist*.6)+')'}>
    <path d="M-15 -7H15L13 5H-13Z" fill="#38413b"/>
    <path d="M-11 4Q-13 16 -9 30Q-4 40 2 37L9 31 12 14 16 11Q19 5 13 4L6 12 7 4Z" fill={skin} stroke="#d8bf91" strokeOpacity=".23" strokeWidth="1"/>
@@ -64,21 +65,26 @@ function knee(hip:Point,ankle:Point,upper=102,lower=105,sign=1):Point{
  return [hip[0]+ux*a+sign*(-uy)*b,hip[1]+uy*a+sign*ux*b];
 }
 export function walkingPose(t:number){
- const travel=sample(t,[[0,0],[.2,0],[.95,32],[1.7,65],[2.4,84],[3,84]]);
- const bob=2.5*arc(t,.2,.95)+2.3*arc(t,.95,1.7)+1.5*arc(t,1.7,2.4);
- const baseY=203-bob;
- const left:Point=[-36+sample(t,[[0,0],[.2,0],[.95,62],[1.7,62],[2.4,84],[3,84]]),405-15*arc(t,.2,.95)-10*arc(t,1.7,2.4)];
- const right:Point=[36+sample(t,[[0,0],[.95,0],[1.7,84],[3,84]]),405-16*arc(t,.95,1.7)];
- const hipL:Point=[travel-40,baseY],hipR:Point=[travel+40,baseY];
- const legs:Leg[]=[{hip:hipL,knee:knee(hipL,left,105,108,1),ankle:left},{hip:hipR,knee:knee(hipR,right,105,108,-1),ankle:right}];
- return {travel,bob,legs};
+ // A deliberate side-step with a planted leading foot, then a closing step.
+ const travel=sample(t,[[0,0],[.18,0],[.92,21],[1.72,54],[2.5,54]]);
+ const stride=sample(t,[[0,0],[.18,0],[.92,54],[2.5,54]]);
+ const close=sample(t,[[0,0],[.92,0],[1.72,54],[2.5,54]]);
+ const left:Point=[-34+close,415-12*arc(t,.92,1.72)];
+ const right:Point=[34+stride,415-17*arc(t,.18,.92)];
+ const dx=Math.max(Math.abs(left[0]-(travel-34)),Math.abs(right[0]-(travel+34)));
+ const bob=Math.max(0,223-Math.sqrt(222.85*222.85-dx*dx));
+ const baseY=192+bob;
+ const hipL:Point=[travel-34,baseY],hipR:Point=[travel+34,baseY];
+ const legs:Leg[]=[{hip:hipL,knee:knee(hipL,left,111,112,-1),ankle:left},{hip:hipR,knee:knee(hipR,right,111,112,-1),ankle:right}];
+ return {travel,bob:-bob,legs};
 }
 export const WalkingLegs:FC<{seconds:number;fill:string}>=({seconds,fill})=>{
  const {legs}=walkingPose(seconds);
  return <g>{legs.map((l,i)=><g key={i}>
-  <path d={segment(l.hip,l.knee,36,25)} fill={fill} stroke="#a7a78e" strokeOpacity=".12"/>
-  <circle cx={l.knee[0]} cy={l.knee[1]} r="24.5" fill={fill}/>
-  <path d={segment(l.knee,l.ankle,25,16)} fill={fill} stroke="#9a987e" strokeOpacity=".15"/>
+  <path d={segment(l.hip,l.knee,30,23)} fill={fill}/>
+  <circle cx={l.knee[0]} cy={l.knee[1]} r="23.2" fill={fill}/>
+  <path d={segment(l.knee,l.ankle,23,16)} fill={fill}/>
+  <path d={'M'+(l.hip[0]-9)+' '+l.hip[1]+'L'+(l.knee[0]-8)+' '+l.knee[1]+'L'+(l.ankle[0]-5)+' '+l.ankle[1]} stroke="#939b8b" strokeOpacity=".13" strokeWidth="2" fill="none"/>
   <path d={'M'+(l.ankle[0]-17)+' '+(l.ankle[1]-8)+'h32l8 16q-8 6 -45 1Z'} fill="#13191a" stroke="#657067" strokeOpacity=".35"/>
  </g>)}</g>;
 };
