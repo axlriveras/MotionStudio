@@ -40,8 +40,9 @@ for(const f of map.features){
   }else if(p.natural==='tree'&&g.type==='Point'){trees.push(project(g.coordinates));}
 }
 if(!roads.length||!buildings.length)throw Error('Input must include road and building features');
-const pts=[...route,...buildings.flatMap(b=>b.rings.flat()),...roads.flatMap(r=>r.points),...parks.flat(),...trees];
-const minX=Math.min(...pts.map(p=>p[0])),maxX=Math.max(...pts.map(p=>p[0])),minZ=Math.min(...pts.map(p=>p[1])),maxZ=Math.max(...pts.map(p=>p[1]));
+const pts=[...route,...buildings.flatMap(b=>b.rings.flat()),...roads.flatMap(r=>r.points),...parks.flat(2),...trees];
+let minX=Infinity,maxX=-Infinity,minZ=Infinity,maxZ=-Infinity;
+for(const [x,z] of pts){if(!Number.isFinite(x)||!Number.isFinite(z))throw Error('Non-finite projected point');minX=Math.min(minX,x);maxX=Math.max(maxX,x);minZ=Math.min(minZ,z);maxZ=Math.max(maxZ,z);}
 const margin=30;
 const data={kind:'geographic',name:map.name??'Mapa local',source:mapPath,attribution:'Fuente cartográfica local; comprobar licencia y atribución antes de publicar',origin,buildings,roads,parks,trees,route,destination:route.at(-1),bounds:[minX-margin,minZ-margin,maxX+margin,maxZ+margin]};
 mkdirSync(dirname(output),{recursive:true});writeFileSync(output,JSON.stringify(data,null,2)+'\n');
