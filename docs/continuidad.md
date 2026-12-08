@@ -272,3 +272,6 @@ V9.5: inspeccionados los siete fotogramas de vivienda 16132081960; se abre el pl
 
 
 V9.6: V9.5 aprobado técnicamente (CI 47979974348 y render 47979974379, artefacto 16132466198), inspección de 7 fotogramas: se corrigen vetas excesivas y material de comida. Dos mineros anónimos de espaldas con rig articulado y marcha determinista por frame en la mina, nuevos tests de pose y apoyo. No se atribuye identidad de personajes canónicos; se mantiene toda voz y temporización. Pruebas de render nuevas pendientes. Documental no terminado, Full HD y escucha integral pendientes.
+
+
+V9.7: V9.6 contraste y CI aprobados, muestra marcha 90 frames recuperada; render completo mina cancelado. Se reemplaza el intervalo [3574,4239) con corredor ferroviario conceptual, cinco planos y voz intacta. V9 cubre [2842,4239) de forma consecutiva y [5897,6155) aparte. Primera parte economía y resto documental siguen en revisiones previas. Nueva prueba de render pendiente.

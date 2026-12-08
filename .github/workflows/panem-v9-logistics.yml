@@ -1,0 +1,57 @@
+name: Panem V9 - corredor industrial
+on:
+  push:
+    branches: [feat/panem-v9-cinematics]
+    paths:
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV9Logistics.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/v9-logistics-plan.json'
+      - 'scripts/panem-v9-logistics*.mjs'
+      - '.github/workflows/panem-v9-logistics.yml'
+permissions:
+  contents: read
+concurrency:
+  group: panem-v9-logistics-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --experimental-strip-types --test scripts/panem-v9-*.test.mjs
+      - run: node scripts/panem-v9-logistics-sound.mjs
+      - run: npx remotion browser ensure
+      - name: Render five camera angles
+        run: |
+          mkdir -p out/panem-v9-logistics
+          npm run render -- ARPanemV9Distribucion out/panem-v9-logistics/stills --frames=35,115,175,249,290,350,430,530,630 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-logistics-stills
+          path: out/panem-v9-logistics/stills
+          retention-days: 5
+          if-no-files-found: error
+      - name: Render first moving shot through documentary assembly
+        run: npm run render -- ARPanemDocumentalV9Revision out/panem-v9-logistics/entrada.mp4 --frames=3574-3702 --scale=0.3333333333333333 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-logistics-motion
+          path: out/panem-v9-logistics/entrada.mp4
+          retention-days: 5
+          if-no-files-found: error
+      - name: Render complete distribution passage
+        run: npm run render -- ARPanemV9Distribucion out/panem-v9-logistics/distribucion.mp4 --scale=0.3333333333333333 --gl=swangle --concurrency=2 --codec=h264 --audio-codec=aac
+      - run: npm run media:probe -- out/panem-v9-logistics/distribucion.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-logistics-review
+          path: out/panem-v9-logistics
+          retention-days: 5
+          if-no-files-found: error

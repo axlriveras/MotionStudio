@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "economia/distribucion",
+  "globalFrom": 3574,
+  "chapterFrom": 1162,
+  "duration": 665,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "cues": [
+    {
+      "from": 0,
+      "to": 76,
+      "text": "Podemos interpretar esta relación como una"
+    },
+    {
+      "from": 76,
+      "to": 114,
+      "text": "economía extractiva:"
+    },
+    {
+      "from": 129,
+      "to": 193,
+      "text": "el centro del poder se beneficia de la"
+    },
+    {
+      "from": 193,
+      "to": 262,
+      "text": "producción de la periferia sin que esa"
+    },
+    {
+      "from": 262,
+      "to": 340,
+      "text": "prosperidad llegue de la misma manera a quienes"
+    },
+    {
+      "from": 340,
+      "to": 366,
+      "text": "trabajan allí."
+    },
+    {
+      "from": 380,
+      "to": 459,
+      "text": "No conocemos su producto interno bruto ni sus"
+    },
+    {
+      "from": 459,
+      "to": 481,
+      "text": "presupuestos;"
+    },
+    {
+      "from": 481,
+      "to": 546,
+      "text": "lo que la novela muestra son las"
+    },
+    {
+      "from": 546,
+      "to": 612,
+      "text": "condiciones de vida y la distribución"
+    },
+    {
+      "from": 612,
+      "to": 652,
+      "text": "desigual de los recursos."
+    }
+  ],
+  "shots": [
+    {
+      "id": "freight",
+      "from": 0,
+      "to": 129
+    },
+    {
+      "id": "gateway",
+      "from": 129,
+      "to": 262
+    },
+    {
+      "id": "labor",
+      "from": 262,
+      "to": 380
+    },
+    {
+      "id": "limits",
+      "from": 380,
+      "to": 481
+    },
+    {
+      "id": "center",
+      "from": 481,
+      "to": 665
+    }
+  ]
+}
