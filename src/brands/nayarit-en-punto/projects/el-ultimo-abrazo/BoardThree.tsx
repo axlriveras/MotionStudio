@@ -98,8 +98,8 @@ const Clip:FC<{x:number;y:number;angle:number}>=({x,y,angle})=>{
 };
 type Pose={f:number;x:number;y:number;distance:number;side:number};
 const opening:Pose[]=[
- {f:0,x:360,y:590,distance:18.1,side:1.15},
- {f:84,x:360,y:615,distance:14.9,side:.85},
+ {f:0,x:360,y:644,distance:17.5,side:.65},
+ {f:84,x:360,y:644,distance:14.9,side:.65},
  {f:150,x:345,y:651,distance:11.9,side:.32},
  {f:239,x:203,y:670,distance:8.9,side:-.35},
  {f:340,x:510,y:775,distance:7.6,side:.56},
@@ -117,22 +117,28 @@ const CameraRig:FC<{pose:Pose}>=({pose})=>{
  useLayoutEffect(()=>{const [x,y]=point(pose.x,pose.y);camera.position.set(x+pose.side,y+.15,pose.distance);camera.lookAt(x,y,.16);camera.updateProjectionMatrix();},[camera,pose.x,pose.y,pose.distance,pose.side]);
  return null;
 };
-const Lamp:FC=()=><group position={[0,4.86,.80]}>
- <mesh position={[0,2.6,0]}><cylinderGeometry args={[.025,.025,5.3,12]}/><meshStandardMaterial color="#22231f"/></mesh>
+const Lamp:FC=()=>{
+ const glow=useMemo(()=>{const {c,g}=canvas(128,128);const grad=g.createRadialGradient(64,64,0,64,64,64);grad.addColorStop(0,'rgba(255,221,151,.82)');grad.addColorStop(.22,'rgba(255,185,90,.28)');grad.addColorStop(1,'rgba(255,157,65,0)');g.fillStyle=grad;g.fillRect(0,0,128,128);return texture(c);},[]);
+ useEffect(()=>()=>glow.dispose(),[glow]);
+ return <group position={[0,4.94,2.25]} scale={1.25}>
+ <mesh position={[0,2.6,0]}><cylinderGeometry args={[.025,.025,5.3,12]}/><meshStandardMaterial color="#565348" roughness={.85}/></mesh>
  <mesh position={[0,.3,0]}><cylinderGeometry args={[.19,.20,.24,24]}/><meshStandardMaterial color="#655943" metalness={.6} roughness={.5}/></mesh>
- <mesh castShadow><cylinderGeometry args={[.19,.82,.48,40,1,true]}/><meshStandardMaterial color="#68604b" metalness={.55} roughness={.53} side={T.DoubleSide}/></mesh>
- <mesh position={[0,-.24,0]} rotation={[Math.PI/2,0,0]}><ringGeometry args={[.68,.83,40]}/><meshStandardMaterial color="#b2a17b" metalness={.65} roughness={.45} side={T.DoubleSide}/></mesh>
- <mesh position={[0,-.22,0]}><sphereGeometry args={[.17,20,14]}/><meshStandardMaterial color="#ffeac3" emissive="#ffcc84" emissiveIntensity={3.5}/></mesh>
+ <mesh castShadow><cylinderGeometry args={[.19,.82,.48,40,1,true]}/><meshStandardMaterial color="#8b7857" metalness={.24} roughness={.68} emissive="#766344" emissiveIntensity={.10} side={T.DoubleSide}/></mesh>
+ <mesh position={[0,-.24,0]} rotation={[Math.PI/2,0,0]}><ringGeometry args={[.68,.83,40]}/><meshStandardMaterial color="#b2a17b" metalness={.34} roughness={.5} emissive="#c0a16c" emissiveIntensity={.13} side={T.DoubleSide}/></mesh>
+ <mesh position={[0,-.27,0]}><sphereGeometry args={[.19,20,14]}/><meshStandardMaterial color="#ffeac3" emissive="#ffcc84" emissiveIntensity={3.5}/></mesh>
+ <sprite position={[0,-.27,.16]} scale={[2.1,1.55,1]}><spriteMaterial map={glow} color="#fff1c4" opacity={.42} transparent blending={T.AdditiveBlending} depthWrite={false} toneMapped={false}/></sprite>
  </group>;
+};
 const BoardWorld:FC<{pose:Pose;revealed:boolean}>=({pose,revealed})=>{
  const mats=useMemo(()=>({cork:materialTexture('cork'),wood:materialTexture('wood'),wall:materialTexture('wall')}),[]);
  useEffect(()=>()=>Object.values(mats).forEach(t=>t.dispose()),[mats]);
  const focusDistance=(s:CardSpec)=>pose.distance>12?0:Math.hypot(s.x+s.w/2-pose.x,s.y+s.h/2-pose.y)/360;
  return <>
   <CameraRig pose={pose}/>
-  <ambientLight intensity={.62} color="#e2d6be"/>
+  <ambientLight intensity={.67} color="#e2d6be"/>
   <spotLight position={[0,4.45,3.3]} angle={.95} penumbra={.8} intensity={69} distance={24} decay={2} color="#ffd6a0" castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-.00035} shadow-normalBias={.025}/>
-  <pointLight position={[-4,1,4]} color="#a7c6c5" intensity={8} distance={18} decay={2}/>
+  <pointLight position={[-4,1,4]} color="#a7c6c5" intensity={9} distance={18} decay={2}/>
+  <pointLight position={[2.8,5.7,4.5]} color="#eed4a1" intensity={4.5} distance={10} decay={2}/>
   <Box at={[0,0,-.65]} size={[28,23,.6]} color="#b0a995" map={mats.wall} shadow={false}/>
   <Box at={point(360,669,-.04)} size={[6.8,8.48,.30]} color="#a28c70" map={mats.wood}/>
   <Box at={point(360,669,.11)} size={[6.32,7.98,.10]} color="#d5c3a1" map={mats.cork}/>
@@ -145,7 +151,13 @@ const BoardWorld:FC<{pose:Pose;revealed:boolean}>=({pose,revealed})=>{
   <Tape x={73} y={332} angle={-11} w={68}/><Tape x={551} y={316} angle={8} w={68}/><Tape x={575} y={698} angle={5} w={58}/>
   <Clip x={280} y={334} angle={8}/><Clip x={612} y={530} angle={-6}/>
   <Lamp/>
-  <Box at={[0,-5.28,.7]} size={[9,.16,2.8]} color="#7c694f" map={mats.wood}/>
+  <Box at={[0,-5.02,.7]} size={[9,.16,2.8]} color="#7c694f" map={mats.wood}/>
+  <group position={[-2.03,-4.89,1.16]} rotation={[0,-.12,0]}>
+   <Box at={[0,0,0]} size={[1.85,.075,1.24]} color="#8d7550"/>
+   <Box at={[.04,.055,.03]} size={[1.76,.045,1.15]} color="#b3a07a"/>
+   <Box at={[-.055,.091,.055]} size={[1.72,.024,1.09]} color="#d1c29d"/>
+  </group>
+  <mesh position={[1.65,-4.9,1.25]} rotation={[Math.PI/2,.16,.9]} castShadow><cylinderGeometry args={[.045,.045,1.15,12]}/><meshStandardMaterial color="#3b3222" roughness={.65}/></mesh>
  </>;
 };
 export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode='opening',duration=540,guide})=>{
@@ -154,12 +166,12 @@ export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode=
  const title=mode==='opening'?Math.min(clamp((f-63)/28),1-clamp((f-202)/35)):0;
  return <AbsoluteFill style={{background:'#0a0b09'}}>
  <CinematicGrade vignette={.34} contrast={1.06} saturation={.88}>
-  <ThreeStage cameraPosition={[0,0,18.1]} fov={42} ambient={.12} keyLight={.15} shadows>
+  <ThreeStage cameraPosition={[0,0,17.5]} fov={42} ambient={.12} keyLight={.15} shadows>
    <BoardWorld pose={pose} revealed={mode==='recap'}/>
   </ThreeStage>
  </CinematicGrade>
  <svg viewBox="0 0 720 1280" width="100%" height="100%" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
-  <defs><linearGradient id="floor-shadow" x1="0" x2="0" y1="0" y2="1"><stop offset=".68" stopColor="#090907" stopOpacity="0"/><stop offset="1" stopColor="#090907" stopOpacity=".87"/></linearGradient></defs>
+  <defs><linearGradient id="floor-shadow" x1="0" x2="0" y1="0" y2="1"><stop offset=".76" stopColor="#090907" stopOpacity="0"/><stop offset="1" stopColor="#090907" stopOpacity=".72"/></linearGradient></defs>
   <rect width="720" height="1280" fill="url(#floor-shadow)"/>
   {dust.map((d,i)=><circle key={i} cx={d.x+Math.sin(f/170+i)*12} cy={(d.y+f*d.speed)%1280} r={d.r} fill="#eed4a4" opacity={d.opacity}/>)}
   {mode==='opening'&&<g opacity={1-clamp((f-99)/45)}><text x="52" y="111" fill="#f0dcad" fontFamily="monospace" fontSize="25" fontWeight="bold" letterSpacing="1.5">TEPIC, NAYARIT</text><path d="M52 131H294" stroke="#ad4e38" strokeWidth="2"/></g>}
