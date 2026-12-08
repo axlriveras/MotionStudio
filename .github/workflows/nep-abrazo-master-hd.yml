@@ -8,7 +8,7 @@ permissions:
   actions: read
 concurrency:
   group: nep-abrazo-master-hd
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   render:
     if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/feat/nep-abrazo-master-hd'
@@ -54,6 +54,13 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npx remotion browser ensure
+      - name: Prepare native media verification before expensive render
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          command -v ffprobe
+          ffprobe -version | head -1
+          ffmpeg -version | head -1
       - name: Prepare original resources, clean visual props
         run: |
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
@@ -62,16 +69,16 @@ jobs:
       - name: Render original timeline natively at 1080x1920
         run: |
           npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-hd/block-${{ matrix.id }}.mp4 --frames=${{ matrix.from }}-${{ matrix.end }} --scale=1 --codec=h264 --crf=14 --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-hd/props.json
-      - name: Verify native block media
-        run: |
-          ffprobe -v error -show_streams -of json out/nep-hd/block-${{ matrix.id }}.mp4 > out/nep-hd/probe.json
-          node -e "const v=require('./out/nep-hd/probe.json').streams.find(s=>s.codec_type==='video');if(v.width!==1080||v.height!==1920||v.codec_name!=='h264'||v.avg_frame_rate!=='30/1'||v.pix_fmt!=='yuv420p'||Number(v.nb_frames)!==${{ matrix.frames }})throw Error('Native block media invalid');"
       - uses: actions/upload-artifact@v4
         with:
           name: nep-hd-block-${{ matrix.id }}
           path: out/nep-hd/block-${{ matrix.id }}.mp4
           retention-days: 21
           if-no-files-found: error
+      - name: Verify native block media
+        run: |
+          ffprobe -v error -show_streams -of json out/nep-hd/block-${{ matrix.id }}.mp4 > out/nep-hd/probe.json
+          node -e "const v=require('./out/nep-hd/probe.json').streams.find(s=>s.codec_type==='video');if(v.width!==1080||v.height!==1920||v.codec_name!=='h264'||v.avg_frame_rate!=='30/1'||v.pix_fmt!=='yuv420p'||Number(v.nb_frames)!==${{ matrix.frames }})throw Error('Native block media invalid');"
   assemble:
     needs: render
     runs-on: ubuntu-latest
