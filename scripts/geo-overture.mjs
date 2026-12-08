@@ -1,0 +1,17 @@
+import {readFileSync,writeFileSync,mkdirSync,renameSync} from 'node:fs';
+import {dirname,resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {mergeOverture} from './geo-overture-data.mjs';
+const args=process.argv.slice(2),opt=k=>{const i=args.indexOf(k);return i<0?undefined:args[i+1];};
+const input=opt('--input');if(!input)throw Error('Usage: node scripts/geo-overture.mjs --input buildings.geojson [--release YYYY-MM-DD.N]');
+const basePath='src/brands/axl-rivera/projects/geoengine-ixtlan/geo-ixtlan.snapshot.json';
+const output=opt('--output')??'src/brands/axl-rivera/projects/geoengine-ixtlan/geo-overture.local.json';
+const rawPath=opt('--raw')??'out/geo/overture/ixtlan-buildings.geojson';
+if([resolve(output),resolve(rawPath)].includes(resolve(basePath))||resolve(rawPath)===resolve(output))throw Error('Output conflicts with source snapshot');
+const bytes=readFileSync(input),baseBytes=readFileSync(basePath),base=JSON.parse(baseBytes);
+const data=mergeOverture(base.data,JSON.parse(bytes.toString('utf8')),opt('--release')??null);
+const sha256=b=>createHash('sha256').update(b).digest('hex');
+const provenance={source:'Overture Maps Foundation / buildings',license:'ODbL 1.0',sourceUrl:'https://docs.overturemaps.org/guides/buildings/',attributionUrl:'https://docs.overturemaps.org/attribution/',release:data.buildingCoverage.release,sha256:sha256(bytes),baseSha256:sha256(baseBytes),baseSource:base.provenance,origin:base.data.origin};
+mkdirSync(dirname(rawPath),{recursive:true});writeFileSync(rawPath,bytes);
+mkdirSync(dirname(output),{recursive:true});writeFileSync(output+'.tmp',JSON.stringify({data,provenance},null,2)+'\n');renameSync(output+'.tmp',output);
+console.log(JSON.stringify({output,...data.buildingCoverage},null,2));

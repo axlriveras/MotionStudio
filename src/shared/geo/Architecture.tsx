@@ -12,7 +12,7 @@ export function facadeDetails(buildings:Building[]):Detail[]{
     const area=r.reduce((s,a,i)=>{const n=r[(i+1)%r.length];return s+a[0]*n[1]-n[0]*a[1];},0);
     if(Math.abs(area)<1e-6)return;
     const orientation=area>0?1:-1;
-    const floors=Math.max(1,Math.min(8,Math.round(b.height/3)));
+    const floors=Math.max(1,Math.min(8,b.sourceFloors??Math.round(b.height/3)));
     for(let i=0;i<r.length;i++){
       const a=r[i],c=r[(i+1)%r.length],dx=c[0]-a[0],dz=c[1]-a[1],len=Math.hypot(dx,dz);
       if(len<.5)continue;
