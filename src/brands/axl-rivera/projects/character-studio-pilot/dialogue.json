@@ -1,0 +1,56 @@
+{
+  "fps": 30,
+  "frames": 360,
+  "voices": {
+    "Luma": {
+      "direction": "An original youthful adult female character, warm bright light voice, natural Mexican Spanish, curious and expressive, conversational clear diction, no singing, no imitation of a real person.",
+      "reference": "¡Hola! Soy Luma. Me encanta descubrir ideas nuevas y convertirlas en algo increíble. ¿Empezamos?"
+    },
+    "Nox": {
+      "direction": "An original youthful adult male character, playful, confident medium-low pitch, relaxed natural Mexican Spanish, quick witty delivery, clear diction, no imitation of a real person.",
+      "reference": "¡Ey! Soy Nox. Tengo una idea buenísima. Vamos a probarla, a divertirnos y a hacer que funcione."
+    }
+  },
+  "cues": [
+    {
+      "id": "01",
+      "from": 53,
+      "end": 106,
+      "speaker": "Luma",
+      "text": "¿Escuchaste eso?",
+      "highlight": "eso?"
+    },
+    {
+      "id": "02",
+      "from": 137,
+      "end": 176,
+      "speaker": "Nox",
+      "text": "¡Una nueva idea!",
+      "highlight": "idea!"
+    },
+    {
+      "id": "03",
+      "from": 184,
+      "end": 231,
+      "speaker": "Luma",
+      "text": "¿La hacemos realidad?",
+      "highlight": "realidad?"
+    },
+    {
+      "id": "04",
+      "from": 234,
+      "end": 268,
+      "speaker": "Nox",
+      "text": "¡Por supuesto!",
+      "highlight": "supuesto!"
+    },
+    {
+      "id": "05",
+      "from": 280,
+      "end": 329,
+      "speaker": "Both",
+      "text": "¡A trabajar!",
+      "highlight": "trabajar!"
+    }
+  ]
+}
