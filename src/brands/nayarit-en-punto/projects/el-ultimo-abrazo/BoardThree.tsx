@@ -69,7 +69,8 @@ const PaperCard:FC<{spec:CardSpec;revealed:boolean;focus:number}>=({spec:s,revea
  const center=point(s.x+s.w/2,s.y+s.h/2,s.depth);
  return <group position={center} rotation={[0,0,-s.angle*Math.PI/180]}>
   {paperBacking(s.w/100,s.h/100,'#a18b66')}
-  <mesh receiveShadow position={[0,0,.002]}><planeGeometry args={[s.w/100,s.h/100]}/><meshStandardMaterial map={maps[focus>.5?1:0]} roughness={.95} side={T.DoubleSide}/></mesh>
+  <mesh receiveShadow position={[0,0,.002]}><planeGeometry args={[s.w/100,s.h/100]}/><meshStandardMaterial map={maps[0]} roughness={.95} side={T.DoubleSide}/></mesh>
+  {focus>.25&&<mesh receiveShadow position={[0,0,.005]} renderOrder={1}><planeGeometry args={[s.w/100,s.h/100]}/><meshStandardMaterial map={maps[1]} opacity={clamp((focus-.25)/.42)} transparent depthWrite={false} roughness={.95} side={T.DoubleSide}/></mesh>}
  </group>;
 };
 const Box:FC<{at:V;size:V;color:string;map?:T.Texture;roughness?:number;shadow?:boolean}>=({at,size,color,map,roughness=.9,shadow=true})=><mesh position={at} castShadow={shadow} receiveShadow><boxGeometry args={size}/><meshStandardMaterial color={color} map={map} roughness={roughness}/></mesh>;
@@ -90,7 +91,7 @@ const Cord:FC<{a:readonly[number,number];b:readonly[number,number]}>=({a,b})=>{
 };
 const Tape:FC<{x:number;y:number;angle:number;w:number}>=({x,y,angle,w})=><mesh position={point(x+w/2,y+12,.245)} rotation={[0,0,-angle*Math.PI/180]} receiveShadow><planeGeometry args={[w/100,.24]}/><meshStandardMaterial color="#c8ae76" opacity={.65} transparent depthWrite={false} roughness={.85}/></mesh>;
 const Clip:FC<{x:number;y:number;angle:number}>=({x,y,angle})=>{
- const geom=useMemo(()=>{const pts=[[0,0,0],[0,.26,0],[.055,.32,0],[.12,.26,0],[.12,.04,0],[.08,-.01,0],[.045,.05,0],[.045,.24,0]].map(v=>new T.Vector3(...v));return new T.TubeGeometry(new T.CatmullRomCurve3(pts),28,.012,6,false);},[]);
+ const geom=useMemo(()=>{const pts=[[0,0,0],[0,.26,0],[.055,.32,0],[.12,.26,0],[.12,.04,0],[.08,-.01,0],[.045,.05,0],[.045,.24,0]].map(v=>new T.Vector3(v[0],v[1],v[2]));return new T.TubeGeometry(new T.CatmullRomCurve3(pts),28,.012,6,false);},[]);
  useEffect(()=>()=>geom.dispose(),[geom]);
  return <mesh geometry={geom} position={point(x,y,.29)} rotation={[0,0,-angle*Math.PI/180]} castShadow><meshStandardMaterial color="#a89a7e" metalness={.8} roughness={.36}/></mesh>;
 };
@@ -148,6 +149,7 @@ const BoardWorld:FC<{pose:Pose;revealed:boolean}>=({pose,revealed})=>{
 };
 export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode='opening',duration=540,guide})=>{
  const f=useCurrentFrame(),pose=poseAt(f,mode,duration);
+ const dust=useMemo(()=>{const r=rng(533);return Array.from({length:32},()=>({x:r()*720,y:r()*1280,r:.35+r()*1.5,speed:.12+r()*.35,opacity:.06+r()*.14}));},[]);
  const title=mode==='opening'?Math.min(clamp((f-63)/28),1-clamp((f-202)/35)):0;
  return <AbsoluteFill style={{background:'#0a0b09'}}>
  <CinematicGrade vignette={.34} contrast={1.06} saturation={.88}>
@@ -158,6 +160,7 @@ export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode=
  <svg viewBox="0 0 720 1280" width="100%" height="100%" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
   <defs><linearGradient id="floor-shadow" x1="0" x2="0" y1="0" y2="1"><stop offset=".68" stopColor="#090907" stopOpacity="0"/><stop offset="1" stopColor="#090907" stopOpacity=".87"/></linearGradient></defs>
   <rect width="720" height="1280" fill="url(#floor-shadow)"/>
+  {dust.map((d,i)=><circle key={i} cx={d.x+Math.sin(f/170+i)*12} cy={(d.y+f*d.speed)%1280} r={d.r} fill="#eed4a4" opacity={d.opacity}/>)}
   {mode==='opening'&&<g opacity={1-clamp((f-99)/45)}><text x="52" y="111" fill="#f0dcad" fontFamily="monospace" fontSize="25" fontWeight="bold" letterSpacing="1.5">TEPIC, NAYARIT</text><path d="M52 131H294" stroke="#ad4e38" strokeWidth="2"/></g>}
   {title>0&&<g opacity={title}><text x="360" y="1060" textAnchor="middle" fontFamily="monospace" fontSize="15" fill="#dec99d">EXPEDIENTE 001</text><text x="360" y="1118" textAnchor="middle" fontFamily="Georgia, serif" fontSize="52" fontWeight="bold" fill="#f2e7cf">EL ÚLTIMO ABRAZO</text></g>}
   <text x="360" y="1162" textAnchor="middle" fontFamily="monospace" fontSize="12" fill="#d7c5a5">TABLERO EDITORIAL · DATOS REPORTADOS</text>
