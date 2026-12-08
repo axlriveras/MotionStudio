@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "chapter": 2,
+  "slug": "origen-c",
+  "from": 1864,
+  "chapterFrom": 904,
+  "duration": 548,
+  "fps": 30,
+  "audio": "voice/origen.mp3",
+  "cues": [
+    {
+      "text": "El Capitolio derrotó a doce distritos,",
+      "startMs": 0,
+      "endMs": 2226.666666666668
+    },
+    {
+      "text": "anunció la destrucción del decimotercero",
+      "startMs": 2646.666666666668,
+      "endMs": 5046.666666666668
+    },
+    {
+      "text": "e impuso el Tratado de la Traición.",
+      "startMs": 5046.666666666668,
+      "endMs": 7426.666666666668
+    },
+    {
+      "text": "Los Juegos del Hambre se convirtieron en un",
+      "startMs": 7966.666666666668,
+      "endMs": 10186.666666666668
+    },
+    {
+      "text": "ritual anual.",
+      "startMs": 10186.666666666668,
+      "endMs": 11086.666666666668
+    },
+    {
+      "text": "Y aquel relato no solo explicaba el pasado:",
+      "startMs": 11606.666666666668,
+      "endMs": 13986.666666666668
+    },
+    {
+      "text": "también servía para justificar la autoridad",
+      "startMs": 14626.666666666668,
+      "endMs": 17226.666666666668
+    },
+    {
+      "text": "del Capitolio.",
+      "startMs": 17226.666666666668,
+      "endMs": 18066.666666666668
+    }
+  ],
+  "shots": [
+    {
+      "id": "origen/tratado",
+      "from": 0,
+      "duration": 239
+    },
+    {
+      "id": "origen/ritual",
+      "from": 239,
+      "duration": 309
+    }
+  ]
+}

@@ -260,3 +260,6 @@ Axl rechazó la dirección de videojuego V9 y aprobó continuar con la estética
 
 
 02A aprobada por Axl: conservar render SHA-256 6e3294fea3674e3db9f8429ccd590cd7d0f49feb6959f4d3550883564ab9ef6c y código intactos. Se entrega 02B [1541,1864), 323 frames, fundación y Días Oscuros, fotografía conceptual y gráfico de 13 distritos, voz original. Video local 540×960 revisado y unión de origen 02A+02B 904 frames sin recodificar video aprobado. Componente independiente ARPanemEditorialParte02B, importación ZIP verificada por huellas; binario local y render nativo pendientes. Siguiente 02C solo tras aprobación 02B. No volver a V9. No publicar ni fusionar.
+
+
+02B aprobada explícitamente. 02C [1864,2412) 548 frames, cierre de origen con Tratado y ritual, foto IA original de cosecha y motion editorial. 10 fotogramas inspeccionados. Capítulo completo 1452 frames/48.4 s, voz original y 904 frames aprobados idénticos por framemd5. Recursos ZIP locales, composición ARPanemEditorialParte02C y ensamblaje ARPanemEditorialRevisionC, render nativo pendiente de importar fotos. Aprobación 02C pendiente; próximo tramo 03A tras aprobación. CI del commit 70b0265 pasó (48078944406 y 48078944378). Mantener V9 como respaldo; no fusionar ni publicar.

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "archive": "Panem-Parte02C-recursos.zip",
+  "files": {
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/origen/ritual.jpg": "5c7308da567a660a7bbc2a00d7eaca0b5f0609a80e86b4fa33e065d634e2fb37"
+  },
+  "provenance": {
+    "ritual": {
+      "generationId": "fd1a3401-91c8-4101-a2a6-c9b9a18cbe7d",
+      "description": "Recreación fotográfica conceptual de una ceremonia de cosecha industrial con guardias de uniforme claro; no fotograma de la saga."
+    }
+  },
+  "status": "review-only-local-assets",
+  "requires": [
+    "editorial-origen-a-assets.json:papel.jpg"
+  ]
+}

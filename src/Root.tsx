@@ -1,6 +1,7 @@
 import type {FC} from 'react';
 import {PanemEditorialOrigenA,PanemEditorialRevision,editorialOrigenADuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialOrigenA';
 import {PanemEditorialOrigenB,PanemEditorialRevisionB,editorialOrigenBDuration,editorialRevisionBDuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialOrigenB';
+import {PanemEditorialOrigenC,PanemEditorialRevisionC,editorialOrigenCDuration,editorialRevisionCDuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialOrigenC';
 import {Composition, Folder} from 'remotion';
 import {PanemHybridOpening} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemHybridOpening';
 
@@ -15,6 +16,8 @@ export const RemotionRoot: FC = () => (
     <Composition id="ARPanemApertura" component={PanemHybridOpening} durationInFrames={960} fps={30} width={1080} height={1920} defaultProps={{narration:true,captions:true}}/>
     <Composition id="ARPanemEditorialParte02A" component={PanemEditorialOrigenA} durationInFrames={editorialOrigenADuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialParte02B" component={PanemEditorialOrigenB} durationInFrames={editorialOrigenBDuration} fps={30} width={1080} height={1920}/>
+    <Composition id="ARPanemEditorialParte02C" component={PanemEditorialOrigenC} durationInFrames={editorialOrigenCDuration} fps={30} width={1080} height={1920}/>
+    <Composition id="ARPanemEditorialRevisionC" component={PanemEditorialRevisionC} durationInFrames={editorialRevisionCDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialRevisionB" component={PanemEditorialRevisionB} durationInFrames={editorialRevisionBDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialRevision" component={PanemEditorialRevision} durationInFrames={960+editorialOrigenADuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemOrigen" component={PanemOrigin} durationInFrames={originDuration} fps={30} width={1080} height={1920}/>
