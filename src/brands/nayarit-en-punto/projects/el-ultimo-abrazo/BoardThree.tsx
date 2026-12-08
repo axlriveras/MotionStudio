@@ -108,7 +108,7 @@ function poseAt(f:number,mode:Mode,duration:number):Pose{
  const p=clamp(f/Math.max(1,duration-1)),e=p*p*(3-2*p);
  if(mode==='finding')return {f,x:191,y:668,distance:8.6-.38*e,side:-.27+.18*e};
  if(mode==='indicios')return {f,x:506,y:782,distance:8.8-.30*e,side:.24-.10*e};
- if(mode==='recap')return {f,x:360,y:669,distance:12.2+1.1*e,side:-.20};
+ if(mode==='recap')return {f,x:360,y:669,distance:16.6+.55*e,side:-.15};
  const a=opening[0],b=opening[1];
  return {f,x:T.MathUtils.lerp(a.x,b.x,e),y:T.MathUtils.lerp(a.y,b.y,e),distance:T.MathUtils.lerp(a.distance,b.distance,e),side:T.MathUtils.lerp(a.side,b.side,e)};
 }
@@ -164,7 +164,7 @@ const BoardWorld:FC<{pose:Pose;revealed:boolean}>=({pose,revealed})=>{
 export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode='opening',duration=540,guide})=>{
  const f=useCurrentFrame(),pose=poseAt(f,mode,duration);
  const dust=useMemo(()=>{const r=rng(533);return Array.from({length:32},()=>({x:r()*720,y:r()*1280,r:.35+r()*1.5,speed:.12+r()*.35,opacity:.06+r()*.14}));},[]);
- const title=mode==='opening'?Math.min(clamp((f-39)/22),1-clamp((f-97)/20)):0;
+ const title=mode==='opening'?clamp((f-39)/19):0;
  return <AbsoluteFill style={{background:'#0a0b09'}}>
  <CinematicGrade vignette={.25} contrast={1.04} saturation={.77}>
   <ThreeStage cameraPosition={[0,0,17.5]} fov={42} ambient={.12} keyLight={.15} shadows>
@@ -172,12 +172,12 @@ export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode=
   </ThreeStage>
  </CinematicGrade>
  <svg viewBox="0 0 720 1280" width="100%" height="100%" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
-  <defs><linearGradient id="floor-shadow" x1="0" x2="0" y1="0" y2="1"><stop offset=".76" stopColor="#090907" stopOpacity="0"/><stop offset="1" stopColor="#090907" stopOpacity=".72"/></linearGradient></defs>
+  <defs><linearGradient id="floor-shadow" x1="0" x2="0" y1="0" y2="1"><stop offset=".76" stopColor="#090907" stopOpacity="0"/><stop offset="1" stopColor="#090907" stopOpacity=".72"/></linearGradient><linearGradient id="title-shadow" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#080807" stopOpacity="0"/><stop offset=".62" stopColor="#080807" stopOpacity=".80"/><stop offset="1" stopColor="#080807" stopOpacity=".86"/></linearGradient></defs>
   <rect width="720" height="1280" fill="url(#floor-shadow)"/>
   {dust.map((d,i)=><circle key={i} cx={d.x+Math.sin(f/170+i)*12} cy={(d.y+f*d.speed)%1280} r={d.r} fill="#eed4a4" opacity={d.opacity}/>)}
-  {mode==='opening'&&<g opacity={1-clamp((f-79)/33)}><text x="52" y="111" fill="#f0dcad" fontFamily="monospace" fontSize="30" fontWeight="bold" letterSpacing="1.3">TEPIC, NAYARIT</text><path d="M52 131H294" stroke="#ad4e38" strokeWidth="2"/></g>}
-  {title>0&&<g opacity={title}><text x="360" y="1034" textAnchor="middle" fontFamily="monospace" fontSize="15" fill="#dec99d">EXPEDIENTE 001</text><text x="360" y="1090" textAnchor="middle" fontFamily="Georgia, serif" fontSize="51" fontWeight="bold" fill="#f2e7cf">EL ÚLTIMO ABRAZO</text></g>}
-  <text x="360" y="1162" textAnchor="middle" fontFamily="monospace" fontSize="12" fill="#d7c5a5">TABLERO EDITORIAL · DATOS REPORTADOS</text>
+  {mode==='opening'&&<g opacity={1-clamp((f-79)/33)}><text x="47" y="101" fill="#f0dcad" fontFamily="monospace" fontSize="22" fontWeight="bold" letterSpacing="1">TEPIC, NAYARIT</text><path d="M47 119H242" stroke="#ad4e38" strokeWidth="2"/></g>}
+  {title>0&&<g opacity={title}><rect x="0" y="966" width="720" height="240" fill="url(#title-shadow)"/><text x="360" y="1069" textAnchor="middle" fontFamily="monospace" fontSize="16" letterSpacing="2" fill="#dec99d">EXPEDIENTE 001</text><text x="360" y="1126" textAnchor="middle" fontFamily="Georgia, serif" fontSize="49" fontWeight="bold" fill="#f2e7cf">EL ÚLTIMO ABRAZO</text></g>}
+  <text x="360" y="1162" textAnchor="middle" fontFamily="monospace" fontSize="14" fill="#e3d7c0">TABLERO EDITORIAL · DATOS REPORTADOS</text>
   {guide&&<text x="360" y="1223" textAnchor="middle" fontFamily="monospace" fontSize="12" fill="#d6be8f">LOCUCIÓN GUÍA · NO PUBLICAR</text>}
  </svg>
  </AbsoluteFill>;
