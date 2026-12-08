@@ -137,9 +137,17 @@
     "from": 4239,
     "to": 4707,
     "status": "awaiting-owner-review",
-    "localRender": "Panem-Parte04A-Sociedad-Fragmentada.mp4",
-    "sha256": "6ec7bc9f21239466db12aee474fe6f67baf79fd3fe434fe3d769e335e2a19d64",
+    "localRender": "Panem-Parte04A-Distrito2-Ilustrado.mp4",
+    "sha256": "bf456cab492ea20839edfe4d30aae5f5f9669346f62240d64a651e23f622ea7d",
     "composition": "ARPanemEditorialParte04A",
-    "assets": "Panem-Parte04A-recursos.zip"
+    "assets": "Panem-Parte04A-Distrito2-recursos.zip",
+    "revision": 2,
+    "preservedDistrict1Frames": 316,
+    "originalAudioPacketSha256": "bdd99b96a8f61482a4ab7f0dd415d621a819780329710229d5ee271ba69cb821",
+    "previousReview": {
+      "localRender": "Panem-Parte04A-Sociedad-Fragmentada.mp4",
+      "sha256": "6ec7bc9f21239466db12aee474fe6f67baf79fd3fe434fe3d769e335e2a19d64",
+      "commit": "14ff804280b9ceabf8e0a17dee415a4482b06877"
+    }
   }
 }

@@ -275,3 +275,6 @@ Axl rechazó la dirección de videojuego V9 y aprobó continuar con la estética
 
 
 03C y capítulo economía aprobados por Axl, huella del archivo continuo verificada. 04A [4239,4707), 468 frames/15.6 s, nueva foto joyería, ilustración arquitectónica y textura propia de papel, voz original, diez fotogramas revisados y render local decodificado. Composición ARPanemEditorialParte04A y ensamblaje ARPanemEditorialRevision04A; placas locales ZIP con huellas. CI anterior 48089414270 y 48089414153 correcto. 04A pendiente de aprobación y render nativo con recursos; 04B después de visto bueno. Mantener intacta la línea aprobada, no fusionar ni publicar.
+
+
+04A revisión 2: se reemplaza exclusivamente el Distrito 2 (últimos 152 frames) por ilustración detallada de cantera/fortaleza. Panem-Parte04A-Distrito2-Ilustrado.mp4 468 frames, 15.6 s, primeros 316 frames idénticos por framemd5, audio AAC original idéntico por hash. ZIP completo de dos placas con huellas y componente editable actualizado; render nativo pendiente. Mantener estado en revisión hasta aprobación del propietario; 04B después. No publicar ni fusionar.
