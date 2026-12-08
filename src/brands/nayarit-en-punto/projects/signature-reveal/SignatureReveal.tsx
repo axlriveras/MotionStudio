@@ -1,91 +1,54 @@
-import type {FC} from 'react';
-import {AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
-import {LogoArtwork, NEP_LOGO_RATIO} from '../../identity/BrandLogo';
+import type {FC, CSSProperties} from 'react';
+import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {NEP_LOGO_PATH, NEP_LOGO_RATIO} from '../../identity/BrandLogo';
 
 export const SIGNATURE_WIDTH = 1920;
 export const SIGNATURE_HEIGHT = 1080;
 export const SIGNATURE_FPS = 30;
 export const SIGNATURE_FRAMES = 150;
+const clamp = (x:number) => Math.max(0, Math.min(1,x));
+const ease = (x:number) => {const p=clamp(x);return p*p*(3-2*p);};
+const mix = (t:number,a:number,b:number,x:number,y:number) => x+(y-x)*ease((t-a)/(b-a));
+const rgb = (r:number,g:number,b:number) => `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+const LOGO_W=720, LOGO_H=LOGO_W/NEP_LOGO_RATIO;
 
-const ease = Easing.bezier(0.22, 0.76, 0.24, 1);
-const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
-const mix = (t: number, start: number, end: number, a: number, b: number) =>
-  interpolate(t, [start, end], [a, b], {...clamp, easing: ease});
-
-const W = 1000, H = 650, LOGO_W = 690;
-const LOGO_H = LOGO_W / NEP_LOGO_RATIO;
-
-/** Single continuous product-style shot, deterministic at every frame.
- * The original black artwork remains untouched; only the scene is lit.
- * A 2.5D camera is sufficient for this flat, authored identity asset.
+/** Black Glass v2. Preserve the authorized asset's alpha silhouette and ratio.
+ * Silver is a scene-specific material treatment requested for the dark reveal,
+ * not a replacement logo file or change to the shared brand system.
  */
 export const SignatureReveal: FC = () => {
-  const frame = useCurrentFrame();
-  const {fps, width, height} = useVideoConfig();
-  const t = frame / fps;
-  const reveal = mix(t, 0.24, 2.9, 0, 1);
-  const settle = mix(t, 0.15, 3.55, 0, 1);
-  const scale = 2.05 - 1.05 * settle;
-  const yaw = -17 * (1 - settle);
-  const pitch = 9 * (1 - settle);
-  const offsetX = 470 * (1 - settle);
-  const offsetY = -138 * (1 - settle);
-  const lightX = mix(t, 0.35, 2.9, -1100, 1600);
-  const sweep = mix(t, 0.38, 1.3, 0, 0.17) * (1 - mix(t, 2.05, 3.2, 0, 1));
-  const rim = mix(t, 0, 0.65, 0.14, 1) * (1 - 0.55 * reveal);
-
-  return <AbsoluteFill style={{backgroundColor:'#090b0c', overflow:'hidden'}}>
+  const frame=useCurrentFrame();
+  const {fps,width,height}=useVideoConfig();
+  const t=frame/fps;
+  const cam=mix(t,.1,3.45,0,1);
+  const fill=mix(t,.35,2.75,.06,1);
+  const travel=mix(t,.15,2.65,-480,1250);
+  const sweep=mix(t,.12,.6,0,.92)*(1-mix(t,2.3,3,0,1));
+  const scale=1+1.13*(1-cam), yaw=-19*(1-cam), pitch=7*(1-cam), roll=-2.5*(1-cam);
+  const x=200*(1-cam), y=-32*(1-cam);
+  const url=staticFile(NEP_LOGO_PATH);
+  const mask:CSSProperties={position:'absolute',inset:0,maskImage:`url("${url}")`,maskSize:'100% 100%',maskRepeat:'no-repeat',maskMode:'alpha'};
+  return <AbsoluteFill style={{backgroundColor:'#030405',overflow:'hidden'}}>
+    {/* Img waits for the local source to decode before the mask is rendered. */}
+    <Img src={url} alt="" style={{position:'absolute',width:1,height:1,opacity:0}}/>
     <div style={{position:'absolute',width:1920,height:1080,left:(width-1920)/2,top:(height-1080)/2,
-      transform:`scale(${Math.min(width/1920,height/1080)})`,transformOrigin:'center'}}>
-      <div style={{position:'absolute',inset:0,
-        background:'radial-gradient(ellipse at 45% 42%, #2a2d2f 0%, #16191a 37%, #080a0b 80%, #060708 100%)'}}/>
-      <div style={{position:'absolute',left:305,top:735,width:1310,height:250,borderRadius:'50%',
-        background:'radial-gradient(ellipse, rgba(0,0,0,.83), transparent 70%)',
-        transform:`translateX(${offsetX * 0.13}px)`,opacity:0.35+0.55*settle}}/>
-      <div style={{position:'absolute',inset:0,perspective:1900,display:'flex',alignItems:'center',justifyContent:'center'}}>
-        <div style={{width:W,height:H,position:'relative',transformStyle:'preserve-3d',
-          transform:`translate3d(${offsetX}px,${offsetY}px,0) scale(${scale}) rotateY(${yaw}deg) rotateX(${pitch}deg)`}}>
-          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position:'absolute',inset:0,overflow:'visible'}}>
-            <defs>
-              <linearGradient id="signature-rim" x1="0" y1="0" x2="1" y2="1">
-                <stop stopColor="#858582"/><stop offset=".25" stopColor="#3b3e3e"/>
-                <stop offset=".62" stopColor="#111415"/><stop offset="1" stopColor="#494b49"/>
-              </linearGradient>
-              <linearGradient id="signature-ivory" x1="0" y1="0" x2=".85" y2="1">
-                <stop stopColor="#f8f5ed"/><stop offset=".58" stopColor="#f4f0e7"/>
-                <stop offset="1" stopColor="#e7e3d9"/>
-              </linearGradient>
-              <linearGradient id="signature-key" x1="0" y1="0" x2="1" y2=".25">
-                <stop stopColor="#fffdf7" stopOpacity="0"/><stop offset=".48" stopColor="#fffdf7" stopOpacity=".95"/>
-                <stop offset="1" stopColor="#fffdf7" stopOpacity="0"/>
-              </linearGradient>
-              <linearGradient id="signature-shadow" x1="0" y1="0" x2="1" y2=".15">
-                <stop stopColor="#080a0b" stopOpacity="0"/><stop offset=".42" stopColor="#080a0b" stopOpacity=".64"/>
-                <stop offset="1" stopColor="#080a0b" stopOpacity=".98"/>
-              </linearGradient>
-              <clipPath id="signature-plate-clip"><rect x="5" y="5" width="990" height="640" rx="5"/></clipPath>
-            </defs>
-            <rect x="-2" y="6" width="1004" height="652" rx="8" fill="#060708" opacity=".86"/>
-            <rect width={W} height={H} rx="9" fill="url(#signature-rim)" />
-            <rect x="2" y="2" width="996" height="646" rx="7" fill="#262727"/>
-            <rect x="4" y="4" width="992" height="642" rx="6" fill="#111314"/>
-            <g clipPath="url(#signature-plate-clip)">
-              <rect x="5" y="5" width="990" height="640" fill="url(#signature-ivory)"/>
-              <LogoArtwork x={(W-LOGO_W)/2} y={(H-LOGO_H)/2} width={LOGO_W}/>
-              <rect x="5" y="5" width="990" height="640" fill="#090b0c" opacity={0.94*(1-reveal)}/>
-              <rect x={lightX-60} y="0" width="1000" height={H} fill="url(#signature-shadow)" opacity={0.85*(1-reveal)}/>
-              <rect x={lightX-235} y="-220" width="270" height="1090" fill="url(#signature-key)"
-                opacity={sweep} transform={`rotate(-15 ${lightX} 325)`}/>
-            </g>
-            <rect x="5.5" y="5.5" width="989" height="639" rx="5" fill="none" stroke="#ffffff"
-              strokeOpacity={0.22*rim} strokeWidth="1"/>
-            <path d="M10 2 H990" stroke="#faf7ed" strokeWidth="1.2" strokeOpacity={0.36*rim} strokeLinecap="round"/>
-            <path d="M2 10 V640" stroke="#c9c7be" strokeWidth="1.1" strokeOpacity={0.21*rim} strokeLinecap="round"/>
-          </svg>
+      transform:`scale(${Math.min(width/1920,height/1080)})`,transformOrigin:'center',overflow:'hidden',
+      background:'radial-gradient(ellipse at 50% 48%,#171b1e 0%,#080a0b 35%,#030405 69%,#020303 100%)'}}>
+      <div style={{position:'absolute',inset:0,perspective:1750,display:'flex',alignItems:'center',justifyContent:'center'}}>
+        <div role="img" aria-label="Nayarit en Punto" style={{position:'relative',width:LOGO_W,height:LOGO_H,transformStyle:'preserve-3d',
+          transform:`translate3d(${x}px,${y}px,0) scale(${scale}) rotateY(${yaw}deg) rotateX(${pitch}deg) rotateZ(${roll}deg)`}}>
+          <div style={{...mask,background:'#000',transform:'translate(5px,10px) translateZ(-5px)',filter:'blur(6px)',opacity:.45*fill}}/>
+          {[4,3,2,1].map(i=>{const g=14+30*fill+i*2;return <div key={i} style={{...mask,background:rgb(g,g+2,g+4),
+            transform:`translate(${i*.65}px,${i*.75}px) translateZ(${-i*.8}px)`,opacity:.4+.6*fill}}/>;})}
+          <div style={{...mask,
+            background:`linear-gradient(155deg,${rgb(50+155*fill,53+155*fill,57+155*fill)},${rgb(16+45*fill,18+45*fill,20+45*fill)} 80%)`,
+            transform:'translate(-.65px,-.75px) translateZ(.2px)'}}/>
+          <div style={{...mask,background:`linear-gradient(155deg,${rgb(18+205*fill,20+205*fill,23+204*fill)} 0%,${rgb(12+145*fill,15+145*fill,18+145*fill)} 42%,${rgb(15+177*fill,18+177*fill,22+177*fill)} 65%,${rgb(11+126*fill,13+126*fill,16+126*fill)} 100%)`}}/>
+          <div style={{...mask,background:`linear-gradient(105deg,transparent 0px,rgba(198,215,229,.08) ${travel-185}px,rgba(227,237,246,.45) ${travel-55}px,rgba(255,255,255,.93) ${travel}px,rgba(180,197,211,.16) ${travel+60}px,transparent ${travel+170}px)`,
+            opacity:sweep,transform:'translateZ(.6px)'}}/>
         </div>
       </div>
-      <div style={{position:'absolute',inset:0,pointerEvents:'none',
-        background:'radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.34) 100%)'}}/>
+      <div style={{position:'absolute',inset:0,pointerEvents:'none',background:'radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.38) 100%)'}}/>
     </div>
   </AbsoluteFill>;
 };
