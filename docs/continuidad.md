@@ -263,3 +263,6 @@ Axl rechazó la dirección de videojuego V9 y aprobó continuar con la estética
 
 
 02B aprobada explícitamente. 02C [1864,2412) 548 frames, cierre de origen con Tratado y ritual, foto IA original de cosecha y motion editorial. 10 fotogramas inspeccionados. Capítulo completo 1452 frames/48.4 s, voz original y 904 frames aprobados idénticos por framemd5. Recursos ZIP locales, composición ARPanemEditorialParte02C y ensamblaje ARPanemEditorialRevisionC, render nativo pendiente de importar fotos. Aprobación 02C pendiente; próximo tramo 03A tras aprobación. CI del commit 70b0265 pasó (48078944406 y 48078944378). Mantener V9 como respaldo; no fusionar ni publicar.
+
+
+02C aprobada por el propietario (SHA-256 67d8bbc00daa14db01ed17e678571df9b9d76fa20db026ae30219b971f975d0e), capítulo origen completo aprobado. Se entrega 03A [2412,3137), 725 frames/24.167 s con narración original, foto nueva taller tecnología, foto mina recuperada, tres ilustraciones editoriales y cierre sobre papel. Render local 540×960 decodificado y 10 fotogramas revisados; código de capítulos aprobados intacto. Composición ARPanemEditorialParte03A, ensamblaje ARPanemEditorialRevision03A; fotos locales ZIP y SHA-256, pendiente render nativo. CI anterior 48082951403 y 48082951563 correcto. Próximo 03B solo tras aprobación. No publicar ni fusionar.

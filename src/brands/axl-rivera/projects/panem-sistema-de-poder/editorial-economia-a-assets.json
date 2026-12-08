@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "archive": "Panem-Parte03A-recursos.zip",
+  "files": {
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/economia/tecnologia.jpg": "1075e00b5855673aaeac34dfce5fdfa46a8ee96d36f48bba9eb657fa1468a394",
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/economia/carbon.jpg": "f48fb02685fc232b9d2f5aef480978a1f89c250669126788673434133c92ecc0"
+  },
+  "provenance": {
+    "tecnologia": {
+      "generationId": "6a727a16-43b7-41c9-81f7-ee3d459ea63a",
+      "description": "Nueva recreación conceptual del taller de electrónica."
+    },
+    "carbon": {
+      "generationId": "965bfee9-0f2b-4df5-b7cd-d24ffeb37766",
+      "description": "Placa fotográfica previa V7, recuperada para su primera aparición en la línea editorial aprobada."
+    }
+  },
+  "requires": [
+    "editorial-origen-a-assets.json:papel.jpg"
+  ],
+  "status": "review-only-local-assets"
+}

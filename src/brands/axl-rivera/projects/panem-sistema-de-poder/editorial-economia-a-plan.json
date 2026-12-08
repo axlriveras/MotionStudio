@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "chapter": 3,
+  "slug": "economia-a",
+  "from": 2412,
+  "chapterFrom": 0,
+  "duration": 725,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "cues": [
+    {
+      "text": "La primera pieza del sistema es",
+      "startMs": 0,
+      "endMs": 1920
+    },
+    {
+      "text": "económica.",
+      "startMs": 1920,
+      "endMs": 2720
+    },
+    {
+      "text": "Los distritos están especializados.",
+      "startMs": 3200,
+      "endMs": 5100
+    },
+    {
+      "text": "El tercero fabrica tecnología;",
+      "startMs": 5660,
+      "endMs": 7260
+    },
+    {
+      "text": "el quinto produce energía;",
+      "startMs": 7900,
+      "endMs": 9280
+    },
+    {
+      "text": "el sexto se dedica al transporte;",
+      "startMs": 9940,
+      "endMs": 12060
+    },
+    {
+      "text": "el undécimo, a la agricultura;",
+      "startMs": 12400,
+      "endMs": 14020
+    },
+    {
+      "text": "y el duodécimo, a la extracción de carbón.",
+      "startMs": 14340,
+      "endMs": 16740
+    },
+    {
+      "text": "Una red productiva sostiene al país,",
+      "startMs": 17340,
+      "endMs": 19460
+    },
+    {
+      "text": "pero producir un recurso no equivale a",
+      "startMs": 19960,
+      "endMs": 22340
+    },
+    {
+      "text": "controlar su distribución.",
+      "startMs": 22340,
+      "endMs": 23620
+    }
+  ],
+  "shots": [
+    {
+      "id": "economia/tecnologia",
+      "from": 0,
+      "duration": 237
+    },
+    {
+      "id": "economia/energia",
+      "from": 237,
+      "duration": 61
+    },
+    {
+      "id": "economia/transporte",
+      "from": 298,
+      "duration": 74
+    },
+    {
+      "id": "economia/agricultura",
+      "from": 372,
+      "duration": 58
+    },
+    {
+      "id": "economia/carbon",
+      "from": 430,
+      "duration": 295
+    }
+  ]
+}

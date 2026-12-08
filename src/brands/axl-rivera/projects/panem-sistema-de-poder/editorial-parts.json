@@ -17,14 +17,14 @@
       "title": "El origen del poder",
       "from": 960,
       "to": 2412,
-      "status": "02A-02B-approved-02C-awaiting-owner-review"
+      "status": "approved-local-render-by-owner"
     },
     {
       "id": "03",
       "title": "Producir no es distribuir",
       "from": 2412,
       "to": 4239,
-      "status": "pending"
+      "status": "03A-awaiting-owner-review"
     },
     {
       "id": "04",
@@ -88,10 +88,22 @@
     "id": "02C",
     "from": 1864,
     "to": 2412,
-    "status": "awaiting-owner-review",
+    "status": "approved-local-render-by-owner",
     "localRender": "Panem-Parte02C-Tratado-y-Ritual.mp4",
     "composition": "ARPanemEditorialParte02C",
     "assets": "Panem-Parte02C-recursos.zip",
-    "continuousPreview": "Panem-Origen-Capitulo-Completo.mp4"
+    "continuousPreview": "Panem-Origen-Capitulo-Completo.mp4",
+    "sha256": "67d8bbc00daa14db01ed17e678571df9b9d76fa20db026ae30219b971f975d0e",
+    "chapterPreviewSha256": "59ebe3f263d3116b69a082d619dea89f3880c473208d9efc2838249da3230181"
+  },
+  "fourthReview": {
+    "id": "03A",
+    "from": 2412,
+    "to": 3137,
+    "status": "awaiting-owner-review",
+    "localRender": "Panem-Parte03A-Economia.mp4",
+    "sha256": "3b7450b1dc01030bdeaef8d6da2a26aa6ca82086e82d78195ff90b25f765dbfb",
+    "composition": "ARPanemEditorialParte03A",
+    "assets": "Panem-Parte03A-recursos.zip"
   }
 }
