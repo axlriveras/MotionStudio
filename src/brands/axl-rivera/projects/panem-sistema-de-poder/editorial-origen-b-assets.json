@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "archive": "Panem-Parte02B-recursos.zip",
+  "files": {
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/origen/dias-oscuros.jpg": "5749c0d70b32aedc10dfd7fb032f190062c0415baa20aa7a69e8043954974a88"
+  },
+  "provenance": {
+    "dias-oscuros": {
+      "generationId": "163dded3-bd63-4b50-bfa7-2d113bbe6df7",
+      "description": "Recreación fotográfica conceptual de una plaza y ciudadanos de espaldas; insignias ficticias, no fotograma de la saga."
+    }
+  },
+  "status": "review-only-local-assets",
+  "requires": [
+    "editorial-origen-a-assets.json:papel.jpg"
+  ]
+}

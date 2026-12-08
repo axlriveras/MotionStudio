@@ -17,7 +17,7 @@
       "title": "El origen del poder",
       "from": 960,
       "to": 2412,
-      "status": "first-subpart-local-review"
+      "status": "02A-approved-02B-awaiting-owner-review"
     },
     {
       "id": "03",
@@ -66,10 +66,21 @@
     "id": "02A",
     "from": 960,
     "to": 1541,
-    "status": "awaiting-owner-review",
+    "status": "approved-local-render-by-owner",
     "localRender": "Panem-Parte02A-Origen.mp4",
     "composition": "ARPanemEditorialParte02A",
-    "assets": "Panem-Parte02A-recursos.zip"
+    "assets": "Panem-Parte02A-recursos.zip",
+    "sha256": "6e3294fea3674e3db9f8429ccd590cd7d0f49feb6959f4d3550883564ab9ef6c"
   },
-  "rule": "Do not advance to the next block without the owner's review. Preserve original audio, chapter and shot timing, and approved opening."
+  "rule": "Do not advance to the next block without the owner's review. Preserve original audio, chapter and shot timing, and approved opening.",
+  "secondReview": {
+    "id": "02B",
+    "from": 1541,
+    "to": 1864,
+    "status": "awaiting-owner-review",
+    "localRender": "Panem-Parte02B-Fundacion-y-Dias-Oscuros.mp4",
+    "composition": "ARPanemEditorialParte02B",
+    "assets": "Panem-Parte02B-recursos.zip",
+    "continuousPreview": "Panem-Origen-02A-02B.mp4"
+  }
 }

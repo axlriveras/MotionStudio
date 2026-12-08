@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "chapter": 2,
+  "slug": "origen-b",
+  "from": 1541,
+  "chapterFrom": 581,
+  "duration": 323,
+  "fps": 30,
+  "audio": "voice/origen.mp3",
+  "cues": [
+    {
+      "text": "De ese pasado surgió Panem:",
+      "startMs": 0,
+      "endMs": 1853.3333333333321
+    },
+    {
+      "text": "una capital rodeada de trece distritos.",
+      "startMs": 2293.333333333332,
+      "endMs": 4793.333333333332
+    },
+    {
+      "text": "Pero esa estructura terminó en una guerra",
+      "startMs": 4793.333333333332,
+      "endMs": 7413.333333333332
+    },
+    {
+      "text": "civil,",
+      "startMs": 7413.333333333332,
+      "endMs": 7833.333333333332
+    },
+    {
+      "text": "conocida como los Días Oscuros.",
+      "startMs": 8193.333333333332,
+      "endMs": 10153.333333333332
+    },
+    {
+      "text": "El Capitolio derrotó a doce distritos,",
+      "startMs": 10753.333333333332,
+      "endMs": 10766.666666666668
+    }
+  ],
+  "shots": [
+    {
+      "id": "origen/fundacion",
+      "from": 0,
+      "duration": 144
+    },
+    {
+      "id": "origen/dias-oscuros",
+      "from": 144,
+      "duration": 179
+    }
+  ]
+}

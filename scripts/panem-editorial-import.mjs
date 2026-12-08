@@ -1,3 +1,11 @@
-import {readFileSync} from 'node:fs';import {fileURLToPath} from 'node:url';import {resolve} from 'node:path';import {importAssets,checkAssets} from './panem-assets.mjs';
-const root=fileURLToPath(new URL('../',import.meta.url)),m=JSON.parse(readFileSync(new URL('../src/brands/axl-rivera/projects/panem-sistema-de-poder/editorial-origen-a-assets.json',import.meta.url),'utf8'));
-try{const arg=process.argv[2];if(arg==='--check')console.log('Verificados:',checkAssets(root,m.files));else{if(!arg)throw Error('Uso: npm run panem:editorial:import -- /ruta/'+m.archive);console.log('Importados y verificados:',importAssets(resolve(arg),root,m.files));}}catch(e){console.error(e.message);process.exitCode=1;}
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve,basename} from 'node:path';
+import {importAssets,checkAssets} from './panem-assets.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),dir=new URL('../src/brands/axl-rivera/projects/panem-sistema-de-poder/',import.meta.url);
+const arg=process.argv[2],part=process.argv[3]??(arg&&basename(arg)==='Panem-Parte02B-recursos.zip'?'02B':'02A');
+try{
+ if(!['02A','02B'].includes(part))throw Error('Parte desconocida: '+part);
+ const m=JSON.parse(readFileSync(new URL(part==='02B'?'editorial-origen-b-assets.json':'editorial-origen-a-assets.json',dir),'utf8'));
+ if(arg==='--check')console.log(part,'verificados:',checkAssets(root,m.files));else{if(!arg)throw Error('Uso: npm run panem:editorial:import -- /ruta/'+m.archive);console.log(part,'importados y verificados:',importAssets(resolve(arg),root,m.files));}
+}catch(e){console.error(e.message);process.exitCode=1;}
