@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "brand": "nayarit-en-punto",
+  "project": "signature-reveal",
+  "fps": 30,
+  "durationFrames": 150,
+  "shots": [
+    {
+      "id": "signature",
+      "from": 0,
+      "end": 150,
+      "purpose": "Firma audiovisual de marca, en un solo movimiento.",
+      "visual": "Macro de placa de marfil en penumbra; retroceso de cámara 2.5D y barrido lateral de luz, cierre frontal con el logotipo oficial sin alterar.",
+      "kind": "macro",
+      "move": "pull",
+      "assets": [],
+      "holdReason": "Últimos 42 frames estabilizados para lectura.",
+      "sharedIdentityAssets": [
+        {
+          "path": "public/brands/nayarit-en-punto/identity/logo-black.png",
+          "source": "Logo autorizado por el propietario; derivado documentado en motion-brand.md",
+          "rights": "Identidad de la marca autorizada para esta producción"
+        }
+      ]
+    }
+  ]
+}
