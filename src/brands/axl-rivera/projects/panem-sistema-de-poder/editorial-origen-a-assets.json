@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "archive": "Panem-Parte02A-recursos.zip",
+  "files": {
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/origen/archivo.jpg": "a0d17e0497d391ce96407aef6a214880c34cb11af65ec5207092227d27566d28",
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/origen/norteamerica.jpg": "86bff718a4ee9b708a83c636fd7ad50889b0ca6c85ea903c9a2fbe0bd514f8b1",
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/origen/papel.jpg": "c8b135139f569f42df13d691fcf1c0e0d4bb9906440104076567b68f701eb227"
+  },
+  "provenance": {
+    "archivo": {
+      "generationId": "331b5a62-261c-473e-bf61-421c89e83f8c",
+      "description": "Recreación fotográfica original, archivo conceptual del Capitolio."
+    },
+    "norteamerica": {
+      "source": "Basemap / GSHHS coastline data, local installed dataset",
+      "description": "Referencia geográfica moderna, no mapa de Panem ni reconstrucción de fronteras."
+    },
+    "papel": {
+      "source": "Deterministic procedural paper texture"
+    }
+  },
+  "status": "review-only-local-assets"
+}

@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "chapter": 2,
+  "slug": "origen-a",
+  "from": 960,
+  "duration": 581,
+  "fps": 30,
+  "audio": "voice/origen.mp3",
+  "cues": [
+    {
+      "text": "Para entenderlo, hay que regresar al origen",
+      "startMs": 0,
+      "endMs": 2580
+    },
+    {
+      "text": "de Panem.",
+      "startMs": 2580,
+      "endMs": 3100
+    },
+    {
+      "text": "Pero hay un detalle importante:",
+      "startMs": 3500,
+      "endMs": 5380
+    },
+    {
+      "text": "¿quién nos cuenta esa historia?",
+      "startMs": 6100,
+      "endMs": 7400
+    },
+    {
+      "text": "Según la versión que el Capitolio repite durante",
+      "startMs": 8140,
+      "endMs": 10640
+    },
+    {
+      "text": "la cosecha,",
+      "startMs": 10640,
+      "endMs": 11420
+    },
+    {
+      "text": "una sucesión de catástrofes, crisis",
+      "startMs": 11880,
+      "endMs": 14140
+    },
+    {
+      "text": "ambientales y guerras por los recursos",
+      "startMs": 14140,
+      "endMs": 16480
+    },
+    {
+      "text": "transformó la antigua Norteamérica.",
+      "startMs": 16480,
+      "endMs": 18760
+    },
+    {
+      "text": "De ese pasado surgió Panem:",
+      "startMs": 19360,
+      "endMs": 19366.666666666668
+    }
+  ],
+  "shots": [
+    {
+      "id": "origen/relato",
+      "from": 0,
+      "duration": 244
+    },
+    {
+      "id": "origen/poscatastrofe",
+      "from": 244,
+      "duration": 337
+    }
+  ]
+}

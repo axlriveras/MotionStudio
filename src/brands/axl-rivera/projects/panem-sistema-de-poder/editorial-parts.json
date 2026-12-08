@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "sourceCommit": "d11fe5798e7cfa9ef3a2f55af7ecbb402e67c10b",
+  "referenceArtifact": 16033875994,
+  "fps": 30,
+  "totalFrames": 15308,
+  "sections": [
+    {
+      "id": "01",
+      "title": "Apertura",
+      "from": 0,
+      "to": 960,
+      "status": "approved-reference-preserved"
+    },
+    {
+      "id": "02",
+      "title": "El origen del poder",
+      "from": 960,
+      "to": 2412,
+      "status": "first-subpart-local-review"
+    },
+    {
+      "id": "03",
+      "title": "Producir no es distribuir",
+      "from": 2412,
+      "to": 4239,
+      "status": "pending"
+    },
+    {
+      "id": "04",
+      "title": "Una sociedad fragmentada",
+      "from": 4239,
+      "to": 6539,
+      "status": "pending"
+    },
+    {
+      "id": "05",
+      "title": "Las teselas: el riesgo desigual",
+      "from": 6539,
+      "to": 8848,
+      "status": "pending"
+    },
+    {
+      "id": "06",
+      "title": "Los Juegos como institución",
+      "from": 8848,
+      "to": 11606,
+      "status": "pending"
+    },
+    {
+      "id": "07",
+      "title": "El control de lo que creemos",
+      "from": 11606,
+      "to": 13992,
+      "status": "pending"
+    },
+    {
+      "id": "08",
+      "title": "El poder depende de quienes lo sostienen",
+      "from": 13992,
+      "to": 15308,
+      "status": "pending"
+    }
+  ],
+  "firstReview": {
+    "id": "02A",
+    "from": 960,
+    "to": 1541,
+    "status": "awaiting-owner-review",
+    "localRender": "Panem-Parte02A-Origen.mp4",
+    "composition": "ARPanemEditorialParte02A",
+    "assets": "Panem-Parte02A-recursos.zip"
+  },
+  "rule": "Do not advance to the next block without the owner's review. Preserve original audio, chapter and shot timing, and approved opening."
+}

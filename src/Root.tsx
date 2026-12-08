@@ -1,4 +1,5 @@
 import type {FC} from 'react';
+import {PanemEditorialOrigenA,PanemEditorialRevision,editorialOrigenADuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialOrigenA';
 import {Composition, Folder} from 'remotion';
 import {PanemHybridOpening} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemHybridOpening';
 
@@ -11,6 +12,8 @@ import {PanemCinematicReview, cinematicReviewDuration} from './brands/axl-rivera
 export const RemotionRoot: FC = () => (
   <Folder name="Axl-Rivera">
     <Composition id="ARPanemApertura" component={PanemHybridOpening} durationInFrames={960} fps={30} width={1080} height={1920} defaultProps={{narration:true,captions:true}}/>
+    <Composition id="ARPanemEditorialParte02A" component={PanemEditorialOrigenA} durationInFrames={editorialOrigenADuration} fps={30} width={1080} height={1920}/>
+    <Composition id="ARPanemEditorialRevision" component={PanemEditorialRevision} durationInFrames={960+editorialOrigenADuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemOrigen" component={PanemOrigin} durationInFrames={originDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemCorte4Revision" component={PanemCinematicReview} durationInFrames={cinematicReviewDuration} fps={30} width={540} height={960}/>
     <Composition id="ARPanemDocumental" component={PanemDocumentary} durationInFrames={documentaryDuration} fps={30} width={1080} height={1920} defaultProps={{preview:true,score:true}}/>
