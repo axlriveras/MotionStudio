@@ -40,7 +40,7 @@ const CalendarDate:FC<{p:number}>=({p})=><>
   <Sheet x={57} y={268} w={601} h={680} angle={-2} color="#e5d6b6">
    <Label x={25} y={37} size={13} color="#8f4235">CRONOLOGÍA EDITORIAL · 2026</Label>
    <Head x={25} y={117} size={51} color={C.ink}>NOVIEMBRE</Head>
-   <Rule x={25} y={143} w={550} opacity=".7"/>
+   <Rule x={25} y={143} w={550} opacity={.7}/>
    {['D','L','M','M','J','V','S'].map((v,i)=><Text key={i} x={64+i*79} y={183} size={20} color="#7b6749" weight={700} anchor="middle">{v}</Text>)}
    {Array.from({length:30},(_,i)=>{
     const day=i+1,col=i%7,row=Math.floor(i/7),x=64+col*79,y=246+row*66;
@@ -108,11 +108,11 @@ const Press:FC<{p:number}>=({p})=><>
  <g transform={'translate('+(20-33*p)+' 0) scale('+(1.01+.035*p)+')'}>
   <Sheet x={67} y={263} w={596} h={700} angle={-4} color="#d2c3a1">
    <Label x={28} y={34} color="#704b32" size={13}>ARCHIVO DE PRENSA · RESUMEN EDITORIAL</Label>
-   <Rule x={27} y={53} w={540} opacity=".65"/>
+   <Rule x={27} y={53} w={540} opacity={.65}/>
    <Head x={27} y={126} size={50} color={C.ink}>La Fiscalía</Head>
    <Head x={27} y={183} size={45} color={C.ink}>informa avances</Head>
    <Label x={28} y={228} size={16} color="#983b2f">09–10 NOVIEMBRE 2026</Label>
-   <Rule x={27} y={247} w={540} opacity=".75"/>
+   <Rule x={27} y={247} w={540} opacity={.75}/>
    <g opacity={smooth((p-.10)*4)}>
     <Text x={28} y={300} size={25} weight={700} color={C.ink}>Peritajes especializados</Text>
     <Text x={28} y={335} size={25} weight={700} color={C.ink}>para esclarecer el caso.</Text>
@@ -153,7 +153,7 @@ const Circumstances:FC<{p:number}>=({p})=><>
   <Label x={52} y={312} size={14}>01 / CAUSA</Label>
   <Head x={52} y={409} size={64}>Qué ocurrió</Head>
   <Text x={52} y={457} size={27} color={C.muted}>Intoxicación, según Fiscalía.</Text>
-  <Rule x={52} y={520} w={616} color={C.gold} opacity=".35"/>
+  <Rule x={52} y={520} w={616} color={C.gold} opacity={.35}/>
   <g opacity={smooth((p-.08)*3.7)}><Label x={52} y={608}>02 / CIRCUNSTANCIAS</Label>
    <Head x={52} y={716} size={72}>¿Cómo?</Head>
    <Text x={52} y={768} size={26} color={C.cream}>Una causa no determina</Text>
