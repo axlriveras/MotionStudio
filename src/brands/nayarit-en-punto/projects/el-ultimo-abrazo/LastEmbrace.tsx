@@ -204,7 +204,8 @@ export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,c
   const montage=montageModes.includes(shot.id)?shot.id as MontageMode:undefined;
   const characterModes:readonly string[]=['vecinos','umbral','identidad'];
   const character=characters&&!cinematic3d&&characterModes.includes(shot.id)?shot.id as CharacterMode:undefined;
-  const world=cinematic3d&&characterModes.includes(shot.id)?shot.id as WorldMode:undefined;
+  const worldModes:readonly string[]=['vecinos','umbral','identidad','indicios','fiscalia'];
+  const world=cinematic3d&&worldModes.includes(shot.id)?shot.id as WorldMode:undefined;
   const atmosphereModes:readonly string[]=['vecinos','umbral','silencio','cierre-umbral'];
   const atmosphere=board3d&&atmosphereModes.includes(shot.id)&&(cinematicPlates||shot.id==='cierre-umbral')?shot.id as AtmosphereMode:undefined;
   return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
