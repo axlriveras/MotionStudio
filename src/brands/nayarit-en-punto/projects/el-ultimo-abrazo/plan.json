@@ -62,7 +62,7 @@
       "from": 750,
       "end": 930,
       "purpose": "Alerta vecinal",
-      "visual": "Detalle gráfico de ventana y luz, sin identificar vivienda. Placa 3D original, identificada como ilustración.",
+      "visual": "Detalle gráfico de ventana y luz, sin identificar vivienda. Placa 3D original, identificada como ilustración. Composición a pantalla completa con CinematicShot y CinematicGrade; rótulos breves diferenciados.",
       "kind": "detail",
       "move": "pan-right",
       "assets": [
@@ -82,7 +82,7 @@
       "from": 930,
       "end": 1110,
       "purpose": "EL HALLAZGO",
-      "visual": "Umbral y perspectiva arquitectónica, recreación gráfica. Placa 3D original, identificada como ilustración.",
+      "visual": "Umbral y perspectiva arquitectónica, recreación gráfica. Placa 3D original, identificada como ilustración. Composición a pantalla completa con CinematicShot y CinematicGrade; rótulos breves diferenciados.",
       "kind": "detail",
       "move": "push",
       "assets": [
@@ -215,7 +215,7 @@
       "from": 2580,
       "end": 2760,
       "purpose": "ANTES DEL HALLAZGO",
-      "visual": "Ilustración 3D de calle nocturna genérica, cámara en retroceso; no es el lugar real.",
+      "visual": "Ilustración 3D de calle nocturna genérica, cámara en retroceso; no es el lugar real. Composición a pantalla completa con CinematicShot y CinematicGrade; rótulos breves diferenciados.",
       "kind": "wide",
       "move": "pull",
       "assets": [
@@ -264,7 +264,7 @@
       "from": 3210,
       "end": 3390,
       "purpose": "DOS PERSONAS",
-      "visual": "Único retorno al tablero al final; cámara en retroceso, causa informada en ficha actualizada.",
+      "visual": "Único retorno al tablero completo al final; cámara en retroceso con márgenes, causa informada en ficha actualizada.",
       "kind": "wide",
       "move": "pull",
       "assets": [],
@@ -279,16 +279,10 @@
       "from": 3390,
       "end": 3540,
       "purpose": "Apertura de la vivienda",
-      "visual": "Ilustración 3D en plano detalle de puerta, sin insinuar mecanismo ni evidencia.",
+      "visual": "Escena simbólica de luz y sombra en el umbral, textura y movimiento lateral; no reconstrucción de la vivienda ni prueba de los hechos.",
       "kind": "detail",
-      "move": "push",
-      "assets": [
-        {
-          "path": "generated-preview/plates/umbral.png",
-          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
-          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
-        }
-      ],
+      "move": "parallax",
+      "assets": [],
       "title": "LAS PUERTAS SE ABRIERON",
       "subtitle": "El hallazgo fue documentado",
       "narration": "Las autoridades consiguieron abrir las puertas de aquella vivienda…",
