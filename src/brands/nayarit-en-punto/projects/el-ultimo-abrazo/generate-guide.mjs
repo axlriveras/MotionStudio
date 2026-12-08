@@ -58,17 +58,19 @@ try{
   if(rate>1.2)throw Error('Locución guía demasiado rápida: '+shot.id);
   const count=Math.min(Math.round(target*SR),Math.floor(duration/rate*SR));
   const offset=start+Math.round(.16*SR);
-  let peak=0;for(const n of audio.samples)peak=Math.max(peak,Math.abs(n));
-  const gain=Math.min(2,.72/Math.max(.01,peak));
+  let activeSq=0,activeCount=0;for(const n of audio.samples){if(Math.abs(n)>.012){activeSq+=n*n;activeCount++;}}
+  const activeRms=Math.sqrt(activeSq/Math.max(1,activeCount));
+  const gain=Math.max(1,Math.min(6,.22/Math.max(.015,activeRms)));
   for(let j=0;j<count;j++){
    const k=j/SR*audio.sr*rate,i=Math.floor(k),v=audio.samples[i]??0,w=audio.samples[i+1]??v;
    const fade=Math.min(1,j/240,(count-j)/240);
-   guide[offset+j]=(v+(w-v)*(k-i))*gain*fade;
+   // Soft saturation preserves intelligibility and protects peaks in the guide mix.
+   guide[offset+j]=.86*Math.tanh((v+(w-v)*(k-i))*gain*1.12)*fade;
   }
   timings.push({id:shot.id,slotSeconds:slot,guideSeconds:Number((count/SR).toFixed(3)),wordsPerMinute:speed,extraSpeed:rate});
  }
  // Original synthesized non-musical ambience; subtle swells at editorial beats.
- let rng=9173,lo=0,slower=0;
+ let rng=9173,lo=0,slower=0,speechEnv=0;
  let beatIndex=0;
  const starts=plan.shots.map(s=>s.from/plan.fps);
  const twopi=2*Math.PI;
@@ -86,10 +88,16 @@ try{
   const air=lo*.095+slower*.11;
   const swell=emphasis*pulse*(Math.sin(twopi*53*t)*.036+lo*.04);
   // Original subtle lamp hum and filament tick; fade as the camera leaves the board.
-  const lampGate=t<25?Math.min(1,t/.22,(25-t)/1.5):0;
+  const lampGate=t<18?Math.min(1,t/.22,(18-t)/1.5):0;
   const lamp=lampGate*(.008*Math.sin(twopi*120*t)+.0028*Math.sin(twopi*240*t)+lo*.016);
   const tick=t<.19?Math.exp(-t*45)*n*.026:0;
-  bed[i]=f*(drift*low+air+swell)+lamp+tick;
+  const id=plan.shots[beatIndex].id,age=t-starts[beatIndex];
+  const archive=['fecha','identidad','fiscalia','consulado'].includes(id);
+  const paper=archive&&age<.38?Math.sin(Math.PI*age/.38)**2*(n-lo)*.012:0;
+  const street=id==='silencio'?.7*lo*.037:0;
+  speechEnv=.996*speechEnv+.004*Math.abs(guide[i]);
+  const duck=1-.36*Math.min(1,speechEnv/.055);
+  bed[i]=duck*(f*(drift*low+air+swell)+lamp+tick+paper+street);
  }
  saveWav(join(output,'guide.wav'),guide);saveWav(join(output,'ambience.wav'),bed);
  writeFileSync(join(propsDir,'guide-props.json'),JSON.stringify({narrationSrc:rel+'/guide.wav',ambienceSrc:rel+'/ambience.wav',guide:true,cinematicPlates:['exterior','ventana','pasillo','silencio','umbral'].every(name=>existsSync(join(output,'plates',name+'.png')))},null,2));
