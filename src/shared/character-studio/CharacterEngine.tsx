@@ -30,25 +30,24 @@ export const NOX: CharacterDesign = {
 };
 
 /** Three-level light ramp; no wall clock, textures or external assets. */
-const useToonRamp = () => useMemo(() => {
+const toonRamp = (() => {
   const t = new DataTexture(new Uint8Array([72,156,255]),3,1,RedFormat,UnsignedByteType);
   t.minFilter = NearestFilter; t.magFilter = NearestFilter;
   t.generateMipmaps = false; t.needsUpdate = true;
   return t;
-},[]);
+})();
 
 export function RoundedProp({size,position=[0,0,0],rotation=[0,0,0],color,radius=.08,outline=true,emissive=false}:{
   size:Vec3;position?:Vec3;rotation?:Vec3;color:string;radius?:number;outline?:boolean;emissive?:boolean;
 }) {
   const [w,h,d]=size;
   const geometry=useMemo(()=>new RoundedBoxGeometry(w,h,d,3,Math.min(radius,w*.48,h*.48,d*.48)),[w,h,d,radius]);
-  const ramp=useToonRamp();
   return <group position={position} rotation={rotation}>
     {outline && <mesh geometry={geometry} scale={[1.021,1.021,1.021]}>
       <meshBasicMaterial color="#171624" side={BackSide}/>
     </mesh>}
     <mesh geometry={geometry}>
-      {emissive ? <meshBasicMaterial color={color}/> : <meshToonMaterial color={color} gradientMap={ramp}/>}
+      {emissive ? <meshBasicMaterial color={color}/> : <meshToonMaterial color={color} gradientMap={toonRamp}/>}
     </mesh>
   </group>;
 }
@@ -86,20 +85,21 @@ export function CharacterEngine({design,position,scale=1,performance,phase=0}:{
   return <group position={position} rotation={[0,yaw,0]} scale={scale}>
     <group scale={[appear,appear,appear]}>
       {/* Baked-style contact shadow, kept on the desk during a hop. */}
-      {[0,1,2].map(i=><mesh key={i} position={[0,.012+i*.001,0]} rotation={[-Math.PI/2,0,0]} scale={[.84+i*.13,.43+i*.07,1]}>
-        <circleGeometry args={[1,32]}/><meshBasicMaterial color="#090b1b" transparent opacity={.15*(1-hop*.35)} depthWrite={false}/>
+      {[0,1,2].map(i=><mesh key={i} position={[0,.012+i*.001,0]} rotation={[-Math.PI/2,0,0]} scale={[.67+i*.09,.37+i*.055,1]}>
+        <circleGeometry args={[1,32]}/><meshBasicMaterial color="#090b1b" transparent opacity={.08*(1-hop*.35)} depthWrite={false}/>
       </mesh>)}
       <group position={[0,bob,0]}>
         {[-1,1].map(side=><RoundedProp key={side} size={[.32,.16,.36]} position={[side*.27,.09,.12]} color={design.trim} radius={.075}/>)}
         <group position={[0,.15,0]} rotation={[0,0,tilt]} scale={[1,1+breathe,1]}>
           <RoundedProp size={[w,h,.83]} position={[0,h*.5+.07,0]} color={design.color} radius={.24}/>
-          <RoundedProp size={[w*.64,h*.47,.055]} position={[0,h*.58,.416]} color={design.visor} radius={.023}/>
+          <RoundedProp size={[w*.67,h*.48,.065]} position={[0,h*.58,.448]} color={design.visor} radius={.026} outline={false}/>
           <RoundedProp size={[w*.24,.065,.035]} position={[0,.13,.40]} color={design.accent} radius={.015}/>
           {[-1,1].map(side=><group key={side}>
-            <Eye x={side*w*.18} y={h*.64} z={.454} open={blink*(surprise?1.14:1)} gaze={gaze} smile={smile} color={design.eye}/>
-            <RoundedProp size={[.12,.035,.024]} position={[side*w*.23,h*.37,.438]} color={design.trim} outline={false} emissive/>
+            <RoundedProp size={[.15,.036,.025]} position={[side*w*.18,h*.81,.495]} rotation={[0,0,side*(surprise?.14:mood==='curious'?-.14:0)]} color={design.eye} radius={.012} outline={false} emissive/>
+            <Eye x={side*w*.18} y={h*.64} z={.492} open={blink*(surprise?1.14:1)} gaze={gaze} smile={smile} color={design.eye}/>
+            <RoundedProp size={[.12,.035,.024]} position={[side*w*.23,h*.37,.483]} color={design.trim} outline={false} emissive/>
           </group>)}
-          <RoundedProp size={[mouthWidth,mouthHeight,.027]} position={[0,h*.43,.454]} color={design.eye} radius={.012} outline={false} emissive/>
+          <group position={[0,h*.43,.492]} scale={[mouthWidth/.14,mouthHeight/.08,1]}><RoundedProp size={[.14,.08,.027]} color={design.eye} radius={.012} outline={false} emissive/></group>
           {[-1,1].map(side=><group key={side} position={[side*shoulderX,handY,0]} rotation={[gesture*.25,0,side*(.24+gesture*(side===1?1.02:.32))]}>
             <RoundedProp size={[.19,.39,.22]} position={[0,-.13,.015]} color={design.trim} radius={.09}/>
             <RoundedProp size={[.23,.22,.24]} position={[0,-.31,.035]} color={design.color} radius={.10}/>
