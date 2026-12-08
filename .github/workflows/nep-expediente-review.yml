@@ -18,7 +18,7 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,46 +37,49 @@ jobs:
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
           npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json --check-assets
-      - name: Prepare V14 Three.js props
+      - name: Prepare complete V15 review props
         run: |
-          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v14-props.json',JSON.stringify({...v,board3d:true,characters:false,cinematic3d:true},null,2));"
+          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v15-props.json',JSON.stringify({...v,board3d:true,characters:false,cinematic3d:true},null,2));"
       - name: Verify vendored GLB source
         run: |
           test "$(git hash-object public/brands/nayarit-en-punto/projects/el-ultimo-abrazo/models/observer-suit.glb)" = "7de8d95b6ad1cab6119e4bea4e08ae6f258604ca"
-      - name: Inspect corrected card and representative final shots
+      - name: Render complete review cut
         run: |
-          mkdir -p out/nep-v14-frames
-          for frame in 2045 2270 2480 2650 2840 3110 3450 3630; do
-            npx remotion still src/index.ts NEPElUltimoAbrazo "out/nep-v14-frames/frame-$frame.png" --frame=$frame --scale=0.5 --gl=swangle --props=out/nep-expediente-review/v14-props.json
+          mkdir -p out/nep-v15-completo
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v15-props.json
+          ffmpeg -hide_banner -v error -xerror -i out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 -f null -
+          ffprobe -v error -show_streams -show_format -of json out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 > out/nep-v15-completo/probe.json
+          node -e "const p=require('./out/nep-v15-completo/probe.json');const v=p.streams.find(s=>s.codec_type==='video'),a=p.streams.find(s=>s.codec_type==='audio');if(v.width!==540||v.height!==960||v.codec_name!=='h264'||v.pix_fmt!=='yuv420p'||v.avg_frame_rate!=='30/1'||Number(v.nb_frames)!==3900||Math.abs(Number(v.duration)-130)>.034||a?.codec_name!=='aac'||Math.abs(Number(a.duration)-130)>.06)throw Error('Review cut media checks failed');console.log('130s, 3900 frames, 540x960, 30fps, H264/AAC verified');"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-v15-completo
+          path: out/nep-v15-completo
+          retention-days: 14
+          if-no-files-found: error
+      - name: Inspect frames from complete encoded cut
+        run: |
+          mkdir -p out/nep-v15-frames
+          for t in 1 3 6 10 15 22 27 33 35 39 41 44 46 51 55 60 65 68 72 76 79 83 88 91 95 99 103 106 110 115 121 127 129; do
+            ffmpeg -v error -ss "$t" -i out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 -frames:v 1 -y "out/nep-v15-frames/second-$t.png"
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v14-3d-frames
-          path: out/nep-v14-frames
-          retention-days: 7
+          name: nep-v15-frames
+          path: out/nep-v15-frames
+          retention-days: 14
           if-no-files-found: error
-      - name: Render final investigation block
-        run: |
-          mkdir -p out/nep-v14-preview
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v14-preview/cierre-3d-v14.mp4 --frames=2220-3899 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v14-props.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nep-v14-3d-preview
-          path: out/nep-v14-preview
-          retention-days: 7
-          if-no-files-found: error
-      - name: Review encoded closing block
+      - name: Review complete encoded cut and guide timings
         env:
           FILM_REVIEW_FFMPEG: /usr/bin/ffmpeg
         run: |
-          npm run media:probe -- out/nep-v14-preview/cierre-3d-v14.mp4
-          npm run --silent film:review -- out/nep-v14-preview/cierre-3d-v14.mp4 out/nep-v14-qa > out/nep-v14-report.json
+          npm run --silent film:review -- out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 out/nep-v15-qa > out/nep-v15-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nep-v14-qa
+          name: nep-v15-qa
           path: |
-            out/nep-v14-qa
-            out/nep-v14-report.json
-          retention-days: 7
+            out/nep-v15-qa
+            out/nep-v15-report.json
+            out/nep-expediente-review/guide-timings.json
+          retention-days: 14
           if-no-files-found: warn

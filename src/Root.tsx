@@ -6,6 +6,6 @@ export const RemotionRoot: FC = () => (
   <Folder name="Nayarit-en-Punto">
     <Composition id="NEPElUltimoAbrazo" component={LastEmbrace}
       durationInFrames={DURATION} fps={FPS} width={1080} height={1920}
-      defaultProps={{narrationSrc: ''}}/>
+      defaultProps={{narrationSrc: '',board3d:true,characters:false,cinematic3d:true}}/>
   </Folder>
 );

@@ -73,6 +73,11 @@ try{
  let rng=9173,lo=0,slower=0,speechEnv=0;
  let beatIndex=0;
  const starts=plan.shots.map(s=>s.from/plan.fps);
+ const interior=new Set(['umbral','identidad','indicios','fiscalia','incognita','lineas','consulado','estado','cierre-umbral','cierre-pregunta']);
+ const archiveCues=[25,31,34,37,39.7,42.4,49,53.6,63,66.45,74,77.2,81,92,98,101,104,107,113,118,125];
+ let cueIndex=0;
+ const envelope=(x,attack,release)=>x<0?0:Math.min(1,x/attack)*Math.exp(-x/release);
+ const roomOf=id=>interior.has(id)?1:id==='silencio'||id==='vecinos'?.35:.10;
  const twopi=2*Math.PI;
  for(let i=0;i<total;i++){
   const t=i/SR;
@@ -94,10 +99,18 @@ try{
   const id=plan.shots[beatIndex].id,age=t-starts[beatIndex];
   const archive=['fecha','identidad','fiscalia','consulado'].includes(id);
   const paper=archive&&age<.38?Math.sin(Math.PI*age/.38)**2*(n-lo)*.012:0;
-  const street=id==='silencio'?.7*lo*.037:0;
+  // Crossfade room tone at shot boundaries; no literal crime sound effects.
+  const blend=clamp(age/.55,0,1),oldId=plan.shots[Math.max(0,beatIndex-1)].id;
+  const room=roomOf(oldId)*(1-blend)+roomOf(id)*blend;
+  const streetBlend=(oldId==='silencio'||oldId==='vecinos'?1:0)*(1-blend)+(id==='silencio'||id==='vecinos'?1:0)*blend;
+  const street=streetBlend*lo*.052;
+  while(cueIndex+1<archiveCues.length&&t>=archiveCues[cueIndex+1])cueIndex++;
+  const cueAge=t-archiveCues[cueIndex];
+  const cue=envelope(cueAge,.06,.20)*((n-lo)*.009+Math.sin(twopi*98*t)*.0045);
+  const roomTone=room*(lo*.021+.003*Math.sin(twopi*83*t));
   speechEnv=.996*speechEnv+.004*Math.abs(guide[i]);
-  const duck=1-.36*Math.min(1,speechEnv/.055);
-  bed[i]=duck*(f*(drift*low+air+swell)+lamp+tick+paper+street);
+  const duck=1-.42*Math.min(1,speechEnv/.055);
+  bed[i]=duck*(f*(drift*low+air+swell+roomTone+street+cue)+lamp+tick+paper);
  }
  saveWav(join(output,'guide.wav'),guide);saveWav(join(output,'ambience.wav'),bed);
  writeFileSync(join(propsDir,'guide-props.json'),JSON.stringify({narrationSrc:rel+'/guide.wav',ambienceSrc:rel+'/ambience.wav',guide:true,cinematicPlates:['exterior','ventana','pasillo','silencio','umbral'].every(name=>existsSync(join(output,'plates',name+'.png')))},null,2));

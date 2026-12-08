@@ -72,7 +72,7 @@ const StreetLamp:FC<{at:V;near?:boolean}>=({at,near=false})=><group position={at
  <Rod a={[0,3.62,0]} b={[-.46,3.62,-.035]} radius={.04} color="#394744" metal={.33}/>
  <mesh position={[-.46,3.52,-.035]}><cylinderGeometry args={[.12,.21,.18,24]}/><meshStandardMaterial color="#3e4941" roughness={.68} metalness={.36}/></mesh>
  <mesh position={[-.46,3.414,-.035]} rotation={[Math.PI/2,0,0]}><circleGeometry args={[.14,28]}/><meshStandardMaterial color="#f5d9a6" emissive="#ffd18e" emissiveIntensity={2.0} side={T.DoubleSide}/></mesh>
- <pointLight position={[-.46,3.33,-.035]} color="#f1c68c" intensity={near?21:10} distance={near?10:7} decay={2}/>
+ <pointLight position={[-.46,3.33,-.035]} color="#f1c68c" intensity={near?52:24} distance={near?12:9} decay={2}/>
  </group>;
 const Facade:FC<{side:number;z:number;index:number;wall:T.Texture;wood:T.Texture}>=({side,z,index,wall,wood})=>{
  const height=2.64+.32*(index%3),x=side*(2.98+.06*(index%2)),col=['#68766b','#7b8171','#797460','#586b65'][index%4];
@@ -83,7 +83,7 @@ const Facade:FC<{side:number;z:number;index:number;wall:T.Texture;wood:T.Texture
  <Box at={[-.81,1.04,.03]} size={[.73,2.08,.08]} color="#424e46" map={wood}/>
  <Box at={[-.81,2.08,.06]} size={[.88,.11,.15]} color="#5e6a5e" map={wall}/>
  <Box at={[.60,1.56,.04]} size={[1.00,.85,.07]} color="#34453e" map={wood}/>
- <WarmPane at={[.60,1.56,.083]} size={[.84,.69]} color={index%3===0?'#c3a36d':'#526862'} power={index%3===0?.45:.055}/>
+ <WarmPane at={[.60,1.56,.083]} size={[.84,.69]} color={index%3===0?'#d6b380':'#627b75'} power={index%3===0?.80:.09}/>
  <Box at={[.60,1.56,.095]} size={[.038,.73,.04]} color="#444c40"/>
  <Box at={[.60,1.56,.095]} size={[.90,.035,.04]} color="#444c40"/>
  <Box at={[.60,1.11,.115]} size={[1.10,.08,.19]} color="#93927a" map={wall}/>
@@ -92,10 +92,12 @@ const Facade:FC<{side:number;z:number;index:number;wall:T.Texture;wood:T.Texture
 const NightStreet:FC<{time:number}>=({time})=>{
  const m=useMats(),p=tween(time,0,6);
  return <>
- <WorldLight color="#101c20" density={.073}/>
- <Camera pose={{at:vMix([.22,1.55,2.7],[-.28,1.68,4.28],p),look:[.03,1.31,-10.6],fov:40}}/>
- <directionalLight position={[-3,7,3]} color="#90adb6" intensity={.75}/>
- <Box at={[0,-.09,-6.5]} size={[6.3,.17,35]} color="#555f5b" map={m.floor} rough={.63}/>
+ <WorldLight color="#17262a" density={.043}/>
+ <Camera pose={{at:vMix([.22,1.55,2.7],[-.28,1.68,4.28],p),look:[.03,1.07,-10.6],fov:40}}/>
+ <directionalLight position={[-3,7,3]} color="#a8bec5" intensity={1.52}/>
+ <pointLight position={[-1.4,2.7,2.5]} color="#e9c69a" intensity={12} distance={8} decay={2}/>
+ <pointLight position={[1.1,1.9,-5.7]} color="#91b6bd" intensity={11} distance={8} decay={2}/>
+ <Box at={[0,-.09,-6.5]} size={[6.3,.17,35]} color="#65716c" map={m.floor} rough={.57}/>
  {[-1,1].map(side=><group key={side}>
   <Box at={[side*2.51,.06,-6.5]} size={[.86,.17,35]} color="#777f72" map={m.floor}/>
   <Box at={[side*2.10,.055,-6.5]} size={[.14,.16,35]} color="#92937d" map={m.floor}/>
