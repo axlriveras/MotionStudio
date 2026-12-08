@@ -6,19 +6,19 @@ import {ThreeStage} from '../../../../shared/cinematic/three';
 import {CinematicGrade} from '../../../../shared/cinematic/motion';
 
 type V=[number,number,number];
-type Mode='opening'|'indicios'|'recap';
+type Mode='opening'|'finding'|'indicios'|'recap';
 type CardKind='photo'|'place'|'date'|'finding'|'clues'|'calendar'|'question'|'press'|'note';
 type CardSpec={kind:CardKind;x:number;y:number;w:number;h:number;angle:number;depth:number};
 const cardSpecs:CardSpec[]=[
- {kind:'photo',x:66,y:337,w:248,h:184,angle:-5,depth:.19},
- {kind:'place',x:390,y:327,w:251,h:166,angle:4,depth:.18},
+ {kind:'photo',x:76,y:339,w:237,h:190,angle:-7,depth:.19},
+ {kind:'place',x:404,y:353,w:222,h:137,angle:6,depth:.18},
  {kind:'press',x:94,y:534,w:220,h:37,angle:-3,depth:.18},
  {kind:'date',x:369,y:534,w:273,h:137,angle:-3,depth:.19},
- {kind:'finding',x:66,y:587,w:258,h:174,angle:-2,depth:.22},
+ {kind:'finding',x:58,y:581,w:264,h:177,angle:-4,depth:.23},
  {kind:'note',x:80,y:765,w:225,h:34,angle:3,depth:.18},
  {kind:'clues',x:374,y:708,w:266,h:151,angle:-2,depth:.22},
  {kind:'calendar',x:69,y:817,w:262,h:195,angle:-4,depth:.19},
- {kind:'question',x:376,y:903,w:264,h:118,angle:-3,depth:.21},
+ {kind:'question',x:399,y:911,w:235,h:114,angle:5,depth:.21},
 ];
 const point=(x:number,y:number,z=0):V=>[(x-360)/100,(640-y)/100,z];
 const clamp=(v:number)=>Math.max(0,Math.min(1,v));
@@ -34,26 +34,28 @@ function materialTexture(type:'cork'|'wood'|'wall'){
 }
 function paperTexture(s:CardSpec,revealed:boolean,blur=0){
  const {c,g}=canvas(s.w*3,s.h*3),r=rng(107+s.x*19+s.y*31);g.scale(3,3);
- const colors:Record<CardKind,string>={photo:'#dcd1b9',place:'#e0cfaa',date:'#e7d7b4',finding:'#d2c4a5',clues:'#e1d4b5',calendar:'#d6c298',question:'#c7aa68',press:'#e2d7be',note:'#b9a987'};
+ const colors:Record<CardKind,string>={photo:'#dad7c9',place:'#e6dfcf',date:'#d9ceba',finding:'#e5decb',clues:'#d7d5c8',calendar:'#c9b98e',question:'#c1ab73',press:'#bdb8a9',note:'#c0b394'};
  g.fillStyle=colors[s.kind];g.fillRect(0,0,s.w,s.h);
  for(let i=0;i<Math.round(s.w*s.h*.13);i++){g.globalAlpha=.025+r()*.10;g.fillStyle=i%3===0?'#fff0d3':'#665331';g.fillRect(r()*s.w,r()*s.h,.2+r()*1.5,.25+r()*.7);}
  g.globalAlpha=1;
+ // Offset stains and fine creases break the perfectly uniform graphic surface.
+ for(let i=0;i<6;i++){const xx=r()*s.w,yy=r()*s.h,rr=7+r()*18;const stain=g.createRadialGradient(xx,yy,0,xx,yy,rr);stain.addColorStop(0,'rgba(91,67,42,.10)');stain.addColorStop(1,'rgba(91,67,42,0)');g.fillStyle=stain;g.fillRect(xx-rr,yy-rr,rr*2,rr*2);}
  const edge=g.createRadialGradient(s.w*.5,s.h*.5,10,s.w*.5,s.h*.5,Math.max(s.w,s.h)*.72);edge.addColorStop(0,'rgba(96,61,30,0)');edge.addColorStop(1,'rgba(80,49,24,.18)');g.fillStyle=edge;g.fillRect(0,0,s.w,s.h);
  const txt=(value:string,x:number,y:number,size:number,family='Arial',bold=false,color='#2a251d')=>{g.fillStyle=color;g.font=(bold?'bold ':'')+size+'px '+family;g.fillText(value,x,y,s.w-x-9);};
  const label=(v:string,x=15,y=25,size=10)=>txt(v,x,y,size,'monospace',true,'#8d392d');
  const head=(v:string,x:number,y:number,size:number)=>txt(v,x,y,size,'Georgia',true);
  const rule=(x:number,y:number,w:number,color='#9c8059')=>{g.strokeStyle=color;g.lineWidth=.8;g.beginPath();g.moveTo(x,y);g.lineTo(x+w,y);g.stroke();};
  if(s.kind==='photo'){
-  const sky=g.createLinearGradient(0,8,0,145);sky.addColorStop(0,'#374442');sky.addColorStop(1,'#131c1e');g.fillStyle=sky;g.fillRect(9,9,s.w-18,132);
-  g.fillStyle='#777266';g.beginPath();g.moveTo(24,60);g.lineTo(171,40);g.lineTo(221,61);g.lineTo(221,130);g.lineTo(24,130);g.closePath();g.fill();
-  g.fillStyle='#a39a85';g.beginPath();g.moveTo(24,60);g.lineTo(171,40);g.lineTo(221,61);g.lineTo(55,78);g.fill();
-  g.fillStyle='#444d44';g.fillRect(171,65,49,65);
-  g.fillStyle='#151b1a';g.fillRect(45,81,50,31);g.fillRect(119,78,35,52);
-  g.fillStyle='#a6a087';g.fillRect(9,132,s.w-18,9);
-  txt('VIVIENDA · ILUSTRACIÓN',13,158,10,'monospace',true);txt('NO ES EL DOMICILIO REAL',13,172,9,'monospace');
- }else if(s.kind==='place'){label('UBICACIÓN DEL HALLAZGO');head('TEPIC',15,78,49);txt('NAYARIT',16,104,18,'Arial',true);rule(15,117,218);txt('Lomas del Encanto',15,141,17);}
+  // A distinctly editorial newspaper-style clipping, not an invented photo or facsimile.
+  label('ARCHIVO DE PRENSA',12,21,10);rule(12,27,s.w-24,'#80745e');
+  head('Hallazgo',12,61,31);head('en Tepic',12,95,31);
+  txt('4 de noviembre de 2026',12,116,10,'monospace');
+  rule(12,125,s.w-24,'#827251');
+  for(let col=0;col<2;col++)for(let row=0;row<4;row++){g.globalAlpha=.3;rule(12+col*106,135+row*7,72+r()*21,'#5e5545');}
+  g.globalAlpha=1;txt('RESUMEN EDITORIAL · NO FACSIMIL',12,180,8.5,'monospace');
+ }else if(s.kind==='place'){label('UBICACIÓN DEL HALLAZGO',13,23,9);head('TEPIC',13,68,45);txt('NAYARIT',14,91,15,'Arial',true);rule(14,101,s.w-28);txt('Lomas del Encanto',14,122,14);}
  else if(s.kind==='date'){label('HALLAZGO / FECHA');head('04 NOV 2026',14,76,36);txt('Pareja de origen alemán',15,108,15);rule(15,118,202,'#9b4435');}
- else if(s.kind==='finding'){label('DATOS REPORTADOS');head('Dos personas',15,72,30);txt('halladas sin vida',15,104,20);txt('y abrazadas.',15,133,20,'Arial',true);rule(15,143,144,'#96382c');}
+ else if(s.kind==='finding'){label('DATOS REPORTADOS');head('Dos personas',15,72,32);txt('halladas sin vida',15,105,20);txt('y abrazadas.',15,134,22,'Georgia',true);g.strokeStyle='#96382c';g.lineWidth=2.1;g.beginPath();g.moveTo(14,145);g.quadraticCurveTo(80,150,161,143);g.stroke();}
  else if(s.kind==='clues'){label('INDICIOS INFORMADOS');txt('Sin robo reportado',15,66,21,'Arial',true);txt('Sin ingreso forzado',15,95,20,'Arial',true);rule(15,108,236);txt('DECLARACIONES DE FISCALÍA',15,131,9,'monospace');}
  else if(s.kind==='calendar'){label('REFERENCIA VECINAL');head('12 días',14,92,61);txt('de ausencia referida',15,119,17,'Arial',true);for(let i=0;i<12;i++){const x=16+(i%6)*37,y=132+Math.floor(i/6)*20;g.fillStyle='#b5a07b';g.fillRect(x,y,29,15);g.strokeStyle='#8e3b2f';g.lineWidth=1.5;g.beginPath();g.moveTo(x+4,y+11);g.lineTo(x+24,y+4);g.stroke();}txt('NO FECHA DE FALLECIMIENTO',15,182,9,'monospace');}
  else if(s.kind==='question'){label(revealed?'FISCALÍA / 09–10 NOV':'CIRCUNSTANCIAS',15,23);head(revealed?'Intoxicación':'¿Qué ocurrió?',15,58,29);txt(revealed?'Causa de muerte informada':'Preguntas pendientes',15,87,14);}
@@ -79,8 +81,8 @@ const Anchor:FC<{x:number;y:number;dark?:boolean}>=({x,y,dark})=><group position
  <mesh castShadow position={[0,0,.20]}><sphereGeometry args={[.066,14,10]}/><meshStandardMaterial color={dark?'#82724e':'#9d3928'} roughness={.4}/></mesh>
 </group>;
 // Pin anchors sit in the exposed cork between rotated paper cards.
-const pins:readonly (readonly [number,number])[]=[[318,370],[342,323],[389,361],[89,536],[351,512],[640,509],[351,544],[337,588],[354,711],[344,803],[83,806],[352,873],[647,878],[363,897]];
-const links:readonly (readonly [number,number])[]=[[0,1],[1,2],[1,6],[6,7],[0,7],[3,4],[4,5],[4,6],[6,8],[7,9],[9,11],[8,9],[9,10],[11,12],[11,13]];
+const pins:readonly (readonly [number,number])[]=[[326,371],[350,323],[390,361],[89,542],[351,512],[640,509],[351,544],[337,588],[354,711],[344,803],[83,806],[352,873],[647,878],[379,897]];
+const links:readonly (readonly [number,number])[]=[[0,1],[1,2],[1,6],[0,7],[3,4],[4,5],[4,6],[6,8],[7,9],[8,9],[9,10],[9,11],[11,13]];
 const Cord:FC<{a:readonly[number,number];b:readonly[number,number]}>=({a,b})=>{
  const geometry=useMemo(()=>{
   const av=new T.Vector3(...point(a[0],a[1],.36)),bv=new T.Vector3(...point(b[0],b[1],.36)),mid=av.clone().lerp(bv,.5);
@@ -97,20 +99,18 @@ const Clip:FC<{x:number;y:number;angle:number}>=({x,y,angle})=>{
  return <mesh geometry={geom} position={point(x,y,.29)} rotation={[0,0,-angle*Math.PI/180]} castShadow><meshStandardMaterial color="#a89a7e" metalness={.8} roughness={.36}/></mesh>;
 };
 type Pose={f:number;x:number;y:number;distance:number;side:number};
+// Three distinct shots: measured wide approach, intentional cut to the finding, then indicios.
 const opening:Pose[]=[
- {f:0,x:360,y:644,distance:17.5,side:.65},
- {f:84,x:360,y:644,distance:14.9,side:.65},
- {f:150,x:345,y:651,distance:11.9,side:.32},
- {f:239,x:203,y:670,distance:8.9,side:-.35},
- {f:340,x:510,y:775,distance:7.6,side:.56},
- {f:432,x:270,y:825,distance:8.1,side:.05},
- {f:539,x:201,y:910,distance:7.2,side:-.48},
+ {f:0,x:360,y:636,distance:17.7,side:.52},
+ {f:119,x:360,y:637,distance:14.9,side:.24},
 ];
 function poseAt(f:number,mode:Mode,duration:number):Pose{
- if(mode==='indicios')return {f,x:510,y:780,distance:8.4-.65*clamp(f/duration),side:.55-.25*clamp(f/duration)};
- if(mode==='recap')return {f,x:360,y:670,distance:11.8+2.5*clamp(f/duration),side:-.35};
- for(let i=1;i<opening.length;i++){const a=opening[i-1],b=opening[i];if(f<=b.f){const u=clamp((f-a.f)/(b.f-a.f));const p=u*u*(3-2*u);return {f,x:T.MathUtils.lerp(a.x,b.x,p),y:T.MathUtils.lerp(a.y,b.y,p),distance:T.MathUtils.lerp(a.distance,b.distance,p),side:T.MathUtils.lerp(a.side,b.side,p)};}}
- return opening[opening.length-1];
+ const p=clamp(f/Math.max(1,duration-1)),e=p*p*(3-2*p);
+ if(mode==='finding')return {f,x:191,y:668,distance:8.6-.38*e,side:-.27+.18*e};
+ if(mode==='indicios')return {f,x:506,y:782,distance:8.8-.30*e,side:.24-.10*e};
+ if(mode==='recap')return {f,x:360,y:669,distance:12.2+1.1*e,side:-.20};
+ const a=opening[0],b=opening[1];
+ return {f,x:T.MathUtils.lerp(a.x,b.x,e),y:T.MathUtils.lerp(a.y,b.y,e),distance:T.MathUtils.lerp(a.distance,b.distance,e),side:T.MathUtils.lerp(a.side,b.side,e)};
 }
 const CameraRig:FC<{pose:Pose}>=({pose})=>{
  const {camera}=useThree();
@@ -132,7 +132,7 @@ const Lamp:FC=()=>{
 const BoardWorld:FC<{pose:Pose;revealed:boolean}>=({pose,revealed})=>{
  const mats=useMemo(()=>({cork:materialTexture('cork'),wood:materialTexture('wood'),wall:materialTexture('wall')}),[]);
  useEffect(()=>()=>Object.values(mats).forEach(t=>t.dispose()),[mats]);
- const focusDistance=(s:CardSpec)=>pose.distance>12?0:Math.hypot(s.x+s.w/2-pose.x,s.y+s.h/2-pose.y)/360;
+ const focusDistance=(s:CardSpec)=>pose.distance>12?0:Math.hypot(s.x+s.w/2-pose.x,s.y+s.h/2-pose.y)/400;
  return <>
   <CameraRig pose={pose}/>
   <ambientLight intensity={.67} color="#e2d6be"/>
@@ -143,7 +143,8 @@ const BoardWorld:FC<{pose:Pose;revealed:boolean}>=({pose,revealed})=>{
   <Box at={point(360,669,-.04)} size={[6.8,8.48,.30]} color="#a28c70" map={mats.wood}/>
   <Box at={point(360,669,.11)} size={[6.32,7.98,.10]} color="#d5c3a1" map={mats.cork}/>
   {[[20,669,.20,8.48],[700,669,.20,8.48],[360,245,6.8,.19],[360,1093,6.8,.19]].map(([x,y,w,h],i)=><Box key={i} at={point(x,y,.18)} size={[w,h,.19]} color="#b89c77" map={mats.wood}/>)}
-  <Box at={point(187,438,.175)} size={[2.55,1.93,.025]} color="#9a896a"/>
+  <Box at={point(186,434,.175)} size={[2.52,1.95,.025]} color="#82755d"/>
+  <Box at={point(520,419,.165)} size={[2.37,1.52,.018]} color="#998c72"/>
   <Box at={point(505,786,.175)} size={[2.91,1.54,.025]} color="#9a8669"/>
   {cardSpecs.map(s=><PaperCard key={s.kind} spec={s} revealed={revealed} focus={focusDistance(s)}/>)}
   {links.map(([a,b],i)=><Cord key={i} a={pins[a]} b={pins[b]}/>)}
@@ -163,9 +164,9 @@ const BoardWorld:FC<{pose:Pose;revealed:boolean}>=({pose,revealed})=>{
 export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode='opening',duration=540,guide})=>{
  const f=useCurrentFrame(),pose=poseAt(f,mode,duration);
  const dust=useMemo(()=>{const r=rng(533);return Array.from({length:32},()=>({x:r()*720,y:r()*1280,r:.35+r()*1.5,speed:.12+r()*.35,opacity:.06+r()*.14}));},[]);
- const title=mode==='opening'?Math.min(clamp((f-63)/28),1-clamp((f-202)/35)):0;
+ const title=mode==='opening'?Math.min(clamp((f-39)/22),1-clamp((f-97)/20)):0;
  return <AbsoluteFill style={{background:'#0a0b09'}}>
- <CinematicGrade vignette={.34} contrast={1.06} saturation={.88}>
+ <CinematicGrade vignette={.25} contrast={1.04} saturation={.77}>
   <ThreeStage cameraPosition={[0,0,17.5]} fov={42} ambient={.12} keyLight={.15} shadows>
    <BoardWorld pose={pose} revealed={mode==='recap'}/>
   </ThreeStage>
@@ -174,8 +175,8 @@ export const BoardThree:FC<{mode?:Mode;duration?:number;guide?:boolean}>=({mode=
   <defs><linearGradient id="floor-shadow" x1="0" x2="0" y1="0" y2="1"><stop offset=".76" stopColor="#090907" stopOpacity="0"/><stop offset="1" stopColor="#090907" stopOpacity=".72"/></linearGradient></defs>
   <rect width="720" height="1280" fill="url(#floor-shadow)"/>
   {dust.map((d,i)=><circle key={i} cx={d.x+Math.sin(f/170+i)*12} cy={(d.y+f*d.speed)%1280} r={d.r} fill="#eed4a4" opacity={d.opacity}/>)}
-  {mode==='opening'&&<g opacity={1-clamp((f-99)/45)}><text x="52" y="111" fill="#f0dcad" fontFamily="monospace" fontSize="25" fontWeight="bold" letterSpacing="1.5">TEPIC, NAYARIT</text><path d="M52 131H294" stroke="#ad4e38" strokeWidth="2"/></g>}
-  {title>0&&<g opacity={title}><text x="360" y="1060" textAnchor="middle" fontFamily="monospace" fontSize="15" fill="#dec99d">EXPEDIENTE 001</text><text x="360" y="1118" textAnchor="middle" fontFamily="Georgia, serif" fontSize="52" fontWeight="bold" fill="#f2e7cf">EL ÚLTIMO ABRAZO</text></g>}
+  {mode==='opening'&&<g opacity={1-clamp((f-79)/33)}><text x="52" y="111" fill="#f0dcad" fontFamily="monospace" fontSize="30" fontWeight="bold" letterSpacing="1.3">TEPIC, NAYARIT</text><path d="M52 131H294" stroke="#ad4e38" strokeWidth="2"/></g>}
+  {title>0&&<g opacity={title}><text x="360" y="1034" textAnchor="middle" fontFamily="monospace" fontSize="15" fill="#dec99d">EXPEDIENTE 001</text><text x="360" y="1090" textAnchor="middle" fontFamily="Georgia, serif" fontSize="51" fontWeight="bold" fill="#f2e7cf">EL ÚLTIMO ABRAZO</text></g>}
   <text x="360" y="1162" textAnchor="middle" fontFamily="monospace" fontSize="12" fill="#d7c5a5">TABLERO EDITORIAL · DATOS REPORTADOS</text>
   {guide&&<text x="360" y="1223" textAnchor="middle" fontFamily="monospace" fontSize="12" fill="#d6be8f">LOCUCIÓN GUÍA · NO PUBLICAR</text>}
  </svg>
