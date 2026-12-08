@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {convertIxtlanSnapshot} from './geo-ixtlan-snapshot.mjs';
+const bytes=readFileSync(new URL('../data/geo/ixtlan/osm-2026-12-08.json',import.meta.url));
+const data=convertIxtlanSnapshot(JSON.parse(bytes)),c=data.snapshotCoverage;
+test('snapshot integrity',()=>assert.equal(createHash('sha256').update(bytes).digest('hex'),'e301cc98838922b402e918e7519c6829ca85cb64953f816fa0e782fa8a6cde3c'));
+test('source coverage preserved',()=>{assert.equal(c.sourceRoads,101);assert.equal(c.vertices,585);assert.equal(data.buildings.length,1);assert.equal(data.buildings[0].sourceId,'way/873451926');assert.equal(data.buildings[0].heightSource,'default-estimate');});
+test('trace matches source intersection and documented distance',()=>{assert.ok(Math.abs(c.traceMetres-230.56442418498227)<1e-6);assert.ok(Math.abs(c.distanceToCatalogMarker-34.8009)<.1);assert.equal(data.route.length,4);assert.match(data.routeKind,/not-navigation/);});
+test('crop and provenance',()=>{assert.ok(data.roads.every(r=>r.points.every(p=>p.every(v=>Number.isFinite(v)&&Math.abs(v)<=470.000001))));assert.ok(data.blocks.every(b=>b.sourceId.startsWith('inferred/')));assert.match(data.attribution,/OpenStreetMap/);});

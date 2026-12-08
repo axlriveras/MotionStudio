@@ -1,0 +1,2 @@
+# Ixtlán del Río — OSM snapshot
+Data © OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright . Raw Overpass export supplied by the user. Timestamp: 2026-12-08T20:24:15Z. Derived geometry uses estimated road widths and building height; inferred ground areas are not official cadastral blocks. Source archive is retained unmodified; use scripts/geo-ixtlan-snapshot-build.mjs to recreate the derived snapshot. License: https://opendatacommons.org/licenses/odbl/1-0/ .
