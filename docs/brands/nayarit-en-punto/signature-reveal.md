@@ -1,15 +1,18 @@
 # Nayarit en Punto — Signature Reveal
 
-## Dirección
-Intro editorial de cinco segundos (1920 × 1080, 30 fps, 150 frames). Fondo grafito, placa de marfil mate con canto oscuro, un movimiento de cámara 2.5D y una luz lateral controlada. La geometría es original y no simula material periodístico. Sin partículas, destellos, slogan, música ni servicios externos. Primer corte silencioso para aprobar el diseño; audio original opcional después de la aprobación.
+## Dirección — Black Glass V2
+Intro editorial de cinco segundos (1920 × 1080, 30 fps, 150 frames). Se retira la placa de marfil de V1 por corrección del propietario. Fondo negro de estudio con halo grafito, logo en metal satinado, relieve por capas 2.5D y barrido especular recortado exclusivamente a la forma del emblema. Sin partículas, recuadros, eslogan, música ni servicios externos.
 
-El logotipo oficial negro se usa mediante LogoArtwork y se conserva su proporción y color. La superficie clara sustituye la propuesta inicial de logotipo blanco/plateado, no autorizada por la guía de identidad. Ancho final 690 px, inferior al derivado oficial de 720 px; el acercamiento inicial muestra el material en penumbra. El activo compartido está en public/brands/nayarit-en-punto/identity/logo-black.png y sus derechos se documentan en motion-brand.md. No se copia ni modifica el activo. El plan declara el recurso reutilizable por separado porque film-plan comprueba únicamente assets dentro de la carpeta de proyecto.
+La máscara alfa procede del PNG oficial y conserva su silueta y proporciones. La plata es un tratamiento de iluminación/material exclusivo de la intro oscura propuesta y aceptada en conversación, no una variante oficial del archivo corporativo. El PNG original y los componentes compartidos permanecen intactos. Ancho final 720 px, igual al derivado disponible; el macro inicial puede mostrar la limitación de resolución del derivado. El plan documenta el recurso de identidad compartido por separado porque film-plan comprueba solamente assets dentro del proyecto.
 
 ## Tiempo
-- Frames 0–26: arranque macro con placa oscura y borde de luz.
-- Frames 27–86: barrido, retirada de cámara, exposición progresiva.
-- Frames 87–107: estabilización frontal.
-- Frames 108–149: firma fija para lectura.
+- Frames 0–26: macro en penumbra.
+- Frames 27–82: reflejo de luz y retirada de cámara.
+- Frames 83–103: estabilización frontal.
+- Frames 104–149: firma fija para lectura.
+
+## Evidencia de V2
+Previsualización independiente Chromium/FFmpeg a 1280 × 720, H.264, 30 fps, 150 frames y 5 s, sin audio. Revisados fotogramas intermedio y final; no hay placa blanca. No es render nativo de Remotion. Su render a 1080p y TypeScript siguen pendientes de comprobación en un entorno con dependencias instaladas. No guardar el MP4 en Git.
 
 ## Revisión
 Composición: NEPSignatureReveal. Abrir con npm run dev. Validación local pendiente; el entorno de edición remoto no dispone de las dependencias instaladas ni acceso al navegador de Remotion. No se alteraron versiones, CI o proveedores. No fusionar antes de comprobar el resultado.
@@ -28,4 +31,4 @@ npm run render:social -- NEPSignatureReveal out/nep-signature.mp4
 npm run media:verify -- out/nep-signature.mp4 horizontal
 ```
 
-Inspeccionar los tres fotogramas, verificar contraste y legibilidad, reproducir los cinco segundos y valorar ritmo. No versionar renders. No se ha autorizado una variante de color ni una nueva API pagada.
+Inspeccionar los tres fotogramas, verificar contraste y legibilidad, reproducir los cinco segundos y valorar ritmo. No versionar renders. El tratamiento metálico no sustituye la identidad oficial. No se ha autorizado una nueva API pagada.
