@@ -4,6 +4,9 @@ on:
     branches: [feat/panem-v9-cinematics]
     paths:
       - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV9Mine.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV9Worker.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/panem-v9-gait.ts'
+      - 'scripts/panem-v9-gait.test.mjs'
       - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/v9-mine-*.json'
       - 'scripts/panem-v9-mine*.mjs'
       - '.github/workflows/panem-v9-mine.yml'
@@ -25,7 +28,7 @@ jobs:
           node-version-file: .nvmrc
       - run: npm ci
       - run: npm run typecheck
-      - run: node --test scripts/panem-v9-mine.test.mjs scripts/panem-v8-economy.test.mjs
+      - run: node --experimental-strip-types --test scripts/panem-v9-mine.test.mjs scripts/panem-v8-economy.test.mjs scripts/panem-v9-gait.test.mjs
       - run: node scripts/panem-v9-mine-sound.mjs
       - run: npx remotion browser ensure
       - name: Render three camera angles and safe areas
@@ -36,6 +39,14 @@ jobs:
         with:
           name: panem-v9-mine-stills
           path: out/panem-v9/stills
+          retention-days: 5
+          if-no-files-found: error
+      - name: Render short native character motion check
+        run: npm run render -- ARPanemV9Mina out/panem-v9/walk-preview.mp4 --frames=0-89 --scale=0.3333333333333333 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-character-motion
+          path: out/panem-v9/walk-preview.mp4
           retention-days: 5
           if-no-files-found: error
       - name: Render complete native scene with original narration

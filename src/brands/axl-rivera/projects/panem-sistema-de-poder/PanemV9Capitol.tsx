@@ -21,7 +21,7 @@ function usePalaceMaterials(){
    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
     const i=(y*n+x)*4;
     const veins=Math.sin(x*.028+y*.012+3*Math.sin(y*.018)+.7*Math.sin(x*.083-y*.045)),line=Math.pow(Math.max(0,veins),19);
-    const d=kind==='marble'?Math.sin(x*.012+y*.02)*9-line*65+(r()-.5)*8:kind==='cloth'?(Math.sin(x*Math.PI/2)+Math.sin(y*Math.PI/2))*4+(r()-.5)*13:kind==='bread'?(r()-.5)*74+Math.sin(x*.051+y*.072)*13:(r()-.5)*(kind==='fruit'?22:8);
+    const d=kind==='marble'?Math.sin(x*.012+y*.02)*5-line*15+(r()-.5)*11:kind==='cloth'?(Math.sin(x*Math.PI/2)+Math.sin(y*Math.PI/2))*4+(r()-.5)*13:kind==='bread'?(r()-.5)*74+Math.sin(x*.051+y*.072)*13:(r()-.5)*(kind==='fruit'?22:8);
     im.data.set([base[0]+d,base[1]+d,base[2]+d,255],i);
    }
    ctx.putImageData(im,0,0);
@@ -31,7 +31,7 @@ function usePalaceMaterials(){
   const marble=tex('marble',41),floor=marble.clone();floor.repeat.set(4,7);floor.needsUpdate=true;
   const cloth=tex('cloth',271),ceramic=tex('ceramic',18),bread=tex('bread',912),fruit=tex('fruit',87);
   const standard=(c:string,roughness:number,metalness=0,map?:THREE.Texture)=>new THREE.MeshStandardMaterial({color:c,roughness,metalness,map});
-  return {stone:standard('#e4dac0',.51,0,marble),floor:standard('#d1c6af',.36,.06,floor),dark:standard('#333b3b',.72),brass:standard('#d3ad66',.30,.66),runner:new THREE.MeshStandardMaterial({map:cloth,bumpMap:cloth,bumpScale:.008,roughness:.95}),plate:standard('#fff9e9',.30,0,ceramic),bread:new THREE.MeshStandardMaterial({map:bread,bumpMap:bread,bumpScale:.014,roughness:.91}),apple:standard('#b53b28',.48,0,fruit),pear:standard('#d1a64c',.58,0,fruit),grape:standard('#503448',.47),green:standard('#536f35',.84),roast:standard('#8c5431',.48,0,bread),glass:new THREE.MeshStandardMaterial({color:'#d8ded9',metalness:.08,roughness:.16,transparent:true,opacity:.39,depthWrite:false}),wine:standard('#681e27',.35),emitter:new THREE.MeshStandardMaterial({color:'#fff1ca',emissive:'#ffdb98',emissiveIntensity:2.2,roughness:.46})};
+  return {stone:standard('#d6cdbb',.64,0,marble),floor:standard('#c6bca9',.57,.035,floor),dark:standard('#333b3b',.72),brass:standard('#d3ad66',.30,.66),runner:new THREE.MeshStandardMaterial({map:cloth,bumpMap:cloth,bumpScale:.008,roughness:.95}),plate:standard('#fff9e9',.30,0,ceramic),bread:new THREE.MeshStandardMaterial({map:bread,bumpMap:bread,bumpScale:.014,roughness:.91}),apple:standard('#a64c35',.67,0,fruit),pear:standard('#d1a64c',.58,0,fruit),grape:standard('#57414a',.62,0,fruit),green:new THREE.MeshStandardMaterial({color:'#52643c',map:fruit,bumpMap:fruit,bumpScale:.007,roughness:.96}),roast:new THREE.MeshStandardMaterial({color:'#9b6647',map:bread,bumpMap:bread,bumpScale:.031,roughness:.88}),glass:new THREE.MeshStandardMaterial({color:'#d8ded9',metalness:.08,roughness:.16,transparent:true,opacity:.39,depthWrite:false}),wine:standard('#681e27',.35),emitter:new THREE.MeshStandardMaterial({color:'#fff1ca',emissive:'#ffdb98',emissiveIntensity:1.55,roughness:.46})};
  },[]);
 }
 type M=ReturnType<typeof usePalaceMaterials>;
@@ -128,7 +128,7 @@ function World({f}:{f:number}){
  return <>
   <color attach="background" args={['#77746a']}/><Camera f={f}/><fog attach="fog" args={['#6f6e64',20,45]}/>
   <hemisphereLight args={['#f3e8cc','#6d5a40',1.25]}/><ambientLight intensity={.32} color="#e1dcc7"/>
-  <spotLight position={[1.6,4.9,1.1]} target-position={[0,.96,-1.3]} color="#ffe2b4" intensity={112} angle={.66} penumbra={.82} distance={15} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-.0003}/>
+  <spotLight position={[1.6,4.9,1.1]} target-position={[0,.96,-1.3]} color="#ffe2b4" intensity={91} angle={.66} penumbra={.82} distance={15} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-.0003}/>
   <directionalLight position={[-4,4.2,2.2]} color="#e4edf0" intensity={1.65}/>
   <Hall m={m}/><Table m={m}/>
  </>;

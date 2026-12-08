@@ -6,6 +6,7 @@ import {useThree} from '@react-three/fiber';
 import * as THREE from 'three';
 import plan from './v9-mine-plan.json';
 import detailCamera from './v9-mine-camera.json';
+import {PanemV9Worker} from './PanemV9Worker';
 
 type V=[number,number,number];
 const root='brands/axl-rivera/projects/panem-sistema-de-poder/';
@@ -151,6 +152,8 @@ function World({frame}:{frame:number}){
   <spotLight position={[1.15,2.45,-3.1]} target-position={[0,1.10,-7.45]} color="#ffe1b3" angle={.68} penumbra={.72} intensity={56} distance={12} castShadow shadow-mapSize-width={512} shadow-mapSize-height={512} shadow-bias={-.0007}/>
   <Tunnel m={m}/><Rubble m={m}/><Cart m={m} z={cartZ}/><Cart m={m} z={-17.8}/>
   {[1,-4.6,-10.2,-15.8,-21.4,-27,-32.6].map((z,i)=><Lamp key={z} z={z} index={i}/>)}
+  <PanemV9Worker frame={frame} x={-1.35} startZ={-4.5} speed={.72}/>
+  <PanemV9Worker frame={frame} x={1.35} startZ={-16.4} speed={.66} phase={.32} variant={1} scale={.96}/>
   <Air frame={frame}/>
  </>;
 }

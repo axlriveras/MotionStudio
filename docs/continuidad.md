@@ -269,3 +269,6 @@ V9.3: confirmados los dos renders nativos completos (artefactos 16117969705 y 16
 
 
 V9.5: inspeccionados los siete fotogramas de vivienda 16132081960; se abre el plano de plato y se afina la porción. Nuevo salón del Capitolio en [3446,3574), arquitectura y banquete conceptual 3D, voz intacta. Mina, vivienda y Capitolio forman 732 frames consecutivos, con el resto del documental en su revisión anterior. Render de contraste pendiente de inspección. No se ha publicado ni fusionado.
+
+
+V9.6: V9.5 aprobado técnicamente (CI 47979974348 y render 47979974379, artefacto 16132466198), inspección de 7 fotogramas: se corrigen vetas excesivas y material de comida. Dos mineros anónimos de espaldas con rig articulado y marcha determinista por frame en la mina, nuevos tests de pose y apoyo. No se atribuye identidad de personajes canónicos; se mantiene toda voz y temporización. Pruebas de render nuevas pendientes. Documental no terminado, Full HD y escucha integral pendientes.
