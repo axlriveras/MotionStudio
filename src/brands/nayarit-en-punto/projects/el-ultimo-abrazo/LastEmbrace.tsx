@@ -2,6 +2,7 @@ import type {FC} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {NEP_LOGO_PATH,NEP_LOGO_RATIO} from '../../identity/BrandLogo';
 import {InvestigationBoard} from './InvestigationBoard';
+import {CaseMontage, type MontageMode} from './CaseMontage';
 import plan from './plan.json';
 
 const P={bg:'#101415', ink:'#171a1b', paper:'#f4f0e7', ivory:'#eae3d5', red:'#bc382e', gold:'#d8b05d', muted:'#9da4a1'};
@@ -145,10 +146,13 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>
  const alpha=shot.id==='gancho'?1:interpolate(f,[0,10],[.18,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'});
  const isFirst=shot.id==='gancho',isLast=shot.id==='cierre';
  const plate=cinematicPlates?plates[shot.id]:undefined;
- const scale=shot.id==='silencio'?1.09-.055*p:1.025+.075*ease(p);
- const size=shot.title.length>25?42:shot.title.length>17?49:62;
+ const scale=shot.id==='silencio'?1.15-.10*p:shot.id==='vecinos'?1.08+.07*p:1.025+.095*ease(p);
+ const offset=shot.id==='vecinos'?(-14+28*p):shot.id==='silencio'?(12-24*p):0;
+ const size=shot.title.length>25?40:shot.title.length>17?46:56;
+ const headlineMax=Math.floor(600/(size*.68));
+ const minimal=Boolean(plate);
  return <AbsoluteFill style={{background:P.bg}}>
- {plate&&<Img src={staticFile('brands/nayarit-en-punto/projects/el-ultimo-abrazo/generated-preview/plates/'+plate+'.png')} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',transform:'scale('+scale+')',filter:'contrast(1.04) saturate(.82)'}}/>}
+ {plate&&<Img src={staticFile('brands/nayarit-en-punto/projects/el-ultimo-abrazo/generated-preview/plates/'+plate+'.png')} style={{position:'absolute',inset:0,width:'100%',height:'100%',objectFit:'cover',transform:'translateX('+offset+'px) scale('+scale+')',filter:'contrast(1.08) saturate(.76)'}}/>}
  <svg viewBox="0 0 720 1280" width="100%" height="100%" aria-label={shot.title} style={{position:'absolute',inset:0}}>
   <defs>
    <radialGradient id="light"><stop stopColor="#34433c"/><stop offset=".68" stopColor="#171f20"/><stop offset="1" stopColor="#0b1114"/></radialGradient>
@@ -164,37 +168,36 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>
   {!plate&&<g opacity={alpha}><Visual shot={shot} p={p}/></g>}
   <rect width={W} height={H} fill="url(#vignette)" opacity=".7" pointerEvents="none"/><rect width={W} height={H} fill="url(#shade)" pointerEvents="none"/><rect width={W} height={H} fill="url(#grain)" opacity=".55" pointerEvents="none"/>
   <g opacity=".12" pointerEvents="none">{Array.from({length:95},(_,i)=><circle key={i} cx={seed(i+1)*W} cy={(seed(i+115)*H+f*(.12+seed(i+88)*.17))%H} r={.35+seed(i+220)*1.5} fill="#d4d4b9"/>)}</g>
-  {plate&&<Text x={52} y={900} size={15} fill={P.ivory} family={mono}>ILUSTRACIÓN 3D · NO ES EL INMUEBLE REAL</Text>}
+  {plate&&<Text x={52} y={702} size={14} fill={P.ivory} family={mono}>ILUSTRACIÓN 3D · NO ES EL INMUEBLE REAL</Text>}
   <g transform={'translate(0 '+rise+')'} opacity={alpha}>
-   <Text x={52} y={124} size={16} fill={P.gold} spacing={2} family={mono}>EXPEDIENTE 001</Text>
-   <path d="M52 145H668" stroke={P.gold} strokeOpacity=".45"/>
-   <Text x={668} y={124} size={15} fill={P.muted} anchor="end" family={mono}>{String(index+1).padStart(2,'0')+' / '+plan.shots.length}</Text>
-   <Lines text={shot.title} y={isFirst?228:220} size={size} max={size>55?19:26}/>
+   {!minimal&&<><Text x={52} y={124} size={16} fill={P.gold} spacing={2} family={mono}>EXPEDIENTE 001</Text><path d="M52 145H668" stroke={P.gold} strokeOpacity=".45"/></>}
+   <Lines text={shot.title} y={minimal?789:isFirst?228:220} size={size} max={headlineMax}/>
    <g transform="translate(52 933)">
     <rect width="54" height="4" fill={P.red}/>
     {wrap(shot.subtitle,33).map((line,i)=><Text key={i} x={0} y={55+i*42} size={34} weight={700}>{line}</Text>)}
    </g>
    {shot.source&&<Text x={52} y={1080} size={16} fill={P.muted}>{shot.source}</Text>}
   </g>
-  <path d="M52 1130H668" stroke="#b8c1b4" opacity=".22"/>
-  <rect x="52" y="1130" width={616*(shot.from+f)/DURATION} height="3" fill={P.red}/>
-  {!isLast&&<Text x={52} y={1180} size={15} fill={P.muted} family={mono}>EXPEDIENTE 001</Text>}
+  {!minimal&&<><path d="M52 1130H668" stroke="#b8c1b4" opacity=".22"/><rect x="52" y="1130" width={616*(shot.from+f)/DURATION} height="3" fill={P.red}/></>}
+  {!isLast&&!minimal&&<Text x={52} y={1180} size={15} fill={P.muted} family={mono}>EXPEDIENTE 001</Text>}
   {guide&&<Text x={360} y={1225} size={14} anchor="middle" fill={P.gold} family={mono}>LOCUCIÓN GUÍA · NO PUBLICAR</Text>}
   <Text x={668} y={1180} size={15} fill={P.muted} family={mono} anchor="end">TEPIC · 04.11.2026</Text>
  </svg>
  </AbsoluteFill>;
 };
 export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates})=><AbsoluteFill style={{background:P.bg}}>
- <Sequence from={0} durationInFrames={750} name="Apertura continua - tablero de investigacion">
-  <InvestigationBoard mode="opening" duration={750} guide={guide} plates={cinematicPlates}/>
+ <Sequence from={0} durationInFrames={540} name="Apertura continua - tablero de investigacion">
+  <InvestigationBoard mode="opening" duration={540} guide={guide} plates={cinematicPlates}/>
  </Sequence>
  {plan.shots.map((shot,index)=>{
-  if(shot.from<750)return null;
-  const boardMode=shot.id==='indicios'||shot.id==='causa'||shot.id==='lineas'||shot.id==='estado'||shot.id==='recap'?shot.id:undefined;
+  if(shot.from<540)return null;
+  const boardMode=shot.id==='indicios'||shot.id==='recap'?shot.id:undefined;
+  const montageModes:readonly string[]=['fecha','identidad','abrazo','pregunta','fiscalia','causa','incognita','lineas','consulado','estado','cierre-pregunta','cierre'];
+  const montage=montageModes.includes(shot.id)?shot.id as MontageMode:undefined;
   return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
-   {boardMode?<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
+   {boardMode?<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>:montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
   </Sequence>;
  })}
- {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.7}/>:null}
- {narrationSrc?<Audio src={staticFile(narrationSrc)} volume={.94}/>:null}
+ {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.8}/>:null}
+ {narrationSrc?<Audio src={staticFile(narrationSrc)} volume={1}/>:null}
 </AbsoluteFill>;
