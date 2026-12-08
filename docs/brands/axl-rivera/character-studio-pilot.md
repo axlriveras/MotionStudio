@@ -1,5 +1,7 @@
 # Character Studio — piloto 01
 
+> **Punto de reanudación (2026-12-08):** V2 visual aprobada en previsualización alternativa. Voice Studio V3 implementado; voces neuronales, alineación fonética y render nativo pendientes. Leer primero el [manual técnico consolidado](../../character-voice-studio.md) y las secciones de evidencia y paquete Mac al final de este documento.
+
 ## Alcance
 
 Prueba experimental solicitada de animación de personajes para MotionStudio, bajo la marca Axl Rivera (decisión provisional de organización). ID: `ARCharacterStudioPilot`. Vertical 1080×1920, 30 FPS, 360 frames (12 s; revision 02). Rama independiente. Inspiración visual: referencia de video compartida por el usuario; no se incluyen fotogramas, personajes, logotipos, audio ni recursos de terceros de dicha referencia. Luma y Nox son diseños originales procedurales.
@@ -111,3 +113,106 @@ npm run render:social -- ARCharacterStudioPilot out/character-studio/piper-v3.mp
 Entre piper y assemble, escuchar las seis tomas; si alguna no cabe, ajustar interpretación en una carpeta nueva. Los comandos de instalación y descarga son manuales; no se ejecutan desde CI ni el script de síntesis. Requiere FFmpeg local compatible; se puede pasar --ffmpeg con ruta explícita.
 
 Evidencia: entorno de esta conversación Linux x86_64, sin MLX-Audio, Piper ni pesos, sin resolución DNS de los servidores necesarios. Se reprodujo localmente la lógica decode/trim/fit/mezcla/envolvente del ensamblador con las seis tomas provisionales eSpeak existentes: PCM estéreo, 48 kHz, exactamente 12 s, pico de muestra -2.78 dBFS, 360 niveles por personaje, todos dentro del intervalo [0,1] y de sus cues. No es un test de la inferencia Piper/MLX, de alineación fonética, loudness integrado ni de render nativo. No se ha ejecutado síntesis neuronal. No se iniciaron workflows ni servicios de pago.
+
+## Revisión 03.2 — paquete portátil para Mac (2026-12-08)
+
+Decisión: priorizar Qwen VoiceDesign/Base de 4 bits para generar identidades originales. Piper permanece experimental mientras se esclarecen procedencia y derechos de los modelos de voz propuestos. No se sustituye el montaje V2. La ruta portátil se entrega por separado en `VoiceStudio-Mac-Qwen-V3.zip`; no es un instalador remoto ni contiene modelos neuronales o voces Qwen ya generadas.
+
+### Inventario y huellas verificadas el 8 de diciembre
+
+| Artefacto | Estado / contenido |
+| --- | --- |
+| `character-studio-previsualizacion.mp4` | V1 alternativa, parcial: 145 frames, 540×960, 15 FPS, 9.666667 s, H.264, sin audio. |
+| `character-studio-v2.mp4` | Baseline visual aprobado: 540×960, 360 frames, 30 FPS, 12 s, H.264/AAC estéreo 48 kHz. |
+| `character-studio-v3-audicion.mp4` | Audición con síntesis tradicional local provisional; mismos 360 frames y mismas especificaciones que V2, sin cambio de pista de imagen. |
+| `VoiceStudio-Mac-Qwen-V3.zip` | Archivo íntegro comprobado con unzip -t, 6 entradas; incluye copia byte a byte de V2. No versionado en Git. |
+
+SHA-256 del ZIP: `9cd274fa5c76e3644b0613e4f19d04d18c5caaa5782270fd1e9f7e7392149bd7`  
+SHA-256 del archivo MP4 V2 (igual al video-v2.mp4 del ZIP): `7911bda5be9ffec9348b693858d7e3dee5841883a6929704eff02adecaff82bf`  
+SHA-256 del archivo MP4 de audición V3: `59c34200520a5aa50e88fd601009c23f2f1fe3d5fa68e335a415bd21d06f42cc`  
+SHA-256 de la pista H.264 copiada de V2 y V3, medida con FFmpeg: `ffb6572551a2e5d0ae0a2f3755caae6d031be799d0433cc358cf4bf3eef81b34`.
+
+Los MP4 completos tienen hashes distintos porque cambió el audio; el hash de video coincide. Esta comprobación se refiere a los archivos alternativos, no a la composición nativa WebGL. Guardar el ZIP original y los previews en almacenamiento autorizado: sus archivos binarios y scripts portátiles están en la entrega de la conversación, no en el repositorio. La rama conserva el adaptador Python de repositorio, que no es byte a byte el script portátil.
+
+Contenido del ZIP bajo VoiceStudio-Mac/:
+
+| Archivo | Función |
+| --- | --- |
+| LEEME.txt | Requisitos, instrucciones y licencias de referencia. |
+| dialogue.json | Perfiles, cinco frases y 360 frames; sin campo highlight respecto al JSON del repositorio. |
+| qa-prueba-local.json | Reporte de prueba con eSpeak; no inferencia MLX. |
+| video-v2.mp4 | Copia del baseline V2. |
+| voice-studio.sh | Lanzador; comprueba macOS arm64, Python 3.11+, FFmpeg/FFprobe y solicita confirmación de setup. |
+| voice.py | Descarga explícita, diseño, síntesis, ensamblado de WAV/stems, copia de video y QA. |
+
+Verificados en esta sesión: integridad del ZIP, metadatos de los tres MP4, igualdad de hash de pista de imagen V2/V3, igualdad de hash de archivo V2 incluido, sintaxis Bash del lanzador y AST de Python del script portátil. No se ejecutó setup ni inferencia.
+
+### Procedimiento portátil
+
+Mac Apple Silicon con Python 3.11+ compatible con MLX, FFmpeg/FFprobe y espacio suficiente. El paquete recomienda 10 GB libres; estima 4.02 GB de pesos más dependencias. No se conoce RAM, modelo exacto ni compatibilidad del Mac del propietario. Revisar los scripts y licencias antes de instalación. El lanzador fija mlx-audio[tts]==0.6.9; otras dependencias Python no están totalmente fijadas y las descargas de pesos no fijan revisión, por lo que registrar versiones y revisiones efectivamente usadas antes de reproducir comercialmente.
+
+```bash
+bash voice-studio.sh setup
+bash voice-studio.sh design
+# Escuchar ambas referencias y comprobar texto, timbre y acento.
+bash voice-studio.sh synthesize --approved
+# Escuchar y aprobar las seis tomas.
+bash voice-studio.sh assemble --approved
+```
+
+Setup es la fase que instala dependencias en .venv y descarga pesos con confirmación. Design/synthesize usan models/design y models/base locales; conservan WAV existentes. Si una referencia o toma no convence, guardar la anterior fuera de la carpeta takes antes de regenerar. La ruta de generación neuronal es provisional y debe validarse en Mac real. Si una toma no cabe con tempo <=1.12x, el ensamblador se detiene. Para iterar mezcla sin sobrescribir: `bash voice-studio.sh assemble --approved --output resultado-v3b`.
+
+Salida: resultado-v3/character-studio-v3.mp4, voice-v3.wav, dialogue-stem.wav, ambience-stem.wav, voice-props.json y qa.json. La cama de lluvia y acentos se sintetiza proceduralmente; el audio anterior del video se sustituye, no se mezcla con diálogos duplicados. El portátil verifica que el hash de video no cambie, 360 frames y duración de audio próxima a 12 s. No modifica la boca en el MP4 copiado. Para render con boca, copiar voice-v3.wav a `public/brands/axl-rivera/projects/character-studio-pilot/voice-local/voice-v3.wav` y utilizar voice-props.json con la composición del repositorio. El WAV y los props no deben versionarse.
+
+Reporte incluido qa-prueba-local.json (fixture eSpeak, no Qwen): 360 frames, 30 fps, audio 12 s a 48 kHz, pico de muestra -1.94 dBFS, seis tomas. No confundir con el pico -2.78 dBFS de la prueba anterior del ensamblador de repositorio: corresponden a mezclas distintas. No se midió true peak ni loudness integrado. `phoneme_alignment=false`, `mlx_inference_tested=false`.
+
+## Registro de decisiones y continuidad
+
+| Hito | Commit de referencia / evidencia | Aprobación / estado |
+| --- | --- | --- |
+| V1: motor, cámaras, escenario y composición de 15 s | [ebc1055](https://github.com/axlriveras/MotionStudio/commit/ebc105525bbac837ae5f56c0304f5e93f90fbd7d) | Prueba alternativa parcial; el usuario pidió mayor fluidez y velocidad. |
+| Corrección de visor, skyline y encuadres | [2c6406f](https://github.com/axlriveras/MotionStudio/commit/2c6406f3b7efe41870a611a539a619ffdb8c31e7) | Cambios en código; revisión nativa pendiente. |
+| V2: animación a 12 s / 30 FPS, actuación y tests | [4e950eb](https://github.com/axlriveras/MotionStudio/commit/4e950eba38f083c3accfb9fc0d7a11809e3d0c55) | Usuario aprobó con entusiasmo la previsualización alternativa con audio provisional. Mantener montaje y diseño. |
+| V3: props de audio, perfiles, visemas opcionales y flujo local | [a967172](https://github.com/axlriveras/MotionStudio/commit/a9671721587a0190bf506f5ce9c959446fbd9177) | Implementado; audición provisional disponible; voz neuronal no aprobada. |
+| V3.1: diagnóstico y Piper | [a28071a](https://github.com/axlriveras/MotionStudio/commit/a28071ad2b1593688f0a6a520f8fdb74695c76a8) | Implementado; test de síntesis pendiente; no usar candidatos para uso comercial sin aclarar derechos. |
+| V3.2: portátil Qwen 4bit | ZIP y hashes arriba | Entregado y verificado estructuralmente; instalación/generación real pendiente. |
+
+## Ledger de planos (V2 aprobada, 30 FPS)
+
+Fuente de intervalos: shot-plan.json y dialogue.json. Fin exclusivo.
+
+| Plano | Frames | Tiempo | Intención / actuación |
+| --- | --- | --- | --- |
+| establish | [0,48) | 0.00–1.60 s | Presentación de oficina, Luma y lluvia; push de cámara. |
+| luma | [48,114) | 1.60–3.80 s | Curiosidad, mirada y gesto rápido. |
+| nox-entry | [114,180) | 3.80–6.00 s | Salto de Nox (114–134), ápice 124, contacto 134, reacción de Luma. |
+| reaction | [180,270) | 6.00–9.00 s | Intercambio de miradas y gestos. |
+| payoff | [270,360) | 9.00–12.00 s | Plano grupal, entusiasmo, rebotes y pausa final. |
+
+Guion exacto, sin reescritura:
+
+| ID | Hablante | Frames | Tiempo | Diálogo | Intención vocal propuesta |
+| --- | --- | --- | --- | --- | --- |
+| 01 | Luma | [53,106) | 1.77–3.53 s | ¿Escuchaste eso? | Curiosa, ligero ascenso interrogativo. |
+| 02 | Nox | [137,176) | 4.57–5.87 s | ¡Una nueva idea! | Entrada entusiasta, sorpresa. |
+| 03 | Luma | [184,231) | 6.13–7.70 s | ¿La hacemos realidad? | Complicidad e iniciativa. |
+| 04 | Nox | [234,268) | 7.80–8.93 s | ¡Por supuesto! | Seguro, respuesta inmediata. |
+| 05 | Ambos | [280,329) | 9.33–10.97 s | ¡A trabajar! | Cierre enérgico; dos tomas independientes. |
+
+Los tiempos son ventanas del montaje, no timestamps fonéticos medidos.
+
+## Cierre y siguiente acción
+
+- [x] Código y documentación de los motores, piloto y flujos de voz en la rama.
+- [x] Baseline alternativo V2 aprobado por el usuario y auditado mediante hash.
+- [x] Audición V3 sin recodificar la imagen.
+- [x] Paquete portátil con guía e informe de prueba entregado.
+- [ ] Ejecutar setup en Mac compatible (con consentimiento de descarga) y registrar entorno.
+- [ ] Diseñar y escuchar las dos referencias neuronales originales; cotejar transcripciones y aprobar ambas.
+- [ ] Sintetizar y escuchar seis tomas; regrabar las que no encajen; aprobar mezcla.
+- [ ] Revisar audición neuronal MP4 conservando la imagen V2.
+- [ ] Ejecutar typecheck, pruebas completas, render 3D nativo de la composición y QA de cortes y contacto. Los tests de curvas y boca se reportaron aprobados en sesiones anteriores; no equivalen a verificación de todo el proyecto.
+- [ ] Obtener alineación fonética real, renderizar la boca con props y comprobar sincronía/lectura/expresiones. Medir audio final y aprobar entrega.
+- [ ] Revisar derechos, versiones y coste real de operación antes de uso comercial; sólo integrar main mediante PR autorizado.
+
+**No se han activado workflows, llamadas pagadas ni cambios de dependencias npm para esta producción. No se ha verificado la calidad de Qwen ni Piper.** Preservar las ramas de otras producciones. La prioridad siguiente es escuchar voces reales, no añadir otro motor o rediseñar el video.
