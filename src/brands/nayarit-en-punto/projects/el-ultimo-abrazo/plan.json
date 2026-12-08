@@ -10,7 +10,7 @@
       "from": 0,
       "end": 240,
       "purpose": "TEPIC, NAYARIT",
-      "visual": "Tablero físico de investigación, foco colgante, cámara acercándose a los recortes y ficha de hallazgo. Hilos tensados con puntos de anclaje; pasan por detrás del papel.",
+      "visual": "Plano general del tablero 3D durante 4 s y corte a detalle del hallazgo durante 4 s. Recorte editorial de prensa sin vivienda simulada, foco y cuerdas de la cronología.",
       "kind": "document",
       "move": "parallax",
       "assets": [
@@ -24,7 +24,7 @@
       "subtitle": "Una pareja, sin vida y abrazada",
       "narration": "En Tepic, Nayarit, una pareja de origen alemán fue encontrada muerta y abrazada dentro de su propia casa.",
       "source": "Nayarit.tv · 4 nov 2026",
-      "intentionalRepeat": "Continuidad de una única apertura de 18 segundos.",
+      "intentionalRepeat": "Dos encuadres motivados de un mismo tablero, no desplazamiento continuo por 18 s.",
       "holdReason": "Movimiento continuo con cambios de foco y recorte de cámara."
     },
     {
@@ -32,15 +32,15 @@
       "from": 240,
       "end": 540,
       "purpose": "12 DÍAS",
-      "visual": "Continuación del recorrido: acercamiento a indicios y calendario de doce marcas, sin confundir ausencia con fecha de fallecimiento.",
-      "kind": "detail",
-      "move": "pan-right",
+      "visual": "Detalle de indicios durante 4 s; corte a pausa de tipografía y 12 marcas de ausencia durante 6 s, sin asignar fechas de fallecimiento.",
+      "kind": "collage",
+      "move": "cut",
       "assets": [],
       "title": "12 DÍAS",
       "subtitle": "de ausencia",
       "narration": "No había señales de robo. No había indicios de una entrada forzada. Y durante casi doce días, sus vecinos no habían vuelto a verlos.",
       "source": "Nayarit Noticias · 4 nov; Sentido Común · 10 nov",
-      "holdReason": "Movimiento continuo con cambios de foco y recorte de cámara.",
+      "holdReason": "Dos tratamientos, indicios y pausa de ausencia, con sincronización aproximada de la voz guía.",
       "intentionalRepeat": "Continuidad de una única apertura de 18 segundos."
     },
     {
@@ -130,16 +130,15 @@
       "from": 1470,
       "end": 1770,
       "purpose": "SIN SEÑALES",
-      "visual": "Regreso al tablero y detalle de la ficha de indicios.",
+      "visual": "Documento editorial independiente con tres datos reportados; no acta ni prueba. No regresar al tablero en este segmento.",
       "kind": "document",
-      "move": "push",
+      "move": "pan-left",
       "assets": [],
       "title": "SIN SEÑALES",
       "subtitle": "de saqueo o ingreso forzado",
       "narration": "Sus documentos y pertenencias permanecían dentro de la vivienda. No había señales evidentes de saqueo ni indicios de que alguien hubiera ingresado por la fuerza.",
       "source": "Sentido Común · 10 nov 2026",
-      "holdReason": "Lectura y locución de una frase larga; revisar tras grabar.",
-      "intentionalRepeat": "Retorno intencional al tablero, solo dos veces tras la apertura."
+      "holdReason": "Lectura y locución de una frase larga; revisar tras grabar."
     },
     {
       "id": "pregunta",
@@ -265,7 +264,7 @@
       "from": 3210,
       "end": 3390,
       "purpose": "DOS PERSONAS",
-      "visual": "Retorno final a plano general del tablero con ficha de causa actualizada.",
+      "visual": "Único retorno al tablero al final; cámara en retroceso, causa informada en ficha actualizada.",
       "kind": "wide",
       "move": "pull",
       "assets": [],
@@ -273,7 +272,7 @@
       "subtitle": "Una casa. Doce días de ausencia.",
       "narration": "Dos personas. Una casa. Doce días de ausencia. Una misma causa de muerte.",
       "source": "Nayarit Noticias · 4 nov; Sentido Común · 10 nov",
-      "intentionalRepeat": "Retorno intencional al tablero, solo dos veces tras la apertura."
+      "intentionalRepeat": "Única vuelta al escenario de apertura para el cierre."
     },
     {
       "id": "cierre-umbral",
