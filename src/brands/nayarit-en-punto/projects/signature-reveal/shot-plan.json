@@ -3,18 +3,18 @@
   "brand": "nayarit-en-punto",
   "project": "signature-reveal",
   "fps": 30,
-  "durationFrames": 150,
+  "durationFrames": 210,
   "shots": [
     {
       "id": "signature",
       "from": 0,
-      "end": 150,
+      "end": 210,
       "purpose": "Firma audiovisual de marca, en un solo movimiento.",
-      "visual": "Logo en metal grafito y plata sobre negro de estudio; retroceso de cámara 2.5D, reflejo especular recortado por el alfa original y cierre frontal sin placa ni recuadro.",
-      "kind": "macro",
-      "move": "pull",
+      "visual": "Amanecer sobre esfera planetaria ficticia, atmósfera azul y luz cálida; la cámara se aleja y el logo entra en perspectiva desde el lateral, con profundidad y cierre frontal.",
+      "kind": "3d",
+      "move": "orbit",
       "assets": [],
-      "holdReason": "Últimos 46 frames con encuadre y luz estabilizados para lectura.",
+      "holdReason": "El logo permanece legible durante el último segundo; el planeta continúa girando muy sutilmente.",
       "sharedIdentityAssets": [
         {
           "path": "public/brands/nayarit-en-punto/identity/logo-black.png",
