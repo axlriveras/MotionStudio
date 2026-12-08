@@ -219,7 +219,7 @@ const Status:FC<{p:number}>=({p})=><>
   {y:836,date:'07 DIC',title:'Corte editorial',detail:'Sin resolución pública localizada.'}
  ].map((v,i)=><g key={v.date} opacity={smooth((p-i*.16)*4)}>
   <circle cx="92" cy={v.y-10} r="11" fill="#161a15" stroke={i===2?C.red:C.gold} strokeWidth="2.5"/>
-  <Label x={133} y={v.y-40} size={17}>{v.date} 2026</Label>
+  <Label x={133} y={v.y-40} size={17}>{v.date+' 2026'}</Label>
   <Head x={133} y={v.y+12} size={42}>{v.title}</Head>
   <Text x={133} y={v.y+51} size={22} color={C.muted}>{v.detail}</Text>
  </g>)}
