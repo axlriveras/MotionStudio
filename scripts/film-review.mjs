@@ -6,7 +6,8 @@ import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const npm=process.platform==='win32'?'npm.cmd':'npm';
 function ff(args){
-  const r=spawnSync(npm,['run','--silent','media:ffmpeg','--',...args],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,timeout:600000});
+  const external=process.env.FILM_REVIEW_FFMPEG;
+  const r=spawnSync(external||npm,external?args:['run','--silent','media:ffmpeg','--',...args],{cwd:root,encoding:'utf8',maxBuffer:32*1024*1024,timeout:600000});
   return {ok:r.status===0&&!r.error,log:[r.stdout,r.stderr,r.error?.message].filter(Boolean).join('\n')};
 }
 try{
@@ -29,6 +30,6 @@ try{
     const ok=r.ok&&(name!=='contact-sheet'||existsSync(join(dest,'contact-sheet.jpg')));
     return {name,status:ok?'completed':'not-verified',findings:name==='contact-sheet'?[]:Array.from(r.log.matchAll(new RegExp(pattern.source,'g')),m=>m[0]).slice(-100),...(!ok?{reason:r.log.slice(-1500)}:{})};
   });
-  console.log(JSON.stringify({input:src,output:dest,checks:results,notes:['La hoja contiene hasta 16 fotogramas espaciados 3 s, no todo el video. Inspeccionar también inicio, cortes, final y audio completo.','Los detectores marcan candidatos; no prueban defectos semánticos ni calidad subjetiva. No aprobar QA solo por este reporte.']},null,2));
+  console.log(JSON.stringify({input:src,output:dest,ffmpeg:process.env.FILM_REVIEW_FFMPEG||'remotion bundled',checks:results,notes:['La hoja contiene hasta 16 fotogramas espaciados 3 s, no todo el video. Inspeccionar también inicio, cortes, final y audio completo.','Los detectores marcan candidatos; no prueban defectos semánticos ni calidad subjetiva. No aprobar QA solo por este reporte.']},null,2));
   if(results.some(x=>x.status==='not-verified'))process.exitCode=1;
 }catch(e){console.error(e.message);process.exitCode=1;}
