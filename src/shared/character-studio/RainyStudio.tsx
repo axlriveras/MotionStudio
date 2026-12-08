@@ -10,8 +10,8 @@ export function RainyStudio(){
   const frame=useCurrentFrame(), {fps}=useVideoConfig();
   const time=frame/fps;
   const buildings=useMemo(()=>Array.from({length:19},(_,i)=>({
-    x:-4.5+i*.49, w:.37+seed('width'+i)*.22, h:1.25+seed('height'+i)*2.5,
-    z:-3.5-seed('depth'+i)*1.7, color:['#131b39','#1d2443','#282749','#192940'][i%4],
+    x:-4.5+i*.49, w:.37+seed('width'+i)*.22, h:2.8+seed('height'+i)*2.5,
+    z:-3.5-seed('depth'+i)*1.7, color:['#292b47','#30304d','#252940','#34314a'][i%4],
   })),[]);
   const drops=useMemo(()=>Array.from({length:95},(_,i)=>({
     x:-3.8+seed('rx'+i)*7.6, y:seed('ry'+i)*4,
@@ -52,7 +52,7 @@ export function RainyStudio(){
     {/* Wide desk with a darker fascia. */}
     <RoundedProp size={[8,.23,4.2]} position={[0,-.125,-.36]} color="#64434a" radius={.08} outline={false}/>
     <RoundedProp size={[8,.065,4.16]} position={[0,-.025,-.36]} color="#9a6951" radius={.025} outline={false}/>
-    <RoundedProp size={[3.3,.035,1.68]} position={[0,.035,.18]} color="#35324a" radius={.018} outline={false}/>
+    <RoundedProp size={[3.6,.035,1.68]} position={[0,.035,.18]} color="#35324a" radius={.018} outline={false}/>
     {Array.from({length:22},(_,i)=><mesh key={i} position={[0,.012,-2.30+i*.18]} rotation={[-Math.PI/2,0,0]}>
       <planeGeometry args={[7.8,.006]}/><meshBasicMaterial color="#573b40" transparent opacity={.24}/>
     </mesh>)}
