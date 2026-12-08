@@ -1,3 +1,4 @@
+import {assembleMultipolygon} from './geo-multipolygon.mjs';
 /** ODbL source conversion; fixture tests do not assert real coverage. */
 export function convertOverpass(raw, origin, endpoint="offline Overpass JSON") {
   if(!Array.isArray(raw?.elements)||!Array.isArray(origin)||origin.length!==2||!origin.every(Number.isFinite)||Math.abs(origin[0])>180||Math.abs(origin[1])>=85)throw Error("Expected Overpass elements and valid lon/lat");
@@ -25,21 +26,39 @@ export function convertOverpass(raw, origin, endpoint="offline Overpass JSON") {
   const metre=v=>{const m=String(v??"").trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*(?:m)?$/i);return m?Number(m[1]):NaN;};
   const buildings=[],roads=[],parks=[],trees=[];let skippedRelations=0,skippedInvalid=0,estimatedHeights=0;
   const colors=["#e1c2a1","#e9ddc9","#d1a182","#e8e3d6","#c8c5b9","#efd6a1"];
-  for(const e of raw.elements){
+  // Process relations first. Suppress only duplicate polygon member ways with a matching feature class.
+  const handled=new Set(), prepared=[];
+  const category=t=>t?.building&&t.building!=="no"?"building":t?.leisure==="park"||t?.leisure==="garden"||t?.landuse==="grass"?"park":null;
+  for(const e of raw.elements.filter(e=>e.type==="relation")){
+    const t=e.tags??{}, cat=category(t);
+    if(!cat||t.type!=="multipolygon"){skippedRelations++;continue;}
+    try{
+      const rings=assembleMultipolygon(e.members).map(poly=>poly.map(r=>ring(r)[0]));
+      prepared.push({...e,localPolygons:rings});
+      for(const m of e.members)if(m.type==="way")handled.add(cat+"/"+m.ref);
+    }catch{skippedRelations++;}
+  }
+  for(const e of [...prepared,...raw.elements.filter(e=>e.type!=="relation")]){
+    if(e.type==="way"&&handled.has(category(e.tags)+"/"+e.id)&&!e.tags?.highway)continue;
     const t=e.tags??{};
     try{
-      if(e.type==="relation"){skippedRelations++;continue;}
       if(e.type==="node"&&t.natural==="tree"){trees.push(project(e));continue;}
-      if(e.type!=="way")continue;
+      if(e.type!=="way"&&e.type!=="relation")continue;
+      const polygonParts=()=>e.localPolygons??[ring(e.geometry)];
+      const sourceId=e.type+"/"+e.id;
+      const colorValue=value=>/^#[0-9a-f]{6}$/i.test(String(value??""))?String(value):null;
       if(t.building&&t.building!=="no"){
-        const rings=ring(e.geometry), h=metre(t.height), lev=Number(t["building:levels"]);
+        const h=metre(t.height), lev=Number(t["building:levels"]);
         const measured=h>=2&&h<=150,fromLevels=!measured&&Number.isFinite(lev)&&lev>=1&&lev<=50;
-        if(!measured)estimatedHeights++;
-        buildings.push({rings,height:measured?h:fromLevels?lev*3:6,heightSource:measured?"osm-height":fromLevels?"osm-levels-estimate":"default-estimate",sourceId:"way/"+e.id,name:t.name??"",roofShape:t["roof:shape"]??"unknown",color:colors[Math.abs(Number(e.id))%colors.length]??colors[0]});
+        for(const rings of polygonParts()){
+          if(!measured)estimatedHeights++;
+          const wall=colorValue(t["building:colour"]),roof=colorValue(t["roof:colour"]);
+          buildings.push({rings,height:measured?h:fromLevels?lev*3:6,heightSource:measured?"osm-height":fromLevels?"osm-levels-estimate":"default-estimate",sourceId,name:t.name??"",buildingType:t.building,historic:t.historic??"",roofShape:t["roof:shape"]??"unknown",roofColor:roof??"#aaa69c",roofColorSource:roof?"osm-tag":"estimate",color:wall??colors[Math.abs(Number(e.id))%colors.length]??colors[0],colorSource:wall?"osm-tag":"estimate"});
+        }
       } else if(t.highway&&!["proposed","construction","abandoned","raceway"].includes(t.highway)&&t.area!=="yes"){
         const measured=metre(t.width), pedestrian=["footway","path","pedestrian","steps","cycleway"].includes(t.highway);
         roads.push({points:path(e.geometry),width:measured>=1&&measured<=35?measured:pedestrian?2.5:["primary","secondary","tertiary"].includes(t.highway)?10:6,widthSource:measured>=1&&measured<=35?"osm-width":"estimated",sourceId:"way/"+e.id,name:t.name??"",highway:t.highway,access:t.access??"",foot:t.foot??"",layer:t.layer??"0",bridge:t.bridge??"",tunnel:t.tunnel??""});
-      } else if(t.leisure==="park"||t.landuse==="grass"||t.leisure==="garden"){parks.push(ring(e.geometry));}
+      } else if(t.leisure==="park"||t.landuse==="grass"||t.leisure==="garden"){parks.push(...polygonParts());}
     }catch{skippedInvalid++;}
   }
   if(!buildings.length||!roads.length)throw Error("No mapped buildings and roads; refusing to substitute a synthetic city");

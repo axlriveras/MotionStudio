@@ -2,7 +2,7 @@
 export type Point = [number,number];
 export type Vec3 = [number,number,number];
 export type Polygon = Point[][];
-export type Building = {rings:Polygon;height:number;color:string;sourceId?:string;name?:string;heightSource?:string;roofShape?:string};
+export type Building = {rings:Polygon;height:number;color:string;sourceId?:string;name?:string;heightSource?:string;roofShape?:string;roofColor?:string;roofColorSource?:string;colorSource?:string;buildingType?:string;historic?:string};
 export type Road = {points:Point[];width:number;sourceId?:string;name?:string;widthSource?:string;highway?:string};
 export type GeoData = {
   kind:'illustrative'|'geographic';

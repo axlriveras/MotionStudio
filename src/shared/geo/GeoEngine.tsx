@@ -26,11 +26,11 @@ function shapeFor(rings:Polygon){
   });
   return shape;
 }
-function Surface({rings,color,height=0,y=0}:{rings:Polygon;color:string;height?:number;y?:number}){
+function Surface({rings,color,height=0,y=0,roofColor,realistic=false}:{rings:Polygon;color:string;height?:number;y?:number;roofColor?:string;realistic?:boolean}){
   const shape=useMemo(()=>shapeFor(rings),[rings]);
-  return <mesh rotation={[-Math.PI/2,0,0]} position={[0,y,0]}>
+  return <mesh rotation={[-Math.PI/2,0,0]} position={[0,y,0]} castShadow={realistic&&height>0} receiveShadow={realistic}>
     {height>0?<extrudeGeometry args={[shape,{depth:height,bevelEnabled:false}]}/>:<shapeGeometry args={[shape]}/>}
-    <meshStandardMaterial color={color} roughness={.95} side={DoubleSide}/>
+    {realistic&&height>0?<><meshStandardMaterial attach="material-0" color={roofColor??'#aaa69c'} roughness={.94} side={DoubleSide}/><meshStandardMaterial attach="material-1" color={color} roughness={.89} side={DoubleSide}/></>:<meshStandardMaterial color={color} roughness={.95} side={DoubleSide}/>}
   </mesh>;
 }
 function Strip({points,width,color,y=.12}:{points:Point[];width:number;color:string;y?:number}){
@@ -64,23 +64,24 @@ function Kiosk({point}:{point:Point}){
     <Octagon radius={2.2} top={.2} height={2.6} y={16.43} color="#e8ecea"/>
   </group>;
 }
-export function GeoEngine({data,architectural=false}:{data:GeoData;architectural?:boolean}){
+export function GeoEngine({data,architectural=false,realistic=false}:{data:GeoData;architectural?:boolean;realistic?:boolean}){
   const frame=useCurrentFrame(),{fps,durationInFrames,width,height}=useVideoConfig();
   const pose=cameraPose(data,frame,fps,durationInFrames),{sample,t}=pose;
   const [x0,z0,x1,z1]=data.bounds;
+  const span=Math.max(80,x1-x0,z1-z0);
   const osm=data.kind==='geographic'&&data.attribution.includes('OpenStreetMap');
   return <AbsoluteFill style={{background:'#e7ebe6',fontFamily:'Arial, sans-serif',color:'#1b2c2d'}}>
-    <ThreeCanvas width={width} height={height} camera={{position:pose.eye,fov:39,near:.5,far:30000}} gl={{antialias:true}} style={{background:'#e7ebe6'}}>
+    <ThreeCanvas shadows={realistic} width={width} height={height} camera={{position:pose.eye,fov:39,near:.5,far:30000}} gl={{antialias:true}} style={{background:'#e7ebe6'}}>
       <CameraRig eye={pose.eye} target={pose.target}/>
-      <hemisphereLight color="#ffffff" groundColor="#c6ccba" intensity={2.05}/>
-      <directionalLight position={[-180,320,160]} color="#fff5dd" intensity={architectural?2.8:2.3}/>
-      <mesh position={[(x0+x1)/2,-.12,(z0+z1)/2]}><boxGeometry args={[x1-x0,.2,z1-z0]}/><meshStandardMaterial color="#dce2d7" roughness={1}/></mesh>
+      <hemisphereLight color="#eff6ff" groundColor="#b7aa91" intensity={realistic?.95:2.05}/>
+      <directionalLight position={realistic?[-span*.45,span*.8,span*.35]:[-180,320,160]} color="#fff5dd" intensity={architectural?2.8:2.3} castShadow={realistic} shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-span*.8} shadow-camera-right={span*.8} shadow-camera-top={span*.8} shadow-camera-bottom={-span*.8} shadow-camera-near={.5} shadow-camera-far={span*3} shadow-bias={-.0001}/>
+      <mesh position={[(x0+x1)/2,-.12,(z0+z1)/2]} receiveShadow={realistic}><boxGeometry args={[x1-x0,.2,z1-z0]}/><meshStandardMaterial color="#dce2d7" roughness={1}/></mesh>
       {architectural&&data.roads.map((r,i)=><Strip key={'curb'+i} points={r.points} width={r.width+2.6} color="#d4cabb" y={.015}/>)}
       {data.roads.map((r,i)=><Strip key={i} points={r.points} width={r.width} color="#bcc5c3" y={.05}/>)}
       {architectural&&data.kind==='illustrative'&&<Surface rings={rectangle(data.destination[0],data.destination[1],69,69)} color="#ddd4c0" y={.13}/>}
       {data.parks.map((r,i)=><Surface key={i} rings={r} color="#a1bf87" y={.16}/>)}
-      {data.buildings.map((b,i)=><Surface key={i} rings={b.rings} color={b.color} height={b.height} y={.1}/>)}
-      {architectural&&<FacadeDetails buildings={data.buildings}/>}
+      {data.buildings.map((b,i)=><Surface key={i} rings={b.rings} color={b.color} height={b.height} y={.1} roofColor={b.roofColor} realistic={realistic}/>)}
+      {architectural&&<FacadeDetails buildings={realistic?data.buildings.filter(b=>!b.historic&&!['church','chapel','cathedral','temple','mosque'].includes(b.buildingType??'')):data.buildings}/>}
       {data.trees.map((p,i)=><Tree key={i} point={p}/>)}
       {data.kind==='illustrative'&&(architectural?<InterpretiveKiosk point={data.destination}/>:<Kiosk point={data.destination}/>)}
       <Strip points={data.route} width={4.5} color="#f8fbfc" y={.28}/>

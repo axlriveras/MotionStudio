@@ -1,0 +1,54 @@
+{
+  "origin": [
+    -104.36935,
+    21.03569
+  ],
+  "crs": "EPSG:4326",
+  "note": "Published reference coordinates; not surveyed building footprints. The SIC map marker is not a measured kiosk center.",
+  "sources": [
+    {
+      "id": "kiosk-catalog",
+      "name": "Quiosco de la Plaza",
+      "coordinate": [
+        -104.36935,
+        21.03569
+      ],
+      "kind": "catalog-marker",
+      "source": "https://sic.gob.mx/ficha.php?table=monumento_icahe&table_id=2512",
+      "note": "Coordinates from the official record's Google Maps link: https://www.google.com/maps?q=21.035690000000000%2C-104.369350000000000"
+    },
+    {
+      "id": "townhall",
+      "name": "Presidencia Municipal",
+      "coordinate": [
+        -104.36896,
+        21.03505
+      ],
+      "kind": "osm-node",
+      "source": "https://mapcarta.com/es/N1655542090",
+      "sourceId": "node/1655542090"
+    },
+    {
+      "id": "church",
+      "name": "Santo Santiago",
+      "coordinate": [
+        -104.36806,
+        21.03536
+      ],
+      "kind": "osm-node",
+      "source": "https://mapcarta.com/es/N330593107",
+      "sourceId": "node/330593107"
+    },
+    {
+      "id": "photo",
+      "name": "Punto de cámara (2017)",
+      "coordinate": [
+        -104.368832,
+        21.035118
+      ],
+      "kind": "photo-position",
+      "source": "https://commons.wikimedia.org/wiki/File:Plaza_principal_Ixtl%C3%A1n_del_R%C3%ADo_Nayarit.jpg",
+      "note": "Not the kiosk location; no photograph reused."
+    }
+  ]
+}
