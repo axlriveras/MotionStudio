@@ -37,7 +37,7 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 
 ## Decisiones de arquitectura
 
-- Remotion y extensiones oficiales a 4.0.543; React y React DOM 19.2.0; TypeScript ~5.9.3. Las versiones exactas resueltas están en package-lock.json.
+- Remotion y extensiones oficiales a 4.0.549; React y React DOM 19.2.0; TypeScript ~5.9.3. Las versiones exactas resueltas están en package-lock.json.
 - FFmpeg/FFprobe suministrados por Remotion; sin instalación independiente para el flujo ordinario.
 - SVG/CSS/React para gráficos base; no se necesita D3 para los componentes implementados.
 - El framework es una biblioteca reutilizable, no una plantilla estética universal: cada marca conserva su dirección visual y activos.
@@ -52,4 +52,9 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - [Mantenimiento, ramas y evidencias](maintenance.md).
 - [Nayarit en Punto](brands/nayarit-en-punto/README.md), [Axl Rivera](brands/axl-rivera/README.md) y [Stay See](brands/stay-see/README.md).
 
-El estudio se conserva vacío hasta una producción real. Los renders de prueba son efímeros y no se publican ni registran en Studio.
+La rama main conserva el registro vacío. En la rama experimental feat/character-studio-pilot existe la composición solicitada ARCharacterStudioPilot. Los renders de prueba no se versionan.
+
+## Módulos experimentales de animación y voz
+
+- [Character Studio + Voice Studio](character-voice-studio.md): guía reutilizable de arquitectura, animación determinista, audio neuronal local, visemas y control de calidad.
+- [Piloto Axl Rivera — Luma y Nox](brands/axl-rivera/character-studio-pilot.md): fuente de continuidad, evidencias y estado de la producción. Leer antes de modificar el piloto; preservar la V2 visual aprobada.
