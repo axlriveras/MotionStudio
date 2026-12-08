@@ -6,11 +6,11 @@ import {RainyStudio} from '../../../../shared/character-studio/RainyStudio';
 
 export const PILOT_FRAMES=450;
 const SHOTS:readonly Shot[]=[
-  {id:'establish',from:0,end:75,eye:[2.0,2.30,6.25],eyeEnd:[1.10,1.96,5.82],target:[-.38,1.08,-.38],targetEnd:[-.56,.88,.07],fov:42},
-  {id:'luma',from:75,end:165,eye:[-.48,1.55,3.35],eyeEnd:[-.61,1.45,3.05],target:[-.76,.80,.40],targetEnd:[-.76,.85,.42],fov:44},
-  {id:'nox-entry',from:165,end:255,eye:[1.72,1.78,5.65],eyeEnd:[1.00,1.56,4.65],target:[.45,.87,.32],targetEnd:[.76,.88,.35],fov:44},
-  {id:'reaction',from:255,end:360,eye:[.18,1.80,6.4],eyeEnd:[.18,1.80,6.4],target:[.04,.88,.13],targetEnd:[.04,.88,.13],fov:45},
-  {id:'payoff',from:360,end:450,eye:[-.22,1.95,6.90],eyeEnd:[-.14,1.78,6.35],target:[.02,.98,.08],targetEnd:[.02,.89,.10],fov:44},
+  {id:'establish',from:0,end:75,eye:[1.2,2.1,6.2],eyeEnd:[.65,1.82,5.65],target:[-.69,1.05,-.1],targetEnd:[-.80,.95,.18],fov:43},
+  {id:'luma',from:75,end:165,eye:[-.42,1.45,4.30],eyeEnd:[-.55,1.42,4.15],target:[-.75,.84,.40],targetEnd:[-.75,.84,.42],fov:48},
+  {id:'nox-entry',from:165,end:255,eye:[1.45,1.85,6.5],eyeEnd:[.75,1.58,5.6],target:[.40,.86,.30],targetEnd:[.63,.88,.30],fov:46},
+  {id:'reaction',from:255,end:360,eye:[.10,1.90,7.65],eyeEnd:[.10,1.90,7.65],target:[0,1.04,.12],targetEnd:[0,1.04,.12],fov:47},
+  {id:'payoff',from:360,end:450,eye:[-.25,2.12,8.05],eyeEnd:[-.14,1.90,7.5],target:[0,1.1,.08],targetEnd:[0,1.02,.10],fov:47},
 ];
 type Cue={from:number;end:number;speaker:'Luma'|'Nox'|'Both';text:string;highlight:string};
 const CUES:readonly Cue[]=[
@@ -39,14 +39,14 @@ export function CharacterStudioPilot(){
   const lumaMood:Mood=frame<75?'neutral':frame<165?'curious':frame<200?'surprised':frame<255?'curious':frame<320?'neutral':'happy';
   const noxMood:Mood=frame<200?'surprised':frame<255?'happy':frame<321?'curious':'happy';
   const noxHop=frame<165?0:pulse(frame,165,193);
-  const noxX=move(frame,165,193,2.42,.78);
+  const noxX=move(frame,165,193,2.42,.87);
   const lumaGesture=.50*pulse(frame,84,151)+.8*pulse(frame,266,311)+.56*pulse(frame,369,416);
   const noxGesture=.72*pulse(frame,198,246)+.68*pulse(frame,322,353)+.54*pulse(frame,370,422);
   return <AbsoluteFill style={{backgroundColor:'#14162c'}}>
     <ThreeCanvas width={width} height={height} camera={{position:[0,2,6],fov:42,near:.05,far:40}} gl={{antialias:true,alpha:false}} style={{background:'#15172c'}}>
       <CameraDirector shots={SHOTS}/>
       <RainyStudio/>
-      <CharacterEngine design={LUMA} position={[-.76,.052,.37]} performance={{
+      <CharacterEngine design={LUMA} position={[-.82,.052,.37]} performance={{
         mood:lumaMood,speaking:speaking('Luma'),gesture:lumaGesture,gaze:frame<75?0:frame<320?.8:0,
         yaw:frame<165?move(frame,100,155,0,.13):move(frame,165,200,.13,.24)-move(frame,340,360,0,.20),
         entrance:1,hop:.3*pulse(frame,175,192)+.45*pulse(frame,370,399)
