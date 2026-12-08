@@ -1,4 +1,5 @@
 import {useMemo} from 'react';
+import type {MouthPose} from './voice';
 import {interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {BackSide, DataTexture, NearestFilter, RedFormat, UnsignedByteType} from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -14,6 +15,7 @@ export type Performance = {
   yaw: number; entrance: number; hop?: number;
   /** Signed stretch: positive elongates; negative compresses around the planted base. */
   stretch?: number; lean?: number; nod?: number; armSwing?: number; antennaDrag?: number;
+  mouth?: MouthPose;
 };
 
 export const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
@@ -69,7 +71,7 @@ export function CharacterEngine({design,position,scale=1,performance,phase=0}:{
   design:CharacterDesign;position:Vec3;scale?:number;performance:Performance;phase?:number;
 }){
   const frame=useCurrentFrame(); const {fps}=useVideoConfig();
-  const time=frame/fps, {mood,speaking,gesture,gaze,yaw,entrance,hop=0,stretch=0,lean=0,nod=0,armSwing=0,antennaDrag=0}=performance;
+  const time=frame/fps, {mood,speaking,gesture,gaze,yaw,entrance,hop=0,stretch=0,lean=0,nod=0,armSwing=0,antennaDrag=0,mouth}=performance;
   const appear=ease(entrance);
   const blinkAt=(frame+phase*37)%103;
   const blink=1-.96*pulse(blinkAt,82,87);
@@ -82,8 +84,8 @@ export function CharacterEngine({design,position,scale=1,performance,phase=0}:{
   const tilt=(mood==='curious'?.065:0)+Math.sin(time*3.1+phase)*.014+lean;
   // Viseme-like test motion is timed to caption cues, not recorded speech.
   const syllable=.5+.5*Math.sin(frame*.91+phase);
-  const mouthHeight=speaking ? .045+syllable*.095 : surprise?.12:.033;
-  const mouthWidth=speaking ? .10+syllable*.065 : surprise?.12:.14;
+  const mouthHeight=mouth?.height ?? (speaking ? .045+syllable*.095 : surprise?.12:.033);
+  const mouthWidth=mouth?.width ?? (speaking ? .10+syllable*.065 : surprise?.12:.14);
   const w=design.bodyWidth,h=design.bodyHeight;
   const handY=.52, shoulderX=w*.5+.045;
   return <group position={position} rotation={[0,yaw,0]} scale={scale}>
