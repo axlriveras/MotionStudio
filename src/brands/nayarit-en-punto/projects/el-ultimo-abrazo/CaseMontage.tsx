@@ -2,7 +2,7 @@ import type {FC,ReactNode} from 'react';
 import {AbsoluteFill,Img,staticFile,useCurrentFrame} from 'remotion';
 import {NEP_LOGO_PATH,NEP_LOGO_RATIO} from '../../identity/BrandLogo';
 
-export type MontageMode='fecha'|'identidad'|'abrazo'|'pregunta'|'fiscalia'|'causa'|'incognita'|'lineas'|'consulado'|'estado'|'cierre-pregunta'|'cierre';
+export type MontageMode='ausencia'|'indicios'|'fecha'|'identidad'|'abrazo'|'pregunta'|'fiscalia'|'causa'|'incognita'|'lineas'|'consulado'|'estado'|'cierre-pregunta'|'cierre';
 const W=720,H=1280;
 const C={black:'#111310',ink:'#25231d',paper:'#dfd1af',cream:'#f0e5cd',red:'#b54c3b',gold:'#c5aa76',muted:'#a59a84'};
 const serif='Georgia, Times New Roman, serif',mono='DejaVu Sans Mono, monospace',sans='Arial, DejaVu Sans, sans-serif';
@@ -32,6 +32,44 @@ const Source:FC<{text:string;dark?:boolean}>=({text,dark=false})=><Label x={52} 
 const Tag:FC<{text:string}>=({text})=><g><rect x="52" y="116" width="34" height="3" fill={C.red}/><Label x={98} y={124}>{text}</Label></g>;
 const Reveal:FC<{p:number;delay?:number;children:ReactNode;dy?:number}>=({p,delay=0,children,dy=12})=>{const q=smooth((p-delay)*4);return <g opacity={q} transform={'translate(0 '+((1-q)*dy)+')'}>{children}</g>;};
 
+// Restrained pause between investigation inserts: the marks express reported absence,
+// not individually established dates or the time of death.
+const Absence:FC<{p:number}>=({p})=><>
+ <Backdrop/>
+ <g transform={'translate(0 '+(12-16*p)+')'}>
+  <Label x={360} y={367} anchor="middle" size={16}>SEGÚN LOS VECINOS</Label>
+  <g opacity={smooth(p*4)}>
+   <Head x={360} y={463} size={37} anchor="middle" color={C.muted}>Casi</Head>
+   <Head x={360} y={622} size={147} anchor="middle">12</Head>
+   <Head x={360} y={688} size={49} anchor="middle">días</Head>
+  </g>
+  <g transform="translate(116 770)">
+   {Array.from({length:12},(_,i)=><path key={i} d={'M'+(i*43)+' 26l'+(9+(i%3)*2)+' -31'} fill="none" stroke={C.gold} strokeWidth="3" strokeLinecap="round" opacity={smooth((p-.09-i*.04)*6)*.76}/>)}
+  </g>
+  <Text x={360} y={872} anchor="middle" size={25} color={C.muted}>sin volver a verlos.</Text>
+  <Label x={360} y={965} anchor="middle" size={13}>NO ES UNA FECHA DE FALLECIMIENTO</Label>
+ </g>
+ <Source text="Referencia vecinal publicada · noviembre de 2026"/>
+</>;
+const ReportedClues:FC<{p:number}>=({p})=><>
+ <Backdrop warm desk/>
+ <Tag text="INDICIOS INFORMADOS"/>
+ <g transform={'translate('+(12-20*p)+' 0) rotate(-3 360 640)'}>
+  <Sheet x={65} y={287} w={595} h={652} angle={1} color="#e1d8c5">
+   <Label x={24} y={41} size={13} color="#804b3c">RESUMEN EDITORIAL · DECLARACIONES PÚBLICAS</Label>
+   <Rule x={24} y={64} w={547}/>
+   <Head x={24} y={143} size={41} color={C.ink}>Dentro de la vivienda</Head>
+   {['Documentos y pertenencias','Sin saqueo evidente','Sin ingreso forzado'].map((v,i)=><g key={v} opacity={smooth((p-i*.15)*4)}>
+    <rect x="26" y={204+i*98} width="17" height="17" fill="none" stroke="#9d5745" strokeWidth="1.5"/>
+    <Text x={61} y={226+i*98} color={C.ink} size={27} weight={i===0?400:700}>{v}</Text>
+    <Rule x={24} y={253+i*98} w={547}/>
+   </g>)}
+   <Label x={24} y={558} size={12} color="#6b5a42">NO ES UN ACTA NI UNA PRUEBA DEL CASO.</Label>
+  </Sheet>
+  <Tape x={485} y={276} angle={6} width={95}/><Clip x={600} y={287} angle={10}/>
+ </g>
+ <Source text="Sentido Común · 10 nov 2026"/>
+</>;
 const CalendarDate:FC<{p:number}>=({p})=><>
  <Backdrop warm desk/>
  <Tag text="FECHA DEL HALLAZGO"/>
@@ -247,7 +285,7 @@ const End:FC<{p:number}>=({p})=><>
 </>;
 export const CaseMontage:FC<{mode:MontageMode;duration:number;guide?:boolean}>=({mode,duration,guide})=>{
  const f=useCurrentFrame(),p=clamp(f/Math.max(1,duration-1));
- const content=mode==='fecha'?<CalendarDate p={p}/>:mode==='identidad'?<Identity p={p}/>:mode==='abrazo'?<Embrace p={p}/>:mode==='pregunta'?<Question p={p}/>:mode==='fiscalia'?<Press p={p}/>:mode==='causa'?<Cause p={p}/>:mode==='incognita'?<Circumstances p={p}/>:mode==='lineas'?<Hypotheses p={p}/>:mode==='consulado'?<Consular p={p}/>:mode==='estado'?<Status p={p}/>:mode==='cierre-pregunta'?<Question p={p} closing/>:<End p={p}/>;
+ const content=mode==='ausencia'?<Absence p={p}/>:mode==='indicios'?<ReportedClues p={p}/>:mode==='fecha'?<CalendarDate p={p}/>:mode==='identidad'?<Identity p={p}/>:mode==='abrazo'?<Embrace p={p}/>:mode==='pregunta'?<Question p={p}/>:mode==='fiscalia'?<Press p={p}/>:mode==='causa'?<Cause p={p}/>:mode==='incognita'?<Circumstances p={p}/>:mode==='lineas'?<Hypotheses p={p}/>:mode==='consulado'?<Consular p={p}/>:mode==='estado'?<Status p={p}/>:mode==='cierre-pregunta'?<Question p={p} closing/>:<End p={p}/>;
  return <AbsoluteFill style={{background:C.black}}><svg viewBox="0 0 720 1280" width="100%" height="100%">
  <defs>
   <radialGradient id="warm" cx=".45" cy=".43" r=".75"><stop stopColor="#453b29"/><stop offset=".65" stopColor="#24241b"/><stop offset="1" stopColor="#0c0e0d"/></radialGradient>
