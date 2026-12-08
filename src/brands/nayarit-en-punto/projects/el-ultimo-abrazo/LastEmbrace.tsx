@@ -4,6 +4,7 @@ import {NEP_LOGO_PATH,NEP_LOGO_RATIO} from '../../identity/BrandLogo';
 import {InvestigationBoard} from './InvestigationBoard';
 import {BoardThree} from './BoardThree';
 import {AtmosphereInsert,type AtmosphereMode} from './AtmosphereInsert';
+import {CharacterScenes,EditorialObserver,type CharacterMode} from './CharacterScenes';
 import {CaseMontage, type MontageMode} from './CaseMontage';
 import plan from './plan.json';
 
@@ -14,7 +15,7 @@ const CleanLogo:FC<{x:number;y:number;width:number}>=({x,y,width})=><foreignObje
 type Shot=(typeof plan.shots)[number];
 export const DURATION=plan.durationFrames;
 export const FPS=plan.fps;
-export type LastEmbraceProps={narrationSrc?:string;ambienceSrc?:string;guide?:boolean;cinematicPlates?:boolean;board3d?:boolean};
+export type LastEmbraceProps={narrationSrc?:string;ambienceSrc?:string;guide?:boolean;cinematicPlates?:boolean;board3d?:boolean;characters?:boolean};
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const ease=(x:number)=>1-Math.pow(1-clamp(x),3);
 const font='Arial, DejaVu Sans, sans-serif';
@@ -187,9 +188,9 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>
  </svg>
  </AbsoluteFill>;
 };
-export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates,board3d=false})=><AbsoluteFill style={{background:P.bg}}>
+export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates,board3d=false,characters=false})=><AbsoluteFill style={{background:P.bg}}>
  {board3d?<>
-  <Sequence from={0} durationInFrames={120} name="Plano general - acercamiento al tablero"><BoardThree mode="opening" duration={120} guide={guide}/></Sequence>
+  <Sequence from={0} durationInFrames={120} name="Plano general - acercamiento al tablero"><BoardThree mode="opening" duration={120} guide={guide}/>{characters&&<EditorialObserver duration={120}/>}</Sequence>
   <Sequence from={120} durationInFrames={120} name="Detalle - hallazgo"><BoardThree mode="finding" duration={120} guide={guide}/></Sequence>
   <Sequence from={240} durationInFrames={120} name="Detalle - indicios"><BoardThree mode="indicios" duration={120} guide={guide}/></Sequence>
   <Sequence from={360} durationInFrames={180} name="Ausencia - pausa editorial"><CaseMontage mode="ausencia" duration={180} guide={guide}/></Sequence>
@@ -199,10 +200,12 @@ export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,c
   const boardMode=shot.id==='recap'||(!board3d&&shot.id==='indicios')?shot.id:undefined;
   const montageModes:readonly string[]=['fecha','identidad','abrazo','indicios','pregunta','fiscalia','causa','incognita','lineas','consulado','estado','cierre-pregunta','cierre'];
   const montage=montageModes.includes(shot.id)?shot.id as MontageMode:undefined;
+  const characterModes:readonly string[]=['vecinos','umbral','identidad'];
+  const character=characters&&characterModes.includes(shot.id)?shot.id as CharacterMode:undefined;
   const atmosphereModes:readonly string[]=['vecinos','umbral','silencio','cierre-umbral'];
   const atmosphere=board3d&&atmosphereModes.includes(shot.id)&&(cinematicPlates||shot.id==='cierre-umbral')?shot.id as AtmosphereMode:undefined;
   return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
-   {boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/> :atmosphere?<AtmosphereInsert mode={atmosphere} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
+   {character?<CharacterScenes mode={character} duration={shot.end-shot.from} guide={guide}/>:boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/> :atmosphere?<AtmosphereInsert mode={atmosphere} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
   </Sequence>;
  })}
  {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.8}/>:null}
