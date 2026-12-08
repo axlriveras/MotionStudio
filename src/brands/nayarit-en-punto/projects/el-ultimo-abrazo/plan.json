@@ -10,7 +10,7 @@
       "from": 0,
       "end": 240,
       "purpose": "TEPIC, NAYARIT",
-      "visual": "Plano general del tablero 3D durante 4 s y corte a detalle del hallazgo durante 4 s. Recorte editorial de prensa sin vivienda simulada, foco y cuerdas de la cronología.",
+      "visual": "Plano general del tablero 3D con observador editorial anónimo de espaldas en primer término, foco y hilos; corte al documento del hallazgo. No es un investigador real.",
       "kind": "document",
       "move": "parallax",
       "assets": [
@@ -62,16 +62,10 @@
       "from": 750,
       "end": 930,
       "purpose": "Alerta vecinal",
-      "visual": "Detalle gráfico de ventana y luz, sin identificar vivienda. Placa 3D original, identificada como ilustración. Composición a pantalla completa con CinematicShot y CinematicGrade; rótulos breves diferenciados.",
-      "kind": "detail",
+      "visual": "Dos figuras anónimas a contraluz, encuadre medio en ambiente de ventana, evocan la alerta vecinal. No se representan testigos identificables ni una conversación documentada.",
+      "kind": "medium",
       "move": "pan-right",
-      "assets": [
-        {
-          "path": "generated-preview/plates/ventana.png",
-          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
-          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
-        }
-      ],
+      "assets": [],
       "title": "ALERTA VECINAL",
       "subtitle": "Un olor llamó la atención",
       "narration": "cuando un extraño olor proveniente de una vivienda comenzó a inquietar a los vecinos.",
@@ -82,16 +76,10 @@
       "from": 930,
       "end": 1110,
       "purpose": "EL HALLAZGO",
-      "visual": "Umbral y perspectiva arquitectónica, recreación gráfica. Placa 3D original, identificada como ilustración. Composición a pantalla completa con CinematicShot y CinematicGrade; rótulos breves diferenciados.",
-      "kind": "detail",
-      "move": "push",
-      "assets": [
-        {
-          "path": "generated-preview/plates/pasillo.png",
-          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
-          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
-        }
-      ],
+      "visual": "Observador editorial de espaldas frente a luz difusa. Motivo narrativo, no reconstrucción de un ingreso de autoridades.",
+      "kind": "medium",
+      "move": "parallax",
+      "assets": [],
       "title": "EL HALLAZGO",
       "subtitle": "Una investigación comenzó",
       "narration": "Lo que encontraron las autoridades al ingresar al domicilio abrió una investigación criminal.",
@@ -102,9 +90,9 @@
       "from": 1110,
       "end": 1350,
       "purpose": "JÜRGEN / BRIGITTE",
-      "visual": "Dos fichas nominales de distinto tamaño en carpeta de archivo, con movimiento y clips. Sin retratos inventados.",
+      "visual": "Dos siluetas ilustrativas diferenciadas de adultos mayores, sin rasgos identificables; nombres y edades reportados en tipografía. No son retratos reales.",
       "kind": "collage",
-      "move": "pan-left",
+      "move": "parallax",
       "assets": [],
       "title": "JÜRGEN / BRIGITTE",
       "subtitle": "70 años / 64 años",
