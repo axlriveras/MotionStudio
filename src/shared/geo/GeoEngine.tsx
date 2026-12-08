@@ -33,13 +33,13 @@ function Surface({rings,color,height=0,y=0,roofColor,realistic=false}:{rings:Pol
     {realistic&&height>0?<><meshStandardMaterial attach="material-0" color={roofColor??'#aaa69c'} roughness={.94} side={DoubleSide}/><meshStandardMaterial attach="material-1" color={color} roughness={.89} side={DoubleSide}/></>:<meshStandardMaterial color={color} roughness={.95} side={DoubleSide}/>}
   </mesh>;
 }
-function Strip({points,width,color,y=.12}:{points:Point[];width:number;color:string;y?:number}){
+function Strip({points,width,color,y=.12,receiveShadow=false}:{points:Point[];width:number;color:string;y?:number;receiveShadow?:boolean}){
   return <group>{points.slice(1).map((b,i)=>{
     const a=points[i],len=dist(a,b);if(len<1e-5)return null;
-    return <mesh key={i} position={[(a[0]+b[0])/2,y,(a[1]+b[1])/2]} rotation={[0,Math.atan2(b[0]-a[0],b[1]-a[1]),0]}>
+    return <mesh key={i} receiveShadow={receiveShadow} position={[(a[0]+b[0])/2,y,(a[1]+b[1])/2]} rotation={[0,Math.atan2(b[0]-a[0],b[1]-a[1]),0]}>
       <boxGeometry args={[width,.06,len+.03]}/><meshStandardMaterial color={color} roughness={1}/>
     </mesh>;
-  })}{points.map(([x,z],i)=><mesh key={'j'+i} position={[x,y,z]}><cylinderGeometry args={[width/2,width/2,.06,12]}/><meshStandardMaterial color={color} roughness={1}/></mesh>)}</group>;
+  })}{points.map(([x,z],i)=><mesh key={'j'+i} position={[x,y,z]} receiveShadow={receiveShadow}><cylinderGeometry args={[width/2,width/2,.06,12]}/><meshStandardMaterial color={color} roughness={1}/></mesh>)}</group>;
 }
 function Tree({point}:{point:Point}){
   const [x,z]=point;
@@ -69,19 +69,20 @@ export function GeoEngine({data,architectural=false,realistic=false}:{data:GeoDa
   const pose=cameraPose(data,frame,fps,durationInFrames),{sample,t}=pose;
   const [x0,z0,x1,z1]=data.bounds;
   const span=Math.max(80,x1-x0,z1-z0);
+  const facadeBuildings=useMemo(()=>realistic?data.buildings.filter(b=>!b.historic&&!['church','chapel','cathedral','temple','mosque'].includes(b.buildingType??'')):data.buildings,[data.buildings,realistic]);
   const osm=data.kind==='geographic'&&data.attribution.includes('OpenStreetMap');
   return <AbsoluteFill style={{background:'#e7ebe6',fontFamily:'Arial, sans-serif',color:'#1b2c2d'}}>
     <ThreeCanvas shadows={realistic} width={width} height={height} camera={{position:pose.eye,fov:39,near:.5,far:30000}} gl={{antialias:true}} style={{background:'#e7ebe6'}}>
       <CameraRig eye={pose.eye} target={pose.target}/>
-      <hemisphereLight color="#eff6ff" groundColor="#b7aa91" intensity={realistic?.95:2.05}/>
+      <hemisphereLight color={realistic?'#eff6ff':'#ffffff'} groundColor={realistic?'#b7aa91':'#c6ccba'} intensity={realistic ? .95 : 2.05}/>
       <directionalLight position={realistic?[-span*.45,span*.8,span*.35]:[-180,320,160]} color="#fff5dd" intensity={architectural?2.8:2.3} castShadow={realistic} shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-span*.8} shadow-camera-right={span*.8} shadow-camera-top={span*.8} shadow-camera-bottom={-span*.8} shadow-camera-near={.5} shadow-camera-far={span*3} shadow-bias={-.0001}/>
       <mesh position={[(x0+x1)/2,-.12,(z0+z1)/2]} receiveShadow={realistic}><boxGeometry args={[x1-x0,.2,z1-z0]}/><meshStandardMaterial color="#dce2d7" roughness={1}/></mesh>
-      {architectural&&data.roads.map((r,i)=><Strip key={'curb'+i} points={r.points} width={r.width+2.6} color="#d4cabb" y={.015}/>)}
-      {data.roads.map((r,i)=><Strip key={i} points={r.points} width={r.width} color="#bcc5c3" y={.05}/>)}
+      {architectural&&data.roads.map((r,i)=><Strip key={'curb'+i} points={r.points} width={r.width+2.6} color="#d4cabb" y={.015} receiveShadow={realistic}/>)}
+      {data.roads.map((r,i)=><Strip key={i} points={r.points} width={r.width} color="#bcc5c3" y={.05} receiveShadow={realistic}/>)}
       {architectural&&data.kind==='illustrative'&&<Surface rings={rectangle(data.destination[0],data.destination[1],69,69)} color="#ddd4c0" y={.13}/>}
-      {data.parks.map((r,i)=><Surface key={i} rings={r} color="#a1bf87" y={.16}/>)}
+      {data.parks.map((r,i)=><Surface key={i} rings={r} color="#a1bf87" y={.16} realistic={realistic}/>)}
       {data.buildings.map((b,i)=><Surface key={i} rings={b.rings} color={b.color} height={b.height} y={.1} roofColor={b.roofColor} realistic={realistic}/>)}
-      {architectural&&<FacadeDetails buildings={realistic?data.buildings.filter(b=>!b.historic&&!['church','chapel','cathedral','temple','mosque'].includes(b.buildingType??'')):data.buildings}/>}
+      {architectural&&<FacadeDetails buildings={facadeBuildings}/>}
       {data.trees.map((p,i)=><Tree key={i} point={p}/>)}
       {data.kind==='illustrative'&&(architectural?<InterpretiveKiosk point={data.destination}/>:<Kiosk point={data.destination}/>)}
       <Strip points={data.route} width={4.5} color="#f8fbfc" y={.28}/>
