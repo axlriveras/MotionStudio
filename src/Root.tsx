@@ -1,13 +1,11 @@
 import type {FC} from 'react';
+import {Composition, Folder} from 'remotion';
+import {LastEmbrace, DURATION, FPS} from './brands/nayarit-en-punto/projects/el-ultimo-abrazo/LastEmbrace';
 
-/**
- * Registro central de composiciones.
- *
- * Cada nuevo proyecto pertenece a una marca:
- * src/brands/<marca>/projects/<proyecto>/
- *
- * Studio empieza deliberadamente sin composiciones.
- * Al crear un video, importarlo y registrar su composición aquí
- * con un identificador único y el prefijo de la marca.
- */
-export const RemotionRoot: FC = () => null;
+export const RemotionRoot: FC = () => (
+  <Folder name="Nayarit-en-Punto">
+    <Composition id="NEPElUltimoAbrazo" component={LastEmbrace}
+      durationInFrames={DURATION} fps={FPS} width={1080} height={1920}
+      defaultProps={{narrationSrc: '',board3d:true,characters:false,cinematic3d:true}}/>
+  </Folder>
+);

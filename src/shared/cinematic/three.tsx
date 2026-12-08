@@ -5,9 +5,9 @@ import {interpolate,useCurrentFrame,useVideoConfig} from 'remotion';
 type Vector3=[number,number,number];
 
 /** Canvas sincronizado con Remotion; renderizar con Chromium GL angle. */
-export function ThreeStage({children,cameraPosition=[0,0,6],fov=42,ambient=.55,keyLight=2,transparent=false}:{children:ReactNode;cameraPosition?:Vector3;fov?:number;ambient?:number;keyLight?:number;transparent?:boolean}){
+export function ThreeStage({children,cameraPosition=[0,0,6],fov=42,ambient=.55,keyLight=2,transparent=false,shadows=false}:{children:ReactNode;cameraPosition?:Vector3;fov?:number;ambient?:number;keyLight?:number;transparent?:boolean;shadows?:boolean}){
   const {width,height}=useVideoConfig();
-  return <ThreeCanvas width={width} height={height} camera={{position:cameraPosition,fov}} gl={{alpha:transparent,antialias:true}} style={{background:transparent?'transparent':'#101010'}}>
+  return <ThreeCanvas width={width} height={height} camera={{position:cameraPosition,fov}} shadows={shadows} gl={{alpha:transparent,antialias:true}} style={{background:transparent?'transparent':'#101010'}}>
     <ambientLight intensity={ambient}/>
     <directionalLight position={[3,5,4]} intensity={keyLight}/>
     {children}
