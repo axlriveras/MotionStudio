@@ -2,7 +2,7 @@ import type {FC,ReactNode} from 'react';
 import {AbsoluteFill,Img,staticFile,useCurrentFrame} from 'remotion';
 import {NEP_LOGO_PATH,NEP_LOGO_RATIO} from '../../identity/BrandLogo';
 
-export type MontageMode='identidad'|'abrazo'|'pregunta'|'fiscalia'|'causa'|'incognita'|'lineas'|'consulado'|'estado'|'cierre-pregunta'|'cierre';
+export type MontageMode='fecha'|'identidad'|'abrazo'|'pregunta'|'fiscalia'|'causa'|'incognita'|'lineas'|'consulado'|'estado'|'cierre-pregunta'|'cierre';
 const W=720,H=1280;
 const C={black:'#111310',ink:'#25231d',paper:'#dfd1af',cream:'#f0e5cd',red:'#b54c3b',gold:'#c5aa76',muted:'#a59a84'};
 const serif='Georgia, Times New Roman, serif',mono='DejaVu Sans Mono, monospace',sans='Arial, DejaVu Sans, sans-serif';
@@ -32,6 +32,32 @@ const Source:FC<{text:string;dark?:boolean}>=({text,dark=false})=><Label x={52} 
 const Tag:FC<{text:string}>=({text})=><g><rect x="52" y="116" width="34" height="3" fill={C.red}/><Label x={98} y={124}>{text}</Label></g>;
 const Reveal:FC<{p:number;delay?:number;children:ReactNode;dy?:number}>=({p,delay=0,children,dy=12})=>{const q=smooth((p-delay)*4);return <g opacity={q} transform={'translate(0 '+((1-q)*dy)+')'}>{children}</g>;};
 
+const CalendarDate:FC<{p:number}>=({p})=><>
+ <Backdrop warm desk/>
+ <Tag text="FECHA DEL HALLAZGO"/>
+ <g transform={'translate(0 '+(30-40*p)+') rotate('+(-3+1.5*p)+' 360 650)'}>
+  <Sheet x={64} y={283} w={595} h={681} angle={3} color="#a69471"><Rule x={23} y={61} w={549}/></Sheet>
+  <Sheet x={57} y={268} w={601} h={680} angle={-2} color="#e5d6b6">
+   <Label x={25} y={37} size={13} color="#8f4235">CRONOLOGÍA EDITORIAL · 2026</Label>
+   <Head x={25} y={117} size={51} color={C.ink}>NOVIEMBRE</Head>
+   <Rule x={25} y={143} w={550} opacity=".7"/>
+   {['D','L','M','M','J','V','S'].map((v,i)=><Text key={i} x={64+i*79} y={183} size={20} color="#7b6749" weight={700} anchor="middle">{v}</Text>)}
+   {Array.from({length:30},(_,i)=>{
+    const day=i+1,col=i%7,row=Math.floor(i/7),x=64+col*79,y=246+row*66;
+    return <g key={day}>
+     <rect x={x-33} y={y-43} width="66" height="58" fill={day===4?'#b4523e':'#cabb98'} fillOpacity={day===4?.22:.17} stroke="#7d6d50" strokeOpacity=".18"/>
+     <Text x={x} y={y-4} size={day===4?34:24} weight={day===4?700:400} color={day===4?'#92382c':C.ink} anchor="middle">{String(day)}</Text>
+     {day===4&&<ellipse cx={x} cy={y-15} rx="31" ry="27" fill="none" stroke="#993b2d" strokeWidth="2.5" pathLength="1" strokeDasharray="1" strokeDashoffset={1-smooth(p*2.6)}/>}
+    </g>;
+   })}
+   <Rule x={25} y={535} w={550}/>
+   <Text x={25} y={590} size={26} weight={700} color={C.ink}>Lomas del Encanto</Text>
+   <Text x={25} y={626} size={22} color={C.ink}>Tepic, Nayarit</Text>
+  </Sheet>
+  <Clip x={597} y={260} angle={12}/>
+ </g>
+ <Source text="Reportes del 4 de noviembre de 2026"/>
+</>;
 const Identity:FC<{p:number}>=({p})=><>
  <Backdrop warm desk/>
  <g transform={'translate(0 '+(15-25*p)+') rotate('+(-.8+p*.8)+' 360 650)'}>
@@ -221,7 +247,7 @@ const End:FC<{p:number}>=({p})=><>
 </>;
 export const CaseMontage:FC<{mode:MontageMode;duration:number;guide?:boolean}>=({mode,duration,guide})=>{
  const f=useCurrentFrame(),p=clamp(f/Math.max(1,duration-1));
- const content=mode==='identidad'?<Identity p={p}/>:mode==='abrazo'?<Embrace p={p}/>:mode==='pregunta'?<Question p={p}/>:mode==='fiscalia'?<Press p={p}/>:mode==='causa'?<Cause p={p}/>:mode==='incognita'?<Circumstances p={p}/>:mode==='lineas'?<Hypotheses p={p}/>:mode==='consulado'?<Consular p={p}/>:mode==='estado'?<Status p={p}/>:mode==='cierre-pregunta'?<Question p={p} closing/>:<End p={p}/>;
+ const content=mode==='fecha'?<CalendarDate p={p}/>:mode==='identidad'?<Identity p={p}/>:mode==='abrazo'?<Embrace p={p}/>:mode==='pregunta'?<Question p={p}/>:mode==='fiscalia'?<Press p={p}/>:mode==='causa'?<Cause p={p}/>:mode==='incognita'?<Circumstances p={p}/>:mode==='lineas'?<Hypotheses p={p}/>:mode==='consulado'?<Consular p={p}/>:mode==='estado'?<Status p={p}/>:mode==='cierre-pregunta'?<Question p={p} closing/>:<End p={p}/>;
  return <AbsoluteFill style={{background:C.black}}><svg viewBox="0 0 720 1280" width="100%" height="100%">
  <defs>
   <radialGradient id="warm" cx=".45" cy=".43" r=".75"><stop stopColor="#453b29"/><stop offset=".65" stopColor="#24241b"/><stop offset="1" stopColor="#0c0e0d"/></radialGradient>
