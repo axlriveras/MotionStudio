@@ -43,11 +43,11 @@ const Observer:FC<{x:number;y:number;scale:number;frame:number;fullBody?:boolean
  return <g transform={'translate('+x+' '+y+') scale('+scale+')'}>
  {fullBody&&<WalkingLegs seconds={t} fill="url(#editor-coat)"/>}
  <g transform={'translate('+(travel+pose.shift)+' '+(-bob-pose.breath)+') rotate('+pose.lean+' 0 203)'}>
- <g transform={fullBody?'scale(1 .57)':''}>
+ <g transform={fullBody?'scale(.68 .57)':''}>
   <path d="M-24 31L-29 76Q-60 87 -102 108C-130 123 -154 153 -158 208L-183 419 178 419 158 208C154 153 130 123 102 108L30 76 25 31Z" fill="#111817" opacity=".75" filter="url(#actor-shadow)" transform="translate(8 9)"/>
   <path d="M-24 31L-29 76Q-60 87 -102 108C-130 123 -154 153 -158 208L-183 419 178 419 158 208C154 153 130 123 102 108L30 76 25 31Z" fill="url(#editor-coat)" stroke="#b39e77" strokeOpacity=".18" strokeWidth="1.8"/>
   <Arm side={-1} pose={pose} fill="url(#editor-coat)"/>
-  <g transform={'rotate('+pose.head+' 0 58)'}>
+  <g transform={'rotate('+pose.head+' 0 58)'+(fullBody?' translate(0 58) scale(1.16 1.28) translate(0 -58)':'')}>
   <path d="M-50 2C-62 -28 -55 -58 -31 -73C-5 -90 29 -84 47 -63C61 -45 60 -16 52 6L47 29 29 52 18 60 -21 57 -42 31Z" fill="url(#actor-skin)" stroke="#c6b28a" strokeOpacity=".26" strokeWidth="1.4"/>
   <path d="M-50 7C-62 -20 -60 -54 -38 -72C-12 -91 26 -88 46 -68C58 -54 60 -34 57 -17L50 4 39 25 24 35 4 37 -20 34 -42 25Z" fill="url(#dark-hair)" stroke="#9b9177" strokeOpacity=".24" strokeWidth="1.3"/>
   </g>
@@ -81,7 +81,7 @@ const SceneLight:FC=()=><>
 </>;
 const Title:FC<{label:string;lines:string[];fade:number;note?:string;children?:ReactNode}>=({label,lines,fade,note,children})=><g opacity={fade} transform={'translate(0 '+(12*(1-fade))+')'}>
  <text x="52" y="887" fontFamily={mono} fontSize="17" letterSpacing="1.4" fill={gold}>{label}</text>
- <path d="M52 905H110" stroke="#a9503d" strokeWidth="2.4"/>
+ <path d="M52 905H110" stroke="#a9503d" strokeWidth="2.4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-fade}/>
  {lines.map((s,i)=><text key={s} x="52" y={966+i*49} fontFamily={serif} fontSize="41" fontWeight="bold" fill={cream}>{s}</text>)}
  {note&&<text x="52" y="1097" fontFamily={mono} fontSize="15" fill="#c4b9a3">{note}</text>}
  {children}
@@ -97,8 +97,8 @@ const Neighbors:FC<{f:number;p:number;fade:number}>=({f,p,fade})=><>
   <path d="M0 690H720V752H0Z" fill="#343d36"/>
  </g>
  <g transform={'translate('+(5-11*p)+' 0) scale('+(1+.025*p)+')'}>
-  <Actor kind="neighbor" x={186} y={415} scale={1.43} frame={f} edge={.82} tilt={1.4} role="speaker"/>
-  <Actor kind="neighbor-man" x={532} y={461} scale={1.43} mirror frame={f} edge={.64} tilt={-2} role="listener"/>
+  <Actor kind="neighbor" x={161} y={415} scale={1.36} frame={f} edge={.82} tilt={1.4} role="speaker"/>
+  <Actor kind="neighbor-man" x={548} y={461} scale={1.36} mirror frame={f} edge={.64} tilt={-2} role="listener"/>
  </g>
  <SceneLight/>
  <Title label="ALERTA VECINAL" lines={['Un olor llamó','la atención.']} fade={fade} note="Reporte del 4 de noviembre"/>
@@ -136,10 +136,10 @@ const Identity:FC<{f:number;p:number;fade:number}>=({f,p,fade})=><>
  <g opacity={fade}>
   <text x="360" y="853" textAnchor="middle" fontFamily={mono} fontSize="17" letterSpacing="1.2" fill={gold}>DOS PERSONAS DE ORIGEN ALEMÁN</text>
   <path d="M360 904V1048" stroke="#b4a185" strokeOpacity=".4"/>
-  <text x="181" y="960" textAnchor="middle" fontFamily={serif} fontSize="49" fontWeight="bold" fill={cream}>Jürgen</text>
-  <text x="181" y="1007" textAnchor="middle" fontFamily={mono} fontSize="23" fill="#c4b69b">70 años</text>
-  <text x="539" y="960" textAnchor="middle" fontFamily={serif} fontSize="49" fontWeight="bold" fill={cream}>Brigitte</text>
-  <text x="539" y="1007" textAnchor="middle" fontFamily={mono} fontSize="23" fill="#c4b69b">64 años</text>
+  <g opacity={ease((f-14)/20)} transform={'translate(0 '+(9*(1-ease((f-14)/20)))+')'}><text x="181" y="960" textAnchor="middle" fontFamily={serif} fontSize="49" fontWeight="bold" fill={cream}>Jürgen</text>
+  <text x="181" y="1007" textAnchor="middle" fontFamily={mono} fontSize="23" fill="#c4b69b">70 años</text></g>
+  <g opacity={ease((f-39)/20)} transform={'translate(0 '+(9*(1-ease((f-39)/20)))+')'}><text x="539" y="960" textAnchor="middle" fontFamily={serif} fontSize="49" fontWeight="bold" fill={cream}>Brigitte</text>
+  <text x="539" y="1007" textAnchor="middle" fontFamily={mono} fontSize="23" fill="#c4b69b">64 años</text></g>
   <text x="360" y="1103" textAnchor="middle" fontFamily={mono} fontSize="15" fill="#bdb5a2">Nombres y edades reportados</text>
  </g>
 </>;
