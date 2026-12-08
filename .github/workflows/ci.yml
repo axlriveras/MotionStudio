@@ -2,10 +2,18 @@ name: CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
@@ -14,15 +22,31 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Descargar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
 
       - name: Preparar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+
+      - name: Detectar credenciales versionadas
+        shell: bash
+        run: |
+          matches="$(git grep -IlE '(AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN ([A-Z ]+ )?PRIVATE KEY-----)' -- . ':!package-lock.json' || true)"
+          if [[ -n "$matches" ]]; then
+            echo "Se detectaron patrones de credenciales en estos archivos:"
+            echo "$matches"
+            exit 1
+          fi
 
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --no-audit --no-fund
+
+      - name: Auditar dependencias de severidad alta
+        run: npm audit --audit-level=high
 
       - name: Validar versiones y binarios multimedia
         run: npm run doctor
@@ -31,7 +55,7 @@ jobs:
         run: npm test
 
       - name: Preparar navegador
-        run: npx remotion browser ensure
+        run: npx --no-install remotion browser ensure
 
       - name: Prueba de renderizado efímera
         run: npm run test:render
@@ -49,7 +73,7 @@ jobs:
 
       - name: Guardar fotogramas para revisión visual
         if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: nep-motion-review
           path: .cache/nep-review/frame-*.png
