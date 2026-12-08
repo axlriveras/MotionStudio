@@ -10,16 +10,10 @@
       "from": 0,
       "end": 240,
       "purpose": "TEPIC, NAYARIT",
-      "visual": "Acercamiento al tablero 3D conservado. Perfil editorial ficticio de espaldas en borde inferior izquierdo; salida antes del título. Corte al documento del hallazgo.",
+      "visual": "Restauración exacta de la apertura V7: acercamiento al tablero 3D y corte al hallazgo. No se introduce personaje en el tablero.",
       "kind": "document",
       "move": "parallax",
-      "assets": [
-        {
-          "path": "generated-preview/plates/exterior.png",
-          "source": "Render 3D procedural propio, generado por generate-plates.mjs; no representa el inmueble real.",
-          "rights": "Ilustración original del proyecto, sin imágenes ni texturas de terceros."
-        }
-      ],
+      "assets": [],
       "title": "TEPIC, NAYARIT",
       "subtitle": "Una pareja, sin vida y abrazada",
       "narration": "En Tepic, Nayarit, una pareja de origen alemán fue encontrada muerta y abrazada dentro de su propia casa.",
@@ -62,10 +56,16 @@
       "from": 750,
       "end": 930,
       "purpose": "Alerta vecinal",
-      "visual": "Novela gráfica editorial: contraste de ventana cálida y paredes petróleo, dos siluetas de perfil en planos de profundidad distintos, giro de cabeza y gesto en contorno continuo. No representa testigos reales ni conversación documentada.",
-      "kind": "medium",
-      "move": "pan-right",
-      "assets": [],
+      "visual": "Exterior 3D genérico, luz cálida a través de ventana, cortinas con pliegues y figura anónima lejana. Cámara en dolly. No se representa la vivienda ni un vecino real.",
+      "kind": "wide",
+      "move": "push",
+      "assets": [
+        {
+          "path": "models/observer-suit.glb",
+          "source": "Quaternius via https://github.com/trebeljahr/quaternius-showcase/blob/main/public/glb/modular_men/Suit.glb",
+          "rights": "Quaternius, Ultimate Modular Men Pack (Feb. 2022), CC0-1.0; GLB conversion from trebeljahr/quaternius-showcase. Original source: https://quaternius.com/packs/ultimatemodularcharacters.html; GLB blob 7de8d95b6ad1cab6119e4bea4e08ae6f258604ca."
+        }
+      ],
       "title": "ALERTA VECINAL",
       "subtitle": "Un olor llamó la atención",
       "narration": "cuando un extraño olor proveniente de una vivienda comenzó a inquietar a los vecinos.",
@@ -76,23 +76,30 @@
       "from": 930,
       "end": 1110,
       "purpose": "EL HALLAZGO",
-      "visual": "Observador editorial ficticio de espaldas ante mesa y luz cálida, gesto de lectura; corte a carpeta de archivo con página animada y mano estilizada. No representa autoridades reales ni el domicilio.",
-      "kind": "medium",
-      "move": "parallax",
-      "assets": [],
+      "visual": "Pasillo tridimensional con observador editorial ficticio de espaldas; corte a mesa de archivo, lámpara, papel y página que gira. No es una reconstrucción de acciones de autoridades.",
+      "kind": "3d",
+      "move": "cut",
+      "assets": [
+        {
+          "path": "models/observer-suit.glb",
+          "source": "Quaternius via https://github.com/trebeljahr/quaternius-showcase/blob/main/public/glb/modular_men/Suit.glb",
+          "rights": "Quaternius, Ultimate Modular Men Pack (Feb. 2022), CC0-1.0; GLB conversion from trebeljahr/quaternius-showcase. Original source: https://quaternius.com/packs/ultimatemodularcharacters.html; GLB blob 7de8d95b6ad1cab6119e4bea4e08ae6f258604ca."
+        }
+      ],
       "title": "EL HALLAZGO",
       "subtitle": "Una investigación comenzó",
       "narration": "Lo que encontraron las autoridades al ingresar al domicilio abrió una investigación criminal.",
-      "source": "Nayarit.tv · 4 nov 2026"
+      "source": "Nayarit.tv · 4 nov 2026",
+      "intentionalRepeat": "Malla humana de biblioteca reutilizada como silueta genérica; iluminación, escala y encuadre distintos. No identifica a nadie."
     },
     {
       "id": "identidad",
       "from": 1110,
       "end": 1350,
       "purpose": "JÜRGEN / BRIGITTE",
-      "visual": "Dos retratos simbólicos en composición editorial sobre papel claro, máscaras de revelado desfasadas, contraste de retratos fríos y cálidos, nombres y edades reportados. No son retratos reales.",
-      "kind": "collage",
-      "move": "parallax",
+      "visual": "Mesa tridimensional iluminada. Dos fichas editoriales de identidad y edad, planos detalle independientes y plano de conjunto; no retratos ni documentos oficiales.",
+      "kind": "document",
+      "move": "cut",
       "assets": [],
       "title": "JÜRGEN / BRIGITTE",
       "subtitle": "70 años / 64 años",

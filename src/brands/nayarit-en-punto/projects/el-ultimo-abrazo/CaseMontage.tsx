@@ -28,8 +28,8 @@ const Backdrop:FC<{warm?:boolean;desk?:boolean}>=({warm=false,desk=false})=><>
  <rect width={W} height={H} fill="url(#grain)" opacity=".36"/>
  {desk&&<g opacity=".18">{Array.from({length:32},(_,i)=><path key={i} d={'M0 '+(i*43+rand(i+220)*11)+'Q350 '+(i*43+20)+' 720 '+(i*43-4)} stroke="#887252" strokeWidth={.5+rand(i+78)*1.2} fill="none"/>)}</g>}
 </>;
-const Source:FC<{text:string;dark?:boolean}>=({text,dark=false})=><Label x={52} y={1125} size={16} color={dark?'#b9a17b':'#c2b69e'}>{text}</Label>;
-const Tag:FC<{text:string}>=({text})=><g><rect x="52" y="116" width="34" height="3" fill={C.red}/><Label x={98} y={124} size={17}>{text}</Label></g>;
+const Source:FC<{text:string;dark?:boolean}>=({text,dark=false})=><Label x={52} y={1125} size={13} color={dark?'#aa9471':C.muted}>{text}</Label>;
+const Tag:FC<{text:string}>=({text})=><g><rect x="52" y="116" width="34" height="3" fill={C.red}/><Label x={98} y={124}>{text}</Label></g>;
 const Reveal:FC<{p:number;delay?:number;children:ReactNode;dy?:number}>=({p,delay=0,children,dy=12})=>{const q=smooth((p-delay)*4);return <g opacity={q} transform={'translate(0 '+((1-q)*dy)+')'}>{children}</g>;};
 
 // Restrained pause between investigation inserts: the marks express reported absence,
@@ -296,7 +296,7 @@ export const CaseMontage:FC<{mode:MontageMode;duration:number;guide?:boolean}>=(
   <pattern id="grain" width="121" height="107" patternUnits="userSpaceOnUse">{Array.from({length:123},(_,i)=><circle key={i} cx={rand(i+124)*121} cy={rand(i+832)*107} r={.25+rand(i+393)*.9} fill={i%3?'#c3b99a':'#030504'} opacity={.06+rand(i+42)*.17}/>)}</pattern>
   <pattern id="paper-grain" width="89" height="73" patternUnits="userSpaceOnUse">{Array.from({length:83},(_,i)=><path key={i} d={'M'+rand(i+220)*89+' '+rand(i+442)*73+'h'+(1+rand(i+178)*3)} stroke={i%3?'#796c49':'#fff2d0'} strokeWidth=".6" opacity=".19"/>)}</pattern>
   <filter id="shadow" x="-20%" y="-20%" width="150%" height="150%"><feGaussianBlur stdDeviation="5"/></filter>
-  <radialGradient id="vignette"><stop offset=".44" stopColor="#050605" stopOpacity="0"/><stop offset="1" stopColor="#050605" stopOpacity=".48"/></radialGradient>
+  <radialGradient id="vignette"><stop offset=".44" stopColor="#050605" stopOpacity="0"/><stop offset="1" stopColor="#050605" stopOpacity=".68"/></radialGradient>
  </defs>
  {content}
  <rect width={W} height={H} fill="url(#vignette)" pointerEvents="none"/>
