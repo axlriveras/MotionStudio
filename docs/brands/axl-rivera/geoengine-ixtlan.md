@@ -25,3 +25,23 @@ Después importar ese JSON desde el proyecto y pasarlo a GeoEngine. Antes de pub
     npm run render:social -- AxlRiveraGeoEngineIxtlan out/geoengine-ixtlan.mp4 --gl=angle
     npm run media:verify -- out/geoengine-ixtlan.mp4 vertical
 Revisar frames 0/149/150/239/240/450/569/570/749 y trayectoria completa. Verificación de Remotion/Three.js pendiente: no se dispone del árbol instalado de dependencias en el entorno de revisión. No se ejecutan Actions, servicios externos de pago ni instalaciones.
+
+
+## GeoEngine v0.2 — cartografía y arquitectura
+La composición original se mantiene. AxlRiveraGeoEngineIxtlanV2 añade fachadas por borde del polígono (ventanas, puertas, alféizares, cornisas y remates) mediante instancias, banquetas estimadas y luz más direccional. Los detalles de fachada y las alturas no etiquetadas siguen siendo ilustrativos, no levantamientos. En el modo OSM no se inserta el quiosco sintético ni se inventa su ubicación.
+### Obtener la cartografía real, fuera del render
+En Codespaces con Node 22 y conectividad:
+    node scripts/geo-ixtlan.mjs --fetch
+Alternativa offline:
+    node scripts/geo-ixtlan.mjs --input /ruta/overpass.json
+Conserva la respuesta original en out/geo/ixtlan-overpass.json (cuando usa --fetch), convierte las vías y huellas de edificios disponibles y genera el archivo local geo-data.local.json. El modo geográfico se activa solo cuando ese archivo contiene datos. La referencia de área es la posición de cámara de la fotografía de la plaza, no la ubicación verificada del quiosco: https://commons.wikimedia.org/wiki/File:Plaza_principal_Ixtl%C3%A1n_del_R%C3%ADo_Nayarit.jpg (Dannyqu, CC BY-SA 2.0; no se reutiliza la imagen). La selección de tramo usa exclusivamente una vía continua de OSM y termina en el punto más cercano de esa vía a la referencia; no calcula una ruta navegable ni afirma que llegue al quiosco. Las relaciones multipolígono se omiten y se contabilizan, así como las geometrías inválidas. Las alturas de niveles y defaults son estimaciones. Revisar cobertura y fuente antes de publicar. ODbL y atribución: https://www.openstreetmap.org/copyright .
+INEGI también dispone de cartografía de manzanas y vialidades: https://inegi.org.mx/servicios/catalogounico.html ; endpoints documentados para la localidad: https://gaia.inegi.org.mx/wscatgeo/v2/geo/mza/18/006/0001/U y https://gaia.inegi.org.mx/wscatgeo/v2/geo/vialidades/180060001 . Son capas de manzanas y ejes viales, no huellas individuales de edificios. No se fusionan automáticamente con OSM. Se pueden convertir a GeoJSON con el esquema del importador existente después de verificar CRS y licencias.
+### Referencias arquitectónicas
+El SIC confirma el quiosco histórico de la Plaza Principal (cantera trabajada, 1907): https://sic.gob.mx/ficha.php?table=monumento_icahe&table_id=2512 . La referencia visual de Visit México muestra el metal blanco, plataforma octogonal y cubierta perfilada: https://visitmexico.com/es/destino/2415/centro-historico-de-ixtlan-del-rio-nayarit . No se incorporan fotografías ni se afirma haber medido fachadas.
+### Estado de QA
+Conversión probada con fixture sintético (alturas, atribución, geometría continua y fallo sin datos). Descarga real no disponible en el entorno de edición por DNS; no hay datos OSM persistidos. ThreeCanvas no verificado. Para probar localmente:
+    node --test scripts/geo-overpass.test.mjs
+    npm run typecheck
+    npm run dev
+    npm run still -- AxlRiveraGeoEngineIxtlanV2 out/geo/v2.png --frame=650 --gl=angle
+Revisar además 0, 149, 150, 450, 569, 570 y 749. No publicar una imagen de la maqueta como cartografía real.
