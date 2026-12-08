@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentF
 import {NEP_LOGO_PATH,NEP_LOGO_RATIO} from '../../identity/BrandLogo';
 import {InvestigationBoard} from './InvestigationBoard';
 import {BoardThree} from './BoardThree';
+import {AtmosphereInsert,type AtmosphereMode} from './AtmosphereInsert';
 import {CaseMontage, type MontageMode} from './CaseMontage';
 import plan from './plan.json';
 
@@ -198,8 +199,10 @@ export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,c
   const boardMode=shot.id==='recap'||(!board3d&&shot.id==='indicios')?shot.id:undefined;
   const montageModes:readonly string[]=['fecha','identidad','abrazo','indicios','pregunta','fiscalia','causa','incognita','lineas','consulado','estado','cierre-pregunta','cierre'];
   const montage=montageModes.includes(shot.id)?shot.id as MontageMode:undefined;
+  const atmosphereModes:readonly string[]=['vecinos','umbral','silencio','cierre-umbral'];
+  const atmosphere=board3d&&atmosphereModes.includes(shot.id)&&(cinematicPlates||shot.id==='cierre-umbral')?shot.id as AtmosphereMode:undefined;
   return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
-   {boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
+   {boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/> :atmosphere?<AtmosphereInsert mode={atmosphere} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
   </Sequence>;
  })}
  {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.8}/>:null}
