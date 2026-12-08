@@ -1,0 +1,52 @@
+name: Panem V9 - contraste Capitolio
+on:
+  push:
+    branches: [feat/panem-v9-cinematics]
+    paths:
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV9Capitol.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/v9-capitol-plan.json'
+      - 'scripts/panem-v9-capitol*.mjs'
+      - '.github/workflows/panem-v9-capitol.yml'
+permissions:
+  contents: read
+concurrency:
+  group: panem-v9-capitol-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npm run typecheck
+      - run: node --test scripts/panem-v9-capitol.test.mjs scripts/panem-v9-home.test.mjs scripts/panem-v9-mine.test.mjs scripts/panem-v9-fence.test.mjs
+      - run: node scripts/panem-v9-home-sound.mjs
+      - run: node scripts/panem-v9-mine-sound.mjs
+      - run: node scripts/panem-v9-capitol-sound.mjs
+      - run: npx remotion browser ensure
+      - name: Render banquet and hall checks
+        run: |
+          mkdir -p out/panem-v9-capitol
+          npm run render -- ARPanemV9Capitolio out/panem-v9-capitol/stills --frames=15,55,75,95,118 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1
+          npm run render -- ARPanemV9Vivienda out/panem-v9-capitol/home-check --frames=145,190 --sequence --image-format=png --scale=0.5 --gl=swangle --concurrency=1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-capitol-stills
+          path: out/panem-v9-capitol/
+          retention-days: 5
+          if-no-files-found: error
+      - name: Render full contrast passage from documentary timeline
+        run: npm run render -- ARPanemDocumentalV9Revision out/panem-v9-capitol/contraste.mp4 --frames=3265-3573 --scale=0.3333333333333333 --gl=swangle --concurrency=1 --codec=h264 --audio-codec=aac
+      - run: npm run media:probe -- out/panem-v9-capitol/contraste.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panem-v9-capitol-review
+          path: out/panem-v9-capitol/
+          retention-days: 5
+          if-no-files-found: error

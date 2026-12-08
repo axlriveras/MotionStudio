@@ -94,7 +94,7 @@ function Plate({m}:{m:Mats}){
  const bread=useMemo(()=>{const g=new THREE.IcosahedronGeometry(1,2),a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),r=1+.10*Math.sin(x*17+y*7+z*13);a.setXYZ(i,x*r,y*r,z*r);}g.computeVertexNormals();return g;},[]);
  return <group position={[.08,.925,-.78]}>
   <mesh geometry={geom} material={m.ceramic} castShadow receiveShadow/>
-  <mesh geometry={bread} material={m.bread} position={[.12,.102,-.05]} scale={[.11,.075,.073]} rotation={[.2,.45,.12]} castShadow receiveShadow/>
+  <mesh geometry={bread} material={m.bread} position={[.12,.102,-.05]} scale={[.132,.049,.086]} rotation={[.2,.45,.12]} castShadow receiveShadow/>
   {crumbs.map((c,i)=><mesh key={i} geometry={bread} material={m.bread} position={[c.x,.052+c.s*.22,c.z]} scale={[c.s*1.1,c.s*.52,c.s*.70]} rotation={[0,c.angle,0]} castShadow/>)}
  </group>;
 }
@@ -141,7 +141,7 @@ function Air({f}:{f:number}){
 }
 function cameraAt(f:number):{p:V;t:V;fov:number}{
  if(f<128){const t=smooth(f/127);return {p:lerp([2.48,1.84,3.4],[1.78,1.70,2.34],t),t:lerp([-.7,1.42,-1.5],[-.6,1.25,-1.35],t),fov:57};}
- if(f<205){const t=smooth((f-128)/76);return {p:lerp([1.20,1.55,.95],[.89,1.44,.56],t),t:lerp([-.06,.97,-.80],[.02,.99,-.80],t),fov:47};}
+ if(f<205){const t=smooth((f-128)/76);return {p:lerp([1.32,1.83,1.45],[1.13,1.72,1.15],t),t:lerp([-.02,.98,-.80],[.02,1.00,-.80],t),fov:51};}
  const t=smooth((f-205)/103);return {p:lerp([1.62,1.69,1.20],[1.34,1.82,.55],t),t:lerp([-.12,2.25,-1.75],[-.04,2.46,-1.75],t),fov:51};
 }
 function Camera({f}:{f:number}){

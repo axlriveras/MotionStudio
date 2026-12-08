@@ -266,3 +266,6 @@ V9.2: la cámara corregida se verificó visualmente en 16117486187; carga comple
 
 
 V9.3: confirmados los dos renders nativos completos (artefactos 16117969705 y 16116993789) y CI general 47948441853, resolución reducida. Follaje con tarjetas de agujas mejora respecto a conos, aún estilizado. V9.4 añade interior doméstico al intervalo [3137,3446), conserva el montaje, agrega ambiente original y evita montar capas 3D antiguas ocultas. La composición documental prueba mina→vivienda de forma continua. Renders de esta revisión pendientes de inspección, no se declara corte completo.
+
+
+V9.5: inspeccionados los siete fotogramas de vivienda 16132081960; se abre el plano de plato y se afina la porción. Nuevo salón del Capitolio en [3446,3574), arquitectura y banquete conceptual 3D, voz intacta. Mina, vivienda y Capitolio forman 732 frames consecutivos, con el resto del documental en su revisión anterior. Render de contraste pendiente de inspección. No se ha publicado ni fusionado.

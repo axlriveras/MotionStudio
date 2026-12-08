@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "economia/abundancia",
+  "globalFrom": 3446,
+  "chapterFrom": 1034,
+  "duration": 128,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "cues": [
+    {
+      "from": 0,
+      "to": 76,
+      "text": "Esa escasez contrasta con la abundancia"
+    },
+    {
+      "from": 76,
+      "to": 117,
+      "text": "que vemos en el Capitolio."
+    }
+  ],
+  "shots": [
+    {
+      "id": "feast",
+      "from": 0,
+      "to": 76
+    },
+    {
+      "id": "hall",
+      "from": 76,
+      "to": 128
+    }
+  ]
+}
