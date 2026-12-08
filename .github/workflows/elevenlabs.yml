@@ -54,13 +54,14 @@ jobs:
     timeout-minutes: 8
     steps:
       - name: Descargar código de la revisión autorizada
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Preparar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
+          cache: npm
       - name: Ejecutar pruebas locales sin credenciales
         run: node --test scripts/audio.test.mjs scripts/elevenlabs-actions.test.mjs scripts/elevenlabs-history.test.mjs
       - name: Consultar voces o generar narración
@@ -76,7 +77,7 @@ jobs:
           AUDIO_OUTPUT_DIR: ${{ runner.temp }}/elevenlabs-output
         run: node scripts/elevenlabs-actions.mjs
       - name: Guardar resultados privados de la ejecución
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: elevenlabs-${{ inputs.operation }}
           path: ${{ runner.temp }}/elevenlabs-output/

@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "13:00"
+      timezone: America/Mazatlan
+    open-pull-requests-limit: 3
+    groups:
+      remotion:
+        patterns:
+          - remotion
+          - "@remotion/*"
+      development-tooling:
+        dependency-type: development
+        patterns:
+          - "*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "13:30"
+      timezone: America/Mazatlan
+    open-pull-requests-limit: 2

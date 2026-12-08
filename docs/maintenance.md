@@ -1,5 +1,38 @@
 # Mantenimiento del repositorio
 
+## Auditoría de seguridad y eficiencia del 2026-12-08
+
+Repositorio confirmado: `axlriveras/MotionStudio`, rama predeterminada `main`. La revisión cubrió configuración pública, ramas, historial Git, Actions, artefactos, dependencias, permisos de workflows, credenciales y tamaño del repositorio.
+
+Cambios preparados en `chore/repository-security-audit-20261208`:
+
+- Remotion y todos sus paquetes directos se actualizaron en bloque de `4.0.543` a `4.0.549`, conservando versiones exactas y alineadas. El parche elimina los avisos de seguridad reportados por `npm audit` para Studio, renderer y dependencias transitivas.
+- CI se limita a pushes de `main` y pull requests hacia `main`; las producciones de ramas conservan sus workflows propios. Las ejecuciones obsoletas del mismo PR se cancelan, npm reutiliza caché y la resolución de Remotion usa el binario ya instalado.
+- Las Actions externas quedaron fijadas por SHA, con permisos globales `contents: read` y credenciales de checkout deshabilitadas.
+- CI rechaza patrones conocidos de credenciales mostrando únicamente las rutas afectadas y ejecuta `npm audit --audit-level=high`.
+- Dependabot revisa npm y GitHub Actions semanalmente, agrupando toda la familia Remotion para evitar versiones incompatibles.
+- Se ampliaron exclusiones de llaves y configuración local, se añadió una política de seguridad y un checklist de PR.
+
+Hallazgos sin cambios destructivos:
+
+- `main` no tenía protección ni ruleset visible. La conexión de GitHub utilizada para la auditoría no dispone del permiso administrativo necesario para crearlos; el propietario debe configurarlo en Settings.
+- Se observaron 557 ejecuciones de Actions y 219 artefactos. La mayoría proviene de producción activa en ramas; no se eliminaron runs, artefactos ni ramas. La reducción de CI duplicada y la cancelación por concurrencia evitan consumo futuro innecesario sin interrumpir renders específicos.
+- Existen 24 ramas remotas además de `main`, incluidas las dos copias históricas. Varias contienen trabajo audiovisual exclusivo y reciente; no se eliminó ninguna.
+- Se revisaron 133 copias de workflows a través de todos los refs. No se encontró `pull_request_target`. Los workflows de `main` quedaron fijados por SHA; ramas históricas y producciones activas todavía contienen Actions referenciadas por etiqueta, y seis workflows antiguos solicitan escritura para conservar recursos o resultados en su propia rama. No se reescribieron esas ramas porque contienen material exclusivo o respaldos.
+- Varios workflows de una sola ejecución conservan la condición del nombre anterior `axlriveras/Remotion`, por lo que están inertes tras el cambio a MotionStudio. Se conservaron como evidencia histórica; no deben reactivarse ni modernizarse sin revisar primero su consumo, permisos y propósito.
+- El escaneo de todos los refs no encontró tokens con formatos conocidos ni llaves privadas. Las coincidencias genéricas correspondían a variables de entorno de ejemplos de mapas, no a valores embebidos.
+- El paquete Git ocupa aproximadamente 16 MiB y no contiene renders grandes en `main`; los resultados audiovisuales siguen en artefactos temporales o en `out/`, ignorado.
+- La validación con el Node 22 fijado aprobó el render; el Node 24 del entorno de escritorio agotó el tiempo al cargar la raíz. El manifiesto ahora declara `22.x` para impedir instalaciones en una versión no validada, coherente con `.nvmrc`, Dev Container y CI.
+
+Configuración recomendada al propietario, sin costo:
+
+1. Crear un ruleset para `main`: impedir force-push y eliminación, exigir pull request y el check `Validar estudio de Remotion`, y permitir el bypass solo al propietario para emergencias.
+2. Mantener Actions con permiso predeterminado de lectura y desactivar la creación/aprobación de PR por workflows salvo necesidad futura.
+3. Habilitar **Private vulnerability reporting**, **Secret scanning** y **Push protection** en Settings > Security si GitHub los muestra disponibles para el repositorio público.
+4. Habilitar `delete_branch_on_merge` únicamente para ramas de PR; revisar manualmente ramas de producción y conservar siempre ambas `backup/*`.
+5. Desactivar Wiki y Projects si no se usan, para reducir superficies administrativas; no afecta Remotion ni los renders.
+6. No exigir fijación SHA global de Actions hasta migrar o retirar los workflows de las ramas activas; aplicarla antes rompería renders y procesos de recuperación que aún viven fuera de `main`.
+
 ## Inventario auditado el 2026-12-06
 
 Se revisaron los ocho refs existentes antes de la limpieza. Base auditada: `23b130b52c151dc5969e2e6b9a7dc32678dc311a`.

@@ -10,4 +10,9 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
 *.tsbuildinfo
