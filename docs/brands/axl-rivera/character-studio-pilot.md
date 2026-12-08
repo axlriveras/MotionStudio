@@ -83,3 +83,31 @@ La fase assemble necesita FFmpeg disponible como ejecutable (usar --ffmpeg con l
 Los visemas precisos deben provenir de alineación revisada. El adaptador acepta un JSON de arrays por hablante con objetos {from,end,shape} en frames absolutos; shapes: rest,A,E,I,O,U,MBP,FV. Usar --visemes sólo después de verificar que corresponden al WAV ya recortado y ajustado. El montaje de amplitud es la alternativa cuando no hay alineación verificada.
 
 Audición alternativa realizada fuera de Remotion con eSpeak y FFmpeg; imagen V2 remuxada sin recodificar. No equivale a un render con visemas ni a voces Qwen. No se instalaron modelos neuronales en el entorno sin red. El script Python, MLX y el render nativo requieren comprobación en el equipo con dependencias; no se incorporan nuevos workflows ni servicios de pago.
+
+## Revisión 03.1 — ruta neuronal ligera y diagnóstico
+
+Se conserva la versión aprobada: mismos planos, 360 frames a 30 fps. Se amplía `scripts/character-voice.py` con `probe` (solo lectura) y `piper` (inferencia local, sin API). En Qwen Base se solicita español explícitamente. Piper no sustituye la dirección emocional de Qwen VoiceDesign: permite probar voces preentrenadas y rápidas, sin GPU. No se afirma que el timbre asignado sea adecuado hasta escucharlo.
+
+En un entorno Python compatible con Piper, desde el repositorio:
+
+```bash
+python3 -m venv .venv-voice
+source .venv-voice/bin/activate
+python -m pip install piper-tts numpy soundfile
+mkdir -p out/voice-models
+(cd out/voice-models && python -m piper_tts.download_voices es_MX-ald-medium es_MX-claude-high)
+python scripts/character-voice.py probe --takes out/character-studio/takes-piper --luma-model out/voice-models/es_MX-ald-medium.onnx --nox-model out/voice-models/es_MX-claude-high.onnx
+```
+
+Los dos modelos ONNX pesan aproximadamente 126 MB combinados, sin contar paquetes. Son candidatos a audición, no una asignación aprobada: intercambiar los argumentos si corresponde. Antes de sintetizar, escuchar muestras y revisar las fichas individuales y las licencias del dataset y modelo, especialmente para uso comercial: [ald](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/ald/medium), [claude](https://huggingface.co/rhasspy/piper-voices/tree/main/es/es_MX/claude/high). El motor Piper actual se distribuye bajo GPL; mantenerlo como herramienta local independiente, no redistribuir sin revisar obligaciones. API consultada: https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/API_PYTHON.md.
+
+Una vez aprobadas las muestras y licencias:
+```bash
+python scripts/character-voice.py piper --takes out/character-studio/takes-piper --luma-model out/voice-models/es_MX-ald-medium.onnx --nox-model out/voice-models/es_MX-claude-high.onnx --voice-licenses-reviewed
+python scripts/character-voice.py assemble --takes out/character-studio/takes-piper --name piper-v3
+npm run render:social -- ARCharacterStudioPilot out/character-studio/piper-v3.mp4 --gl=angle --props=out/character-studio/piper-v3.json
+```
+
+Entre piper y assemble, escuchar las seis tomas; si alguna no cabe, ajustar interpretación en una carpeta nueva. Los comandos de instalación y descarga son manuales; no se ejecutan desde CI ni el script de síntesis. Requiere FFmpeg local compatible; se puede pasar --ffmpeg con ruta explícita.
+
+Evidencia: entorno de esta conversación Linux x86_64, sin MLX-Audio, Piper ni pesos, sin resolución DNS de los servidores necesarios. Se reprodujo localmente la lógica decode/trim/fit/mezcla/envolvente del ensamblador con las seis tomas provisionales eSpeak existentes: PCM estéreo, 48 kHz, exactamente 12 s, pico de muestra -2.78 dBFS, 360 niveles por personaje, todos dentro del intervalo [0,1] y de sus cues. No es un test de la inferencia Piper/MLX, de alineación fonética, loudness integrado ni de render nativo. No se ha ejecutado síntesis neuronal. No se iniciaron workflows ni servicios de pago.
