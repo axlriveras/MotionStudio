@@ -187,13 +187,16 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>
  </AbsoluteFill>;
 };
 export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates,board3d=false})=><AbsoluteFill style={{background:P.bg}}>
- <Sequence from={0} durationInFrames={540} name="Apertura continua - tablero de investigacion">
-  {board3d?<BoardThree mode="opening" duration={540} guide={guide}/>:<InvestigationBoard mode="opening" duration={540} guide={guide} plates={cinematicPlates}/>}
- </Sequence>
+ {board3d?<>
+  <Sequence from={0} durationInFrames={120} name="Plano general - acercamiento al tablero"><BoardThree mode="opening" duration={120} guide={guide}/></Sequence>
+  <Sequence from={120} durationInFrames={120} name="Detalle - hallazgo"><BoardThree mode="finding" duration={120} guide={guide}/></Sequence>
+  <Sequence from={240} durationInFrames={120} name="Detalle - indicios"><BoardThree mode="indicios" duration={120} guide={guide}/></Sequence>
+  <Sequence from={360} durationInFrames={180} name="Ausencia - pausa editorial"><CaseMontage mode="ausencia" duration={180} guide={guide}/></Sequence>
+ </>:<Sequence from={0} durationInFrames={540} name="Apertura 2.5D"><InvestigationBoard mode="opening" duration={540} guide={guide} plates={cinematicPlates}/></Sequence>}
  {plan.shots.map((shot,index)=>{
   if(shot.from<540)return null;
-  const boardMode=shot.id==='indicios'||shot.id==='recap'?shot.id:undefined;
-  const montageModes:readonly string[]=['fecha','identidad','abrazo','pregunta','fiscalia','causa','incognita','lineas','consulado','estado','cierre-pregunta','cierre'];
+  const boardMode=shot.id==='recap'||(!board3d&&shot.id==='indicios')?shot.id:undefined;
+  const montageModes:readonly string[]=['fecha','identidad','abrazo','indicios','pregunta','fiscalia','causa','incognita','lineas','consulado','estado','cierre-pregunta','cierre'];
   const montage=montageModes.includes(shot.id)?shot.id as MontageMode:undefined;
   return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
    {boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
