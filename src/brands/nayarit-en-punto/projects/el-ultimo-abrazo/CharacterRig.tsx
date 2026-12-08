@@ -30,8 +30,9 @@ const segment=(a:Point,b:Point,w1:number,w2:number)=>{const dx=b[0]-a[0],dy=b[1]
 export const Arm:FC<{side:1|-1;pose:BodyPose;fill:string;active?:boolean;skin?:string;children?:ReactNode}>=({side,pose,fill,active=false,skin='#81745c',children})=>{
  const q=active?pose.raise:0;
  const shoulder:Point=[side*96,121-pose.shoulder];
- const elbow:Point=[side*mix(127,143,q),mix(244,205,q)];
- const wrist:Point=[side*mix(119,200,q),mix(357,133,q)+pose.wrist];
+ // Constant segment lengths, elbow solved from the wrist trajectory.
+ const wrist:Point=[side*mix(119,198,q),mix(348,126,q)+pose.wrist*.45];
+ const elbow=knee(shoulder,wrist,125,112,-side);
  const angle=Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])*180/Math.PI-90;
  return <g>
   <path d={segment(shoulder,elbow,30,24)} fill={fill} stroke="#b1a489" strokeOpacity=".18" strokeWidth="1.2"/>
@@ -67,7 +68,7 @@ export function walkingPose(t:number){
  const baseY=203-bob;
  const left:Point=[-36+sample(t,[[0,0],[.2,0],[.95,62],[1.7,62],[2.4,84],[3,84]]),405-15*arc(t,.2,.95)-10*arc(t,1.7,2.4)];
  const right:Point=[36+sample(t,[[0,0],[.95,0],[1.7,84],[3,84]]),405-16*arc(t,.95,1.7)];
- const hipL:Point=[travel-34,baseY],hipR:Point=[travel+34,baseY];
+ const hipL:Point=[travel-40,baseY],hipR:Point=[travel+40,baseY];
  const legs:Leg[]=[{hip:hipL,knee:knee(hipL,left,105,108,1),ankle:left},{hip:hipR,knee:knee(hipR,right,105,108,-1),ankle:right}];
  return {travel,bob,legs};
 }
