@@ -1,9 +1,14 @@
+import {useMemo} from 'react';
+import {Audio} from '@remotion/media';
 import {ThreeCanvas} from '@remotion/three';
-import {AbsoluteFill,interpolate,useCurrentFrame,useVideoConfig} from 'remotion';
+import {AbsoluteFill,interpolate,useCurrentFrame,useVideoConfig,staticFile} from 'remotion';
 import {CharacterEngine,LUMA,NOX,type Mood} from '../../../../shared/character-studio/CharacterEngine';
 import {CameraDirector,type Shot} from '../../../../shared/character-studio/CameraDirector';
 import {RainyStudio} from '../../../../shared/character-studio/RainyStudio';
 import {keys,accent,jump,landingStretch} from '../../../../shared/character-studio/performance';
+
+import {mouthAt,validateVoiceTrack,type VoiceTrack,type Speaker} from '../../../../shared/character-studio/voice';
+import dialogue from './dialogue.json';
 
 export const PILOT_FRAMES=360;
 const SHOTS:readonly Shot[]=[
@@ -14,13 +19,7 @@ const SHOTS:readonly Shot[]=[
   {id:'payoff',from:270,end:360,eye:[-.25,2.12,8.05],eyeEnd:[-.14,1.90,7.5],target:[0,1.1,.08],targetEnd:[0,1.02,.10],fov:47},
 ];
 type Cue={from:number;end:number;speaker:'Luma'|'Nox'|'Both';text:string;highlight:string};
-const CUES:readonly Cue[]=[
-  {from:53,end:106,speaker:'Luma',text:'¿Escuchaste eso?',highlight:'eso?'},
-  {from:137,end:176,speaker:'Nox',text:'¡Una nueva idea!',highlight:'idea!'},
-  {from:184,end:231,speaker:'Luma',text:'¿La hacemos realidad?',highlight:'realidad?'},
-  {from:234,end:268,speaker:'Nox',text:'¡Por supuesto!',highlight:'supuesto!'},
-  {from:280,end:329,speaker:'Both',text:'¡A trabajar!',highlight:'trabajar!'},
-];
+const CUES:readonly Cue[]=dialogue.cues as Cue[];
 
 function Caption({cue}:{cue:Cue}){
   const frame=useCurrentFrame();
@@ -33,10 +32,13 @@ function Caption({cue}:{cue:Cue}){
   </div>;
 }
 
-export function CharacterStudioPilot(){
-  const frame=useCurrentFrame();const {width,height}=useVideoConfig();
+export function CharacterStudioPilot({voice}:{voice?:VoiceTrack}={}){
+  const frame=useCurrentFrame();const {width,height,fps,durationInFrames}=useVideoConfig();
+  useMemo(()=>{if(voice)validateVoiceTrack(voice,fps,durationInFrames)},[voice,fps,durationInFrames]);
   const cue=CUES.find(c=>frame>=c.from&&frame<c.end);
-  const speaking=(who:'Luma'|'Nox')=>Boolean(cue&&(cue.speaker===who||cue.speaker==='Both'));
+  const cueActive=(who:Speaker)=>Boolean(cue&&(cue.speaker===who||cue.speaker==='Both'));
+  const speaking=(who:Speaker)=>cueActive(who)&&(!voice||voice.envelope[who][frame]>.035);
+  const mouth=(who:Speaker)=>voice&&cueActive(who)?mouthAt(voice,who,frame):undefined;
   const lumaMood:Mood=frame<48?'neutral':frame<114?'curious':frame<136?'surprised':frame<180?'curious':frame<234?'neutral':'happy';
   const noxMood:Mood=frame<137?'surprised':frame<180?'happy':frame<234?'curious':'happy';
   const noxHop=jump(frame,114,134)+.42*jump(frame,282,298);
@@ -51,14 +53,14 @@ export function CharacterStudioPilot(){
       <CameraDirector shots={SHOTS}/>
       <RainyStudio/>
       <CharacterEngine design={LUMA} position={[-.82,.052,.37]} performance={{
-        mood:lumaMood,speaking:speaking('Luma'),gesture:lumaGesture,gaze:lumaLook,
+        mood:lumaMood,speaking:speaking('Luma'),mouth:mouth('Luma'),gesture:lumaGesture,gaze:lumaLook,
         yaw:keys(frame,[[48,0],[55,.14],[112,.14],[120,.26],[268,.24],[280,.04]]),
         entrance:1,hop:.32*jump(frame,118,130)+.38*jump(frame,281,297),
         stretch:.55*landingStretch(frame,118,130)+.60*landingStretch(frame,281,297),
         lean:lumaLean,nod:.07*accent(frame,184)-.06*accent(frame,235),armSwing:.38*lumaGesture
       }}/>
       {frame>=114&&<CharacterEngine design={NOX} position={[noxX,.052,.40]} scale={.87} phase={2} performance={{
-        mood:noxMood,speaking:speaking('Nox'),gesture:noxGesture,gaze:keys(frame,[[114,-.7],[265,-.7],[280,0]]),
+        mood:noxMood,speaking:speaking('Nox'),mouth:mouth('Nox'),gesture:noxGesture,gaze:keys(frame,[[114,-.7],[265,-.7],[280,0]]),
         yaw:keys(frame,[[114,-.45],[134,-.14],[145,-.20],[270,-.14],[280,0]]),
         entrance:1,hop:noxHop,stretch:landingStretch(frame,114,134)+.65*landingStretch(frame,282,298),
         lean:noxLean,nod:.10*accent(frame,236),armSwing:.48*noxGesture,antennaDrag:keys(frame,[[114,-.16],[123,-.25],[134,.20],[139,-.10],[146,0]])
@@ -68,5 +70,6 @@ export function CharacterStudioPilot(){
     <AbsoluteFill style={{pointerEvents:'none',opacity:.085,mixBlendMode:'soft-light',backgroundImage:'url("data:image/svg+xml,%3Csvg viewBox=%270 0 180 180%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.82%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")',backgroundSize:'180px 180px'}}/>
     {frame<48&&<div style={{position:'absolute',top:178,left:78,right:78,color:'#e8ddc8',fontFamily:'Arial,sans-serif',fontSize:23,fontWeight:700,letterSpacing:5,opacity:interpolate(frame,[0,7,37,47],[0,.80,.80,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}>CHARACTER STUDIO <span style={{color:'#e5ac72'}}> / 01</span></div>}
     {cue&&<Caption cue={cue}/>}
+    {voice&&<Audio src={staticFile(voice.track)}/>}
   </AbsoluteFill>;
 }
