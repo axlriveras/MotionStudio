@@ -19,8 +19,8 @@ const poses:Key[]=[
  {f:420,x:290,y:833,z:1.70,r:.15},
  {f:462,x:202,y:903,z:1.81,r:.5},
  {f:539,x:202,y:908,z:1.92,r:0},
- {f:650,x:492,y:576,z:1.83,r:-.4},
- {f:749,x:492,y:576,z:2.30,r:0},
+ {f:650,x:507,y:600,z:1.72,r:-.4},
+ {f:749,x:507,y:600,z:2.16,r:0},
 ];
 function camera(f:number,keys:Key[]):Pose{
  const last=keys[keys.length-1];if(f>=last.f)return last;
@@ -50,10 +50,22 @@ const Thread:FC<{d:string;opacity?:number}>=({d,opacity=1})=><g fill="none" opac
  <path d={d} stroke="#b6513d" strokeWidth="1.4" transform="translate(-.45 -.45)"/>
  <path d={d} stroke="#df9b7d" strokeWidth=".55" opacity=".6" strokeDasharray="2 4"/>
 </g>;
-const Photo:FC<{enabled?:boolean}>=({enabled})=><Sheet x={55} y={338} w={276} h={212} angle={-6} color="#d9d1ba">
- {enabled?<image href={staticFile('brands/nayarit-en-punto/projects/el-ultimo-abrazo/generated-preview/plates/exterior.png')} x="10" y="10" width="256" height="155" preserveAspectRatio="xMidYMid slice"/>:<g transform="translate(10 10)"><rect width="256" height="155" fill="#2d302b"/><path d="M28 67L185 39L228 63V128H28Z" fill="#797265"/><path d="M28 67L185 39L228 63L72 78Z" fill="#a49a84"/><path d="M185 39L228 63V128H185Z" fill="#3f453e"/><rect x="56" y="83" width="57" height="33" fill="#171d1a"/><rect x="134" y="78" width="36" height="50" fill="#1b211c"/><path d="M0 133H256" stroke="#ada18a"/></g>}
- <Label x={14} y={187} size={10}>VIVIENDA · ILUSTRACIÓN</Label><Label x={14} y={200} size={9}>NO ES EL DOMICILIO REAL</Label>
-</Sheet>;
+const Tape:FC<{x:number;y:number;w?:number;angle?:number}>=({x,y,w=68,angle=0})=><g transform={'translate('+x+' '+y+') rotate('+angle+')'}>
+ <path d={'M0 1L'+(w-5)+' 0L'+w+' 24L-2 25L1 16L-2 10Z'} fill="#d1b579" opacity=".55"/>
+ <path d={'M2 5H'+(w-4)+'M1 20H'+(w-5)} stroke="#f6ddb3" strokeWidth=".7" opacity=".3"/>
+</g>;
+const Clip:FC<{x:number;y:number;angle?:number}>=({x,y,angle=0})=><g transform={'translate('+x+' '+y+') rotate('+angle+')'}>
+ <path d="M1 34V4Q1 -4 9 -4Q17 -4 17 5V27Q17 33 11 33Q6 33 6 27V4" fill="none" stroke="#231c13" strokeWidth="3.3" opacity=".6" transform="translate(2 3)"/>
+ <path d="M1 34V4Q1 -4 9 -4Q17 -4 17 5V27Q17 33 11 33Q6 33 6 27V4" fill="none" stroke="#b3a78a" strokeWidth="2.3"/>
+</g>;
+const Photo:FC<{enabled?:boolean}>=({enabled})=><g>
+ <Sheet x={54} y={334} w={256} h={196} angle={3} color="#a89a80"><path d="M13 23H228M13 38H170M15 160H235" stroke="#766850" opacity=".3"/></Sheet>
+ <Sheet x={65} y={343} w={246} h={183} angle={-5} color="#ddd4bf">
+ {enabled?<image href={staticFile('brands/nayarit-en-punto/projects/el-ultimo-abrazo/generated-preview/plates/exterior.png')} x="9" y="9" width="228" height="133" preserveAspectRatio="xMidYMid slice" style={{filter:'sepia(.18) contrast(1.09)'}}/>:<g transform="translate(9 9) scale(.89 .86)"><rect width="256" height="155" fill="#2d302b"/><path d="M28 67L185 39L228 63V128H28Z" fill="#797265"/><path d="M28 67L185 39L228 63L72 78Z" fill="#a49a84"/><path d="M185 39L228 63V128H185Z" fill="#3f453e"/><rect x="56" y="83" width="57" height="33" fill="#171d1a"/><rect x="134" y="78" width="36" height="50" fill="#1b211c"/><path d="M0 133H256" stroke="#ada18a"/></g>}
+ <Label x={12} y={158} size={10}>VIVIENDA · ILUSTRACIÓN</Label><Label x={12} y={172} size={9}>NO ES EL DOMICILIO REAL</Label>
+ </Sheet>
+ <Tape x={73} y={332} angle={-11} w={68}/><Clip x={280} y={326} angle={8}/>
+</g>;
 const Dust:FC<{frame:number}>=({frame})=><g>{Array.from({length:46},(_,i)=>{
  const x=70+rand(i+180)*580+Math.sin(frame/113+i)*15,y=160+(rand(i+30)*1000+frame*(.15+rand(i+50)*.36))%1000;
  return <circle key={i} cx={x} cy={y} r={.35+rand(i+90)*1.15} fill="#f4d49b" opacity={.06+rand(i+135)*.25}/>;
@@ -70,56 +82,73 @@ const BoardWorld:FC<{plates?:boolean;revealed:boolean;showLines:boolean}>=({plat
  <g opacity=".78"><circle cx="29" cy="254" r="2" fill="#ac9267"/><circle cx="691" cy="254" r="2" fill="#ac9267"/><circle cx="29" cy="1084" r="2" fill="#ac9267"/><circle cx="691" cy="1084" r="2" fill="#ac9267"/></g>
  <Label x={57} y={298} size={11} color="#d5c09c">ARCHIVO EDITORIAL / 001</Label>
  <Label x={662} y={298} anchor="end" size={10} color="#cdb48b">NO ES UN EXPEDIENTE OFICIAL</Label>
+ {/* Threads are straight, tensioned spans anchored to actual cork pins. Sheets mask any crossing of their text. */}
+ <g>
+  <Thread d="M318 370 L342 323 L389 361"/>
+  <Thread d="M342 323 L351 544 L337 588"/>
+  <Thread d="M318 370 L337 588"/>
+  <Thread d="M89 536 L351 512 L640 509"/>
+  <Thread d="M351 512 L351 544"/>
+  <Thread d="M351 544 L354 711"/>
+  <Thread d="M337 588 L344 787 L352 873"/>
+  <Thread d="M354 711 L344 787"/>
+  <Thread d="M344 787 L82 785"/>
+  <Thread d="M352 873 L647 878"/>
+  <Thread d="M352 873 L363 897"/>
+ </g>
  <Photo enabled={plates}/>
- <Sheet x={381} y={321} w={264} h={169} angle={4}>
-   <Label x={18} y={28} color={red} size={12} bold>UBICACIÓN DEL HALLAZGO</Label>
-   <Head x={17} y={77} size={46}>TEPIC</Head>
-   <Copy x={19} y={105} size={19} bold>NAYARIT</Copy>
-   <path d="M18 117H245" stroke="#8f7957" strokeOpacity=".7"/>
+ <Sheet x={390} y={326} w={252} h={166} angle={4} color="#ddcfac">
+   <Label x={16} y={27} color={red} size={10} bold>UBICACIÓN DEL HALLAZGO</Label>
+   <Head x={16} y={79} size={50}>TEPIC</Head>
+   <Copy x={18} y={105} size={19} bold>NAYARIT</Copy>
+   <path d="M18 117H231" stroke="#8f7957" strokeOpacity=".7"/>
    <Copy x={18} y={142} size={16}>Lomas del Encanto</Copy>
  </Sheet>
- <Sheet x={338} y={508} w={310} h={146} angle={-2} color="#e7d7b4">
-   <Label x={19} y={25} size={12} color={red} bold>HALLAZGO / FECHA</Label>
-   <Head x={18} y={79} size={43}>04 NOV 2026</Head>
-   <Copy x={20} y={113} size={17}>Pareja de origen alemán</Copy>
-   <path d="M20 122L216 119" stroke={red} strokeWidth="2.2" opacity=".8"/>
+ <Tape x={551} y={316} w={68} angle={8}/>
+ <Sheet x={94} y={535} w={225} h={35} angle={-3} color="#e4d8bb">
+  <Label x={10} y={22} size={10}>04 NOV · REPORTES LOCALES</Label>
  </Sheet>
- <Sheet x={62} y={575} w={260} h={198} angle={2} color="#cfc1a0">
-   <Label x={18} y={27} size={11} color={red} bold>DATOS REPORTADOS</Label>
-   <Head x={17} y={75} size={32}>Dos personas</Head>
-   <Copy x={18} y={108} size={20}>halladas sin vida</Copy>
-   <Copy x={18} y={136} size={20} bold>y abrazadas.</Copy>
-   <path d="M17 147L160 144" stroke={red} strokeWidth="2.3"/>
-   <Label x={18} y={177} size={10}>REPORTES DEL 4 NOV.</Label>
+ <Sheet x={368} y={533} w={273} h={137} angle={-3} color="#e7d7b4">
+   <Label x={16} y={25} size={10} color={red} bold>HALLAZGO / FECHA</Label>
+   <Head x={15} y={77} size={35}>04 NOV 2026</Head>
+   <Copy x={16} y={108} size={15}>Pareja de origen alemán</Copy>
+   <path d="M16 118L222 115" stroke={red} strokeWidth="2.2" opacity=".8"/>
  </Sheet>
- <Sheet x={364} y={686} w={286} h={164} angle={3} color="#daceb2">
-   <Label x={18} y={27} size={11} color={red} bold>INDICIOS INFORMADOS</Label>
-   <Copy x={19} y={67} size={24} bold>Sin robo reportado</Copy>
-   <Copy x={19} y={100} size={22} bold>Sin ingreso forzado</Copy>
-   <path d="M19 112H263" stroke="#8f7957" strokeOpacity=".7"/>
-   <Label x={19} y={138} size={10}>DECLARACIONES DE FISCALÍA</Label>
+ <Clip x={612} y={520} angle={-6}/>
+ <Sheet x={65} y={585} w={259} h={174} angle={-2} color="#d6c6a5">
+   <Label x={17} y={27} size={11} color={red} bold>DATOS REPORTADOS</Label>
+   <Head x={16} y={75} size={30}>Dos personas</Head>
+   <Copy x={17} y={106} size={20}>halladas sin vida</Copy>
+   <Copy x={17} y={135} size={20} bold>y abrazadas.</Copy>
+   <path d="M16 145L159 143" stroke={red} strokeWidth="2.4"/>
  </Sheet>
- <Sheet x={67} y={815} w={260} h={197} angle={-4} color="#d7c59d">
-   <Label x={17} y={27} size={11} color={red} bold>REFERENCIA VECINAL</Label>
-   <Head x={17} y={106} size={75}>12 días</Head>
-   <Copy x={18} y={139} size={19} bold>de ausencia referida</Copy>
-   <Label x={18} y={169} size={10}>NO FECHA DE FALLECIMIENTO</Label>
+ <Sheet x={80} y={763} w={226} h={35} angle={3} color="#b6aa8a">
+   <Label x={10} y={22} size={10}>BODEGA · DATO REPORTADO</Label>
  </Sheet>
- <Sheet x={361} y={890} w={286} h={130} angle={-3} color="#c5a969">
-   <Label x={17} y={27} color="#5a3826" size={11} bold>{revealed?'FISCALÍA / 09–10 NOV':'CIRCUNSTANCIAS'}</Label>
-   <Head x={17} y={66} size={revealed?31:29}>{revealed?'Intoxicación':'¿Qué ocurrió?'}</Head>
-   <Copy x={17} y={95} size={15}>{showLines?'Suicidio / homicidio':revealed?'Causa informada':'Preguntas pendientes'}</Copy>
+ <Sheet x={360} y={710} w={291} h={150} angle={2} color="#b7a487"><path d="M14 22H275M14 126H275" stroke="#6a5b45" opacity=".6"/></Sheet>
+ <Sheet x={374} y={706} w={266} h={150} angle={-2} color="#dfd3b7">
+   <Label x={15} y={27} size={10} color={red} bold>INDICIOS INFORMADOS</Label>
+   <Copy x={15} y={66} size={21} bold>Sin robo reportado</Copy>
+   <Copy x={15} y={96} size={20} bold>Sin ingreso forzado</Copy>
+   <path d="M15 108H245" stroke="#8f7957" strokeOpacity=".7"/>
+   <Label x={15} y={132} size={9}>DECLARACIONES DE FISCALÍA</Label>
  </Sheet>
- {/* Keep cotton threads in margins and gutters; avoid crossing headlines. */}
- <Thread d="M73 350 Q70 320 106 316 L607 309 Q641 310 635 342"/>
- <Thread d="M635 342 Q667 352 665 392 L663 492 Q663 520 638 525"/>
- <Thread d="M73 350 Q48 367 48 420 L48 553 Q48 576 79 589"/>
- <Thread d="M638 525 Q663 537 665 575 L664 667 Q664 695 638 705"/>
- <Thread d="M79 589 Q49 617 50 656 L48 779 Q48 818 83 826"/>
- <Thread d="M638 705 Q658 741 665 788 L665 876 Q666 901 638 907"/>
- <Thread d="M83 826 Q109 795 151 793 L345 793 Q354 795 356 814 L357 869 Q358 882 382 895"/>
- <Thread d="M382 895 Q493 865 638 907"/>
- {[[73,350],[635,342],[638,525],[79,589],[638,705],[83,826],[382,895],[638,907]].map(([x,y],i)=><Pin key={i} x={x} y={y} dark={i===0}/>)}
+ <Tape x={575} y={698} angle={5} w={58}/>
+ <Sheet x={69} y={816} w={263} h={195} angle={-4} color="#d7c59d">
+   <Label x={14} y={26} size={10} color={red} bold>REFERENCIA VECINAL</Label>
+   <Head x={14} y={94} size={64}>12 días</Head>
+   <Copy x={16} y={120} size={17} bold>de ausencia referida</Copy>
+   {Array.from({length:12},(_,i)=><g key={i} transform={'translate('+(16+(i%6)*37)+' '+(132+Math.floor(i/6)*20)+')'}><rect width="29" height="15" rx="1" fill="#b39e75" stroke="#806e51" strokeWidth=".6"/><path d="M4 11L24 4" stroke={red} strokeWidth="1.5" opacity=".8"/></g>)}
+   <Label x={16} y={182} size={9}>NO FECHA DE FALLECIMIENTO</Label>
+ </Sheet>
+ <Sheet x={376} y={901} w={265} h={119} angle={-3} color="#c5a969">
+   <Label x={15} y={23} color="#5a3826" size={10} bold>{revealed?'FISCALÍA / 09–10 NOV':'CIRCUNSTANCIAS'}</Label>
+   <Head x={14} y={59} size={revealed?29:27}>{revealed?'Intoxicación':'¿Qué ocurrió?'}</Head>
+   <Copy x={15} y={88} size={14}>{showLines?'Suicidio / homicidio':revealed?'Causa informada':'Preguntas pendientes'}</Copy>
+ </Sheet>
+ <g transform="translate(477 866) rotate(-3)"><text fontFamily={font} fontStyle="italic" fontSize="16" fill="#d6bd8d">¿qué pasó antes?</text><path d="M0 4Q69 9 126 3" stroke="#aa8c59" opacity=".65" fill="none"/></g>
+ {/* Real anchor pins stay in the clear cork corridors. */}
+ {[[318,370],[342,323],[389,361],[89,536],[351,512],[640,509],[351,544],[337,588],[354,711],[344,787],[82,785],[352,873],[647,878],[363,897]].map(([x,y],i)=><Pin key={i} x={x} y={y} dark={i%4===0}/>)}
  <g transform="rotate(-3 360 1040)"><text x="360" y="1048" textAnchor="middle" fontFamily={font} fontStyle="italic" fontSize="13" fill="#d7c5a1">La cronología, no una atribución de responsabilidad.</text></g>
 </g>;
 const Light:FC<{f:number}>=({f})=><g>
@@ -135,7 +164,7 @@ const Light:FC<{f:number}>=({f})=><g>
  </g>;
 export const InvestigationBoard:FC<{mode?:Mode;duration?:number;guide?:boolean;plates?:boolean}>=({mode='opening',duration=750,guide,plates})=>{
  const frame=useCurrentFrame(),p=clamp(frame/Math.max(1,duration-1));
- const targets:Record<Exclude<Mode,'opening'>,Pose>={indicios:{x:508,y:752,z:2.02,r:-.4},causa:{x:501,y:944,z:2.10,r:.3},lineas:{x:503,y:940,z:2.29,r:0},estado:{x:360,y:686,z:1.13,r:-.2},recap:{x:360,y:677,z:1.03,r:0}};
+ const targets:Record<Exclude<Mode,'opening'>,Pose>={indicios:{x:505,y:779,z:2.04,r:-.4},causa:{x:501,y:944,z:2.10,r:.3},lineas:{x:503,y:940,z:2.29,r:0},estado:{x:360,y:686,z:1.13,r:-.2},recap:{x:360,y:677,z:1.03,r:0}};
  const target=mode==='opening'?camera(frame,poses):targets[mode];
  const z=mode==='opening'?target.z:target.z*(mode==='estado'?1.09-.09*smooth(p):.94+.06*smooth(p));
  const move='translate(360 640) rotate('+target.r+') scale('+z+') translate('+(-target.x)+' '+(-target.y)+')';
