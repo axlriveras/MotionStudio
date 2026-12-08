@@ -1,24 +1,25 @@
 import {ThreeCanvas} from '@remotion/three';
 import {AbsoluteFill,interpolate,useCurrentFrame,useVideoConfig} from 'remotion';
-import {CharacterEngine,LUMA,NOX,move,pulse,type Mood} from '../../../../shared/character-studio/CharacterEngine';
+import {CharacterEngine,LUMA,NOX,type Mood} from '../../../../shared/character-studio/CharacterEngine';
 import {CameraDirector,type Shot} from '../../../../shared/character-studio/CameraDirector';
 import {RainyStudio} from '../../../../shared/character-studio/RainyStudio';
+import {keys,accent,jump,landingStretch} from '../../../../shared/character-studio/performance';
 
-export const PILOT_FRAMES=450;
+export const PILOT_FRAMES=360;
 const SHOTS:readonly Shot[]=[
-  {id:'establish',from:0,end:75,eye:[1.2,2.1,6.2],eyeEnd:[.65,1.82,5.65],target:[-.69,1.05,-.1],targetEnd:[-.80,.95,.18],fov:43},
-  {id:'luma',from:75,end:165,eye:[-.42,1.45,4.30],eyeEnd:[-.55,1.42,4.15],target:[-.75,.84,.40],targetEnd:[-.75,.84,.42],fov:48},
-  {id:'nox-entry',from:165,end:255,eye:[1.45,1.85,6.5],eyeEnd:[.75,1.58,5.6],target:[.40,.86,.30],targetEnd:[.63,.88,.30],fov:46},
-  {id:'reaction',from:255,end:360,eye:[.10,1.90,7.65],eyeEnd:[.10,1.90,7.65],target:[0,1.04,.12],targetEnd:[0,1.04,.12],fov:47},
-  {id:'payoff',from:360,end:450,eye:[-.25,2.12,8.05],eyeEnd:[-.14,1.90,7.5],target:[0,1.1,.08],targetEnd:[0,1.02,.10],fov:47},
+  {id:'establish',from:0,end:48,eye:[1.2,2.1,6.2],eyeEnd:[.65,1.82,5.65],target:[-.69,1.05,-.1],targetEnd:[-.80,.95,.18],fov:43},
+  {id:'luma',from:48,end:114,eye:[-.42,1.45,4.30],eyeEnd:[-.55,1.42,4.15],target:[-.75,.84,.40],targetEnd:[-.75,.84,.42],fov:48},
+  {id:'nox-entry',from:114,end:180,eye:[1.45,1.85,6.5],eyeEnd:[.75,1.58,5.6],target:[.40,.86,.30],targetEnd:[.63,.88,.30],fov:46},
+  {id:'reaction',from:180,end:270,eye:[.10,1.90,7.65],eyeEnd:[.10,1.90,7.65],target:[0,1.04,.12],targetEnd:[0,1.04,.12],fov:47},
+  {id:'payoff',from:270,end:360,eye:[-.25,2.12,8.05],eyeEnd:[-.14,1.90,7.5],target:[0,1.1,.08],targetEnd:[0,1.02,.10],fov:47},
 ];
 type Cue={from:number;end:number;speaker:'Luma'|'Nox'|'Both';text:string;highlight:string};
 const CUES:readonly Cue[]=[
-  {from:82,end:152,speaker:'Luma',text:'¿Escuchaste eso?',highlight:'eso?'},
-  {from:195,end:248,speaker:'Nox',text:'¡Una nueva idea!',highlight:'idea!'},
-  {from:264,end:311,speaker:'Luma',text:'¿La hacemos realidad?',highlight:'realidad?'},
-  {from:321,end:354,speaker:'Nox',text:'¡Por supuesto!',highlight:'supuesto!'},
-  {from:370,end:424,speaker:'Both',text:'¡A trabajar!',highlight:'trabajar!'},
+  {from:53,end:106,speaker:'Luma',text:'¿Escuchaste eso?',highlight:'eso?'},
+  {from:137,end:176,speaker:'Nox',text:'¡Una nueva idea!',highlight:'idea!'},
+  {from:184,end:231,speaker:'Luma',text:'¿La hacemos realidad?',highlight:'realidad?'},
+  {from:234,end:268,speaker:'Nox',text:'¡Por supuesto!',highlight:'supuesto!'},
+  {from:280,end:329,speaker:'Both',text:'¡A trabajar!',highlight:'trabajar!'},
 ];
 
 function Caption({cue}:{cue:Cue}){
@@ -36,30 +37,36 @@ export function CharacterStudioPilot(){
   const frame=useCurrentFrame();const {width,height}=useVideoConfig();
   const cue=CUES.find(c=>frame>=c.from&&frame<c.end);
   const speaking=(who:'Luma'|'Nox')=>Boolean(cue&&(cue.speaker===who||cue.speaker==='Both'));
-  const lumaMood:Mood=frame<75?'neutral':frame<165?'curious':frame<200?'surprised':frame<255?'curious':frame<320?'neutral':'happy';
-  const noxMood:Mood=frame<200?'surprised':frame<255?'happy':frame<321?'curious':'happy';
-  const noxHop=frame<165?0:pulse(frame,165,193);
-  const noxX=move(frame,165,193,2.42,.87);
-  const lumaGesture=.50*pulse(frame,84,151)+.8*pulse(frame,266,311)+.56*pulse(frame,369,416);
-  const noxGesture=.72*pulse(frame,198,246)+.68*pulse(frame,322,353)+.54*pulse(frame,370,422);
+  const lumaMood:Mood=frame<48?'neutral':frame<114?'curious':frame<136?'surprised':frame<180?'curious':frame<234?'neutral':'happy';
+  const noxMood:Mood=frame<137?'surprised':frame<180?'happy':frame<234?'curious':'happy';
+  const noxHop=jump(frame,114,134)+.42*jump(frame,282,298);
+  const noxX=keys(frame,[[114,2.42],[134,.87]]);
+  const lumaGesture=.60*accent(frame,55)+.46*accent(frame,79)+.80*accent(frame,185)+.48*accent(frame,208)+.65*accent(frame,283);
+  const noxGesture=.80*accent(frame,137)+.48*accent(frame,153)+.83*accent(frame,234)+.65*accent(frame,283);
+  const lumaLook=keys(frame,[[48,0],[54,.8],[112,.8],[120,1],[136,.7],[260,.7],[280,0]]);
+  const lumaLean=keys(frame,[[105,0],[112,-.06],[119,.14],[125,-.04],[135,0]]);
+  const noxLean=keys(frame,[[114,-.17],[123,-.05],[133,.12],[138,-.045],[145,0]]);
   return <AbsoluteFill style={{backgroundColor:'#14162c'}}>
     <ThreeCanvas width={width} height={height} camera={{position:[0,2,6],fov:42,near:.05,far:40}} gl={{antialias:true,alpha:false}} style={{background:'#15172c'}}>
       <CameraDirector shots={SHOTS}/>
       <RainyStudio/>
       <CharacterEngine design={LUMA} position={[-.82,.052,.37]} performance={{
-        mood:lumaMood,speaking:speaking('Luma'),gesture:lumaGesture,gaze:frame<75?0:frame<320?.8:0,
-        yaw:frame<165?move(frame,100,155,0,.13):move(frame,165,200,.13,.24)-move(frame,340,360,0,.20),
-        entrance:1,hop:.3*pulse(frame,175,192)+.45*pulse(frame,370,399)
+        mood:lumaMood,speaking:speaking('Luma'),gesture:lumaGesture,gaze:lumaLook,
+        yaw:keys(frame,[[48,0],[55,.14],[112,.14],[120,.26],[268,.24],[280,.04]]),
+        entrance:1,hop:.32*jump(frame,118,130)+.38*jump(frame,281,297),
+        stretch:.55*landingStretch(frame,118,130)+.60*landingStretch(frame,281,297),
+        lean:lumaLean,nod:.07*accent(frame,184)-.06*accent(frame,235),armSwing:.38*lumaGesture
       }}/>
-      {frame>=165&&<CharacterEngine design={NOX} position={[noxX,.052,.40]} scale={.87} phase={2} performance={{
-        mood:noxMood,speaking:speaking('Nox'),gesture:noxGesture,gaze:frame<360?-.7:0,
-        yaw:move(frame,165,195,-.55,-.14)+move(frame,350,370,0,.14),
-        entrance:move(frame,165,174,.82,1),hop:noxHop+.5*pulse(frame,371,400)
+      {frame>=114&&<CharacterEngine design={NOX} position={[noxX,.052,.40]} scale={.87} phase={2} performance={{
+        mood:noxMood,speaking:speaking('Nox'),gesture:noxGesture,gaze:keys(frame,[[114,-.7],[265,-.7],[280,0]]),
+        yaw:keys(frame,[[114,-.45],[134,-.14],[145,-.20],[270,-.14],[280,0]]),
+        entrance:1,hop:noxHop,stretch:landingStretch(frame,114,134)+.65*landingStretch(frame,282,298),
+        lean:noxLean,nod:.10*accent(frame,236),armSwing:.48*noxGesture,antennaDrag:keys(frame,[[114,-.16],[123,-.25],[134,.20],[139,-.10],[146,0]])
       }}/>}
     </ThreeCanvas>
     <AbsoluteFill style={{pointerEvents:'none',background:'radial-gradient(ellipse at 50% 43%,transparent 42%,rgba(9,9,26,.26) 75%,rgba(9,9,26,.70) 100%)'}}/>
     <AbsoluteFill style={{pointerEvents:'none',opacity:.085,mixBlendMode:'soft-light',backgroundImage:'url("data:image/svg+xml,%3Csvg viewBox=%270 0 180 180%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.82%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")',backgroundSize:'180px 180px'}}/>
-    {frame<75&&<div style={{position:'absolute',top:178,left:78,right:78,color:'#e8ddc8',fontFamily:'Arial,sans-serif',fontSize:23,fontWeight:700,letterSpacing:5,opacity:interpolate(frame,[0,12,59,74],[0,.80,.80,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}>CHARACTER STUDIO <span style={{color:'#e5ac72'}}> / 01</span></div>}
+    {frame<48&&<div style={{position:'absolute',top:178,left:78,right:78,color:'#e8ddc8',fontFamily:'Arial,sans-serif',fontSize:23,fontWeight:700,letterSpacing:5,opacity:interpolate(frame,[0,7,37,47],[0,.80,.80,0],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}>CHARACTER STUDIO <span style={{color:'#e5ac72'}}> / 01</span></div>}
     {cue&&<Caption cue={cue}/>}
   </AbsoluteFill>;
 }
