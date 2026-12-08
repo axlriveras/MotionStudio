@@ -435,7 +435,7 @@ const AdvanceCard:FC<{time:number}>=({time})=>{
  useEffect(()=>()=>tex.dispose(),[tex]);
  return <>
   <WorldLight color="#152021" density={.017}/>
-  <Camera pose={{at:vMix([.08,1.49,1.74],[-.03,1.47,1.47],p),look:[0,1.30,-.24],fov:39}}/>
+  <Camera pose={{at:vMix([.08,1.53,2.16],[-.03,1.50,1.93],p),look:[0,1.16,-.24],fov:42}}/>
   <pointLight position={[-.63,1.96,.38]} color="#f2cf9b" intensity={2.5} distance={5} decay={2}/>
   <directionalLight position={[2,3,2]} intensity={.52} color="#bed2d0"/>
   <spotLight position={[.4,2.33,1.25]} intensity={3.7} color="#d9d5c1" angle={.58} penumbra={.8} distance={6} decay={2} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-bias={-.0003}/>
@@ -453,7 +453,7 @@ const AdvanceCard:FC<{time:number}>=({time})=>{
   <group position={[.67,.825,-.34]} rotation={[0,.18,0]}>
    {[0,1,2].map(k=><Box key={k} at={[0,k*.035,0]} size={[.28,.032,.41]} color={['#465753','#655f4b','#87745a'][k]} map={m.wood}/>)}
   </group>
-  <DeskLamp/>
+  {/* The lamp is intentionally off-camera: never obscure the editorial card. */}
  </>;
 };
 const AdditionalWorld:FC<{mode:'indicios'|'fiscalia';time:number}>=({mode,time})=><ThreeStage cameraPosition={[0,1.5,2.4]} fov={39} ambient={.10} keyLight={.21} shadows>
@@ -492,3 +492,7 @@ export const CinematicWorld:FC<{mode:WorldMode;duration:number;guide?:boolean}>=
   <Overlay mode={mode} time={time} guide={guide}/>
  </AbsoluteFill>;
 };
+
+// Reusable physical sets for the final editorial sequence of this project.
+export {Camera,Box,Rod,WorldLight,Dust,Envelope,Paper,DeskLamp,DoorTrim,WarmPane,useMats,tween,vMix};
+export type {V,Pose};

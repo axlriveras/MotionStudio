@@ -176,7 +176,7 @@ const Cause:FC<{p:number}>=({p})=><>
   <path d="M-100 880L760 735L760 807L-100 948Z" fill="#b2a072" opacity=".045"/>
  </g>
  <Tag text="CAUSA INFORMADA"/>
- <g transform={'translate(0 '+(15-15*smooth(p*2))+')'}>
+ <g transform={'translate(0 '+(15-15*smooth(p*2)-8*p)+') translate(360 615) scale('+(1+.027*p)+') translate(-360 -615)'}>
   <Label x={360} y={480} anchor="middle" size={16}>SEGÚN DECLARACIONES DE FISCALÍA</Label>
   <Head x={360} y={615} anchor="middle" size={61}>INTOXICACIÓN</Head>
   <path d="M102 647H618" stroke={C.red} strokeWidth="3" pathLength="1" strokeDasharray="1" strokeDashoffset={1-smooth(p*2)} />
@@ -265,8 +265,8 @@ const Status:FC<{p:number}>=({p})=><>
 </>;
 const Question:FC<{p:number;closing?:boolean}>=({p,closing=false})=><>
  <Backdrop/>
- <g opacity={.5+.3*p}><ellipse cx="350" cy="590" rx="410" ry="530" fill="url(#question-light)"/></g>
- <g opacity={smooth(p*4)}>
+ <g opacity={.5+.3*p}><ellipse cx={330+40*p} cy={610-35*p} rx="410" ry="530" fill="url(#question-light)"/></g>
+ <g opacity={smooth(p*4)} transform={'translate(360 585) scale('+(1+.035*p)+') translate(-360 -585)'}>
   {closing?<><Label x={360} y={453} anchor="middle">AÚN SIN RESPUESTA PÚBLICA DEFINITIVA</Label><Head x={360} y={555} size={58} anchor="middle">El misterio</Head><Head x={360} y={625} size={58} anchor="middle">permanece.</Head><path d="M230 666H490" stroke={C.red} strokeWidth="2" opacity=".8"/><Label x={360} y={735} size={15} anchor="middle">CORTE EDITORIAL · 07 DIC 2026</Label></>:<><Label x={360} y={432} anchor="middle">DENTRO DE AQUELLA CASA</Label><Head x={360} y={580} anchor="middle" size={65}>¿Qué ocurrió?</Head><path d="M210 621H510" stroke={C.red} strokeWidth="2" pathLength="1" strokeDasharray="1" strokeDashoffset={1-smooth(p*2)}/></>}
  </g>
 </>;

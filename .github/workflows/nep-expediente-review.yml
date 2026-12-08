@@ -37,46 +37,46 @@ jobs:
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
           npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json --check-assets
-      - name: Prepare V13 Three.js props
+      - name: Prepare V14 Three.js props
         run: |
-          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v13-props.json',JSON.stringify({...v,board3d:true,characters:false,cinematic3d:true},null,2));"
-      - name: Verify vendored GLB source and skeleton
+          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v14-props.json',JSON.stringify({...v,board3d:true,characters:false,cinematic3d:true},null,2));"
+      - name: Verify vendored GLB source
         run: |
           test "$(git hash-object public/brands/nayarit-en-punto/projects/el-ultimo-abrazo/models/observer-suit.glb)" = "7de8d95b6ad1cab6119e4bea4e08ae6f258604ca"
-      - name: Render representative shots for block 2 and corrected archive shots
+      - name: Inspect corrected card and representative final shots
         run: |
-          mkdir -p out/nep-v13-frames
-          for frame in 1000 1065 1145 1230 1320 1515 1650 1945 2045; do
-            npx remotion still src/index.ts NEPElUltimoAbrazo "out/nep-v13-frames/frame-$frame.png" --frame=$frame --scale=0.5 --gl=swangle --props=out/nep-expediente-review/v13-props.json
+          mkdir -p out/nep-v14-frames
+          for frame in 2045 2270 2480 2650 2840 3110 3450 3630; do
+            npx remotion still src/index.ts NEPElUltimoAbrazo "out/nep-v14-frames/frame-$frame.png" --frame=$frame --scale=0.5 --gl=swangle --props=out/nep-expediente-review/v14-props.json
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v13-3d-frames
-          path: out/nep-v13-frames
+          name: nep-v14-3d-frames
+          path: out/nep-v14-frames
           retention-days: 7
           if-no-files-found: error
-      - name: Render block 2 cinematic investigation
+      - name: Render final investigation block
         run: |
-          mkdir -p out/nep-v13-preview
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v13-preview/investigacion-3d-v13.mp4 --frames=1350-2219 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v13-props.json
+          mkdir -p out/nep-v14-preview
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v14-preview/cierre-3d-v14.mp4 --frames=2220-3899 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v14-props.json
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v13-3d-preview
-          path: out/nep-v13-preview
+          name: nep-v14-3d-preview
+          path: out/nep-v14-preview
           retention-days: 7
           if-no-files-found: error
-      - name: Review encoded excerpt
+      - name: Review encoded closing block
         env:
           FILM_REVIEW_FFMPEG: /usr/bin/ffmpeg
         run: |
-          npm run media:probe -- out/nep-v13-preview/investigacion-3d-v13.mp4
-          npm run --silent film:review -- out/nep-v13-preview/investigacion-3d-v13.mp4 out/nep-v13-qa > out/nep-v13-report.json
+          npm run media:probe -- out/nep-v14-preview/cierre-3d-v14.mp4
+          npm run --silent film:review -- out/nep-v14-preview/cierre-3d-v14.mp4 out/nep-v14-qa > out/nep-v14-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nep-v13-qa
+          name: nep-v14-qa
           path: |
-            out/nep-v13-qa
-            out/nep-v13-report.json
+            out/nep-v14-qa
+            out/nep-v14-report.json
           retention-days: 7
           if-no-files-found: warn

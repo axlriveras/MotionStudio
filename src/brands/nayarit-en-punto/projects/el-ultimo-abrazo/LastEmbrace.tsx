@@ -7,6 +7,7 @@ import {AtmosphereInsert,type AtmosphereMode} from './AtmosphereInsert';
 import {CharacterScenes,EditorialObserver,type CharacterMode} from './CharacterScenes';
 import {GraphicNovelScenes,GraphicObserver} from './GraphicNovelScenes';
 import {CinematicWorld,type WorldMode} from './CinematicWorld';
+import {ClosingWorld,type ClosingMode} from './ClosingWorld';
 import {CaseMontage, type MontageMode} from './CaseMontage';
 import plan from './plan.json';
 
@@ -206,10 +207,12 @@ export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,c
   const character=characters&&!cinematic3d&&characterModes.includes(shot.id)?shot.id as CharacterMode:undefined;
   const worldModes:readonly string[]=['vecinos','umbral','identidad','indicios','fiscalia'];
   const world=cinematic3d&&worldModes.includes(shot.id)?shot.id as WorldMode:undefined;
+  const closingModes:readonly string[]=['incognita','lineas','silencio','consulado','estado','cierre-umbral','cierre-pregunta'];
+  const closingWorld=cinematic3d&&closingModes.includes(shot.id)?shot.id as ClosingMode:undefined;
   const atmosphereModes:readonly string[]=['vecinos','umbral','silencio','cierre-umbral'];
   const atmosphere=board3d&&atmosphereModes.includes(shot.id)&&(cinematicPlates||shot.id==='cierre-umbral')?shot.id as AtmosphereMode:undefined;
   return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
-   {world?<CinematicWorld mode={world} duration={shot.end-shot.from} guide={guide}/>:character?(graphicNovel?<GraphicNovelScenes mode={character} duration={shot.end-shot.from} guide={guide}/>:<CharacterScenes mode={character} duration={shot.end-shot.from} guide={guide}/>):boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/> :atmosphere?<AtmosphereInsert mode={atmosphere} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
+   {closingWorld?<ClosingWorld mode={closingWorld} guide={guide}/>:world?<CinematicWorld mode={world} duration={shot.end-shot.from} guide={guide}/>:character?(graphicNovel?<GraphicNovelScenes mode={character} duration={shot.end-shot.from} guide={guide}/>:<CharacterScenes mode={character} duration={shot.end-shot.from} guide={guide}/>):boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/> :atmosphere?<AtmosphereInsert mode={atmosphere} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
   </Sequence>;
  })}
  {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.8}/>:null}
