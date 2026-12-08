@@ -37,53 +37,53 @@ jobs:
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
           npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json --check-assets
-      - name: Prepare V9 articulated character props
+      - name: Prepare V10 articulated character props
         run: |
-          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v9-props.json',JSON.stringify({...v,board3d:true,characters:true},null,2));"
+          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v10-props.json',JSON.stringify({...v,board3d:true,characters:true},null,2));"
       - name: Render articulated character excerpt
         run: |
-          mkdir -p out/nep-v9-preview
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v9-preview/personajes-motion-v9.mp4 --frames=750-1349 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v9-props.json
+          mkdir -p out/nep-v10-preview
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v10-preview/personajes-motion-v10.mp4 --frames=750-1349 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v10-props.json
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v9-motion
-          path: out/nep-v9-preview
+          name: nep-v10-motion
+          path: out/nep-v10-preview
           retention-days: 7
           if-no-files-found: error
       - name: Inspect intermediate poses from encoded excerpt
         run: |
-          mkdir -p out/nep-v9-poses
-          for t in 0.3 0.8 1.5 2.4 3.2 4.8 6.3 6.95 7.7 8.65 9.2 10.4 12.5 13.5 15 19; do
-            ffmpeg -v error -ss "$t" -i out/nep-v9-preview/personajes-motion-v9.mp4 -frames:v 1 -y "out/nep-v9-poses/pose-$t.png"
+          mkdir -p out/nep-v10-poses
+          for t in 0.3 0.8 1.5 2.4 3.2 4.8 6.3 6.95 7.7 8.5 8.8 9.45 10.4 11.4 12.5 13.5 15 19; do
+            ffmpeg -v error -ss "$t" -i out/nep-v10-preview/personajes-motion-v10.mp4 -frames:v 1 -y "out/nep-v10-poses/pose-$t.png"
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v9-poses
-          path: out/nep-v9-poses
+          name: nep-v10-poses
+          path: out/nep-v10-poses
           retention-days: 7
           if-no-files-found: error
       - name: Test opening observer and title
         run: |
-          mkdir -p out/nep-v9-opening
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v9-opening/apertura-motion-v9.mp4 --frames=0-119 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v9-props.json
+          mkdir -p out/nep-v10-opening
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v10-opening/apertura-motion-v10.mp4 --frames=0-119 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v10-props.json
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v9-apertura
-          path: out/nep-v9-opening
+          name: nep-v10-apertura
+          path: out/nep-v10-opening
           retention-days: 7
           if-no-files-found: error
       - name: Review motion excerpt
         env:
           FILM_REVIEW_FFMPEG: /usr/bin/ffmpeg
         run: |
-          npm run media:probe -- out/nep-v9-preview/personajes-motion-v9.mp4
-          npm run --silent film:review -- out/nep-v9-preview/personajes-motion-v9.mp4 out/nep-v9-qa > out/nep-v9-report.json
+          npm run media:probe -- out/nep-v10-preview/personajes-motion-v10.mp4
+          npm run --silent film:review -- out/nep-v10-preview/personajes-motion-v10.mp4 out/nep-v10-qa > out/nep-v10-report.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nep-v9-qa
+          name: nep-v10-qa
           path: |
-            out/nep-v9-qa
-            out/nep-v9-report.json
+            out/nep-v10-qa
+            out/nep-v10-report.json
           retention-days: 7
           if-no-files-found: warn
