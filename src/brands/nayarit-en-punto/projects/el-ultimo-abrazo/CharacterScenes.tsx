@@ -7,7 +7,7 @@ const ease=(n:number)=>{const t=clamp(n);return t*t*(3-2*t);};
 const rnd=(i:number)=>((Math.sin(i*127.1+49.3)*43758.5453)%1+1)%1;
 const mono='DejaVu Sans Mono, monospace',serif='Georgia, Times New Roman, serif';
 const gold='#c7aa79',cream='#e8dfcc';
-type ActorKind='editor'|'man'|'woman'|'neighbor';
+type ActorKind='editor'|'man'|'woman'|'neighbor'|'neighbor-man';
 type ActorProps={kind:ActorKind;x:number;y:number;scale?:number;mirror?:boolean;frame:number;edge?:number;tilt?:number};
 const Actor:FC<ActorProps>=({kind,x,y,scale=1,mirror=false,frame,edge=1,tilt=0})=>{
  const sway=Math.sin(frame*.028+(kind==='woman'?1.3:0))*.75;
@@ -31,7 +31,7 @@ const Actor:FC<ActorProps>=({kind,x,y,scale=1,mirror=false,frame,edge=1,tilt=0})
 // Back view for a recurring editorial narrator. No uniform, weapon, badge, face or
 // suggestion that this actor participated in the real investigation.
 const Observer:FC<{x:number;y:number;scale:number;frame:number}>=({x,y,scale,frame})=>{
- const shift=Math.sin(frame*.023)*1.2;
+ const shift=Math.sin(frame*.023)*.8;
  return <g transform={'translate('+x+' '+y+') scale('+scale+') rotate('+shift+' 0 90)'}>
   <path d="M-24 31L-29 76Q-60 87 -102 108C-130 123 -154 153 -158 208L-183 419 178 419 158 208C154 153 130 123 102 108L30 76 25 31Z" fill="#111817" opacity=".75" filter="url(#actor-shadow)" transform="translate(8 9)"/>
   <path d="M-24 31L-29 76Q-60 87 -102 108C-130 123 -154 153 -158 208L-183 419 178 419 158 208C154 153 130 123 102 108L30 76 25 31Z" fill="url(#editor-coat)" stroke="#b39e77" strokeOpacity=".18" strokeWidth="1.8"/>
@@ -83,7 +83,7 @@ const Neighbors:FC<{f:number;p:number;fade:number}>=({f,p,fade})=><>
  </g>
  <g transform={'translate('+(5-11*p)+' 0) scale('+(1+.025*p)+')'}>
   <Actor kind="neighbor" x={218} y={430} scale={1.58} frame={f} edge={.64} tilt={1.4}/>
-  <Actor kind="man" x={519} y={459} scale={1.48} mirror frame={f} edge={.45} tilt={-2}/>
+  <Actor kind="neighbor-man" x={519} y={459} scale={1.48} mirror frame={f} edge={.45} tilt={-2}/>
  </g>
  <SceneLight/>
  <Title label="ALERTA VECINAL" lines={['Un olor llamó','la atención.']} fade={fade} note="Reporte del 4 de noviembre"/>
@@ -135,7 +135,7 @@ export const CharacterScenes:FC<{mode:CharacterMode;duration:number;guide?:boole
   <svg viewBox="0 0 720 1280" width="100%" height="100%">
    <Defs/>
    {mode==='vecinos'?<Neighbors f={f} p={p} fade={fade}/>:mode==='umbral'?<Investigation f={f} p={p} fade={fade}/>:<Identity f={f} p={p} fade={fade}/>}
-   <text x="360" y="1168" textAnchor="middle" fontFamily={mono} fontSize="13" fill="#d3c6ad">{disclosure}</text>
+   <text x="360" y="1168" textAnchor="middle" fontFamily={mono} fontSize="15" fill="#d3c6ad">{disclosure}</text>
    {guide&&<text x="360" y="1224" textAnchor="middle" fontFamily={mono} fontSize="13" fill="#cdb58c">LOCUCIÓN GUÍA · NO PUBLICAR</text>}
   </svg>
  </AbsoluteFill>;
