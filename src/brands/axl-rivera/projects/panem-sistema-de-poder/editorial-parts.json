@@ -24,7 +24,7 @@
       "title": "Producir no es distribuir",
       "from": 2412,
       "to": 4239,
-      "status": "03A-awaiting-owner-review"
+      "status": "03A-approved-03B-awaiting-owner-review"
     },
     {
       "id": "04",
@@ -100,10 +100,23 @@
     "id": "03A",
     "from": 2412,
     "to": 3137,
-    "status": "awaiting-owner-review",
+    "status": "approved-local-render-by-owner",
     "localRender": "Panem-Parte03A-Economia.mp4",
     "sha256": "3b7450b1dc01030bdeaef8d6da2a26aa6ca82086e82d78195ff90b25f765dbfb",
     "composition": "ARPanemEditorialParte03A",
     "assets": "Panem-Parte03A-recursos.zip"
+  },
+  "fifthReview": {
+    "id": "03B",
+    "from": 3137,
+    "to": 3574,
+    "status": "awaiting-owner-review",
+    "localRender": "Panem-Parte03B-Escasez-y-Abundancia.mp4",
+    "sha256": "f5bec9951d33ae26036cddb713adb32b7552331aec0a14fb549b2bacc6cf6308",
+    "composition": "ARPanemEditorialParte03B",
+    "assets": "Panem-Parte03B-recursos.zip",
+    "continuousPreview": "Panem-Economia-03A-03B.mp4",
+    "continuousPreviewSha256": "344e7b1996e954318ad96d81565b7d268a4bae91c239ca459730efdb5ca0d175",
+    "approvedFramesVerified": 725
   }
 }

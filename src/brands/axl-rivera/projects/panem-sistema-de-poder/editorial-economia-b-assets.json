@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "archive": "Panem-Parte03B-recursos.zip",
+  "files": {
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/economia/escasez.jpg": "31ccce41e89af8dd138f018a5a50dc4b3171e6dad0e2550df56d0c82c40d67f6",
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/economia/abundancia.jpg": "271feae2912b37fcd9c767425c67279347518961237c84255868b90a5ceaff9f"
+  },
+  "provenance": {
+    "escasez": {
+      "generationId": "fe6db31e-0dfb-41a8-84f2-ae1d5e402a69",
+      "description": "Placa fotográfica recuperada de vivienda minera, primera aparición en la línea editorial aprobada."
+    },
+    "abundancia": {
+      "generationId": "97a426b3-b1eb-4481-8c3e-13af0c5a88b0",
+      "description": "Nueva fotografía conceptual de banquete del Capitolio, con insignia ficticia no canónica."
+    }
+  },
+  "status": "review-only-local-assets"
+}

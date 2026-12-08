@@ -266,3 +266,6 @@ Axl rechazó la dirección de videojuego V9 y aprobó continuar con la estética
 
 
 02C aprobada por el propietario (SHA-256 67d8bbc00daa14db01ed17e678571df9b9d76fa20db026ae30219b971f975d0e), capítulo origen completo aprobado. Se entrega 03A [2412,3137), 725 frames/24.167 s con narración original, foto nueva taller tecnología, foto mina recuperada, tres ilustraciones editoriales y cierre sobre papel. Render local 540×960 decodificado y 10 fotogramas revisados; código de capítulos aprobados intacto. Composición ARPanemEditorialParte03A, ensamblaje ARPanemEditorialRevision03A; fotos locales ZIP y SHA-256, pendiente render nativo. CI anterior 48082951403 y 48082951563 correcto. Próximo 03B solo tras aprobación. No publicar ni fusionar.
+
+
+03A aprobada por el propietario (SHA-256 3b7450b1dc01030bdeaef8d6da2a26aa6ca82086e82d78195ff90b25f765dbfb); se mantiene intacta. 03B [3137,3574), 437 frames/14.567 s, mesa austera y banquete fotográficos, títulos arriba, corte por composición, voz intacta. Diez fotogramas revisados y unión 03A+03B 1162 frames con 725 frames aprobados idénticos. Composición ARPanemEditorialParte03B y ensamblaje ARPanemEditorialRevision03B; placas locales ZIP con SHA-256, render nativo pendiente. CI anterior 48086542407 y 48086542543 correcto. Siguiente 03C tras aprobación, no publicar ni fusionar.

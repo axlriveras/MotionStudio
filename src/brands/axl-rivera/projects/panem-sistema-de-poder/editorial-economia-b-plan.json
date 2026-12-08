@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "chapter": 3,
+  "slug": "economia-b",
+  "from": 3137,
+  "chapterFrom": 725,
+  "duration": 437,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "cues": [
+    {
+      "text": "Pensemos en el Distrito Doce.",
+      "startMs": 13.33333333333212,
+      "endMs": 1633.3333333333321
+    },
+    {
+      "text": "Katniss describe una comunidad minera",
+      "startMs": 1633.3333333333321,
+      "endMs": 4273.333333333332
+    },
+    {
+      "text": "en la que muchas familias tienen dificultades",
+      "startMs": 4273.333333333332,
+      "endMs": 6833.333333333332
+    },
+    {
+      "text": "para comer y la electricidad es",
+      "startMs": 6833.333333333332,
+      "endMs": 9053.333333333332
+    },
+    {
+      "text": "intermitente.",
+      "startMs": 9053.333333333332,
+      "endMs": 9853.333333333332
+    },
+    {
+      "text": "Esa escasez contrasta con la abundancia",
+      "startMs": 10313.333333333332,
+      "endMs": 12833.333333333332
+    },
+    {
+      "text": "que vemos en el Capitolio.",
+      "startMs": 12833.333333333332,
+      "endMs": 14213.333333333332
+    },
+    {
+      "text": "Podemos interpretar esta relación como una",
+      "startMs": 14553.333333333332,
+      "endMs": 14566.666666666666
+    }
+  ],
+  "shots": [
+    {
+      "id": "economia/escasez",
+      "from": 0,
+      "duration": 309
+    },
+    {
+      "id": "economia/abundancia",
+      "from": 309,
+      "duration": 128
+    }
+  ]
+}
