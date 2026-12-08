@@ -33,16 +33,16 @@ const Luxury:FC=()=>{
 };
 const Construction:FC=()=>{
  const k=useCurrentFrame(),p=ease((k+1)/16),q=ease((k-76)/18);
- return <AbsoluteFill style={{background:paper,overflow:'hidden'}}>
-  <Img src={staticFile(base+'cantera.jpg')} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 48%',scale:1.01+.055*ease(k/151),transformOrigin:'50% 48%'}}/>
-  <AbsoluteFill style={{background:'linear-gradient(180deg,#E7DDC666,transparent 32%,transparent 80%,#111414e1 100%)'}}/>
-  <Header light>04 / POSICIÓN EN EL SISTEMA</Header>
-  <Type y={113} size={27} color={ink} font={mono} p={p}>DISTRITO</Type><Type y={151} size={131} color={red} p={p}>02</Type>
+ return <AbsoluteFill style={{background:ink,overflow:'hidden'}}>
+  <Img src={staticFile(base+'cantera-realista.jpg')} style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 48%',scale:1.01+.055*ease(k/151),transformOrigin:'50% 48%'}}/>
+  <AbsoluteFill style={{background:'linear-gradient(180deg,#111414d9 0%,#11141488 24%,transparent 54%,transparent 78%,#111414db 100%)'}}/>
+  <Header>04 / POSICIÓN EN EL SISTEMA</Header>
+  <Type y={113} size={27} font={mono} p={p}>DISTRITO</Type><Type y={151} size={131} p={p}>02</Type>
   <Rule y={285} w={335} h={4} p={p}/>
-  <Type y={310} size={57} color={ink} p={p}>CONSTRUCCIÓN</Type>
-  <Type y={379} size={37} color={ink} p={q}>ESTRUCTURAS</Type>
-  <Type y={420} size={41} color={red} p={q}>MILITARES</Type>
-  <Foot>ILUSTRACIÓN CONCEPTUAL / DISTRITO 02</Foot>
+  <Type y={310} size={57} p={p}>CONSTRUCCIÓN</Type>
+  <Type y={379} size={37} p={q}>ESTRUCTURAS</Type>
+  <Type y={420} size={41} p={q}>MILITARES</Type>
+  <Foot>RECREACIÓN FOTOGRÁFICA / DISTRITO 02</Foot>
  </AbsoluteFill>;
 };
 const Captions:FC=()=>{
@@ -52,9 +52,9 @@ const Captions:FC=()=>{
 export const editorialFragmentacionADuration=plan.duration;
 export const PanemEditorialFragmentacionA:FC=()=>{
  const {width,height}=useVideoConfig(),env=useRemotionEnvironment(),available=new Set(getStaticFiles().map(x=>x.name));
- const missing=[base+'lujo.jpg',base+'cantera.jpg',root+plan.audio].filter(x=>!available.has(x));
+ const missing=[base+'lujo.jpg',base+'cantera-realista.jpg',root+plan.audio].filter(x=>!available.has(x));
  if(missing.length){
-  if(env.isRendering)throw Error('Faltan recursos de 04A. Importa Panem-Parte04A-Distrito2-recursos.zip.');
+  if(env.isRendering)throw Error('Faltan recursos de 04A. Importa Panem-Parte04A-Distrito2-Hiperrealista-recursos.zip.');
   return <AbsoluteFill style={{background:ink,color:paper,justifyContent:'center',alignItems:'center',textAlign:'center',padding:70,fontFamily:display,fontSize:40}}>Parte 04A: importa los recursos antes de renderizar.</AbsoluteFill>;
  }
  return <AbsoluteFill style={{background:ink,overflow:'hidden'}}>

@@ -278,3 +278,6 @@ Axl rechazó la dirección de videojuego V9 y aprobó continuar con la estética
 
 
 04A revisión 2: se reemplaza exclusivamente el Distrito 2 (últimos 152 frames) por ilustración detallada de cantera/fortaleza. Panem-Parte04A-Distrito2-Ilustrado.mp4 468 frames, 15.6 s, primeros 316 frames idénticos por framemd5, audio AAC original idéntico por hash. ZIP completo de dos placas con huellas y componente editable actualizado; render nativo pendiente. Mantener estado en revisión hasta aprobación del propietario; 04B después. No publicar ni fusionar.
+
+
+04A revisión 3: el propietario prefiere la placa hiperrealista de Distrito 2 (41d7e770-20c3-4f51-8577-0cd86a892d39). Se actualiza solo el intervalo [4555,4707), 152 frames; los 316 frames previos y audio de 04A permanecen idénticos. Video local verificado 15.6 s, ZIP nuevo y composición equivalente. Render nativo pendiente. Foto aprobada, montaje todavía en revisión; seguir estética hiperrealista, no adelantar 04B sin aprobación. No publicar ni fusionar.
