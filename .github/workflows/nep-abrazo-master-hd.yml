@@ -1,0 +1,136 @@
+name: NEP - El ultimo abrazo - Master Full HD George V4
+on:
+  push:
+    branches:
+      - feat/nep-abrazo-master-hd
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: nep-abrazo-master-hd
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.repository == 'axlriveras/Remotion' && github.ref == 'refs/heads/feat/nep-abrazo-master-hd'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - id: '01'
+            from: 0
+            end: 749
+            frames: 750
+          - id: '02'
+            from: 750
+            end: 1349
+            frames: 600
+          - id: '03'
+            from: 1350
+            end: 1889
+            frames: 540
+          - id: '04'
+            from: 1890
+            end: 2579
+            frames: 690
+          - id: '05'
+            from: 2580
+            end: 3209
+            frames: 630
+          - id: '06'
+            from: 3210
+            end: 3899
+            frames: 690
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx remotion browser ensure
+      - name: Prepare original resources, clean visual props
+        run: |
+          node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
+          mkdir -p out/nep-hd
+          node -e "require('fs').writeFileSync('out/nep-hd/props.json',JSON.stringify({board3d:true,cinematic3d:true,characters:false,guide:false,cinematicPlates:true,narrationSrc:'',ambienceSrc:''}))"
+      - name: Render original timeline natively at 1080x1920
+        run: |
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-hd/block-${{ matrix.id }}.mp4 --frames=${{ matrix.from }}-${{ matrix.end }} --scale=1 --codec=h264 --crf=14 --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-hd/props.json
+      - name: Verify native block media
+        run: |
+          ffprobe -v error -show_streams -of json out/nep-hd/block-${{ matrix.id }}.mp4 > out/nep-hd/probe.json
+          node -e "const v=require('./out/nep-hd/probe.json').streams.find(s=>s.codec_type==='video');if(v.width!==1080||v.height!==1920||v.codec_name!=='h264'||v.avg_frame_rate!=='30/1'||v.pix_fmt!=='yuv420p'||Number(v.nb_frames)!==${{ matrix.frames }})throw Error('Native block media invalid');"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-hd-block-${{ matrix.id }}
+          path: out/nep-hd/block-${{ matrix.id }}.mp4
+          retention-days: 21
+          if-no-files-found: error
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Prepare local media tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install numpy==2.3.5 scipy==1.17.0
+          python scripts/nep-abrazo-master.py --check-only
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nep-hd-block-*
+          path: out/nep-hd-blocks
+      - uses: actions/download-artifact@v4
+        with:
+          name: nep-abrazo-george-v4-original
+          run-id: 48116294715
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: out/nep-hd-voice
+      - name: Conform picture to approved natural voice timing and master
+        run: python scripts/nep-abrazo-master.py out/nep-hd-blocks out/nep-hd-voice out/nep-hd-master
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-abrazo-master-hd-george-v4
+          path: |
+            out/nep-hd-master/el-ultimo-abrazo-master-hd.mp4
+            out/nep-hd-master/probe.json
+            out/nep-hd-master/master-manifest.json
+            out/nep-hd-master/audio-qa.json
+          retention-days: 21
+          if-no-files-found: error
+      - name: Verify encoded master and representative frames
+        env:
+          FILM_REVIEW_FFMPEG: /usr/bin/ffmpeg
+        run: |
+          node scripts/film-review.mjs out/nep-hd-master/el-ultimo-abrazo-master-hd.mp4 out/nep-hd-qa > out/nep-hd-report.json
+          mkdir -p out/nep-hd-frames
+          for t in 2 5 12 20 26 31 39 45 50 58 63 68 72 77 82 87 92 99 106 113 119 125 129; do
+            ffmpeg -v error -ss "$t" -i out/nep-hd-master/el-ultimo-abrazo-master-hd.mp4 -frames:v 1 "out/nep-hd-frames/second-$t.jpg"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nep-abrazo-master-hd-qa
+          path: |
+            out/nep-hd-qa
+            out/nep-hd-report.json
+            out/nep-hd-frames
+          retention-days: 21
+          if-no-files-found: warn

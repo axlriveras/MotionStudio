@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "project": "El último abrazo",
+  "approval": "V16 George V4 picture conform; approved preceding voice preview; keep 20 word-gap cuts, natural voice",
+  "sourceCommit": "13f907b07188169f8e60511bd6ebe579fabd941a",
+  "voice": {
+    "runId": 48116294715,
+    "artifactId": 16191558280,
+    "artifactName": "nep-abrazo-george-v4-original",
+    "model": "eleven_v4",
+    "voiceId": "vFfadXv092ei40kxCwlq",
+    "sha256": "a328ed9701d4d1c4cde6d0e8be3c101dba92dd968e4cb1757f7f62b847d9b346",
+    "scriptSha256": "83c735f967a07478608d1d4122f26a1824e46ab2e12456cba2ee3fed80a0b3f0",
+    "credits": 785,
+    "characters": 1783,
+    "durationSeconds": 127.6,
+    "leadMs": 200,
+    "matchRatio": 0.9895833333333334,
+    "observedDifferences": [
+      [
+        "Nayarit",
+        "Mayarit"
+      ],
+      [
+        "u",
+        "o"
+      ],
+      [
+        "Hubo",
+        "Huvo"
+      ]
+    ]
+  },
+  "fps": 30,
+  "frames": 3900,
+  "width": 1080,
+  "height": 1920,
+  "chunks": [
+    {
+      "id": "01",
+      "from": 0,
+      "end": 750
+    },
+    {
+      "id": "02",
+      "from": 750,
+      "end": 1350
+    },
+    {
+      "id": "03",
+      "from": 1350,
+      "end": 1890
+    },
+    {
+      "id": "04",
+      "from": 1890,
+      "end": 2580
+    },
+    {
+      "id": "05",
+      "from": 2580,
+      "end": 3210
+    },
+    {
+      "id": "06",
+      "from": 3210,
+      "end": 3900
+    }
+  ],
+  "shots": [
+    {
+      "id": "gancho",
+      "from": 0,
+      "end": 240,
+      "targetFrom": 0,
+      "targetEnd": 224,
+      "hold": 0,
+      "chunk": "01"
+    },
+    {
+      "id": "ausencia",
+      "from": 240,
+      "end": 540,
+      "targetFrom": 224,
+      "targetEnd": 512,
+      "hold": 0,
+      "chunk": "01"
+    },
+    {
+      "id": "fecha",
+      "from": 540,
+      "end": 750,
+      "targetFrom": 512,
+      "targetEnd": 713,
+      "hold": 0,
+      "chunk": "01"
+    },
+    {
+      "id": "vecinos",
+      "from": 750,
+      "end": 930,
+      "targetFrom": 713,
+      "targetEnd": 870,
+      "hold": 0,
+      "chunk": "02"
+    },
+    {
+      "id": "umbral",
+      "from": 930,
+      "end": 1110,
+      "targetFrom": 870,
+      "targetEnd": 1062,
+      "hold": 0,
+      "chunk": "02"
+    },
+    {
+      "id": "identidad",
+      "from": 1110,
+      "end": 1350,
+      "targetFrom": 1062,
+      "targetEnd": 1310,
+      "hold": 0,
+      "chunk": "02"
+    },
+    {
+      "id": "abrazo",
+      "from": 1350,
+      "end": 1470,
+      "targetFrom": 1310,
+      "targetEnd": 1417,
+      "hold": 0,
+      "chunk": "03"
+    },
+    {
+      "id": "indicios",
+      "from": 1470,
+      "end": 1770,
+      "targetFrom": 1417,
+      "targetEnd": 1705,
+      "hold": 0,
+      "chunk": "03"
+    },
+    {
+      "id": "pregunta",
+      "from": 1770,
+      "end": 1890,
+      "targetFrom": 1705,
+      "targetEnd": 1825,
+      "hold": 0,
+      "chunk": "03"
+    },
+    {
+      "id": "fiscalia",
+      "from": 1890,
+      "end": 2100,
+      "targetFrom": 1825,
+      "targetEnd": 2007,
+      "hold": 0,
+      "chunk": "04"
+    },
+    {
+      "id": "causa",
+      "from": 2100,
+      "end": 2220,
+      "targetFrom": 2007,
+      "targetEnd": 2105,
+      "hold": 0,
+      "chunk": "04"
+    },
+    {
+      "id": "incognita",
+      "from": 2220,
+      "end": 2430,
+      "targetFrom": 2105,
+      "targetEnd": 2283,
+      "hold": 0,
+      "chunk": "04"
+    },
+    {
+      "id": "lineas",
+      "from": 2430,
+      "end": 2580,
+      "targetFrom": 2283,
+      "targetEnd": 2477,
+      "hold": 0,
+      "chunk": "04"
+    },
+    {
+      "id": "silencio",
+      "from": 2580,
+      "end": 2760,
+      "targetFrom": 2477,
+      "targetEnd": 2653,
+      "hold": 0,
+      "chunk": "05"
+    },
+    {
+      "id": "consulado",
+      "from": 2760,
+      "end": 2940,
+      "targetFrom": 2653,
+      "targetEnd": 2866,
+      "hold": 0,
+      "chunk": "05"
+    },
+    {
+      "id": "estado",
+      "from": 2940,
+      "end": 3210,
+      "targetFrom": 2866,
+      "targetEnd": 3103,
+      "hold": 0,
+      "chunk": "05"
+    },
+    {
+      "id": "recap",
+      "from": 3210,
+      "end": 3390,
+      "targetFrom": 3103,
+      "targetEnd": 3332,
+      "hold": 0,
+      "chunk": "06"
+    },
+    {
+      "id": "cierre-umbral",
+      "from": 3390,
+      "end": 3540,
+      "targetFrom": 3332,
+      "targetEnd": 3455,
+      "hold": 0,
+      "chunk": "06"
+    },
+    {
+      "id": "cierre-pregunta",
+      "from": 3540,
+      "end": 3750,
+      "targetFrom": 3455,
+      "targetEnd": 3652,
+      "hold": 0,
+      "chunk": "06"
+    },
+    {
+      "id": "cierre",
+      "from": 3750,
+      "end": 3900,
+      "targetFrom": 3652,
+      "targetEnd": 3900,
+      "hold": 66,
+      "chunk": "06"
+    }
+  ]
+}
