@@ -33,54 +33,49 @@ jobs:
       - name: Prepare temporary offline guide and original sound bed
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y espeak-ng
+          sudo apt-get install -y espeak-ng ffmpeg
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
           npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json --check-assets
-      - name: Prepare V6 opt-in props
+      - name: Prepare V7 opt-in props
         run: |
-          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v6-props.json',JSON.stringify({...v,board3d:true},null,2));"
-      - name: Render V6 keyframes before video
+          node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v7-props.json',JSON.stringify({...v,board3d:true},null,2));"
+      - name: Render V7 keyframes before video
         run: |
-          mkdir -p out/nep-v6-stills
-          for frame in 15 150 330 510 1530 3300 3800; do
-            npx remotion still src/index.ts NEPElUltimoAbrazo "out/nep-v6-stills/frame-$frame.png" --frame=$frame --scale=0.5 --gl=swangle --props=out/nep-expediente-review/v6-props.json
+          mkdir -p out/nep-v7-stills
+          for frame in 15 105 150 330 510 1530 3300 3800; do
+            npx remotion still src/index.ts NEPElUltimoAbrazo "out/nep-v7-stills/frame-$frame.png" --frame=$frame --scale=0.5 --gl=swangle --props=out/nep-expediente-review/v7-props.json
           done
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v6-keyframes
-          path: out/nep-v6-stills
+          name: nep-v7-keyframes
+          path: out/nep-v7-stills
           retention-days: 7
           if-no-files-found: error
-      - name: Render complete V6 guide cut
+      - name: Render V7 opening for visual review
         run: |
-          mkdir -p out/nep-v6-full
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v6-full/el-ultimo-abrazo-v6.mp4 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v6-props.json
+          mkdir -p out/nep-v7-preview
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v7-preview/apertura-v7.mp4 --frames=0-749 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v7-props.json
       - uses: actions/upload-artifact@v4
         with:
-          name: nep-v6-corte-completo
-          path: out/nep-v6-full
+          name: nep-v7-apertura
+          path: out/nep-v7-preview
           retention-days: 7
           if-no-files-found: error
-      - name: Extract opening from encoded cut
+      - name: Probe and audiovisual review of V7 opening
+        shell: bash
+        env:
+          FILM_REVIEW_FFMPEG: /usr/bin/ffmpeg
         run: |
-          npm run --silent media:ffmpeg -- -v error -i out/nep-v6-full/el-ultimo-abrazo-v6.mp4 -t 25 -c:v libx264 -preset fast -crf 20 -c:a aac -movflags +faststart -y out/nep-expediente-review/apertura-v6.mp4
-      - uses: actions/upload-artifact@v4
-        with:
-          name: nep-v6-apertura
-          path: out/nep-expediente-review
-          retention-days: 7
-          if-no-files-found: error
-      - name: Probe and run audiovisual review
-        run: |
-          npm run media:probe -- out/nep-v6-full/el-ultimo-abrazo-v6.mp4
-          npm run --silent film:review -- out/nep-v6-full/el-ultimo-abrazo-v6.mp4 out/nep-v6-qa | tee out/nep-v6-review.json
+          set -o pipefail
+          npm run media:probe -- out/nep-v7-preview/apertura-v7.mp4
+          npm run --silent film:review -- out/nep-v7-preview/apertura-v7.mp4 out/nep-v7-qa | tee out/nep-v7-review.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: nep-v6-qa
+          name: nep-v7-qa
           path: |
-            out/nep-v6-qa
-            out/nep-v6-review.json
+            out/nep-v7-qa
+            out/nep-v7-review.json
           retention-days: 7
           if-no-files-found: warn
