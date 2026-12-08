@@ -72,3 +72,6 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Usar el plan de planos independiente y `npm run film:plan` antes de generar recursos; con `--check-assets` tras obtenerlos. No imponer duración o movimiento fijo a todos los planos. Justificar recurrencias.
 - Usar `src/shared/cinematic` cuando corresponda; conservar el framework y la identidad existentes. Ejecutar `npm run film:review` sobre el render y observar fotogramas/cortes y escuchar audio real.
 - Los catálogos de componentes se consultan y se copian bajo demanda; no instalar cientos de componentes, clonar demos ni sobrescribir Root. Mantener dependencias y lockfile coherentes. Las dependencias 3D están fijadas; `film:integrations -- three` comprueba versiones y `--apply` reinstala el lockfile. Probar `npm run test:film-3d` cuando se use WebGL; ComfyUI requiere servidor local y workflow revisado, sin llamadas durante CI. No activar servicios pagados ni almacenar claves/medios confidenciales.
+
+## Motion Bible
+- Consultar `MOTION_BIBLE.md` como estándar de animación complementario. Mantener la identidad específica de cada marca y las aprobaciones de producción por encima de los defaults experimentales.

@@ -1,13 +1,10 @@
 import type {FC} from 'react';
+import {Composition, Folder} from 'remotion';
+import {MotionBiblePilot} from './brands/axl-rivera/projects/motionstudio-showcase/MotionBiblePilot';
 
-/**
- * Registro central de composiciones.
- *
- * Cada nuevo proyecto pertenece a una marca:
- * src/brands/<marca>/projects/<proyecto>/
- *
- * Studio empieza deliberadamente sin composiciones.
- * Al crear un video, importarlo y registrar su composición aquí
- * con un identificador único y el prefijo de la marca.
- */
-export const RemotionRoot: FC = () => null;
+/** Showcase experimental autorizado; aislado de otras producciones. */
+export const RemotionRoot: FC = () => (
+  <Folder name="Axl Rivera">
+    <Composition id="AxlRiveraMotionBiblePilot" component={MotionBiblePilot} width={1080} height={1920} fps={30} durationInFrames={150}/>
+  </Folder>
+);
