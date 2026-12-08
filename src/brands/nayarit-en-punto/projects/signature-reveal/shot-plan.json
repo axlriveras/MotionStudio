@@ -10,11 +10,11 @@
       "from": 0,
       "end": 150,
       "purpose": "Firma audiovisual de marca, en un solo movimiento.",
-      "visual": "Macro de placa de marfil en penumbra; retroceso de cámara 2.5D y barrido lateral de luz, cierre frontal con el logotipo oficial sin alterar.",
+      "visual": "Logo en metal grafito y plata sobre negro de estudio; retroceso de cámara 2.5D, reflejo especular recortado por el alfa original y cierre frontal sin placa ni recuadro.",
       "kind": "macro",
       "move": "pull",
       "assets": [],
-      "holdReason": "Últimos 42 frames estabilizados para lectura.",
+      "holdReason": "Últimos 46 frames con encuadre y luz estabilizados para lectura.",
       "sharedIdentityAssets": [
         {
           "path": "public/brands/nayarit-en-punto/identity/logo-black.png",
