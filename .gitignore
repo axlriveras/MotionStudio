@@ -16,3 +16,7 @@ Thumbs.db
 *.p12
 *.pfx
 *.tsbuildinfo
+
+# Local voice recordings, model environments and assets
+.venv-voice/
+public/brands/*/projects/*/voice-local/
