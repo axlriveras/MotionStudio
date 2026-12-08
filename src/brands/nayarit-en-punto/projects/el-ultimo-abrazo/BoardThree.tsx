@@ -75,19 +75,20 @@ const PaperCard:FC<{spec:CardSpec;revealed:boolean;focus:number}>=({spec:s,revea
 };
 const Box:FC<{at:V;size:V;color:string;map?:T.Texture;roughness?:number;shadow?:boolean}>=({at,size,color,map,roughness=.9,shadow=true})=><mesh position={at} castShadow={shadow} receiveShadow><boxGeometry args={size}/><meshStandardMaterial color={color} map={map} roughness={roughness}/></mesh>;
 const Anchor:FC<{x:number;y:number;dark?:boolean}>=({x,y,dark})=><group position={point(x,y,.19)}>
- <mesh castShadow position={[0,0,.09]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.035,.035,.20,10]}/><meshStandardMaterial color="#b6a78e" metalness=".64" roughness=".45"/></mesh>
+ <mesh castShadow position={[0,0,.09]} rotation={[Math.PI/2,0,0]}><cylinderGeometry args={[.035,.035,.20,10]}/><meshStandardMaterial color="#b6a78e" metalness={.64} roughness={.45}/></mesh>
  <mesh castShadow position={[0,0,.20]}><sphereGeometry args={[.066,14,10]}/><meshStandardMaterial color={dark?'#82724e':'#9d3928'} roughness={.4}/></mesh>
 </group>;
-const pins:readonly (readonly [number,number])[]=[[318,370],[342,323],[389,361],[89,536],[351,512],[640,509],[351,544],[337,588],[354,711],[344,787],[82,785],[352,873],[647,878],[363,897]];
+// Pin anchors sit in the exposed cork between rotated paper cards.
+const pins:readonly (readonly [number,number])[]=[[318,370],[342,323],[389,361],[89,536],[351,512],[640,509],[351,544],[337,588],[354,711],[344,803],[83,806],[352,873],[647,878],[363,897]];
 const links:readonly (readonly [number,number])[]=[[0,1],[1,2],[1,6],[6,7],[0,7],[3,4],[4,5],[4,6],[6,8],[7,9],[9,11],[8,9],[9,10],[11,12],[11,13]];
 const Cord:FC<{a:readonly[number,number];b:readonly[number,number]}>=({a,b})=>{
  const geometry=useMemo(()=>{
   const av=new T.Vector3(...point(a[0],a[1],.36)),bv=new T.Vector3(...point(b[0],b[1],.36)),mid=av.clone().lerp(bv,.5);
-  mid.y-=Math.min(.04,av.distanceTo(bv)*.018);mid.z=.29;
-  return new T.TubeGeometry(new T.QuadraticBezierCurve3(av,mid,bv),16,.017,7,false);
+  mid.y-=Math.min(.018,av.distanceTo(bv)*.008);mid.z=.28;
+  return new T.TubeGeometry(new T.QuadraticBezierCurve3(av,mid,bv),20,.014,8,false);
  },[a,b]);
  useEffect(()=>()=>geometry.dispose(),[geometry]);
- return <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial color="#8e2d24" roughness={.82}/></mesh>;
+ return <mesh geometry={geometry} castShadow receiveShadow><meshStandardMaterial color="#a33b2e" roughness={.82}/></mesh>;
 };
 const Tape:FC<{x:number;y:number;angle:number;w:number}>=({x,y,angle,w})=><mesh position={point(x+w/2,y+12,.245)} rotation={[0,0,-angle*Math.PI/180]} receiveShadow><planeGeometry args={[w/100,.24]}/><meshStandardMaterial color="#c8ae76" opacity={.65} transparent depthWrite={false} roughness={.85}/></mesh>;
 const Clip:FC<{x:number;y:number;angle:number}>=({x,y,angle})=>{
