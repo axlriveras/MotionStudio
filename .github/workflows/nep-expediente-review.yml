@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: nep-expediente-review-${{ github.event.pull_request.number }}
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,13 +44,72 @@ jobs:
       - name: Verify vendored GLB source
         run: |
           test "$(git hash-object public/brands/nayarit-en-punto/projects/el-ultimo-abrazo/models/observer-suit.glb)" = "7de8d95b6ad1cab6119e4bea4e08ae6f258604ca"
-      - name: Render complete review cut
+      - name: Download approved v7 review block
+        uses: actions/download-artifact@v4
+        with:
+          name: nep-v7-apertura
+          run-id: 47970543110
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: out/nep-v15-inputs/v7
+      - name: Download approved v12 review block
+        uses: actions/download-artifact@v4
+        with:
+          name: nep-v12-3d-preview
+          run-id: 48077462486
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: out/nep-v15-inputs/v12
+      - name: Download approved v13 review block
+        uses: actions/download-artifact@v4
+        with:
+          name: nep-v13-3d-preview
+          run-id: 48082149739
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: out/nep-v15-inputs/v13
+      - name: Download approved v14 review block
+        uses: actions/download-artifact@v4
+        with:
+          name: nep-v14-3d-preview
+          run-id: 48089056337
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          path: out/nep-v15-inputs/v14
+      - name: Prepare patch-only render props
         run: |
-          mkdir -p out/nep-v15-completo
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 --scale=0.5 --codec=h264 --audio-codec=aac --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v15-props.json
-          ffmpeg -hide_banner -v error -xerror -i out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 -f null -
-          ffprobe -v error -show_streams -show_format -of json out/nep-v15-completo/el-ultimo-abrazo-v15.mp4 > out/nep-v15-completo/probe.json
-          node -e "const p=require('./out/nep-v15-completo/probe.json');const v=p.streams.find(s=>s.codec_type==='video'),a=p.streams.find(s=>s.codec_type==='audio');if(v.width!==540||v.height!==960||v.codec_name!=='h264'||v.pix_fmt!=='yuv420p'||v.avg_frame_rate!=='30/1'||Number(v.nb_frames)!==3900||Math.abs(Number(v.duration)-130)>.034||a?.codec_name!=='aac'||Math.abs(Number(a.duration)-130)>.06)throw Error('Review cut media checks failed');console.log('130s, 3900 frames, 540x960, 30fps, H264/AAC verified');"
+          mkdir -p out/nep-v15-patches
+          node -e "const fs=require('fs');const v=JSON.parse(fs.readFileSync('out/nep-expediente-review/v15-props.json','utf8'));fs.writeFileSync('out/nep-expediente-review/v15-patch-props.json',JSON.stringify({...v,narrationSrc:'',ambienceSrc:''},null,2));"
+      - name: Render patch a - corrected hallway and identity cards
+        run: |
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v15-patches/patch-a.mp4 --frames=930-1349 --scale=0.5 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v15-patch-props.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-v15-patch-a
+          path: out/nep-v15-patches/patch-a.mp4
+          retention-days: 14
+          if-no-files-found: error
+      - name: Render patch b - corrected question, archive and cause
+        run: |
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v15-patches/patch-b.mp4 --frames=1770-2219 --scale=0.5 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v15-patch-props.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-v15-patch-b
+          path: out/nep-v15-patches/patch-b.mp4
+          retention-days: 14
+          if-no-files-found: error
+      - name: Render patch c - brighter nocturnal street
+        run: |
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-v15-patches/patch-c.mp4 --frames=2580-2759 --scale=0.5 --codec=h264 --pixel-format=yuv420p --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v15-patch-props.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-v15-patch-c
+          path: out/nep-v15-patches/patch-c.mp4
+          retention-days: 14
+          if-no-files-found: error
+      - name: Assemble complete review cut with updated audio
+        run: |
+          node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/assemble-review.mjs out/nep-v15-inputs out/nep-v15-patches out/nep-v15-completo
       - uses: actions/upload-artifact@v4
         with:
           name: nep-v15-completo
