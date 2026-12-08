@@ -263,3 +263,6 @@ V9.1: revisados seis fotogramas reales de 47945645437 (artefacto 16116657226). S
 
 
 V9.2: la cámara corregida se verificó visualmente en 16117486187; carga completa, pero carbón demasiado claro. Se crea material propio de carbón y raíles, y nueva cinemática de perímetro en la rama feat/panem-v9-cinematics, con 258 frames, tres tomas, bosque y niebla; integrada como reemplazo silencioso de voz. Mantener versión de revisión. Renders nuevos aún por inspeccionar; no se ha aprobado ni exportado el documental íntegro.
+
+
+V9.3: confirmados los dos renders nativos completos (artefactos 16117969705 y 16116993789) y CI general 47948441853, resolución reducida. Follaje con tarjetas de agujas mejora respecto a conos, aún estilizado. V9.4 añade interior doméstico al intervalo [3137,3446), conserva el montaje, agrega ambiente original y evita montar capas 3D antiguas ocultas. La composición documental prueba mina→vivienda de forma continua. Renders de esta revisión pendientes de inspección, no se declara corte completo.

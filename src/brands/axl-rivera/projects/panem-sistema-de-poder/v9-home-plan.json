@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "id": "economia/escasez",
+  "globalFrom": 3137,
+  "chapterFrom": 725,
+  "duration": 309,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "cues": [
+    {
+      "from": 0,
+      "to": 49,
+      "text": "Pensemos en el Distrito Doce."
+    },
+    {
+      "from": 49,
+      "to": 128,
+      "text": "Katniss describe una comunidad minera"
+    },
+    {
+      "from": 128,
+      "to": 205,
+      "text": "en la que muchas familias tienen dificultades"
+    },
+    {
+      "from": 205,
+      "to": 272,
+      "text": "para comer y la electricidad es"
+    },
+    {
+      "from": 272,
+      "to": 296,
+      "text": "intermitente."
+    }
+  ],
+  "shots": [
+    {
+      "id": "room",
+      "from": 0,
+      "to": 128
+    },
+    {
+      "id": "meal",
+      "from": 128,
+      "to": 205
+    },
+    {
+      "id": "electricity",
+      "from": 205,
+      "to": 309
+    }
+  ]
+}

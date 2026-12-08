@@ -123,7 +123,7 @@ const ChapterCaptions:FC<{cues:Cue[]}>=({cues})=>{
  </div>;
 };
 export const documentaryDuration=timeline.durationInFrames;
-export const PanemDocumentary:FC<{preview:boolean;score:boolean;native?:boolean;localReferences?:boolean;cinematic?:boolean}>=({preview,score,native=false,localReferences=false,cinematic=false})=>{
+export const PanemDocumentary:FC<{preview:boolean;score:boolean;native?:boolean;localReferences?:boolean;cinematic?:boolean;hideVisuals?:boolean}>=({preview,score,native=false,localReferences=false,cinematic=false,hideVisuals=false})=>{
  const {width,height}=useVideoConfig();
  const available=new Set(getStaticFiles().map(x=>x.name));
  const scale=Math.min(width/720,height/1280);
@@ -137,13 +137,13 @@ export const PanemDocumentary:FC<{preview:boolean;score:boolean;native?:boolean;
     {score&&hasScore&&<Audio src={staticFile(root+'audio/score.wav')} volume={0.38}/>}
     <Sequence name="01 — Apertura aprobada" from={0} durationInFrames={timeline.openingFrames}><PanemHybridOpening narration={true} captions={true}/></Sequence>
     {timeline.chapters.map(c=><Sequence key={c.number} name={String(c.number).padStart(2,'0')+' — '+c.title} from={c.from} durationInFrames={c.duration}>
-      <div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
+      {!hideVisuals&&<div style={{position:'absolute',width:720,height:1280,transformOrigin:'0 0',transform:'scale('+scale+')',overflow:'hidden'}}>
         {timeline.shots.filter(s=>s.chapter===c.number).map(shot=><Sequence key={shot.id} name={shot.title} from={shot.chapterFrom} durationInFrames={shot.duration}><EditorialShot shot={shot} available={available.has(root+shot.path)} preview={preview} native={native} cinematic={cinematic} reference={preview&&(!native||localReferences)&&refByShot[shot.id]&&available.has(root+refByShot[shot.id].path)?refByShot[shot.id]:undefined}/></Sequence>)}
         {c.captions.length>0&&<ChapterCaptions cues={c.captions}/>}
         {preview&&!native&&motionReview.clips.filter(clip=>clip.from>=c.from&&clip.to<=c.from+c.duration&&available.has(clip.file.slice('public/'.length))).map(clip=><Sequence key={clip.id} name={'Motion review — '+clip.id} from={clip.from-c.from} durationInFrames={clip.frames}>
           <AbsoluteFill style={{background:ink}}><Video src={staticFile(clip.file.slice('public/'.length))} volume={0} style={{width:'100%',height:'100%',objectFit:'cover'}}/></AbsoluteFill>
         </Sequence>)}
-      </div>
+      </div>}
       {c.audio&&available.has(root+c.audio)&&<Audio src={staticFile(root+c.audio)} volume={1}/>}
     </Sequence>)}
  </AbsoluteFill>;

@@ -2,6 +2,11 @@ name: Panem V9 - cinemática Distrito 12
 on:
   push:
     branches: [feat/panem-v9-cinematics]
+    paths:
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/PanemV9Mine.tsx'
+      - 'src/brands/axl-rivera/projects/panem-sistema-de-poder/v9-mine-*.json'
+      - 'scripts/panem-v9-mine*.mjs'
+      - '.github/workflows/panem-v9-mine.yml'
 permissions:
   contents: read
 concurrency:
