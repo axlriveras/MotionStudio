@@ -28,3 +28,6 @@ ID AxlRiveraMotionStudioShowcase. native3D=true por defecto; native3D=false sust
 - Revisar los límites 149/150, 299/300, 449/450, 599/600 y 749/750, además de extremos y acentos.
 
 Estado de entrega: código completo; ejecución nativa y control visual de Three.js/GLSL pendientes hasta disponer de dependencias y navegador del proyecto. No ejecutar GitHub Actions ni proveedores pagos para completar sin autorización.
+
+## Revisión independiente
+La revisión del proxy SVG completo de 900 fotogramas detectó dos defectos menores: deformación de la pelota en reposo y trazado prematuro del diagrama en el rasterizador alternativo. Ambos se corrigieron en el código; se añadió una prueba reproducible de determinismo, contactos, trazado y selección del modo 3D. El shader evita atan(0,0). La ruta nativa Remotion/Three.js requiere comprobación independiente: el entorno de revisión no pudo resolver GitHub ni recuperar dependencias npm. No se usa CI remoto para suplir esta limitación. No se versionan videos exportados.

@@ -20,7 +20,7 @@ const fragmentShader = /* glsl */
   'uniform float uTime; varying vec2 vUv;\n'+
   'void main(){\n'+
   '  vec2 v=vUv*2.0-1.0; float r=length(v); if(r>0.98)discard;\n'+
-  '  float a=atan(v.y,v.x); float wave=sin(48.0*r+3.5*sin(5.0*a-uTime*1.6)+2.0*sin(3.0*a+uTime));\n'+
+  '  float a=r>0.0001?atan(v.y,v.x):0.0; float wave=sin(48.0*r+3.5*sin(5.0*a-uTime*1.6)+2.0*sin(3.0*a+uTime));\n'+
   '  float ridge=smoothstep(-0.1,0.85,wave); float pulse=0.5+0.5*sin(7.0*r-uTime*2.0);\n'+
   '  vec3 deep=vec3(0.045,0.007,0.009); vec3 copper=vec3(0.93,0.13,0.045); vec3 hot=vec3(1.0,0.62,0.24);\n'+
   '  vec3 c=mix(deep,copper,ridge*(0.35+0.65*pulse)); c=mix(c,hot,pow(max(0.0,1.0-r),5.0)*0.7);\n'+

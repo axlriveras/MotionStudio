@@ -52,19 +52,21 @@ function openShot(f:number) {
     +'</g><defs><clipPath id="wipe">'+rect(0,960*(1-w),540,960*w,'white')+'</clipPath></defs>';
 }
 
-function ball(f:number) {
-  // Three analytically defined, descending parabolic arcs; no simulation state.
+export function ballPose(f:number) {
+  // Three analytic descending arcs with anticipation and a grounded resting pose.
   const t=clamp((f-12)/105)*3;
   const hop=Math.min(2,Math.floor(t)), u=t-hop, heights=[205,110,48];
   const h=heights[hop]*4*u*(1-u);
-  const squash=0.22*Math.max(0,1-Math.min(u,1-u)*10)* (1-hop*.23);
-  return {x:mix(95,445,clamp(t/3)),y:607-35-h,sx:1+squash,sy:1-squash};
+  const contact=0.22*Math.max(0,1-Math.min(u,1-u)*10)*(1-hop*.23);
+  const squash=f<12?0.22*smooth(p(f,4,12)):f>=117?0.22*(1-2*.23)*(1-smooth(p(f,117,124))):contact;
+  const sx=1+squash,sy=1-squash;
+  return {x:mix(95,445,clamp(t/3)),y:607-35*sy-h,sx,sy};
 }
 function physicsShot(f:number) {
-  const b=ball(f), appear=ease(p(f,0,15));
+  const b=ballPose(f), appear=ease(p(f,0,15));
   let trails='';
   for(let j=6;j>=1;j--) {
-    const v=ball(Math.max(12,f-j*.65));
+    const v=ballPose(Math.max(12,f-j*.65));
     trails+=circle(v.x,v.y,35,'url(#ball)','opacity="'+(f>14&&f<117?0.06*(7-j):0)+'" transform="translate('+v.x+' '+v.y+') scale('+v.sx+' '+v.sy+') translate('+(-v.x)+' '+(-v.y)+')"');
   }
   return background(true)+chrome(2,'FÍSICA / INERCIA',true,f)
@@ -152,7 +154,7 @@ function editorialShot(f:number) {
     +reveal(tx(48,258,'Menos ruido.',65,ink,900,'letter-spacing="-4"'),ease(p(f,0,20)))
     +reveal(italic(50,313,'Más significado.',44,red,'letter-spacing="-1.5"'),ease(p(f,10,32)))
     +'<path d="'+path+'" fill="none" stroke="#C8B8A9" stroke-width="1.5" stroke-dasharray="4 6"/>'
-    +'<path d="'+path+'" fill="none" stroke="'+red+'" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-q)+'" stroke-linecap="round"/>'
+    +'<path d="'+path+'" fill="none" stroke="'+red+'" stroke-width="3" stroke-dasharray="400 400" stroke-dashoffset="'+(400*(1-q))+'" opacity="'+(q>0?1:0)+'" stroke-linecap="round"/>'
     +nodes
     +reveal(tx(48,752,'Una idea. Una jerarquía. Un recorrido.',16,ink,400),ease(p(f,85,106)));
 }
