@@ -12,6 +12,8 @@ export type CharacterDesign = {
 export type Performance = {
   mood: Mood; speaking: boolean; gesture: number; gaze: number;
   yaw: number; entrance: number; hop?: number;
+  /** Signed stretch: positive elongates; negative compresses around the planted base. */
+  stretch?: number; lean?: number; nod?: number; armSwing?: number; antennaDrag?: number;
 };
 
 export const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
@@ -67,15 +69,17 @@ export function CharacterEngine({design,position,scale=1,performance,phase=0}:{
   design:CharacterDesign;position:Vec3;scale?:number;performance:Performance;phase?:number;
 }){
   const frame=useCurrentFrame(); const {fps}=useVideoConfig();
-  const time=frame/fps, {mood,speaking,gesture,gaze,yaw,entrance,hop=0}=performance;
+  const time=frame/fps, {mood,speaking,gesture,gaze,yaw,entrance,hop=0,stretch=0,lean=0,nod=0,armSwing=0,antennaDrag=0}=performance;
   const appear=ease(entrance);
   const blinkAt=(frame+phase*37)%103;
-  const blink=1-.96*pulse(blinkAt,82,88);
+  const blink=1-.96*pulse(blinkAt,82,87);
   const surprise=mood==='surprised';
   const smile=mood==='happy' && !speaking;
   const breathe=Math.sin(time*2.6+phase)*.014;
-  const bob=hop*.22;
-  const tilt=(mood==='curious'?.08:0)+Math.sin(time*3.1+phase)*.027;
+  const bob=hop*.48;
+  const squash=Math.max(-.17,Math.min(.19,stretch));
+  const volumeWidth=1/Math.sqrt(1+squash);
+  const tilt=(mood==='curious'?.065:0)+Math.sin(time*3.1+phase)*.014+lean;
   // Viseme-like test motion is timed to caption cues, not recorded speech.
   const syllable=.5+.5*Math.sin(frame*.91+phase);
   const mouthHeight=speaking ? .045+syllable*.095 : surprise?.12:.033;
@@ -90,7 +94,7 @@ export function CharacterEngine({design,position,scale=1,performance,phase=0}:{
       </mesh>)}
       <group position={[0,bob,0]}>
         {[-1,1].map(side=><RoundedProp key={side} size={[.32,.16,.36]} position={[side*.27,.09,.12]} color={design.trim} radius={.075}/>)}
-        <group position={[0,.15,0]} rotation={[0,0,tilt]} scale={[1,1+breathe,1]}>
+        <group position={[0,.15,0]} rotation={[nod,0,tilt]} scale={[volumeWidth,(1+breathe)*(1+squash),volumeWidth]}>
           <RoundedProp size={[w,h,.83]} position={[0,h*.5+.07,0]} color={design.color} radius={.24}/>
           <RoundedProp size={[w*.67,h*.48,.065]} position={[0,h*.58,.448]} color={design.visor} radius={.026} outline={false}/>
           <RoundedProp size={[w*.24,.065,.035]} position={[0,.13,.40]} color={design.accent} radius={.015}/>
@@ -100,11 +104,11 @@ export function CharacterEngine({design,position,scale=1,performance,phase=0}:{
             <RoundedProp size={[.12,.035,.024]} position={[side*w*.23,h*.37,.483]} color={design.trim} outline={false} emissive/>
           </group>)}
           <group position={[0,h*.43,.492]} scale={[mouthWidth/.14,mouthHeight/.08,1]}><RoundedProp size={[.14,.08,.027]} color={design.eye} radius={.012} outline={false} emissive/></group>
-          {[-1,1].map(side=><group key={side} position={[side*shoulderX,handY,0]} rotation={[gesture*.25,0,side*(.24+gesture*(side===1?1.02:.32))]}>
+          {[-1,1].map(side=><group key={side} position={[side*shoulderX,handY,0]} rotation={[gesture*.25+side*armSwing*.20,0,side*(.24+gesture*(side===1?1.02:.32))+armSwing*.15]}>
             <RoundedProp size={[.19,.39,.22]} position={[0,-.13,.015]} color={design.trim} radius={.09}/>
             <RoundedProp size={[.23,.22,.24]} position={[0,-.31,.035]} color={design.color} radius={.10}/>
           </group>)}
-          {design.antenna ? <group position={[0,h+.08,0]} rotation={[0,0,Math.sin(time*3)*.085]}>
+          {design.antenna ? <group position={[0,h+.08,0]} rotation={[0,0,Math.sin(time*3)*.055+antennaDrag]}>
             <RoundedProp size={[.055,.20,.055]} position={[0,.10,0]} color={design.trim} radius={.02}/>
             <mesh position={[0,.23,0]}><sphereGeometry args={[.105,16,12]}/><meshBasicMaterial color={design.accent}/></mesh>
           </group> : <RoundedProp size={[.38,.07,.35]} position={[0,h+.075,0]} color={design.trim} radius={.035}/>}
