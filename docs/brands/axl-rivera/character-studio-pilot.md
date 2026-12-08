@@ -47,3 +47,39 @@ El usuario aprobó la dirección visual de la previsualización 3D alternativa y
 La previsualización alternativa no equivale al render WebGL de Remotion. Para la revisión de ritmo se preparan voces sintéticas locales provisionales y efectos procedurales (lluvia, despegue, contacto y cierre); no se activan proveedores de pago. El código de la composición nativa permanece sin audio hasta la integración y validación de las voces definitivas. No se declara lip-sync fonético: las bocas se animan por intervalos de diálogo.
 
 Puntos críticos de revisión nativa: frames 47/48, 113/114, 124/134/143, 179/180, 269/270, 297/298 y 359; revisar que los personajes no se superpongan, que el contacto permanezca sobre el escritorio y que no se recorten antena ni extremidades.
+
+## Revisión 03 — Voice Studio (local, opt-in)
+
+El montaje V2 aprobado permanece en 360 frames a 30 fps. `dialogue.json` centraliza los cinco intervalos de diálogo y las identidades originales; el último se genera como dos tomas. `src/shared/character-studio/voice.ts` acepta una pista local y amplitudes de boca por personaje; opcionalmente consume visemas ya alineados. Sin props, V2 conserva su actuación original. No se afirma que el seguidor de amplitud sea alineación fonética.
+
+### Mac Apple Silicon: ruta neuronal propuesta (pendiente de prueba real)
+
+Requisitos: Mac Apple Silicon compatible con MLX, Python compatible con la versión de MLX-Audio, espacio y memoria suficientes. Instalar en un entorno virtual aislado, nunca en CI. Revisar la versión y licencia de los modelos y dependencias. Descargar manualmente en una máquina con red:
+
+```bash
+python3 -m venv .venv-voice
+source .venv-voice/bin/activate
+python -m pip install mlx-audio numpy soundfile huggingface_hub
+hf download mlx-community/Qwen3-TTS-12Hz-1.7B-VoiceDesign-bf16 --local-dir "$HOME/Models/qwen-voice-design"
+hf download mlx-community/Qwen3-TTS-12Hz-0.6B-Base-bf16 --local-dir "$HOME/Models/qwen-voice-base"
+```
+
+Los comandos de descarga tienen consumo de datos y disco; no invocan una API de síntesis pagada. No ejecutar en equipos incompatibles. Consultar documentación del [modelo](https://github.com/Blaizzy/mlx-audio/blob/main/docs/models/tts/qwen3-tts.md) y [Qwen](https://github.com/QwenLM/Qwen3-TTS). No se verificó el rendimiento de esos modelos en el Mac del usuario.
+
+```bash
+python scripts/character-voice.py design --takes out/character-studio/takes-v3 --model-dir "$HOME/Models/qwen-voice-design"
+```
+
+Escuchar reference-Luma.wav y reference-Nox.wav: comprobar que leen literalmente la referencia de dialogue.json y aprobar timbre, pronunciación y acento. Estas referencias son voces sintéticas originales, no voces de personas reales. Sólo después:
+
+```bash
+python scripts/character-voice.py synthesize --takes out/character-studio/takes-v3 --model-dir "$HOME/Models/qwen-voice-base" --approve-synthetic-references
+python scripts/character-voice.py assemble --takes out/character-studio/takes-v3 --name v3
+npm run render:social -- ARCharacterStudioPilot out/character-studio/v3.mp4 --gl=angle --props=out/character-studio/v3.json
+```
+
+La fase assemble necesita FFmpeg disponible como ejecutable (usar --ffmpeg con la ruta de un binario compatible si no está en PATH). No sobrescribe tomas ni WAV exportados; elige otro nombre/carpeta para iterar. Si una toma necesita aceleración mayor a 12 %, pide una nueva interpretación. Es posible importar seis WAV aprobados (01-Luma.wav, 02-Nox.wav, 03-Luma.wav, 04-Nox.wav, 05-Luma.wav, 05-Nox.wav) desde cualquier motor local, incluyendo Chatterbox, sin dependencias MLX para la fase assemble. Puede añadirse cama sonora WAV de duración exacta a 48 kHz con --ambience; por defecto sólo mezcla voz. El motor neural no se ejecuta durante render ni en CI.
+
+Los visemas precisos deben provenir de alineación revisada. El adaptador acepta un JSON de arrays por hablante con objetos {from,end,shape} en frames absolutos; shapes: rest,A,E,I,O,U,MBP,FV. Usar --visemes sólo después de verificar que corresponden al WAV ya recortado y ajustado. El montaje de amplitud es la alternativa cuando no hay alineación verificada.
+
+Audición alternativa realizada fuera de Remotion con eSpeak y FFmpeg; imagen V2 remuxada sin recodificar. No equivale a un render con visemas ni a voces Qwen. No se instalaron modelos neuronales en el entorno sin red. El script Python, MLX y el render nativo requieren comprobación en el equipo con dependencias; no se incorporan nuevos workflows ni servicios de pago.
