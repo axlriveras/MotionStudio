@@ -2,6 +2,7 @@ import type {FC} from 'react';
 import {AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {NEP_LOGO_PATH,NEP_LOGO_RATIO} from '../../identity/BrandLogo';
 import {InvestigationBoard} from './InvestigationBoard';
+import {BoardThree} from './BoardThree';
 import {CaseMontage, type MontageMode} from './CaseMontage';
 import plan from './plan.json';
 
@@ -12,7 +13,7 @@ const CleanLogo:FC<{x:number;y:number;width:number}>=({x,y,width})=><foreignObje
 type Shot=(typeof plan.shots)[number];
 export const DURATION=plan.durationFrames;
 export const FPS=plan.fps;
-export type LastEmbraceProps={narrationSrc?:string;ambienceSrc?:string;guide?:boolean;cinematicPlates?:boolean};
+export type LastEmbraceProps={narrationSrc?:string;ambienceSrc?:string;guide?:boolean;cinematicPlates?:boolean;board3d?:boolean};
 const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const ease=(x:number)=>1-Math.pow(1-clamp(x),3);
 const font='Arial, DejaVu Sans, sans-serif';
@@ -185,9 +186,9 @@ const Scene:FC<{shot:Shot;index:number;guide?:boolean;cinematicPlates?:boolean}>
  </svg>
  </AbsoluteFill>;
 };
-export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates})=><AbsoluteFill style={{background:P.bg}}>
+export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,cinematicPlates,board3d=false})=><AbsoluteFill style={{background:P.bg}}>
  <Sequence from={0} durationInFrames={540} name="Apertura continua - tablero de investigacion">
-  <InvestigationBoard mode="opening" duration={540} guide={guide} plates={cinematicPlates}/>
+  {board3d?<BoardThree mode="opening" duration={540} guide={guide}/>:<InvestigationBoard mode="opening" duration={540} guide={guide} plates={cinematicPlates}/>}
  </Sequence>
  {plan.shots.map((shot,index)=>{
   if(shot.from<540)return null;
@@ -195,7 +196,7 @@ export const LastEmbrace:FC<LastEmbraceProps>=({narrationSrc,ambienceSrc,guide,c
   const montageModes:readonly string[]=['fecha','identidad','abrazo','pregunta','fiscalia','causa','incognita','lineas','consulado','estado','cierre-pregunta','cierre'];
   const montage=montageModes.includes(shot.id)?shot.id as MontageMode:undefined;
   return <Sequence key={shot.id} from={shot.from} durationInFrames={shot.end-shot.from} name={shot.id}>
-   {boardMode?<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>:montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
+   {boardMode?(board3d?<BoardThree mode={boardMode} duration={shot.end-shot.from} guide={guide}/>:<InvestigationBoard mode={boardMode} duration={shot.end-shot.from} guide={guide} plates={cinematicPlates}/>):montage?<CaseMontage mode={montage} duration={shot.end-shot.from} guide={guide}/>:<Scene shot={shot} index={index} guide={guide} cinematicPlates={cinematicPlates}/>}
   </Sequence>;
  })}
  {ambienceSrc?<Audio src={staticFile(ambienceSrc)} volume={.8}/>:null}
