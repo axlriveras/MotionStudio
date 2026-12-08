@@ -40,6 +40,41 @@ function blinds(){const m=model(),b=m.box;
  for(let y=.97;y<2.74;y+=.23)b([-1.05,y,.24],[1.05,y+.12,.34],'wood');
  b([-1.24,.83,.32],[-1.17,2.76,.37],'trim');b([1.17,.83,.32],[1.24,2.76,.37],'trim');b([.96,.88,.36],[.98,2.79,.38],'brass');
  return {...m,camera:[.92,1.71,4.12],target:[-.08,1.8,.1],fov:44,ambient:.095,sky:[.035,.054,.060],lights:[{p:[-1.5,2.7,2.2],c:[.58,.70,.77],power:3.2},{p:[.7,2.2,1.55],c:[.85,.66,.4],power:.52}]};}
+
+// Illustrative street only: no actual addresses, people, evidence or reconstruction.
+function street(){const m=model(),b=m.box;
+ b([-16,-.3,-45],[16,-.08,18],'road');
+ b([-8,-.08,-45],[-3.5,.16,18],'concrete');b([3.5,-.08,-45],[8,.16,18],'concrete');
+ b([-3.65,.09,-45],[-3.48,.19,18],'trim');b([3.48,.09,-45],[3.65,.19,18],'trim');
+ const colors=[{c:[.38,.36,.31],kind:'plaster'},{c:[.28,.33,.30],kind:'plaster'},{c:[.35,.32,.29],kind:'plaster'}];
+ for(let side=0;side<2;side++)for(let k=0;k<7;k++){
+  const z=8-k*7.4,x0=side?4.3:-8.9,x1=side?8.9:-4.3,face=side?x0:x1,sign=side?-1:1;
+  const h=2.55+(k%3)*.37;
+  b([x0,.16,z-6.5],[x1,h,z],colors[(k+side)%3]);
+  b([x0-.06,h-.08,z-6.56],[x1+.06,h+.12,z+.07],'concrete');
+  for(let j=0;j<2;j++){
+   const zz=z-1.1-j*2.3;
+   b([Math.min(face,face+sign*.05),1.08,zz-1.06],[Math.max(face,face+sign*.05),2.1,zz],'frame');
+   b([Math.min(face+sign*.052,face+sign*.08),1.17,zz-.98],[Math.max(face+sign*.052,face+sign*.08),2.01,zz-.08],'glass');
+  }
+  const doorZ=z-4.6;b([Math.min(face,face+sign*.07),.17,doorZ-1.16],[Math.max(face,face+sign*.07),2.25,doorZ],'wood');
+ }
+ for(const z of [3,-14,-31]){
+  b([3.93,.16,z-.05],[4.02,4.3,z+.05],'dark');b([3.15,4.2,z-.05],[4.02,4.3,z+.05],'dark');b([3.08,4.13,z-.16],[3.41,4.24,z+.16],'warm');
+ }
+ return {...m,camera:[1.05,1.65,11.8],target:[-.15,1.45,-18],fov:48,ambient:.077,sky:[.027,.045,.064],lights:[{p:[3.12,4.01,3],c:[.91,.69,.41],power:18},{p:[3.12,4.01,-14],c:[.89,.73,.51],power:14},{p:[3.12,4.01,-31],c:[.83,.72,.53],power:12},{p:[-4,7,-10],c:[.43,.65,.8],power:8}]};
+}
+function doorDetail(){const m=model(),b=m.box;
+ b([-1.6,-.1,-.25],[1.6,3.3,-.05],'plaster');
+ b([-.86,0,-.045],[.86,2.78,.04],'frame');
+ b([-.78,.03,.045],[.78,2.71,.12],{c:[.18,.20,.15],kind:'wood'});
+ for(let i=0;i<7;i++){let y=.19+i*.36;b([-.75,y,.122],[.75,y+.014,.128],'dark');}
+ b([.48,1.06,.125],[.66,1.50,.155],'brass');
+ b([.52,1.28,.156],[.62,1.37,.29],'brass');b([.25,1.285,.25],[.61,1.35,.31],'brass');
+ b([.54,1.11,.156],[.60,1.19,.163],'dark');
+ b([.78,0,.04],[.82,2.76,.15],'dark');
+ return {...m,camera:[.95,1.42,1.7],target:[.35,1.37,.14],fov:43,ambient:.12,sky:[.025,.039,.039],lights:[{p:[-1.0,2.6,1.9],c:[.95,.76,.48],power:3.8},{p:[1.4,1.9,1.45],c:[.45,.62,.73],power:.85}]};
+}
 function color(scene,o,d,x,y){const h=trace(scene.boxes,o,d);let rgb;
  if(!h){const a=sat(d[1]*.6+.5);rgb=scene.sky.map(v=>v*(.55+a*.8));}
  else {const box=scene.boxes[h.i],m=box.m,p=add(o,mul(d,h.t)),n=[0,0,0];n[h.axis]=h.sign;
@@ -60,4 +95,4 @@ function chunk(type,data){const t=Buffer.from(type),n=Buffer.alloc(4);n.writeUIn
 function png(scene,name){const f=norm(sub(scene.target,scene.camera)),r=norm(cross(f,[0,1,0])),u=cross(r,f),a=Math.tan(scene.fov*Math.PI/360),buf=Buffer.alloc(H*(W*3+1));
  for(let y=0;y<H;y++){const row=y*(W*3+1);for(let x=0;x<W;x++){const xx=(2*(x+.5)/W-1)*a*W/H,yy=(1-2*(y+.5)/H)*a,d=norm(add(f,add(mul(r,xx),mul(u,yy))));const col=color(scene,scene.camera,d,x,y);const k=row+1+x*3;buf[k]=col[0];buf[k+1]=col[1];buf[k+2]=col[2];}}
  const hdr=Buffer.alloc(13);hdr.writeUInt32BE(W);hdr.writeUInt32BE(H,4);hdr[8]=8;hdr[9]=2;writeFileSync(join(out,name+'.png'),Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',hdr),chunk('IDAT',deflateSync(buf,{level:6})),chunk('IEND',Buffer.alloc(0))]));console.log(name+'.png');}
-for(const [name,scene] of [['exterior',outside()],['ventana',blinds()],['pasillo',hall('hall')],['silencio',hall('silence')],['umbral',hall('threshold')]])png(scene,name);
+for(const [name,scene] of [['exterior',outside()],['ventana',blinds()],['pasillo',hall('hall')],['silencio',street()],['umbral',doorDetail()]])png(scene,name);
