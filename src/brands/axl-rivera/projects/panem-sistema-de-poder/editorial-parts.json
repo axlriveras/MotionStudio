@@ -24,7 +24,7 @@
       "title": "Producir no es distribuir",
       "from": 2412,
       "to": 4239,
-      "status": "03A-approved-03B-awaiting-owner-review"
+      "status": "03A-03B-approved-03C-awaiting-owner-review"
     },
     {
       "id": "04",
@@ -110,7 +110,7 @@
     "id": "03B",
     "from": 3137,
     "to": 3574,
-    "status": "awaiting-owner-review",
+    "status": "approved-local-render-by-owner",
     "localRender": "Panem-Parte03B-Escasez-y-Abundancia.mp4",
     "sha256": "f5bec9951d33ae26036cddb713adb32b7552331aec0a14fb549b2bacc6cf6308",
     "composition": "ARPanemEditorialParte03B",
@@ -118,5 +118,18 @@
     "continuousPreview": "Panem-Economia-03A-03B.mp4",
     "continuousPreviewSha256": "344e7b1996e954318ad96d81565b7d268a4bae91c239ca459730efdb5ca0d175",
     "approvedFramesVerified": 725
+  },
+  "sixthReview": {
+    "id": "03C",
+    "from": 3574,
+    "to": 4239,
+    "status": "awaiting-owner-review",
+    "localRender": "Panem-Parte03C-Economia-Extractiva.mp4",
+    "sha256": "17887f17120285db5f966f5079f705d253cac596f82d81d292a5cc346cbc0fd7",
+    "composition": "ARPanemEditorialParte03C",
+    "assets": "Panem-Parte03C-recursos.zip",
+    "continuousPreview": "Panem-Economia-Capitulo-Completo.mp4",
+    "continuousPreviewSha256": "50cc6d35180add603daad6b9c8f067a79bd6c732b9ba9b9c662ce48c6c17fcb1",
+    "approvedFramesVerified": 1162
   }
 }

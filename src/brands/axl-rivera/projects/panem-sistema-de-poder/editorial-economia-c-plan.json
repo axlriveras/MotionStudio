@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "chapter": 3,
+  "slug": "economia-c",
+  "from": 3574,
+  "chapterFrom": 1162,
+  "duration": 665,
+  "fps": 30,
+  "audio": "voice/economia.mp3",
+  "cues": [
+    {
+      "text": "Podemos interpretar esta relación como una",
+      "startMs": 0,
+      "endMs": 2526.6666666666642
+    },
+    {
+      "text": "economía extractiva:",
+      "startMs": 2526.6666666666642,
+      "endMs": 3786.6666666666642
+    },
+    {
+      "text": "el centro del poder se beneficia de la",
+      "startMs": 4306.666666666664,
+      "endMs": 6446.666666666664
+    },
+    {
+      "text": "producción de la periferia sin que esa",
+      "startMs": 6446.666666666664,
+      "endMs": 8746.666666666664
+    },
+    {
+      "text": "prosperidad llegue de la misma manera a quienes",
+      "startMs": 8746.666666666664,
+      "endMs": 11346.666666666664
+    },
+    {
+      "text": "trabajan allí.",
+      "startMs": 11346.666666666664,
+      "endMs": 12206.666666666664
+    },
+    {
+      "text": "No conocemos su producto interno bruto ni sus",
+      "startMs": 12666.666666666664,
+      "endMs": 15306.666666666664
+    },
+    {
+      "text": "presupuestos;",
+      "startMs": 15306.666666666664,
+      "endMs": 16026.666666666664
+    },
+    {
+      "text": "lo que la novela muestra son las",
+      "startMs": 16026.666666666664,
+      "endMs": 18186.666666666664
+    },
+    {
+      "text": "condiciones de vida y la distribución",
+      "startMs": 18186.666666666664,
+      "endMs": 20406.666666666664
+    },
+    {
+      "text": "desigual de los recursos.",
+      "startMs": 20406.666666666664,
+      "endMs": 21746.666666666664
+    }
+  ],
+  "shots": [
+    {
+      "id": "economia/distribucion",
+      "from": 0,
+      "duration": 665
+    }
+  ]
+}

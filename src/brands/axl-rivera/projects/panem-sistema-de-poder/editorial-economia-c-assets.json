@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "archive": "Panem-Parte03C-recursos.zip",
+  "files": {
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/economia/distribucion.jpg": "8a0226eb2986d1250fd5d74a790ec52712f9d18eac49af27c777ae0087db5f17"
+  },
+  "provenance": {
+    "distribucion": {
+      "generationId": "a253b952-1e0a-46b8-9195-8a63a4752e2d",
+      "description": "Recreación conceptual de patio ferroviario industrial, no localización canónica ni fotograma oficial."
+    }
+  },
+  "requires": [
+    "editorial-origen-a-assets.json:papel.jpg"
+  ],
+  "status": "review-only-local-assets"
+}
