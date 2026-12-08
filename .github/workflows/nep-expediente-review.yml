@@ -35,12 +35,9 @@ jobs:
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
           npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json --check-assets
-      - name: Render opening and representative frames
+      - name: Render opening and transition to calendar
         run: |
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura.mp4 --frames=0-749 --scale=0.5 --codec=h264 --concurrency=2 --props=out/nep-expediente-review/guide-props.json
-          for frame in 15 90 210 330 495 660 749 1500 2150 2460 3060 3320 3800; do
-            npx remotion still src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/frame-$frame.png --frame=$frame --scale=0.5 --props=out/nep-expediente-review/guide-props.json
-          done
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura.mp4 --frames=0-749 --scale=0.5 --codec=h264 --concurrency=4 --props=out/nep-expediente-review/guide-props.json
       - uses: actions/upload-artifact@v4
         with:
           name: nep-expediente-001-review
@@ -50,11 +47,23 @@ jobs:
       - name: Render full guide cut
         run: |
           mkdir -p out/nep-expediente-full
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-full/el-ultimo-abrazo-guia.mp4 --scale=0.3333333333333333 --codec=h264 --concurrency=4 --props=out/nep-expediente-review/guide-props.json
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-full/el-ultimo-abrazo-guia.mp4 --scale=0.5 --codec=h264 --concurrency=4 --props=out/nep-expediente-review/guide-props.json
       - uses: actions/upload-artifact@v4
         with:
           name: nep-expediente-001-corte-guia
           path: out/nep-expediente-full
+          retention-days: 7
+          if-no-files-found: error
+      - name: Extract representative frames from encoded video
+        run: |
+          mkdir -p out/nep-expediente-stills
+          for t in 1 4 7 10 14 17 21 28 34 39 45 54 60 65 72 78 83 90 95 103 109 115 121 128; do
+            npm run --silent media:ffmpeg -- -v error -ss "$t" -i out/nep-expediente-full/el-ultimo-abrazo-guia.mp4 -frames:v 1 -y "out/nep-expediente-stills/frame-$t.png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nep-expediente-001-fotogramas
+          path: out/nep-expediente-stills
           retention-days: 7
           if-no-files-found: error
       - name: Probe guide cut with Remotion-bundled FFprobe
