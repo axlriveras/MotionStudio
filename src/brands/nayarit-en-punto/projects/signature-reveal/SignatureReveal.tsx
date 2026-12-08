@@ -63,24 +63,24 @@ export const SignatureReveal: FC = () => {
                 <stop stopColor="#080a0b" stopOpacity="0"/><stop offset=".42" stopColor="#080a0b" stopOpacity=".64"/>
                 <stop offset="1" stopColor="#080a0b" stopOpacity=".98"/>
               </linearGradient>
-              <clipPath id="signature-plate-clip"><rect x="15" y="15" width="970" height="620" rx="20"/></clipPath>
+              <clipPath id="signature-plate-clip"><rect x="5" y="5" width="990" height="640" rx="5"/></clipPath>
             </defs>
-            <rect x="-3" y="7" width="1006" height="654" rx="33" fill="#060708" opacity=".86"/>
-            <rect width={W} height={H} rx="30" fill="url(#signature-rim)" />
-            <rect x="4" y="4" width="992" height="642" rx="27" fill="#1b1e1e"/>
-            <rect x="14" y="14" width="972" height="622" rx="21" fill="#111314"/>
+            <rect x="-2" y="6" width="1004" height="652" rx="8" fill="#060708" opacity=".86"/>
+            <rect width={W} height={H} rx="9" fill="url(#signature-rim)" />
+            <rect x="2" y="2" width="996" height="646" rx="7" fill="#262727"/>
+            <rect x="4" y="4" width="992" height="642" rx="6" fill="#111314"/>
             <g clipPath="url(#signature-plate-clip)">
-              <rect x="15" y="15" width="970" height="620" fill="url(#signature-ivory)"/>
+              <rect x="5" y="5" width="990" height="640" fill="url(#signature-ivory)"/>
               <LogoArtwork x={(W-LOGO_W)/2} y={(H-LOGO_H)/2} width={LOGO_W}/>
-              <rect x="15" y="15" width="970" height="620" fill="#090b0c" opacity={0.94*(1-reveal)}/>
+              <rect x="5" y="5" width="990" height="640" fill="#090b0c" opacity={0.94*(1-reveal)}/>
               <rect x={lightX-60} y="0" width="1000" height={H} fill="url(#signature-shadow)" opacity={0.85*(1-reveal)}/>
               <rect x={lightX-235} y="-220" width="270" height="1090" fill="url(#signature-key)"
                 opacity={sweep} transform={`rotate(-15 ${lightX} 325)`}/>
             </g>
-            <rect x="15.5" y="15.5" width="969" height="619" rx="20" fill="none" stroke="#ffffff"
+            <rect x="5.5" y="5.5" width="989" height="639" rx="5" fill="none" stroke="#ffffff"
               strokeOpacity={0.22*rim} strokeWidth="1"/>
-            <path d="M31 5 H969" stroke="#faf7ed" strokeWidth="1.2" strokeOpacity={0.36*rim} strokeLinecap="round"/>
-            <path d="M5 32 V615" stroke="#c9c7be" strokeWidth="1.1" strokeOpacity={0.21*rim} strokeLinecap="round"/>
+            <path d="M10 2 H990" stroke="#faf7ed" strokeWidth="1.2" strokeOpacity={0.36*rim} strokeLinecap="round"/>
+            <path d="M2 10 V640" stroke="#c9c7be" strokeWidth="1.1" strokeOpacity={0.21*rim} strokeLinecap="round"/>
           </svg>
         </div>
       </div>
