@@ -6,6 +6,10 @@ No network or paid API calls from this script. Use existing local model paths.
 import argparse
 import json
 import os
+import platform
+import importlib.util
+import shutil
+import wave
 from pathlib import Path
 import subprocess
 import sys
@@ -67,10 +71,72 @@ def synthesize(args, plan):
         target = args.takes / name
         if target.exists():
             raise FileExistsError(target)
-        write_generated(target, model.generate(text=cue["text"],
+        write_generated(target, model.generate(text=cue["text"], language="Spanish",
             ref_audio=str(args.takes / f"reference-{who}.wav"),
             ref_text=plan["voices"][who]["reference"]), model)
     print("Listen to all takes and verify language, expression and script before assembly.")
+
+def probe(args, plan):
+    """Read-only check: no package installation, network, or model loading."""
+    def available(name):
+        return importlib.util.find_spec(name) is not None
+    def model_ready(path):
+        if not path:
+            return False
+        p = Path(path).expanduser()
+        return p.is_file() and p.with_suffix(p.suffix + ".json").is_file()
+    print(json.dumps({
+        "platform": platform.system(), "arch": platform.machine(),
+        "python": platform.python_version(),
+        "mlxAudioInstalled": available("mlx_audio"),
+        "piperInstalled": available("piper_tts") or available("piper"),
+        "ffmpeg": shutil.which(args.ffmpeg),
+        "piperLocalModelsReady": {
+            "Luma": model_ready(args.luma_model), "Nox": model_ready(args.nox_model)
+        },
+        "expectedTakes": [name for _, _, name in takes_for(plan)]
+    }, indent=2))
+
+def piper_synthesize(args, plan):
+    """Use explicitly supplied, already downloaded Mexican Spanish voice models."""
+    if not args.voice_licenses_reviewed:
+        raise SystemExit("Review the individual model cards and listen to the voices first.")
+    if not args.luma_model or not args.nox_model:
+        raise SystemExit("Supply --luma-model and --nox-model, pointing to local ONNX files.")
+    paths = {who: Path(path).expanduser().resolve() for who, path in
+             (("Luma", args.luma_model), ("Nox", args.nox_model))}
+    if paths["Luma"] == paths["Nox"]:
+        raise ValueError("Select different voice models for the two characters.")
+    for who, path in paths.items():
+        cfg = path.with_suffix(path.suffix + ".json")
+        if path.suffix != ".onnx" or not path.is_file() or not cfg.is_file():
+            raise FileNotFoundError(f"Missing local ONNX/config for {who}: {path}")
+        config = json.loads(cfg.read_text(encoding="utf-8"))
+        if config.get("language", {}).get("code") != "es_MX":
+            raise ValueError(f"Expected a Mexican Spanish voice for {who}")
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+    except ModuleNotFoundError as exc:
+        if exc.name != "piper_tts":
+            raise
+        from piper import PiperVoice, SynthesisConfig
+    args.takes.mkdir(parents=True, exist_ok=True)
+    targets = [(cue, who, args.takes / name) for cue, who, name in takes_for(plan)]
+    if len({target for _, _, target in targets}) != len(targets):
+        raise ValueError("Duplicate output take names")
+    for _, _, target in targets:
+        if target.exists():
+            raise FileExistsError(target)
+    voices = {who: PiperVoice.load(str(path)) for who, path in paths.items()}
+    for cue, who, target in targets:
+        # Timbre comes from the selected voice, not artificial pitch shifting.
+        cfg = SynthesisConfig(length_scale=.94 if who == "Luma" else .98,
+                              noise_scale=.667, noise_w_scale=.8)
+        with target.open("xb") as raw:
+            with wave.open(raw, "wb") as wav:
+                voices[who].synthesize_wav(cue["text"], wav, syn_config=cfg)
+        print(f"Generated {target}")
+    print("Listen to all six takes before assembling. No phoneme timestamps are inferred.")
 
 def decode(path, ffmpeg):
     result = subprocess.run([ffmpeg, "-v", "error", "-i", str(path), "-af",
@@ -168,10 +234,13 @@ def assemble(args, plan):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode",choices=["design","synthesize","assemble"])
+    parser.add_argument("mode",choices=["probe","design","synthesize","piper","assemble"])
     parser.add_argument("--dialogue",type=Path,default=DEFAULT_DIALOGUE)
     parser.add_argument("--takes",type=Path,required=True)
     parser.add_argument("--model-dir")
+    parser.add_argument("--luma-model")
+    parser.add_argument("--nox-model")
+    parser.add_argument("--voice-licenses-reviewed",action="store_true")
     parser.add_argument("--approve-synthetic-references",action="store_true")
     parser.add_argument("--ffmpeg",default="ffmpeg")
     parser.add_argument("--ambience",type=Path)
@@ -181,13 +250,13 @@ def main():
     import re
     if not re.fullmatch(r"[a-zA-Z0-9_-]+",args.name):
         parser.error("Invalid --name")
-    if args.mode!="assemble" and not args.model_dir:
+    if args.mode in ("design","synthesize") and not args.model_dir:
         parser.error("--model-dir must point to an existing local model")
     plan=json.loads(args.dialogue.read_text(encoding="utf-8"))
     # Do not allow input-provided cue IDs to escape the takes directory.
     if any(not re.fullmatch(r"[a-zA-Z0-9_-]+",c["id"]) or c["speaker"] not in (*SPEAKERS,"Both") for c in plan["cues"]):
         parser.error("Invalid cue ID or speaker")
-    {"design":design,"synthesize":synthesize,"assemble":assemble}[args.mode](args,plan)
+    {"probe":probe,"design":design,"synthesize":synthesize,"piper":piper_synthesize,"assemble":assemble}[args.mode](args,plan)
 
 if __name__=="__main__":
     main()
