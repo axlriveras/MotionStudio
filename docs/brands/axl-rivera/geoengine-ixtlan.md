@@ -45,3 +45,6 @@ Conversión probada con fixture sintético (alturas, atribución, geometría con
     npm run dev
     npm run still -- AxlRiveraGeoEngineIxtlanV2 out/geo/v2.png --frame=650 --gl=angle
 Revisar además 0, 149, 150, 450, 569, 570 y 749. No publicar una imagen de la maqueta como cartografía real.
+
+### Segunda revisión visual
+Se añadió Landmarks.tsx: modelo interpretativo de quiosco con base octagonal, remates, columnas, barandales, cubierta de seis tramos, escalinata, faroles y bancas; se activa únicamente para la maqueta. Las dimensiones y detalles no se midieron. Se probó visualmente una alternativa OpenGL/EGL por VTK con geometría equivalente ilustrativa (no salida nativa de Remotion): 6 segundos, 540 × 960, 24 FPS, 144 fotogramas, H.264, sin audio. Se inspeccionaron vistas del acercamiento y el resultado final; aún hay estilización y no se ha comprobado el render de ThreeCanvas. No se subió el video a Git.

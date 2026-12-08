@@ -4,7 +4,8 @@ import {ThreeCanvas} from '@remotion/three';
 import {AbsoluteFill,useCurrentFrame,useVideoConfig} from 'remotion';
 import {Shape,Path,DoubleSide} from 'three';
 import type {GeoData,Point,Polygon,Vec3} from './model';
-import {cameraPose,dist} from './model';
+import {cameraPose,dist,rectangle} from './model';
+import {InterpretiveKiosk} from './Landmarks';
 import {FacadeDetails} from './Architecture';
 
 const blue='#2878f7';
@@ -67,6 +68,7 @@ export function GeoEngine({data,architectural=false}:{data:GeoData;architectural
   const frame=useCurrentFrame(),{fps,durationInFrames,width,height}=useVideoConfig();
   const pose=cameraPose(data,frame,fps,durationInFrames),{sample,t}=pose;
   const [x0,z0,x1,z1]=data.bounds;
+  const osm=data.kind==='geographic'&&data.attribution.includes('OpenStreetMap');
   return <AbsoluteFill style={{background:'#e7ebe6',fontFamily:'Arial, sans-serif',color:'#1b2c2d'}}>
     <ThreeCanvas width={width} height={height} camera={{position:pose.eye,fov:39,near:.5,far:30000}} gl={{antialias:true}} style={{background:'#e7ebe6'}}>
       <CameraRig eye={pose.eye} target={pose.target}/>
@@ -75,11 +77,12 @@ export function GeoEngine({data,architectural=false}:{data:GeoData;architectural
       <mesh position={[(x0+x1)/2,-.12,(z0+z1)/2]}><boxGeometry args={[x1-x0,.2,z1-z0]}/><meshStandardMaterial color="#dce2d7" roughness={1}/></mesh>
       {architectural&&data.roads.map((r,i)=><Strip key={'curb'+i} points={r.points} width={r.width+2.6} color="#d4cabb" y={.015}/>)}
       {data.roads.map((r,i)=><Strip key={i} points={r.points} width={r.width} color="#bcc5c3" y={.05}/>)}
+      {architectural&&data.kind==='illustrative'&&<Surface rings={rectangle(data.destination[0],data.destination[1],69,69)} color="#ddd4c0" y={.13}/>}
       {data.parks.map((r,i)=><Surface key={i} rings={r} color="#a1bf87" y={.16}/>)}
       {data.buildings.map((b,i)=><Surface key={i} rings={b.rings} color={b.color} height={b.height} y={.1}/>)}
       {architectural&&<FacadeDetails buildings={data.buildings}/>}
       {data.trees.map((p,i)=><Tree key={i} point={p}/>)}
-      {data.kind==='illustrative'&&<Kiosk point={data.destination}/>}
+      {data.kind==='illustrative'&&(architectural?<InterpretiveKiosk point={data.destination}/>:<Kiosk point={data.destination}/>)}
       <Strip points={data.route} width={4.5} color="#f8fbfc" y={.28}/>
       <Strip points={data.route} width={3.2} color="#91c0f9" y={.35}/>
       <Strip points={sample.completed} width={4.3} color="#ffffff" y={.45}/>
@@ -90,9 +93,9 @@ export function GeoEngine({data,architectural=false}:{data:GeoData;architectural
     <div style={{position:'absolute',left:36,right:36,top:72,padding:'30px 34px',background:'#fafcf9',borderRadius:36}}>
       <div style={{fontSize:24,fontWeight:700,letterSpacing:2,color:'#476365'}}>GEOENGINE / MOTIONSTUDIO</div>
       <div style={{fontSize:62,fontWeight:800,marginTop:12}}>{data.name}</div>
-      <div style={{fontSize:24,letterSpacing:3,color:'#4f6763',marginTop:6}}>{data.kind==='illustrative'?'NAYARIT · MÉXICO':'CARTOGRAFÍA OSM · ARQUITECTURA ESTIMADA'}</div>
+      <div style={{fontSize:24,letterSpacing:3,color:'#4f6763',marginTop:6}}>{data.kind==='illustrative'?'NAYARIT · MÉXICO':osm?'CARTOGRAFÍA OSM · ARQUITECTURA ESTIMADA':'CARTOGRAFÍA LOCAL · ARQUITECTURA ESTIMADA'}</div>
     </div>
-    <div style={{position:'absolute',left:36,right:36,top:342,padding:'16px 25px',background:'#213334',color:'white',borderRadius:18,fontSize:24,fontWeight:700}}>{data.attribution}{data.kind==='geographic'&&<div style={{fontSize:19,marginTop:6}}>openstreetmap.org/copyright · Modelo volumétrico aproximado</div>}</div>
+    <div style={{position:'absolute',left:36,right:36,top:342,padding:'16px 25px',background:'#213334',color:'white',borderRadius:18,fontSize:24,fontWeight:700}}>{data.attribution}{data.kind==='geographic'&&<div style={{fontSize:19,marginTop:6}}>{osm?'openstreetmap.org/copyright · ':''}Modelo volumétrico aproximado</div>}</div>
     <div style={{position:'absolute',left:36,right:36,bottom:78,padding:34,background:'#fafcf9',borderRadius:38}}>
       <div style={{fontSize:44,fontWeight:800}}>{t<5?'Vista aérea':t<19?(data.kind==='illustrative'?'Recorrido simulado':'Tramo cartográfico'):data.kind==='illustrative'?'Plaza Principal':data.destinationLabel??'Punto final'}</div>
       <div style={{fontSize:29,marginTop:12,color:'#4b6462'}}>{t<5?'Exploración del entorno':t<19?(data.kind==='illustrative'?'Cámara siguiendo el trazado':'Geometría real · no es una indicación vial'):data.kind==='illustrative'?'Hidalgo y Allende · Centro':'No es una ruta de navegación verificada'}</div>
