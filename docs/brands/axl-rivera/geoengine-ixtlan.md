@@ -59,3 +59,16 @@ Se añadió Landmarks.tsx: modelo interpretativo de quiosco con base octagonal, 
 
 ### QA de control v0.3
 Vista alternativa independiente de la capa de referencias: PNG de 1080 × 1920 y MP4 H.264 de 10 s, 540 × 960, 24 FPS, 240 cuadros; salida sin sonido. Se inspeccionó el fotograma final, verificando que las etiquetas y puntos estén dentro del encuadre. Las distancias rectas proyectadas aproximadas desde el marcador catalogado son 82 m a Presidencia, 139 m a Santo Santiago y 83 m a la posición de cámara de 2017. No indican distancias viales ni validan el centro físico del monumento. Los materiales de cubierta, iluminación contrastada y sombras se aíslan mediante realistic=true; la paleta lumínica de las versiones previas permanece intacta. Se memoriza la selección de edificios para evitar reconstruir las instancias de fachada en cada cuadro. Las pruebas de unión de anillos incluyen segmentos reversos, huecos y varias partes; tres comprobaciones del helper ejecutadas en JavaScript con fixture sintético. No se ejecutó el conjunto Node/TypeScript ni ThreeCanvas. Las APIs de OSM/Overpass/INEGI continuaron inaccesibles; no hay cartografía de calles descargada.
+
+## v0.4 — segunda vía de adquisición: INEGI
+Se incorpora un conversor offline de las capas oficiales GeoJSON de manzanas y vialidades. Documentación: https://inegi.org.mx/servicios/catalogounico.html . El conversor conserva anillos interiores, multipartes e identificadores; recorta ejes viales al cuadrado local de +/-450 m sin conectar segmentos inventados, y mantiene las manzanas completas que tocan el área. Proyección local en metros, origen del marcador SIC ya documentado. Los anchos de calles y la escala local son aproximaciones. No se infieren edificios, vegetación, patios de casas, alturas ni rutas navegables de las manzanas. La trayectoria se toma de un eje vial de origen, no de un servicio de navegación. Las capas oficiales y OSM no se fusionan automáticamente para no confundir discrepancias de captura.
+
+Modo nuevo AxlRiveraGeoEngineIxtlanV4: primero OSM si existen huellas y calles; segundo INEGI si están disponibles manzanas y ejes; finalmente mapa de control si faltan ambos. Se mantienen las composiciones anteriores. No se requieren dependencias nuevas.
+
+Adquisición explícita desde un entorno con red:
+    node scripts/geo-inegi.mjs --fetch
+Alternativa:
+    node scripts/geo-inegi.mjs --blocks manzanas.geojson --roads vialidades.geojson
+Los dos archivos crudos se conservan en out/geo/inegi, con SHA-256 registrado en geo-inegi.local.json. No se atribuye fecha de cartografía sin metadatos; opcional --source-date. Verificar términos de uso y cobertura de la descarga antes de publicación. Fuente en pantalla: INEGI. No confundir el marco geoestadístico con catastro.
+
+Prueba reproducible: node --test scripts/geo-inegi.test.mjs . Se ejecutaron seis pruebas con Node 22.16.0 usando archivos de prueba sintéticos: todas aprobaron. Se verificó la documentación pública de INEGI; las APIs directas de INEGI y Overpass siguieron inaccesibles desde este entorno. No hay descarga real, render nativo ni comparación visual de la v0.4. Typecheck y revisión del render quedan pendientes del entorno con dependencias. No se iniciaron Actions ni servicios pagos.

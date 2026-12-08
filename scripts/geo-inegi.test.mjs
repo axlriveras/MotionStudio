@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {convertInegi} from './geo-inegi-data.mjs';
+const o=[-104.36935,21.03569];
+const ll=(x,z)=>[o[0]+x/(6371008.8*Math.PI/180*Math.cos(o[1]*Math.PI/180)),o[1]-z/(6371008.8*Math.PI/180)];
+const fc=features=>({type:'FeatureCollection',features});
+const feature=(type,coordinates,properties={})=>({type:'Feature',geometry:{type,coordinates},properties});
+const square=(x,z,s)=>[ll(x,z),ll(x+s,z),ll(x+s,z+s),ll(x,z+s),ll(x,z)];
+const blocks=fc([feature('Polygon',[square(20,20,45),square(30,30,8)],{cvegeo:'fixture-block'}),feature('MultiPolygon',[[square(100,100,20)],[square(200,200,20)]],{cvegeo:'fixture-multi'}),feature('Polygon',[square(800,800,20)])]);
+const roads=fc([feature('MultiLineString',[[ll(-700,0),ll(0,0),ll(700,0)],[ll(800,800),ll(900,900)]],{cvevial:42,nomvial:'TEST ONLY'}),feature('LineString',[ll(-200,100),ll(200,100)],{tiposen:3})]);
+const d=convertInegi(blocks,roads,o);
+test('preserves polygon holes, multipart blocks and IDs, no synthetic buildings',()=>{assert.equal(d.blocks.length,3);assert.equal(d.blocks[0].rings.length,2);assert.equal(d.blocks[0].sourceId,'fixture-block');assert.deepEqual(d.buildings,[]);assert.deepEqual(d.trees,[]);});
+test('clips official centerlines without inventing connecting segments',()=>{assert.equal(d.roads.length,2);assert.ok(d.roads[0].points.every(p=>Math.abs(p[0])<=450.00001&&Math.abs(p[1])<1e-7));assert.ok(Math.abs(d.roads[0].points[0][0]+450)<1e-6);assert.ok(Math.abs(d.roads[0].points.at(-1)[0]-450)<1e-6);});
+test('trace stays on a single source line, endpoints near the anchor',()=>{assert.equal(d.routeSource,'42');assert.match(d.routeKind,/not-navigation/);assert.ok(d.route.every(p=>Math.abs(p[1])<1e-7));assert.ok(Math.hypot(...d.destination)<1e-6);assert.ok(Math.abs(d.route[0][0])<=180.0001);});
+test('fails closed on empty layers or unsupported CRS',()=>{assert.throws(()=>convertInegi(fc([]),roads,o));assert.throws(()=>convertInegi(blocks,{...roads,crs:{properties:{name:'EPSG:3857'}}},o),/Reproject/);});
+test('preserves bounds and labels widths as estimates',()=>{assert.ok(d.bounds.every(Number.isFinite));assert.ok(d.roads.every(r=>r.widthSource==='estimate'));assert.equal(d.roads[1].width,2.5);assert.equal(d.sourceType,'inegi-blocks-roads');});
+test('deterministic conversion',()=>assert.deepEqual(convertInegi(blocks,roads,o),d));

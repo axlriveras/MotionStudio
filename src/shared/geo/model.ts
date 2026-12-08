@@ -3,11 +3,13 @@ export type Point = [number,number];
 export type Vec3 = [number,number,number];
 export type Polygon = Point[][];
 export type Building = {rings:Polygon;height:number;color:string;sourceId?:string;name?:string;heightSource?:string;roofShape?:string;roofColor?:string;roofColorSource?:string;colorSource?:string;buildingType?:string;historic?:string};
+export type Block = {rings:Polygon;sourceId:string};
 export type Road = {points:Point[];width:number;sourceId?:string;name?:string;widthSource?:string;highway?:string};
 export type GeoData = {
   kind:'illustrative'|'geographic';
   name:string;source:string;attribution:string;
   origin?:Point;destinationLabel?:string;sourceDate?:string|null;routeKind?:string;routeSource?:string;coverage?:{estimatedHeights:number;skippedRelations:number;skippedInvalid:number};
+  sourceType?:'inegi-blocks-roads';blocks?:Block[];sourceCoverage?:{invalidBlocks:number;invalidRoads:number;blocks:number;roads:number};
   buildings:Building[];roads:Road[];parks:Polygon[];trees:Point[];
   route:Point[];destination:Point;bounds:[number,number,number,number];
 };
