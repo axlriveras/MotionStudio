@@ -1,13 +1,9 @@
 import type {FC} from 'react';
+import {Composition,Folder} from 'remotion';
+import {CharacterStudioPilot,PILOT_FRAMES} from './brands/axl-rivera/projects/character-studio-pilot/CharacterStudioPilot';
 
-/**
- * Registro central de composiciones.
- *
- * Cada nuevo proyecto pertenece a una marca:
- * src/brands/<marca>/projects/<proyecto>/
- *
- * Studio empieza deliberadamente sin composiciones.
- * Al crear un video, importarlo y registrar su composición aquí
- * con un identificador único y el prefijo de la marca.
- */
-export const RemotionRoot: FC = () => null;
+export const RemotionRoot: FC = () => (
+  <Folder name="Axl Rivera">
+    <Composition id="ARCharacterStudioPilot" component={CharacterStudioPilot} durationInFrames={PILOT_FRAMES} fps={30} width={1080} height={1920}/>
+  </Folder>
+);
