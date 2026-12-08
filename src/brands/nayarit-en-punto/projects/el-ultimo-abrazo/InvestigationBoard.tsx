@@ -13,9 +13,11 @@ type Mode='opening'|'indicios'|'causa'|'lineas'|'estado'|'recap';
 const poses:Key[]=[
  {f:0,x:360,y:614,z:.81,r:-1.4},
  {f:78,x:360,y:620,z:.94,r:-.8},
- {f:239,x:360,y:589,z:1.17,r:.1},
- {f:340,x:520,y:707,z:1.73,r:-.3},
- {f:435,x:202,y:903,z:1.77,r:.5},
+ {f:155,x:310,y:656,z:1.27,r:.1},
+ {f:239,x:205,y:665,z:1.60,r:.25},
+ {f:340,x:512,y:756,z:1.86,r:-.35},
+ {f:420,x:290,y:833,z:1.70,r:.15},
+ {f:462,x:202,y:903,z:1.81,r:.5},
  {f:539,x:202,y:908,z:1.92,r:0},
  {f:650,x:492,y:576,z:1.83,r:-.4},
  {f:749,x:492,y:576,z:2.30,r:0},
@@ -108,16 +110,16 @@ const BoardWorld:FC<{plates?:boolean;revealed:boolean;showLines:boolean}>=({plat
    <Head x={17} y={66} size={revealed?31:29}>{revealed?'Intoxicación':'¿Qué ocurrió?'}</Head>
    <Copy x={17} y={95} size={15}>{showLines?'Suicidio / homicidio':revealed?'Causa informada':'Preguntas pendientes'}</Copy>
  </Sheet>
- <Thread d="M192 346 Q273 325 509 329"/>
- <Thread d="M509 329 Q485 414 487 514"/>
- <Thread d="M192 346 Q214 429 190 580"/>
- <Thread d="M487 514 Q344 555 190 580"/>
- <Thread d="M487 514 Q518 577 508 692"/>
- <Thread d="M190 580 Q180 723 193 820"/>
- <Thread d="M508 692 Q342 741 193 820"/>
- <Thread d="M508 692 Q532 798 503 895"/>
- <Thread d="M193 820 Q321 876 503 895"/>
- {[[192,346],[509,329],[487,514],[190,580],[508,692],[193,820],[503,895]].map(([x,y],i)=><Pin key={i} x={x} y={y} dark={i===0}/>)}
+ {/* Keep cotton threads in margins and gutters; avoid crossing headlines. */}
+ <Thread d="M73 350 Q70 320 106 316 L607 309 Q641 310 635 342"/>
+ <Thread d="M635 342 Q667 352 665 392 L663 492 Q663 520 638 525"/>
+ <Thread d="M73 350 Q48 367 48 420 L48 553 Q48 576 79 589"/>
+ <Thread d="M638 525 Q663 537 665 575 L664 667 Q664 695 638 705"/>
+ <Thread d="M79 589 Q49 617 50 656 L48 779 Q48 818 83 826"/>
+ <Thread d="M638 705 Q658 741 665 788 L665 876 Q666 901 638 907"/>
+ <Thread d="M83 826 Q109 795 151 793 L345 793 Q354 795 356 814 L357 869 Q358 882 382 895"/>
+ <Thread d="M382 895 Q493 865 638 907"/>
+ {[[73,350],[635,342],[638,525],[79,589],[638,705],[83,826],[382,895],[638,907]].map(([x,y],i)=><Pin key={i} x={x} y={y} dark={i===0}/>)}
  <g transform="rotate(-3 360 1040)"><text x="360" y="1048" textAnchor="middle" fontFamily={font} fontStyle="italic" fontSize="13" fill="#d7c5a1">La cronología, no una atribución de responsabilidad.</text></g>
 </g>;
 const Light:FC<{f:number}>=({f})=><g>
@@ -133,14 +135,16 @@ const Light:FC<{f:number}>=({f})=><g>
  </g>;
 export const InvestigationBoard:FC<{mode?:Mode;duration?:number;guide?:boolean;plates?:boolean}>=({mode='opening',duration=750,guide,plates})=>{
  const frame=useCurrentFrame(),p=clamp(frame/Math.max(1,duration-1));
- const targets:Record<Exclude<Mode,'opening'>,Pose>={indicios:{x:508,y:752,z:2.02,r:-.4},causa:{x:501,y:944,z:2.10,r:.3},lineas:{x:503,y:940,z:2.07,r:0},estado:{x:503,y:950,z:1.92,r:-.3},recap:{x:360,y:677,z:1.03,r:0}};
+ const targets:Record<Exclude<Mode,'opening'>,Pose>={indicios:{x:508,y:752,z:2.02,r:-.4},causa:{x:501,y:944,z:2.10,r:.3},lineas:{x:503,y:940,z:2.29,r:0},estado:{x:360,y:686,z:1.13,r:-.2},recap:{x:360,y:677,z:1.03,r:0}};
  const target=mode==='opening'?camera(frame,poses):targets[mode];
- const z=mode==='opening'?target.z:target.z*(.94+.06*smooth(p));
+ const z=mode==='opening'?target.z:target.z*(mode==='estado'?1.09-.09*smooth(p):.94+.06*smooth(p));
  const move='translate(360 640) rotate('+target.r+') scale('+z+') translate('+(-target.x)+' '+(-target.y)+')';
  const first=mode==='opening',reveal=mode!=='opening'&&mode!=='indicios',showLines=mode==='lineas'||mode==='estado'||mode==='recap';
  const introOpacity=first?1-smooth((frame-100)/45):0;
  const titleOpacity=first?smooth((frame-65)/45)*(1-smooth((frame-205)/35)):0;
  const statusOpacity=mode==='estado'?smooth(p*3):0;
+ const focus=first?smooth((frame-115)/120):.85;
+ const focusCenter=first?Math.max(0,Math.min(1,(target.x-160)/480)):.55;
  return <AbsoluteFill style={{background:'#080807'}}>
  <svg viewBox="0 0 720 1280" width="100%" height="100%" style={{position:'absolute',inset:0}}>
  <defs>
@@ -158,14 +162,15 @@ export const InvestigationBoard:FC<{mode?:Mode;duration?:number;guide?:boolean;p
   <pattern id="paper-fiber" width="67" height="59" patternUnits="userSpaceOnUse">{Array.from({length:45},(_,i)=><path key={i} d={'M'+rand(i+309)*67+' '+rand(i+603)*59+'h'+(1+rand(i+126)*3)} stroke={i%3?'#8b7852':'#fff1d2'} strokeWidth=".6" opacity=".19"/>)}</pattern>
   <filter id="small-shadow" x="-20%" y="-20%" width="150%" height="150%"><feGaussianBlur stdDeviation="3"/></filter>
   <filter id="large-shadow" x="-20%" y="-20%" width="150%" height="150%"><feGaussianBlur stdDeviation="12"/></filter>
+  <radialGradient id="lens-focus" cx={.46+focusCenter*.08} cy=".53" r=".68"><stop offset=".45" stopColor="#060504" stopOpacity="0"/><stop offset="1" stopColor="#060504" stopOpacity={.26*focus}/></radialGradient>
   <radialGradient id="edge-shade"><stop offset=".25" stopColor="#070807" stopOpacity="0"/><stop offset=".74" stopColor="#080807" stopOpacity=".22"/><stop offset="1" stopColor="#070807" stopOpacity=".88"/></radialGradient>
   <linearGradient id="bottom-fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stopColor="#090807" stopOpacity="0"/><stop offset="1" stopColor="#090807" stopOpacity=".94"/></linearGradient>
  </defs>
  <g transform={move}><BoardWorld plates={plates} revealed={reveal} showLines={showLines}/><Light f={frame}/></g>
- <rect width={W} height={H} fill="url(#edge-shade)" pointerEvents="none"/>
+ <rect width={W} height={H} fill="url(#lens-focus)" pointerEvents="none"/><rect width={W} height={H} fill="url(#edge-shade)" pointerEvents="none"/>
  <rect width={W} height={H} fill="url(#bottom-fade)" pointerEvents="none"/>
  <Dust frame={frame}/>
- {first&&<g opacity={introOpacity}><text x="52" y="113" fontFamily={mono} fontSize="17" letterSpacing="3" fill="#e4c990">TEPIC, NAYARIT</text><path d="M52 131H238" stroke="#b24e37" strokeWidth="2"/></g>}
+ {first&&<g opacity={introOpacity}><text x="52" y="113" fontFamily={mono} fontSize="26" fontWeight="700" letterSpacing="2" fill="#e4c990">TEPIC, NAYARIT</text><path d="M52 131H294" stroke="#b24e37" strokeWidth="2"/></g>}
  {first&&<g opacity={titleOpacity}>
    <Label x={360} y={1060} size={13} color="#d8b47e" anchor="middle">EXPEDIENTE 001</Label>
    <Head x={360} y={1118} size={54} color="#f1e6d0" anchor="middle">EL ÚLTIMO ABRAZO</Head>
