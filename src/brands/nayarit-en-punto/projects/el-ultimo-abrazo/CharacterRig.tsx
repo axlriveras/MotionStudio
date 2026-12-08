@@ -9,7 +9,7 @@ type Key=readonly[number,number];
 export type Role='speaker'|'listener'|'portrait'|'editor';
 export const sample=(t:number,keys:readonly Key[])=>interpolate(t,keys.map(k=>k[0]),keys.map(k=>k[1]),{easing:curve,extrapolateLeft:'clamp',extrapolateRight:'clamp'});
 export const arc=(t:number,start:number,end:number)=>Math.sin(Math.PI*Math.max(0,Math.min(1,(t-start)/(end-start))));
-const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
+const radians=(degrees:number)=>degrees*Math.PI/180;
 export type BodyPose={head:number;lean:number;breath:number;raise:number;wrist:number;shift:number;shoulder:number};
 export function bodyPose(seconds:number,role:Role,phase=0):BodyPose{
  const t=Math.max(0,seconds),breath=Math.sin((t+phase)*2.5)*1.3;
@@ -30,9 +30,10 @@ const segment=(a:Point,b:Point,w1:number,w2:number)=>{const dx=b[0]-a[0],dy=b[1]
 export const Arm:FC<{side:1|-1;pose:BodyPose;fill:string;active?:boolean;skin?:string;children?:ReactNode}>=({side,pose,fill,active=false,skin='#81745c',children})=>{
  const q=active?pose.raise:0;
  const shoulder:Point=[side*96,121-pose.shoulder];
- // Constant segment lengths, elbow solved from the wrist trajectory.
- const wrist:Point=[side*mix(119,198,q),mix(348,126,q)+pose.wrist*.45];
- const elbow=knee(shoulder,wrist,125,112,-side);
+ // Forward kinematics: arc movement with constant upper/forearm length.
+ const upper=radians(9+q*20),fore=radians(-6+q*145+pose.wrist*.3);
+ const elbow:Point=[shoulder[0]+side*125*Math.sin(upper),shoulder[1]+125*Math.cos(upper)];
+ const wrist:Point=[elbow[0]+side*112*Math.sin(fore),elbow[1]+112*Math.cos(fore)];
  const angle=Math.atan2(wrist[1]-elbow[1],wrist[0]-elbow[0])*180/Math.PI-90;
  return <g>
   <path d={segment(shoulder,elbow,30,24)} fill={fill} stroke="#b1a489" strokeOpacity=".18" strokeWidth="1.2"/>
