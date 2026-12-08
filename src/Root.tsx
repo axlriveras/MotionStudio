@@ -1,13 +1,14 @@
 import type {FC} from 'react';
+import {Composition, Folder} from 'remotion';
+import {
+  SignatureReveal, SIGNATURE_WIDTH, SIGNATURE_HEIGHT, SIGNATURE_FPS, SIGNATURE_FRAMES,
+} from './brands/nayarit-en-punto/projects/signature-reveal/SignatureReveal';
 
-/**
- * Registro central de composiciones.
- *
- * Cada nuevo proyecto pertenece a una marca:
- * src/brands/<marca>/projects/<proyecto>/
- *
- * Studio empieza deliberadamente sin composiciones.
- * Al crear un video, importarlo y registrar su composición aquí
- * con un identificador único y el prefijo de la marca.
- */
-export const RemotionRoot: FC = () => null;
+/** Registro central de producciones solicitadas, agrupadas por marca. */
+export const RemotionRoot: FC = () => (
+  <Folder name="Nayarit en Punto">
+    <Composition id="NEPSignatureReveal" component={SignatureReveal}
+      width={SIGNATURE_WIDTH} height={SIGNATURE_HEIGHT}
+      fps={SIGNATURE_FPS} durationInFrames={SIGNATURE_FRAMES} />
+  </Folder>
+);
