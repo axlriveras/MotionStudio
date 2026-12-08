@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "chapter": 4,
+  "slug": "fragmentacion-a",
+  "from": 4239,
+  "chapterFrom": 0,
+  "duration": 468,
+  "fps": 30,
+  "audio": "voice/fragmentacion.mp3",
+  "cues": [
+    {
+      "text": "La segunda pieza es la fragmentación.",
+      "startMs": 0,
+      "endMs": 2360
+    },
+    {
+      "text": "Los distritos no ocupan la misma posición",
+      "startMs": 2980,
+      "endMs": 5600
+    },
+    {
+      "text": "en el sistema.",
+      "startMs": 5600,
+      "endMs": 6300
+    },
+    {
+      "text": "El primero produce artículos de lujo para el",
+      "startMs": 6920,
+      "endMs": 9420
+    },
+    {
+      "text": "Capitolio.",
+      "startMs": 9420,
+      "endMs": 10040
+    },
+    {
+      "text": "El segundo está vinculado a la construcción",
+      "startMs": 10540,
+      "endMs": 13160
+    },
+    {
+      "text": "y a sus estructuras militares.",
+      "startMs": 13160,
+      "endMs": 14960
+    }
+  ],
+  "shots": [
+    {
+      "id": "fragmentacion/lujo",
+      "from": 0,
+      "duration": 316
+    },
+    {
+      "id": "fragmentacion/construccion",
+      "from": 316,
+      "duration": 152
+    }
+  ]
+}

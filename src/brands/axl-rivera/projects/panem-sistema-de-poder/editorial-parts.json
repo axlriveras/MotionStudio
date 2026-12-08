@@ -24,14 +24,14 @@
       "title": "Producir no es distribuir",
       "from": 2412,
       "to": 4239,
-      "status": "03A-03B-approved-03C-awaiting-owner-review"
+      "status": "approved-local-render-by-owner"
     },
     {
       "id": "04",
       "title": "Una sociedad fragmentada",
       "from": 4239,
       "to": 6539,
-      "status": "pending"
+      "status": "04A-awaiting-owner-review"
     },
     {
       "id": "05",
@@ -123,7 +123,7 @@
     "id": "03C",
     "from": 3574,
     "to": 4239,
-    "status": "awaiting-owner-review",
+    "status": "approved-local-render-by-owner",
     "localRender": "Panem-Parte03C-Economia-Extractiva.mp4",
     "sha256": "17887f17120285db5f966f5079f705d253cac596f82d81d292a5cc346cbc0fd7",
     "composition": "ARPanemEditorialParte03C",
@@ -131,5 +131,15 @@
     "continuousPreview": "Panem-Economia-Capitulo-Completo.mp4",
     "continuousPreviewSha256": "50cc6d35180add603daad6b9c8f067a79bd6c732b9ba9b9c662ce48c6c17fcb1",
     "approvedFramesVerified": 1162
+  },
+  "seventhReview": {
+    "id": "04A",
+    "from": 4239,
+    "to": 4707,
+    "status": "awaiting-owner-review",
+    "localRender": "Panem-Parte04A-Sociedad-Fragmentada.mp4",
+    "sha256": "6ec7bc9f21239466db12aee474fe6f67baf79fd3fe434fe3d769e335e2a19d64",
+    "composition": "ARPanemEditorialParte04A",
+    "assets": "Panem-Parte04A-recursos.zip"
   }
 }

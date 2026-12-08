@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "archive": "Panem-Parte04A-recursos.zip",
+  "files": {
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/fragmentacion/lujo.jpg": "1d7e638f8b7c12a551c1deea13682ccd0e221ec75f18758e55fe26114c532792",
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/fragmentacion/papel-04a.jpg": "099706706661e9fdb03ff38750a8872b801502a44585e506486151df32bb7485",
+    "public/brands/axl-rivera/projects/panem-sistema-de-poder/artwork/editorial/fragmentacion/construccion.png": "f2d2bd46141d2171b453191038ea4cb0b99fc6666ac89cd241e555b095cf134b"
+  },
+  "provenance": {
+    "lujo": {
+      "generationId": "f26922fb-da84-4c4d-91ca-95d532c0c74e",
+      "description": "Recreación fotográfica conceptual de joyería y orfebrería del Distrito 1, sin atribuir la pieza a un personaje canónico."
+    },
+    "papel-04a": {
+      "source": "Original deterministic paper texture, seed 10704, matching approved palette."
+    },
+    "construccion": {
+      "source": "Original hand-authored editorial architectural illustration, nonfunctional conceptual elevation; not a location or canonical plan."
+    }
+  },
+  "status": "review-only-local-assets"
+}

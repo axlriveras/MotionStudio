@@ -5,6 +5,7 @@ import {PanemEditorialOrigenC,PanemEditorialRevisionC,editorialOrigenCDuration,e
 import {PanemEditorialEconomiaA,PanemEditorialRevisionEconomiaA,editorialEconomiaADuration,editorialRevisionEconomiaADuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialEconomiaA';
 import {PanemEditorialEconomiaB,PanemEditorialRevisionEconomiaB,editorialEconomiaBDuration,editorialRevisionEconomiaBDuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialEconomiaB';
 import {PanemEditorialEconomiaC,PanemEditorialRevisionEconomiaC,editorialEconomiaCDuration,editorialRevisionEconomiaCDuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialEconomiaC';
+import {PanemEditorialFragmentacionA,PanemEditorialRevisionFragmentacionA,editorialFragmentacionADuration,editorialRevisionFragmentacionADuration} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemEditorialFragmentacionA';
 import {Composition, Folder} from 'remotion';
 import {PanemHybridOpening} from './brands/axl-rivera/projects/panem-sistema-de-poder/PanemHybridOpening';
 
@@ -23,6 +24,8 @@ export const RemotionRoot: FC = () => (
     <Composition id="ARPanemEditorialParte03A" component={PanemEditorialEconomiaA} durationInFrames={editorialEconomiaADuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialParte03B" component={PanemEditorialEconomiaB} durationInFrames={editorialEconomiaBDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialParte03C" component={PanemEditorialEconomiaC} durationInFrames={editorialEconomiaCDuration} fps={30} width={1080} height={1920}/>
+    <Composition id="ARPanemEditorialParte04A" component={PanemEditorialFragmentacionA} durationInFrames={editorialFragmentacionADuration} fps={30} width={1080} height={1920}/>
+    <Composition id="ARPanemEditorialRevision04A" component={PanemEditorialRevisionFragmentacionA} durationInFrames={editorialRevisionFragmentacionADuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialRevision03C" component={PanemEditorialRevisionEconomiaC} durationInFrames={editorialRevisionEconomiaCDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialRevision03B" component={PanemEditorialRevisionEconomiaB} durationInFrames={editorialRevisionEconomiaBDuration} fps={30} width={1080} height={1920}/>
     <Composition id="ARPanemEditorialRevision03A" component={PanemEditorialRevisionEconomiaA} durationInFrames={editorialRevisionEconomiaADuration} fps={30} width={1080} height={1920}/>
