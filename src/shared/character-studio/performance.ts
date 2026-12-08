@@ -5,7 +5,8 @@ export function keys(frame:number, poses:readonly Key[]):number {
   if(frame<=poses[0][0])return poses[0][1];
   for(let i=1;i<poses.length;i++){
     const [end,b]=poses[i], [start,a]=poses[i-1];
-    if(frame<=end){
+    if(frame===end)return b;
+    if(frame<end){
       const t=Math.max(0,Math.min(1,(frame-start)/Math.max(1,end-start)));
       const e=t*t*(3-2*t);
       return a+(b-a)*e;
