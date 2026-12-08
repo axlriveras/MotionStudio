@@ -28,6 +28,8 @@ jobs:
       - run: npm run typecheck
       - run: npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json
       - run: npx remotion browser ensure
+      - name: Validate shared ThreeStage WebGL
+        run: npm run test:film-3d
       - name: Prepare temporary offline guide and original sound bed
         run: |
           sudo apt-get update -qq
@@ -35,16 +37,14 @@ jobs:
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-plates.mjs
           node src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/generate-guide.mjs
           npm run film:plan -- src/brands/nayarit-en-punto/projects/el-ultimo-abrazo/plan.json --check-assets
-      - name: Validate shared ThreeStage WebGL
-        run: npm run test:film-3d
       - name: Prepare V6 opt-in props
         run: |
           node -e "const fs=require('fs');const p='out/nep-expediente-review/guide-props.json';const v=JSON.parse(fs.readFileSync(p,'utf8'));fs.writeFileSync('out/nep-expediente-review/v6-props.json',JSON.stringify({...v,board3d:true},null,2));"
       - name: Render V6 keyframes before video
         run: |
           mkdir -p out/nep-v6-stills
-          for frame in 15 150 330 510 660 1530 3300 3800; do
-            npx remotion still src/index.ts NEPElUltimoAbrazo "out/nep-v6-stills/frame-$frame.png" --frame=$frame --scale=0.5 --gl=angle --props=out/nep-expediente-review/v6-props.json
+          for frame in 15 150 330 510; do
+            npx remotion still src/index.ts NEPElUltimoAbrazo "out/nep-v6-stills/frame-$frame.png" --frame=$frame --scale=0.5 --gl=swangle --props=out/nep-expediente-review/v6-props.json
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -54,7 +54,7 @@ jobs:
           if-no-files-found: error
       - name: Render V6 opening with calendar and guide audio
         run: |
-          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura-v6.mp4 --frames=0-749 --scale=0.5 --codec=h264 --gl=angle --concurrency=2 --props=out/nep-expediente-review/v6-props.json
+          npx remotion render src/index.ts NEPElUltimoAbrazo out/nep-expediente-review/apertura-v6.mp4 --frames=0-749 --scale=0.3333333333333333 --codec=h264 --gl=swangle --concurrency=2 --props=out/nep-expediente-review/v6-props.json
       - uses: actions/upload-artifact@v4
         with:
           name: nep-v6-apertura
