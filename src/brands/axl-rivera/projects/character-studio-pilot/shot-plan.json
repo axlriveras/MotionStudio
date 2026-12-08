@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "brand": "axl-rivera",
+  "project": "character-studio-pilot",
+  "fps": 30,
+  "durationFrames": 450,
+  "shots": [
+    {
+      "id": "establish",
+      "from": 0,
+      "end": 75,
+      "purpose": "Establecer ambiente y presentar a Luma",
+      "visual": "Oficina nocturna con lluvia, monitor, reflejos estilizados y Luma en el escritorio.",
+      "kind": "wide",
+      "move": "push",
+      "assets": []
+    },
+    {
+      "id": "luma",
+      "from": 75,
+      "end": 165,
+      "purpose": "Dar personalidad a Luma y preparar la interacción",
+      "visual": "Primer plano de Luma, mirada hacia la derecha y gesto de curiosidad.",
+      "kind": "detail",
+      "move": "push",
+      "assets": []
+    },
+    {
+      "id": "nox-entry",
+      "from": 165,
+      "end": 255,
+      "purpose": "Presentar al segundo personaje mediante una entrada en salto",
+      "visual": "Nox entra desde la derecha, aterriza y responde; Luma reacciona.",
+      "kind": "medium",
+      "move": "pan-right",
+      "assets": []
+    },
+    {
+      "id": "reaction",
+      "from": 255,
+      "end": 360,
+      "purpose": "Conectar miradas y reacciones de ambos personajes",
+      "visual": "Plano de dos personajes, Luma gesticula y Nox responde con un gesto feliz.",
+      "kind": "medium",
+      "move": "static",
+      "assets": []
+    },
+    {
+      "id": "payoff",
+      "from": 360,
+      "end": 450,
+      "purpose": "Cerrar la interacción con entusiasmo y una pausa legible",
+      "visual": "Plano grupal con acercamiento suave, ambos protagonistas sobre el escritorio.",
+      "kind": "wide",
+      "move": "push",
+      "assets": []
+    }
+  ]
+}
