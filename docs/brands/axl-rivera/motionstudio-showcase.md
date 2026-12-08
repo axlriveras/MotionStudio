@@ -1,29 +1,30 @@
-# MotionStudio Showcase
+# MotionStudio Showcase — 30 segundos
 
-Marca de trabajo: Axl Rivera, elegida provisionalmente porque es una demostración del estudio y AGENTS.md requiere una marca. No se usa un logotipo inventado. La referencia aportada por el usuario es vertical (512 × 910, 30 FPS, 40.3 s), con paleta negro/marfil/naranja, jerarquía editorial, objetos aislados y máscaras; se utiliza como inspiración, no se copia su marca ni se redistribuye el clip.
+Marca: Axl Rivera (provisional). Formato vertical 1080 × 1920, 30 FPS, 900 frames. Referencia visual del usuario: video de 40,3 segundos, 512 × 910, 30 FPS; alternancia carbón/marfil, naranja, tipografía y formas aisladas. No se reutilizan imágenes, marca ni sonido del video.
 
-## Formato
-Vertical 1080 × 1920, 30 FPS, objetivo de 900 frames (30 s). Primera prueba: 150 frames (5 s). Sin audio en la prueba inicial. Diseño sonoro original o autorizado en fase posterior. El formato vertical y la marca son decisiones de trabajo, revisables.
-
-| Escena | Intervalo global [inicio, fin) | Objetivo visual | Estado |
+## Montaje [inicio, fin)
+| Escena | Frames | Acción | Estado |
 | --- | --- | --- | --- |
-| S01 | 0–150 | Tipografía cinética: máscara, contraste carbón/marfil, gesto principal | Código inicial; render pendiente |
-| S02 | 150–300 | Forma naranja: anticipación, deformación, contacto, inercia | Planificada |
-| S03 | 300–450 | Escultura geométrica 3D: giro, luz lateral y profundidad | Planificada |
-| S04 | 450–600 | Material procedural: textura y VFX motivados | Planificada |
-| S05 | 600–750 | Motion editorial: gráficos ilustrativos sin cifras inventadas | Planificada |
-| S06 | 750–900 | Cierre: integración de tipografía, geometría y luz | Planificada |
+| S01 | 0–150 | Tipografía, revelados, wipe de carbón a marfil | Implementada |
+| S02 | 150–300 | Tres arcos balísticos analíticos, squash y estela multisample | Implementada |
+| S03 | 300–450 | Escultura toroidal con ThreeStage, luces laterales y giro | Implementada; proxy SVG opcional |
+| S04 | 450–600 | Disco procedural GLSL, fase determinista y textura | Implementada; proxy SVG opcional |
+| S05 | 600–750 | Diagrama editorial IDEA → DISEÑO → MOTION | Implementada |
+| S06 | 750–900 | Símbolo abstracto y cierre tipográfico | Implementada |
 
-## Primera prueba
-ID: AxlRiveraMotionBiblePilot. 1080 × 1920, 30 FPS, 150 frames. Frame 0: fondo oscuro y metadatos; 9–42: máscara de titular; 43–74: lectura; 75–93: wipe a marfil; 82–122: revelado del segundo mensaje; 123–149: hold. Textos originales. No se declara motion blur real ni física 3D en esta escena.
+La composición de 5 s original permanece intacta. La nueva composición se registra por separado. Todos los intervalos son exclusivos al final; no hay solapamientos ni material externo.
 
-Revisión pendiente:
+## Diseño sonoro
+WAV original sintetizado, mono PCM16 16 kHz, 30 s. No usa IA externa, samples ni música de terceros. Generador reproducible scripts/motion-showcase-audio.mjs. Lecho tonal, pulso, acentos en revelados y transiciones de escena a 5/10/15/20/25 s. Pico digital estimado antes de ganancia: por debajo de 0 dBFS; verificar la mezcla final.
+
+## Verificación
+ID AxlRiveraMotionStudioShowcase. native3D=true por defecto; native3D=false sustituye solo los dos objetos WebGL por proxies SVG deterministas. Los proxies no demuestran que WebGL o GLSL compilen.
 - npm run typecheck
 - npm run compositions
-- npm run still -- AxlRiveraMotionBiblePilot out/motion-bible/frame-036.png --frame=36
-- Revisar también 0, 48, 74, 75, 84, 93, 122 y 149.
-- npm run render -- AxlRiveraMotionBiblePilot out/motion-bible/pilot.mp4
-- Reproducir en Studio y revisar clipping, ritmo, bordes de máscara, contraste, safe zones y calidad de textura.
-- Si la primera escena se aprueba, implementar S02–S06 usando los módulos compartidos existentes y las skills específicas.
+- npm run still -- AxlRiveraMotionStudioShowcase out/motion-showcase/s03.png --frame=375 --gl=angle
+- npm run still -- AxlRiveraMotionStudioShowcase out/motion-showcase/s04.png --frame=525 --gl=angle
+- npm run render:social -- AxlRiveraMotionStudioShowcase out/motion-showcase/showcase.mp4 --gl=angle
+- npm run media:verify -- out/motion-showcase/showcase.mp4 vertical --require-audio
+- Revisar los límites 149/150, 299/300, 449/450, 599/600 y 749/750, además de extremos y acentos.
 
-No se ha instalado ninguna dependencia ni lanzado CI por esta implementación. No hay render validado. No se altera ninguna producción anterior.
+Estado de entrega: código completo; ejecución nativa y control visual de Three.js/GLSL pendientes hasta disponer de dependencias y navegador del proyecto. No ejecutar GitHub Actions ni proveedores pagos para completar sin autorización.

@@ -1,4 +1,4 @@
-# MotionStudio — Motion Bible v0.1
+# MotionStudio — Motion Bible v0.2
 
 Estado: estándar inicial experimental; requiere revisión de renders. Complementa AGENTS.md y la identidad de cada marca. No sustituye aprobaciones, fuentes, derechos ni controles de costes.
 
@@ -49,5 +49,5 @@ Usar ease-out cúbico o curvas suaves para entrar, ease-in para salir y ease-in-
 ## 7. Seguridad y costes
 No generar llamadas de pago, CI adicional, publicación ni render remoto automáticamente. Mantener renders en out/ local, fuera de Git. Preservar main y producciones existentes. Consultar AGENTS.md y docs/production.md.
 
-## 8. Alcance v0.1
-Primitivas iniciales: timing y MaskedLine. Prueba de tipografía cinética: AxlRiveraMotionBiblePilot. Las otras cinco escenas del showcase permanecen planificadas hasta que se revise visualmente la primera. Estado de implementación y pruebas: docs/brands/axl-rivera/motionstudio-showcase.md.
+## 8. Alcance v0.2
+Primitivas iniciales: timing y MaskedLine. Prueba de tipografía cinética: AxlRiveraMotionBiblePilot. La composición completa AxlRiveraMotionStudioShowcase integra seis escenas, física analítica, estelas de subframes, ThreeStage, GLSL, gráficos editoriales y audio original. Incluye un modo proxy SVG para revisión sin WebGL. Las estelas son una aproximación analítica al motion blur, no el efecto oficial. El render nativo y la aceptación visual permanecen pendientes. Estado de implementación y pruebas: docs/brands/axl-rivera/motionstudio-showcase.md.
