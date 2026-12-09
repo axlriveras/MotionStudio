@@ -3,18 +3,18 @@
   "brand": "nayarit-en-punto",
   "project": "vertical-blue-reveal",
   "fps": 30,
-  "durationFrames": 195,
+  "durationFrames": 225,
   "shots": [
     {
       "id": "blue-echo",
       "from": 0,
-      "end": 195,
+      "end": 225,
       "purpose": "Firma de marca inspirada en la coreografía de capas de la referencia aportada por el propietario.",
-      "visual": "Símbolo original sobre fondo nocturno; cinco ecos escalonados con luz cobalto/cian; convergencia, alejamiento 2.5D y aparición del nombre original.",
+      "visual": "Seis placas del símbolo original con contornos luminosos cobalto/cian, despliegue en profundidad por proyección ortográfica, giro completo de 360 grados con estelas temporales, destello, convergencia y revelación escalonada de los recortes del nombre original.",
       "kind": "typography",
       "move": "pull",
       "assets": [],
-      "holdReason": "El logo completo permanece estable de los frames 152 a 194.",
+      "holdReason": "Firma completa estable de los frames 183 a 224 sobre fondo negro azulado.",
       "sharedIdentityAssets": [
         {
           "path": "public/brands/nayarit-en-punto/identity/logo-black.png",
