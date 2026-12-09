@@ -46,11 +46,13 @@ function camera(t:number){
  return {eye,forward,right:right.clone().multiplyScalar(Math.cos(roll)).addScaledVector(up,Math.sin(roll)),up:up.clone().multiplyScalar(Math.cos(roll)).addScaledVector(right,-Math.sin(roll))};
 }
 // Build a signed distance texture directly from the authorized PNG alpha.
-// Padded 24 pixels; 1 source pixel = .01 world unit. No new logo image is stored.
+// Twofold resampling of official alpha, padded 48 px; .005 world units per texel.
+// R = distance, G/B = smoothed normal gradient. No substitute logo is stored.
 function distanceTexture(image:CanvasImageSource){
- const w=768,h=465,pad=24,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+ const w=1536,h=930,pad=48,canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('No canvas 2D context for logo');
- ctx.drawImage(image,pad,pad,720,417);
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ ctx.drawImage(image,pad,pad,1440,834);
  const rgba=ctx.getImageData(0,0,w,h).data,n=w*h;
  const inside=new Float32Array(n),outside=new Float32Array(n);
  for(let i=0;i<n;i++){const a=rgba[i*4+3]>=128;inside[i]=a?10000:0;outside[i]=a?0:10000;}
@@ -66,11 +68,24 @@ function distanceTexture(image:CanvasImageSource){
   }
  }
  chamfer(inside);chamfer(outside);
- const field=new Float32Array(n);for(let i=0;i<n;i++)field[i]=(outside[i]-inside[i])*.01-(rgba[4*i+3]/255-.5)*.009;
- const pixels=new Uint8Array(n*4);
+ const field=new Float32Array(n);for(let i=0;i<n;i++)field[i]=(outside[i]-inside[i])*.005-(rgba[4*i+3]/255-.5)*.004;
+ const smoothField=new Float32Array(n);
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   let s=0,z=0;for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){const weight=(j===0?2:1)*(k===0?2:1);s+=field[clamp(y+j,0,h-1)*w+clamp(x+k,0,w-1)]*weight;z+=weight;}
-  const v=Math.round(clamp(s/z/.002+128,0,255)),i=(y*w+x)*4;pixels[i]=v;pixels[i+1]=v;pixels[i+2]=v;pixels[i+3]=255;
+  smoothField[y*w+x]=s/z;
+ }
+ const sample=(x:number,y:number)=>smoothField[clamp(y,0,h-1)*w+clamp(x,0,w-1)];
+ const pixels=new Uint8Array(n*4);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  // Average gradients over neighboring samples to reduce the sidewall corrugation in macros.
+  let dx=0,dy=0;
+  for(let k=-2;k<=2;k++){dx+=sample(x+2,y+k)-sample(x-2,y+k);dy+=sample(x+k,y-2)-sample(x+k,y+2);}
+  dx/=5*.02;dy/=5*.02;
+  const i=(y*w+x)*4;
+  pixels[i]=Math.round(clamp(smoothField[y*w+x]/.002+128,0,255));
+  pixels[i+1]=Math.round(clamp(dx/3+.5)*255);
+  pixels[i+2]=Math.round(clamp(dy/3+.5)*255);
+  pixels[i+3]=255;
  }
  const tex=new DataTexture(pixels,w,h,RGBAFormat,UnsignedByteType);tex.minFilter=LinearFilter;tex.magFilter=LinearFilter;tex.wrapS=ClampToEdgeWrapping;tex.wrapT=ClampToEdgeWrapping;tex.needsUpdate=true;return tex;
 }
