@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "brand": "nayarit-en-punto",
+  "project": "macro-reveal-vertical",
+  "fps": 30,
+  "durationFrames": 180,
+  "shots": [
+    {
+      "id": "continuous-macro",
+      "from": 0,
+      "end": 180,
+      "purpose": "Revelar la identidad oficial a través de la cinematografía.",
+      "visual": "Desplazamiento continuo sobre símbolo y serifas, reflejos de estudio y retroceso hasta marca frontal sobre negro.",
+      "kind": "3d",
+      "move": "pull",
+      "assets": [],
+      "holdReason": "Frames 158–179 reservados para legibilidad final.",
+      "sharedIdentityAssets": [
+        {
+          "path": "public/brands/nayarit-en-punto/identity/logo-black.png",
+          "source": "PNG autorizado del propietario documentado en motion-brand.md",
+          "rights": "Identidad de marca"
+        }
+      ]
+    }
+  ]
+}
