@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "brand": "nayarit-en-punto",
+  "project": "vertical-blue-reveal",
+  "fps": 30,
+  "durationFrames": 195,
+  "shots": [
+    {
+      "id": "blue-echo",
+      "from": 0,
+      "end": 195,
+      "purpose": "Firma de marca inspirada en la coreografía de capas de la referencia aportada por el propietario.",
+      "visual": "Símbolo original sobre fondo nocturno; cinco ecos escalonados con luz cobalto/cian; convergencia, alejamiento 2.5D y aparición del nombre original.",
+      "kind": "typography",
+      "move": "pull",
+      "assets": [],
+      "holdReason": "El logo completo permanece estable de los frames 152 a 194.",
+      "sharedIdentityAssets": [
+        {
+          "path": "public/brands/nayarit-en-punto/identity/logo-black.png",
+          "source": "PNG autorizado, documentado en motion-brand.md",
+          "rights": "Identidad oficial aportada por el propietario"
+        }
+      ]
+    }
+  ]
+}
