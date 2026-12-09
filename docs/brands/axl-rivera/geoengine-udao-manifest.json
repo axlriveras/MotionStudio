@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "asOfLocalDate": "2026-12-08",
+  "project": "GeoEngine / UDAO Ixtlán",
+  "status": "preview-not-final",
+  "source": {
+    "path": "data/geo/ixtlan/osm-2026-12-08.json",
+    "sha256": "e301cc98838922b402e918e7519c6829ca85cb64953f816fa0e782fa8a6cde3c",
+    "timestamp": "2026-12-08T20:24:15Z",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "roadWays": 101,
+    "distinctRoadNames": 51,
+    "vertexOccurrences": 585,
+    "buildingWays": 1
+  },
+  "udao": {
+    "renderer": "software perspective / OpenCV",
+    "routeMetres": 203.0625022195477,
+    "zoneMetres": 185.5880898815663,
+    "originLonLat": [
+      -104.37165,
+      21.03358
+    ],
+    "endLonLat": [
+      -104.3717347194691,
+      21.03358249212289
+    ],
+    "entranceVerified": false,
+    "nativeCompositionRegistered": false,
+    "sourceScriptSha256": "2052850057e26b468cf81b715ba1174e088c59ceb4653a7163289c15adc12f62",
+    "scenes": [
+      {
+        "id": "udao-approach",
+        "start": 0,
+        "endInclusive": 177,
+        "status": "previewed"
+      },
+      {
+        "id": "udao-arrival",
+        "start": 178,
+        "endInclusive": 239,
+        "status": "previewed"
+      },
+      {
+        "id": "udao-facade",
+        "status": "blocked"
+      }
+    ]
+  },
+  "previews": [
+    {
+      "filename": "GeoEngine_Ixtlan_preview.mp4",
+      "durationSeconds": 25,
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 600,
+      "bytes": 2437510,
+      "sha256": "b6ec50dae360ffa6514e1ea3ad92cce41cb0ab05ad8edeba2a9fa832967e5fca",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audio": false,
+      "storage": "local-preview-not-committed"
+    },
+    {
+      "filename": "GeoEngine_V2_arquitectura.mp4",
+      "durationSeconds": 6,
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 144,
+      "bytes": 1241781,
+      "sha256": "edc0f9de6b802bdaad9477355fa55c606143317c6dd572a642abb324a34dc5cb",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audio": false,
+      "storage": "local-preview-not-committed"
+    },
+    {
+      "filename": "GeoEngine_Ixtlan_control.mp4",
+      "durationSeconds": 10,
+      "width": 540,
+      "height": 960,
+      "fps": 24,
+      "frames": 240,
+      "bytes": 69019,
+      "sha256": "17b8e5e2f30a5856278ff6ca68ce9ca2b234fdfbd60a3a99e3b7790738955436",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audio": false,
+      "storage": "local-preview-not-committed"
+    },
+    {
+      "filename": "GeoEngine_Ixtlan_cartografia_real.mp4",
+      "durationSeconds": 25,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "frames": 750,
+      "bytes": 3040324,
+      "sha256": "8e9a9a932bedadd36c14eda214a101b35cfed6d0c05091a0177174d0c1eb84e9",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audio": false,
+      "storage": "local-preview-not-committed"
+    },
+    {
+      "filename": "GeoEngine_Ixtlan_estilo_mapa.mp4",
+      "durationSeconds": 12,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "frames": 288,
+      "bytes": 2349129,
+      "sha256": "3c263c64a2ab0a60da7eb2ebd11178a8e5c222340f82d3bb4f4633c20981c1ce",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audio": false,
+      "storage": "local-preview-not-committed"
+    },
+    {
+      "filename": "GeoEngine_Ixtlan_plaza_detallada.mp4",
+      "durationSeconds": 10,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "frames": 240,
+      "bytes": 1644526,
+      "sha256": "d3e6ca9bbd79c4dccf5687e4a8a478495e30d85db3ad27e20966813436019cdc",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audio": false,
+      "storage": "local-preview-not-committed"
+    },
+    {
+      "filename": "GeoEngine_UDAO_Ixtlan_previsualizacion.mp4",
+      "durationSeconds": 10,
+      "width": 960,
+      "height": 540,
+      "fps": 24,
+      "frames": 240,
+      "bytes": 683621,
+      "sha256": "51d67bdf2599a694067fc9189930722524f08f6602c7975b0f45b95110fb9122",
+      "codec": "h264",
+      "pixelFormat": "yuv420p",
+      "audio": false,
+      "storage": "local-preview-not-committed"
+    }
+  ]
+}
