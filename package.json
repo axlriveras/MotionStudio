@@ -7,13 +7,13 @@
     "node": "22.x"
   },
   "scripts": {
-    "dev": "remotion studio src/index.ts",
-    "studio": "remotion studio src/index.ts",
+    "dev": "node scripts/active-studio.mjs studio",
+    "studio": "node scripts/active-studio.mjs studio",
     "typecheck": "tsc --noEmit",
-    "compositions": "remotion compositions src/index.ts",
-    "render": "remotion render src/index.ts",
-    "render:social": "remotion render src/index.ts --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18",
-    "still": "remotion still src/index.ts",
+    "compositions": "node scripts/active-studio.mjs compositions",
+    "render": "node scripts/active-studio.mjs render",
+    "render:social": "node scripts/active-studio.mjs render --codec=h264 --audio-codec=aac --pixel-format=yuv420p --crf=18",
+    "still": "node scripts/active-studio.mjs still",
     "media:ffmpeg": "remotion ffmpeg",
     "media:ffprobe": "remotion ffprobe",
     "media:probe": "node scripts/studio.mjs probe",
@@ -32,7 +32,11 @@
     "film:review": "node scripts/film-review.mjs",
     "film:integrations": "node scripts/studio-integrations.mjs",
     "film:comfy": "node scripts/comfy-local.mjs",
-    "test:film-3d": "node scripts/film-3d-smoke.mjs"
+    "test:film-3d": "node scripts/film-3d-smoke.mjs",
+    "studio:local": "remotion studio src/index.ts",
+    "project:list": "node scripts/active-studio.mjs list",
+    "project:finish": "node scripts/active-studio.mjs finish",
+    "test:active-studio": "MOTIONSTUDIO_ACTIVE_RENDER=1 node --test scripts/active-studio.test.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
