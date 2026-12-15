@@ -76,3 +76,7 @@ Para reutilizar una generación hecha en la interfaz de ElevenLabs, activar úni
 
 ## Variantes cinematográficas opt-in
 Las escenas image y video pueden indicar layout: full-bleed y showTitle (false por defecto para full-bleed). grade acepta contrast, saturation, warmth y vignette acotados. En image, camera admite move (static, push, pull, pan-left, pan-right), intensity 0..1 y layers (src local, depth 0..1, opacity, fit). Las capas deben estar recortadas correctamente; no se generan mapas de profundidad automáticamente. Las escenas sin estos campos conservan su diseño anterior. Ver docs/ai-film-studio.md.
+
+## Transcripción de grabaciones sin API
+
+Usar [Faster Whisper local](local-transcription.md) para producir tiempos de palabra compatibles con captions y motion graphics. Los pesos se preparan de forma explícita; el procesamiento posterior es offline. No sustituye la revisión de la transcripción ni requiere activar `--allow-paid`.

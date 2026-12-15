@@ -32,7 +32,9 @@
     "film:review": "node scripts/film-review.mjs",
     "film:integrations": "node scripts/studio-integrations.mjs",
     "film:comfy": "node scripts/comfy-local.mjs",
-    "test:film-3d": "node scripts/film-3d-smoke.mjs"
+    "test:film-3d": "node scripts/film-3d-smoke.mjs",
+    "audio:transcribe:local": "python3 scripts/transcribe-local.py",
+    "test:transcription:local": "python3 -m unittest discover -s scripts -p test_transcribe_local.py"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",

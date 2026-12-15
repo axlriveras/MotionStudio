@@ -41,12 +41,13 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - FFmpeg/FFprobe suministrados por Remotion; sin instalación independiente para el flujo ordinario.
 - SVG/CSS/React para gráficos base; no se necesita D3 para los componentes implementados.
 - El framework es una biblioteca reutilizable, no una plantilla estética universal: cada marca conserva su dirección visual y activos.
-- No hay API de OpenAI obligatoria. ElevenLabs genera voz y tiempos de palabras; Whisper por API queda como opción para otras fuentes de audio.
+- No hay API de OpenAI obligatoria. ElevenLabs genera voz y tiempos de palabras; Whisper local permite transcribir grabaciones sin API; Whisper por API permanece como opción explícita.
 - No se programan llamadas de pago dentro de CI ni del render. La síntesis en Actions requiere confirmación manual.
 
 ## Guías
 
 - [Producción y exportación](production.md).
+- [Transcripción local sin API](local-transcription.md).
 - [Framework editorial y manifiesto](editorial-framework.md).
 - [Operación de ElevenLabs y primera producción](first-production.md).
 - [Mantenimiento, ramas y evidencias](maintenance.md).

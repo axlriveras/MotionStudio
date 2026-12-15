@@ -16,3 +16,4 @@ Thumbs.db
 *.p12
 *.pfx
 *.tsbuildinfo
+__pycache__/
