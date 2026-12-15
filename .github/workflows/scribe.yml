@@ -15,11 +15,11 @@ on:
         type: string
         default: es
       source_sha256:
-        description: 'SHA-256 exacto del archivo autorizado (sin enlaces ni credenciales)'
+        description: 'SHA-256 exacto (vacio con SCRIBE_REQUEST_JSON)'
         type: string
         default: ''
       recipient_public_key:
-        description: 'Clave PUBLICA RSA PEM del receptor del resultado'
+        description: 'Clave PUBLICA RSA PEM o SPKI base64 (vacio con SCRIBE_REQUEST_JSON)'
         type: string
         default: ''
       allow_paid:
@@ -64,6 +64,7 @@ jobs:
       - name: Ejecutar operacion autorizada
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SCRIBE_REQUEST_JSON: ${{ secrets.SCRIBE_REQUEST_JSON }}
           SCRIBE_AUDIO_B64: ${{ secrets.SCRIBE_AUDIO_B64 }}
           SCRIBE_SOURCE_URL: ${{ secrets.SCRIBE_SOURCE_URL }}
           SCRIBE_OPERATION: ${{ inputs.operation }}

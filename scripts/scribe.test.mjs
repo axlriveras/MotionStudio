@@ -14,3 +14,16 @@ import {validateSubscription,checkSubscription} from './scribe.mjs';
 const subscription={status:'active',character_limit:10000,character_count:1000,max_credit_limit_extension:0};
 test('solo saldo suficiente y excedentes desactivados',()=>{assert.equal(validateSubscription(subscription).remaining,9000);for(const patch of [{max_credit_limit_extension:1},{max_credit_limit_extension:'unlimited'},{max_credit_limit_extension:undefined},{status:'past_due'},{character_count:9500},{character_count:-1}])assert.throws(()=>validateSubscription({...subscription,...patch}));});
 test('consulta solo lectura, falla cerrada ante 403',async()=>{let calls=0;await assert.rejects(checkSubscription('mock',async(url,opts)=>{calls++;assert.equal(url,'https://api.elevenlabs.io/v1/user/subscription');assert.equal(opts.headers['xi-api-key'],'mock');return new Response(null,{status:403});}),/403/);assert.equal(calls,1);assert.equal((await checkSubscription('mock',async()=>Response.json(subscription))).remaining,9000);});
+
+import {parseScribeSource} from './scribe.mjs';
+test('solicitud secreta compacta y clave publica en una sola linea',()=>{
+ const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+ const der=publicKey.export({type:'spki',format:'der'}).toString('base64');
+ const request={version:1,audioBase64:Buffer.from('audio').toString('base64'),sourceSha256:'a'.repeat(64),recipientPublicKey:der};
+ const env={SCRIBE_REQUEST_JSON:JSON.stringify(request)};
+ const got=parseScribeSource(env);
+ assert.equal(got.encoded,request.audioBase64);assert.equal(got.sha,request.sourceSha256);
+ assert.deepEqual(decryptTranscript(encryptTranscript(expected,got.recipient),privateKey),expected);
+ assert.equal(parseScribeSource({SCRIBE_AUDIO_B64:request.audioBase64,SCRIBE_SOURCE_SHA256:request.sourceSha256,SCRIBE_RECIPIENT_PUBLIC_KEY:der}).sha,got.sha);
+ for(const patch of [{SCRIBE_AUDIO_B64:request.audioBase64},{SCRIBE_SOURCE_SHA256:request.sourceSha256},{SCRIBE_REQUEST_JSON:'invalid'},{SCRIBE_REQUEST_JSON:JSON.stringify({...request,audioBase64:'!'})},{SCRIBE_REQUEST_JSON:JSON.stringify({...request,sourceSha256:'x'})},{SCRIBE_REQUEST_JSON:JSON.stringify({...request,recipientPublicKey:'invalid'})}])assert.throws(()=>parseScribeSource({...env,...patch}));
+});

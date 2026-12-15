@@ -34,7 +34,10 @@ export async function transcribeScribe({audio, filename, key, language = 'es', m
 }
 
 export function validateRecipient(pem) {
-  const key = createPublicKey(pem);
+  const input = typeof pem === 'string' ? pem.trim() : pem;
+  const key = typeof input === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(input)
+    ? createPublicKey({key:Buffer.from(input,'base64'),format:'der',type:'spki'})
+    : createPublicKey(input);
   if (key.asymmetricKeyType !== 'rsa' || (key.asymmetricKeyDetails?.modulusLength ?? 0) < 2048) throw Error('Se requiere una clave publica RSA de 2048 bits o mas.');
   return key;
 }
@@ -68,4 +71,21 @@ export async function checkSubscription(key,fetcher=fetch) {
   const r=await fetcher('https://api.elevenlabs.io/v1/user/subscription',{headers:{'xi-api-key':key},redirect:'error',signal:AbortSignal.timeout(15000)});
   if (!r.ok) throw Error('No se pudo consultar la suscripcion (HTTP '+r.status+').');
   return validateSubscription(await r.json());
+}
+
+// One temporary secret contains the complete private job. Legacy separate inputs still work.
+export function parseScribeSource(env) {
+  const job=(env.SCRIBE_REQUEST_JSON||'').trim();
+  const audio=(env.SCRIBE_AUDIO_B64||'').trim(), url=(env.SCRIBE_SOURCE_URL||'').trim();
+  let encoded=audio, sourceUrl=url, sha=env.SCRIBE_SOURCE_SHA256||'', recipient=env.SCRIBE_RECIPIENT_PUBLIC_KEY||'';
+  if(job){
+    if(audio||url||sha||recipient||job.length>48*1024)throw Error('Use una sola fuente secreta; solicitud demasiado grande o ambigua.');
+    let request;
+    try{request=JSON.parse(job);}catch{throw Error('Solicitud secreta JSON invalida.');}
+    if(!request||request.version!==1||Object.keys(request).some(k=>!['version','audioBase64','sourceSha256','recipientPublicKey'].includes(k))||typeof request.audioBase64!=='string'||typeof request.sourceSha256!=='string'||typeof request.recipientPublicKey!=='string')throw Error('Formato de solicitud secreta invalido.');
+    encoded=request.audioBase64;sha=request.sourceSha256;recipient=request.recipientPublicKey;
+  }
+  if(Boolean(encoded)===Boolean(sourceUrl)||! /^[a-f0-9]{64}$/.test(sha))throw Error('Configurar exactamente una fuente secreta y su huella SHA-256.');
+  if(encoded&&(encoded.length>48*1024||! /^[A-Za-z0-9+/]+={0,2}$/.test(encoded)||Buffer.from(encoded,'base64').toString('base64')!==encoded))throw Error('Audio base64 invalido.');
+  return {encoded,url:sourceUrl,sha,recipient:validateRecipient(recipient)};
 }

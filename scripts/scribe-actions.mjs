@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {createHash} from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {transcribeScribe,encryptTranscript,validateRecipient,checkSubscription} from './scribe.mjs';
+import {transcribeScribe,encryptTranscript,parseScribeSource,checkSubscription} from './scribe.mjs';
 
 const MAX_SOURCE=25*1024*1024, MAX_SECONDS=120;
 function safeURL(raw) {
@@ -42,10 +42,8 @@ async function main(){
     await checkSubscription(key);console.log('Consulta de solo lectura: reserva suficiente y excedentes desactivados segun la API. Auto Top Up requiere comprobacion separada.');return;
   }
   if(env.SCRIBE_OPERATION!=='transcribe'||env.GITHUB_RUN_ATTEMPT!=='1'||env.SCRIBE_ALLOW_PAID!=='true'||env.SCRIBE_TOP_UP_OFF!=='true'||env.SCRIBE_NEW_AUDIO!=='true')throw Error('Faltan autorizaciones o se intento reejecutar una transcripcion.');
-  if(!env.SCRIBE_OUTPUT||existsSync(env.SCRIBE_OUTPUT)||!/^[a-f0-9]{64}$/.test(env.SCRIBE_SOURCE_SHA256||''))throw Error('Salida o huella de fuente invalida.');
-  const recipient=validateRecipient(env.SCRIBE_RECIPIENT_PUBLIC_KEY||'');
-  const encoded=(env.SCRIBE_AUDIO_B64||'').trim(),url=(env.SCRIBE_SOURCE_URL||'').trim();
-  if(Boolean(encoded)===Boolean(url))throw Error('Configurar exactamente una fuente secreta.');
+  if(!env.SCRIBE_OUTPUT||existsSync(env.SCRIBE_OUTPUT))throw Error('Salida invalida.');
+  const {encoded,url,sha,recipient}=parseScribeSource(env);
   const work=mkdtempSync(join(tmpdir(),'motionstudio-scribe-'));
   try{
     let bytes;
@@ -54,7 +52,7 @@ async function main(){
       bytes=Buffer.from(encoded,'base64');
       if(bytes.toString('base64')!==encoded)throw Error('Audio base64 no canonico.');
     }else bytes=await fetchMedia(url);
-    if(!bytes.length||bytes.length>MAX_SOURCE||createHash('sha256').update(bytes).digest('hex')!==env.SCRIBE_SOURCE_SHA256)throw Error('El archivo no coincide con la huella autorizada.');
+    if(!bytes.length||bytes.length>MAX_SOURCE||createHash('sha256').update(bytes).digest('hex')!==sha)throw Error('El archivo no coincide con la huella autorizada.');
     const source=join(work,'input.media'),wav=join(work,'speech.wav');
     writeFileSync(source,bytes,{flag:'wx',mode:0o600});
     const probe=JSON.parse(mediaCommand('ffprobe',['-v','error','-protocol_whitelist','file,pipe','-show_entries','format=duration:stream=codec_type','-of','json',source]));
@@ -65,7 +63,7 @@ async function main(){
     await checkSubscription(key);
     const words=await transcribeScribe({audio:readFileSync(wav),filename:'speech.wav',key,language:env.SCRIBE_LANGUAGE||'es',model:'scribe_v3'});
     if(words.some(w=>w.endMs>(seconds+0.5)*1000))throw Error('Marcas fuera de la duracion del medio.');
-    const envelope=encryptTranscript({sourceSha256:env.SCRIBE_SOURCE_SHA256,model:'scribe_v3',words},recipient);
+    const envelope=encryptTranscript({sourceSha256:sha,model:'scribe_v3',words},recipient);
     writeFileSync(env.SCRIBE_OUTPUT,JSON.stringify(envelope,null,2)+'\n',{flag:'wx',mode:0o600});
     console.log('Transcripcion cifrada disponible. Verificar las palabras y los tiempos antes de publicar.');
   }finally{rmSync(work,{recursive:true,force:true});}

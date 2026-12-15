@@ -10,6 +10,10 @@ Utiliza la suscripcion y el secreto ELEVENLABS_API_KEY existentes, sin instalar 
 - Repositorio publico: nunca versionar audio, URLs firmadas, claves o texto. Entrada mediante exactamente un GitHub Actions secret: SCRIBE_AUDIO_B64 (base64 canonico, hasta 48 KiB, adecuado para clips muy breves comprimidos) o SCRIBE_SOURCE_URL (URL HTTPS directa temporal de Drive/Google Storage accesible por runner; no cambiar la comparticion de un archivo privado). No incluir enlaces ni audio en inputs de Actions. Comprobar SHA-256 del archivo exacto antes del envio. Borrar el secreto de fuente al acabar. La clave de ElevenLabs necesita permiso de lectura de usuario/suscripcion y Speech to Text.
 - El resultado se cifra con AES-256-GCM y RSA-OAEP-SHA256 para la clave publica suministrada. Solo el JSON cifrado es artefacto, retencion un dia. Mantener la clave privada fuera de Git; no compartirla en inputs ni secretos del repo. Quien tenga la clave privada puede recuperar el contenido. El proveedor puede conservar la transcripcion conforme a su politica; no se promete retencion cero para Creator.
 
+## Solicitud compacta para clips breves
+
+Crear un secreto temporal de Actions llamado `SCRIBE_REQUEST_JSON` con un JSON version 1, campos `audioBase64`, `sourceSha256`, `recipientPublicKey` (PEM o SPKI DER en base64). Maximo 48 KiB para el JSON completo. No versionar el contenido ni pegarlo en inputs publicos. No configurar los otros dos secretos de fuente simultaneamente. Elegir transcribe, dejar source_sha256 y recipient_public_key vacios, seleccionar idioma y las tres confirmaciones; borrar el secreto temporal tras la ejecucion. El formato separado anterior sigue disponible. La clave publica separada tambien admite SPKI DER en base64 de una sola linea.
+
 ## Operacion
 
 1. En Actions > ElevenLabs - Transcripcion Scribe, ejecutar check desde main para validar el guard de saldo (sin transcribir). Si falla, revisar permisos, saldo o excedentes.
@@ -19,6 +23,6 @@ Utiliza la suscripcion y el secreto ELEVENLABS_API_KEY existentes, sin instalar 
 
 ## Evidencia y limites
 
-Ocho pruebas del adaptador aprobadas en Node 22 con respuestas simuladas, incluidos limites de saldo, HTTP 403/429, cifrado autenticado y tiempos. Pendiente: CI del PR, prueba de workflow remoto, permisos y saldo real, autorizacion de Auto Top Up y transcripcion real. La integracion de voces y SFX previa no cambia.
+Nueve pruebas del adaptador aprobadas en Node 22 con respuestas simuladas, incluidos limites de saldo, HTTP 403/429, cifrado autenticado y tiempos. El workflow check se ejecuto con exito y verifico reserva suficiente y excedentes desactivados; el propietario confirmo Auto Top Up desactivado. Pendiente: CI del cambio de solicitud compacta, prueba de transcripcion real y permiso efectivo de Speech to Text. La integracion de voces y SFX previa no cambia.
 
 Referencias oficiales: https://elevenlabs.io/docs/api-reference/speech-to-text/convert ; https://elevenlabs.io/docs/api-reference/user/subscription/get ; https://elevenlabs.io/docs/overview/administration/pay-as-you-go ; https://elevenlabs.io/pricing/api.
