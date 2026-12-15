@@ -13,10 +13,22 @@ updates:
         patterns:
           - remotion
           - "@remotion/*"
+      react-family:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
       development-tooling:
         dependency-type: development
         patterns:
           - "*"
+    # Major toolchain migrations require an explicit compatibility review.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
