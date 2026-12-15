@@ -1,6 +1,6 @@
 # Flujo de producción audiovisual
 
-El estudio conserva sus tres marcas y el registro vacío hasta que exista un proyecto solicitado. La IA puede generar guiones, código, recursos y narraciones, pero Remotion no genera escenas fotorrealistas ni voces por sí mismo.
+El motor conserva sus tres marcas y no registra producciones en main. El [catálogo activo](active-studio.md) las carga temporalmente desde sus ramas. La IA puede generar guiones, código, recursos y narraciones, pero Remotion no genera escenas fotorrealistas ni voces por sí mismo.
 
 ## Entorno
 
@@ -15,7 +15,7 @@ El estudio conserva sus tres marcas y el registro vacío hasta que exista un pro
 1. Definir marca, objetivo, guion, duración, resolución, FPS y derechos de los recursos.
 2. Obtener imágenes, narración y clips externos si hacen falta. No inventar marcas, logos ni fuentes. Guardar los activos en la carpeta pública del proyecto, no entre marcas. Documentar proveedores, permisos y créditos; no incluir claves.
 3. Inspeccionar medios con FFprobe antes de componer. Si hace falta recortar en la composición, preferir un recorte no destructivo de Remotion. Solo convertir archivos incompatibles, sin recodificaciones innecesarias.
-4. Crear y validar una prueba breve en Studio; registrar solo la composición solicitada. Revisar encuadre, zona segura, legibilidad, ritmo, transiciones, continuidad y audio.
+4. Crear la rama `production/<marca>/<proyecto>` desde main actualizado, registrar solo la composición solicitada en su `register.tsx`, confirmar los cambios y validar una prueba breve en Studio abierto desde main. Revisar encuadre, zona segura, legibilidad, ritmo, transiciones, continuidad y audio.
 5. Renderizar y verificar la entrega; revisar visualmente el inicio, cortes y final, escuchar el audio completo y comprobar subtítulos, derechos y resolución. La inspección técnica no sustituye la revisión editorial.
 
 ## Comandos
@@ -25,6 +25,7 @@ npm ci
 npm run doctor
 npm test
 npm run typecheck
+npm run project:list
 npm run dev
 npm run media:probe -- public/brands/stay-see/projects/<proyecto>/clip.mp4
 npm run media:ffmpeg -- -i entrada.mp4 salida.mp3
@@ -53,3 +54,5 @@ Son perfiles internos de entrega, no requisitos universales de plataformas. El v
 Utilizar proveedores de IA por proyecto, con credenciales de entorno y consentimiento para los materiales utilizados. No instalar servicios de pago sin necesidad. Comprobar la licencia de Remotion antes de renders comerciales y gestionar claves por variables de entorno, nunca en Git. Los renders finales viven en `out/`, ignorado por Git.
 
 Para producciones editoriales con narración, diagramas, escenas parametrizadas y subtítulos, consultar [el framework audiovisual](editorial-framework.md). Las API de audio son opt-in y no se ejecutan durante pruebas o renderizado. La primera producción requiere validar la API real de ElevenLabs, seleccionar una voz autorizada y revisar el resultado visual y sonoro. Consulta [la guía operativa](first-production.md).
+
+Al terminar, conservar la entrega y los respaldos autorizados fuera de Git, verificar la última versión y confirmar el cierre de la rama mediante el procedimiento de [Studio de producciones activas](active-studio.md). Reiniciar Studio para retirar esa producción del catálogo.

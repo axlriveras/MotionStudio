@@ -22,7 +22,7 @@ Dirección creativa (ChatGPT/Codex)
 | Capa | Archivos principales | Capacidad |
 | --- | --- | --- |
 | Entorno | .nvmrc, package.json, package-lock.json, .devcontainer/ | Node 22, React, TypeScript y dependencias reproducibles |
-| Registro | src/index.ts, src/Root.tsx | Composiciones solicitadas, agrupadas por marca |
+| Registro | scripts/active-studio.mjs, register.tsx por producción | Catálogo efímero de ramas activas, agrupado por marca y proyecto |
 | Contrato | src/shared/editorial/schema.ts | Validación Zod, tiempos, rutas y créditos |
 | Diseño | themes.ts, motion.tsx, typography.tsx | Temas, texturas, partículas, trazados y tipografía |
 | Gráficos | graphics.tsx | Contadores, gráficas, indicadores, diagramas, cronologías y mapas |
@@ -50,7 +50,8 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - [Producción y exportación](production.md).
 - [Framework editorial y manifiesto](editorial-framework.md).
 - [Operación de ElevenLabs y primera producción](first-production.md).
+- [Studio de producciones activas y Codespaces](active-studio.md).
 - [Mantenimiento, ramas y evidencias](maintenance.md).
 - [Nayarit en Punto](brands/nayarit-en-punto/README.md), [Axl Rivera](brands/axl-rivera/README.md) y [Stay See](brands/stay-see/README.md).
 
-main se conserva vacío entre producciones. El trabajo audiovisual se realiza en ramas temporales y las entregas se guardan fuera de Git. Los renders de prueba no se registran en Studio; los fotogramas de CI tienen una retención de un día. La integración manual de audio conserva sus resultados tres días.
+main conserva únicamente el motor. Cada producción se trabaja en `production/<marca>/<proyecto>`; Studio carga los proyectos confirmados desde main sin cambiar de rama. Las entregas se guardan fuera de Git y se cierran las ramas con autorización. Los renders de prueba no se registran en Studio; los fotogramas de CI tienen una retención de un día. La integración manual de audio conserva sus resultados tres días.

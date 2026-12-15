@@ -57,6 +57,9 @@ jobs:
       - name: Preparar navegador
         run: npx --no-install remotion browser ensure
 
+      - name: Comprobar catálogo multirama en Remotion
+        run: npm run test:active-studio
+
       - name: Prueba de renderizado efímera
         run: npm run test:render
 
@@ -81,11 +84,10 @@ jobs:
           include-hidden-files: true
           retention-days: 1
 
-      - name: Comprobar composiciones cuando existan
+      - name: Comprobar que main no registra producciones
         shell: bash
         run: |
           if grep -Eq '<(Composition|Still)([[:space:]>])' src/Root.tsx; then
-            npm run compositions
-          else
-            echo "Estudio vacío: sin composiciones, como se solicitó."
+            echo "Las producciones deben registrarse en su rama, no en Root.tsx de main."
+            exit 1
           fi

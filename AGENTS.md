@@ -1,7 +1,7 @@
 # Convenciones para el agente — Remotion
 
 ## Regla principal
-**Cada nuevo proyecto debe pertenecer a una marca.** La rama principal es un estudio vacío, sin producciones cargadas. No restaurar plantillas antiguas ni crear demos sin permiso.
+**Cada nuevo proyecto debe pertenecer a una marca.** La rama principal conserva el motor sin archivos de producción; el Studio muestra temporalmente las producciones activas de las ramas remotas. No restaurar plantillas antiguas ni crear demos sin permiso.
 
 ## Marcas actuales
 - **Nayarit en Punto** → `nayarit-en-punto`
@@ -17,11 +17,11 @@ Nuevas marcas: nombres de carpeta en minúsculas, sin acentos, separados por gui
 - Guiones y documentación: `docs/brands/<brand-slug>/<project-slug>.md`
 - Componentes compartidos entre varias marcas: `src/shared/`
 - Recursos verdaderamente globales: `public/shared/`
-- Registro de composiciones: `src/Root.tsx`, inicialmente vacío
+- Registro de cada producción: `src/brands/<marca>/projects/<proyecto>/register.tsx`, exportación por defecto de un componente sin props obligatorias. `src/Root.tsx` permanece vacío en main.
 
 No poner materiales de una marca en la carpeta de otra. Dar a cada composición un ID distinto con prefijo representativo de su marca.
 
-En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nombre de marca">` y mantener cada proyecto dentro de la carpeta de su marca. No crear composiciones ficticias solo para mostrar carpetas vacías en Studio.
+El gestor agrupa automáticamente por marca y proyecto. No modificar Root.tsx para una producción ni llamar registerRoot desde register.tsx. Los IDs de composición son globalmente únicos. No crear composiciones ficticias.
 
 ## Proceso antes de desarrollar
 1. Elegir marca y nombrar el proyecto.
@@ -31,10 +31,13 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 5. No inventar ni sustituir logotipos, rostros, documentos, música o material de terceros sin autorización.
 6. Mantener TypeScript, React, Remotion y versiones relacionadas compatibles.
 7. No subir secretos ni renders finales al historial de Git.
-8. Partir de main limpio; no restaurar producciones anteriores ni reescribir el historial.
+8. Partir de main limpio y actualizado; crear `production/<marca>/<proyecto>` por cada producción. Hacer los commits de código y activos publicables solo en esa rama. No restaurar producciones anteriores ni reescribir el historial.
 
 ## Comandos
-- `npm run dev`
+- `npm run dev` desde main (catálogo activo; reiniciar para recibir nuevos commits)
+- `npm run project:list`
+- `npm run project:finish -- marca/proyecto SHA_COMPLETO --confirm-delivery` solo tras entrega y autorización
+- `npm run studio:local` para el motor local
 - `npm run typecheck`
 - `npm run compositions` (solo cuando existan composiciones)
 
@@ -56,16 +59,16 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Para voces en GitHub Actions, conservar como alternativa opt-in el workflow manual `elevenlabs.yml` desde main. Consultar voces en modo lectura; obtener autorización explícita por generación y no incluir claves o guiones confidenciales en inputs/logs. Descargar los artefactos y comprobar su contenido antes de añadirlos al proyecto; nunca hacer llamadas pagadas en CI.
 
 ## Mantenimiento y entrega
-- Leer `docs/README.md`, `docs/maintenance.md` y `docs/first-production.md` antes de iniciar una producción o tarea de mantenimiento.
+- Leer `docs/README.md`, `docs/active-studio.md`, `docs/maintenance.md` y `docs/first-production.md` antes de iniciar una producción o tarea de mantenimiento.
 - Trabajar sobre main actualizado; para cambios de código, crear una rama de alcance específico, validar con CI y fusionar mediante PR. Revisar las ramas fusionadas y retirar solo las que no tengan trabajo exclusivo ni PR abiertos. En squash merge, verificar el contenido de los commits, no solo la ancestralidad.
-- Mantener main como única rama permanente. Al entregar una producción, conservar fuera de Git los recursos y la entrega que el propietario decida guardar; retirar la rama de trabajo cuando esté autorizada su eliminación. No recrear ramas de respaldo antiguas ni fusionar producciones terminadas en main. No borrar trabajo exclusivo sin autorización.
+- Mantener main como única rama permanente. Al entregar una producción, conservar fuera de Git los recursos y la entrega que el propietario decida guardar; retirar exclusivamente la rama de trabajo con `project:finish` y SHA exacto cuando esté autorizada su eliminación. No recrear ramas de respaldo antiguas ni fusionar producciones terminadas en main. No borrar trabajo exclusivo sin autorización.
 - Mantener `src/Root.tsx` y las carpetas de proyectos de main vacíos. Los fotogramas de revisión de CI caducan en un día; las salidas manuales de audio, en tres días. No usar artefactos de Actions como archivo permanente.
 - Tras cambiar arquitectura, dependencias, comandos o integraciones, actualizar su documentación y registrar resultados de pruebas y límites conocidos. Distinguir pruebas simuladas, renders técnicos y validación real de proveedores. Mantener `src/Root.tsx` vacío hasta la primera producción solicitada.
 - No activar automáticamente servicios de pago; leer la política de créditos de la producción y obtener autorización. Nunca acceder a un secreto para verificarlo mediante impresión ni conservarlo en archivos de proyecto.
 
 ## Identidad de Nayarit en Punto
 - Para videos de Nayarit en Punto, leer `docs/brands/nayarit-en-punto/motion-brand.md` y reutilizar `src/brands/nayarit-en-punto/identity/` según la dirección editorial. No aplicar esta identidad a otras marcas. No inventar fuentes ni conexiones.
-- La prueba visual aprobada es opt-in mediante su entrada de Studio independiente; conservar el registro central para producciones solicitadas. No versionar renders ni invocar servicios de pago en pruebas.
+- La prueba visual aprobada es opt-in mediante su entrada de Studio independiente; conservar el registro temporal automático para producciones solicitadas. No versionar renders ni invocar servicios de pago en pruebas.
 
 - Para Nayarit en Punto utilizar el logotipo autorizado en `public/brands/nayarit-en-punto/identity/logo-black.png` mediante `BrandLogo.tsx`; respetar proporciones, colores, contraste y área de seguridad. No añadir la marca a documentos de terceros.
 
@@ -74,3 +77,7 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Usar el plan de planos independiente y `npm run film:plan` antes de generar recursos; con `--check-assets` tras obtenerlos. No imponer duración o movimiento fijo a todos los planos. Justificar recurrencias.
 - Usar `src/shared/cinematic` cuando corresponda; conservar el framework y la identidad existentes. Ejecutar `npm run film:review` sobre el render y observar fotogramas/cortes y escuchar audio real.
 - Los catálogos de componentes se consultan y se copian bajo demanda; no instalar cientos de componentes, clonar demos ni sobrescribir Root. Mantener dependencias y lockfile coherentes. Las dependencias 3D están fijadas; `film:integrations -- three` comprueba versiones y `--apply` reinstala el lockfile. Probar `npm run test:film-3d` cuando se use WebGL; ComfyUI requiere servidor local y workflow revisado, sin llamadas durante CI. No activar servicios pagados ni almacenar claves/medios confidenciales.
+
+## Operación desde ChatGPT/Codex y Codespaces
+
+El usuario trabaja habitualmente en main y no debe cambiar de rama para revisar videos. Editar la rama de producción correspondiente desde las herramientas autorizadas, confirmar los cambios y comunicar el SHA, IDs y comando de revisión. Reabrir Studio para actualizar. No editar el snapshot de .cache/ ni fusionar producciones en main. Si se necesitan mejoras reutilizables del motor, tramitar PR separado y validar CI. No iniciar servicios externos, repositorios, renders en segundo plano ni llamadas pagadas sin autorización. Dado que GitHub es público, no versionar material confidencial; el retiro de referencias no es borrado irreversible del historial.
