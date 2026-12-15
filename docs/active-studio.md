@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Abre el puerto 3000 de Codespaces cuando aparezca Remotion Studio. El inicio consulta las ramas remotas de producción y crea un registro efímero agrupado por marca y proyecto. Si no hay proyectos registrados, el estudio estará vacío. No se crean ejemplos.
+Abre el puerto 3000 de Codespaces cuando aparezca Remotion Studio. El inicio consulta las ramas remotas de producción y crea un registro efímero agrupado por marca y proyecto. Si no hay proyectos registrados, el estudio estará vacío. No se crean ejemplos. Los nombres de las carpetas de Remotion usan guiones en vez de espacios por la restricción de Folder (por ejemplo, Axl-Rivera).
 
 Para refrescar después de recibir cambios en ChatGPT/Codex, detén Studio con Ctrl+C y ejecuta de nuevo `npm run dev`. No se necesita checkout de cada rama. No hay sincronización en vivo ni servidor adicional. `npm run project:list` consulta las ramas y muestra su SHA completo y estado (lista/sin registro). El puerto de Studio debe permanecer privado.
 
