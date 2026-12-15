@@ -21,7 +21,7 @@ Se incluyen Shapes, Paths, Noise, Lottie, lottie-web, Lucide y Zod con lockfile;
 2. **Guion:** estructurar gancho, contexto, desarrollo y cierre; redactar narración por secuencias. No inventar hechos.
 3. **Voz:** utilizar locución propia/licenciada, o generar TTS con autorización de costes y una voz autorizada. Inspeccionar duración y palabras antes del storyboard definitivo.
 4. **Storyboard:** asignar a cada escena un propósito, composición visual, duración, movimiento, relación con voz, paleta y recursos. Priorizar escenas específicas cuando una gráfica genérica no explique el tema. No imponer el estilo de un video a todas las marcas.
-5. **Producción:** crear un manifiesto en la carpeta de código del proyecto; registrar únicamente la composición solicitada. Validar con `npm run project:validate -- ruta/al/manifiesto.json`.
+5. **Producción:** crear un manifiesto en la carpeta de código del proyecto; registrar únicamente la composición solicitada mediante `register.tsx` de su rama `production/<marca>/<proyecto>` (ver [Studio de producciones activas](active-studio.md)). Validar con `npm run project:validate -- ruta/al/manifiesto.json`.
 6. **Diseño sonoro:** elegir música licenciada, efectos y ambiente; fijar ganancias, fundidos y ducking. Revisar sincronía, pronunciación y mezcla escuchando todo el video.
 7. **Revisión:** producir fotogramas y una prueba corta; comprobar composición, contraste, safe zones, ritmo, títulos, datos, créditos y audio. Ajustar tras revisión. Exportar y usar `media:verify`. No considerar una prueba de CI sustituto de la revisión editorial humana.
 
