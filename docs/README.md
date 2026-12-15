@@ -49,6 +49,7 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - [Producción y exportación](production.md).
 - [Framework editorial y manifiesto](editorial-framework.md).
 - [Operación de ElevenLabs y primera producción](first-production.md).
+- [Transcripción remota con ElevenLabs Scribe](scribe-transcription.md).
 - [Mantenimiento, ramas y evidencias](maintenance.md).
 - [Nayarit en Punto](brands/nayarit-en-punto/README.md), [Axl Rivera](brands/axl-rivera/README.md) y [Stay See](brands/stay-see/README.md).
 

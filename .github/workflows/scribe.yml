@@ -1,0 +1,85 @@
+name: ElevenLabs - Transcripcion Scribe
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: 'Consultar saldo o transcribir audio autorizado'
+        type: choice
+        default: check
+        options:
+          - check
+          - transcribe
+      language:
+        description: 'Codigo de idioma ISO 639 (es)'
+        type: string
+        default: es
+      source_sha256:
+        description: 'SHA-256 exacto del archivo autorizado (sin enlaces ni credenciales)'
+        type: string
+        default: ''
+      recipient_public_key:
+        description: 'Clave PUBLICA RSA PEM del receptor del resultado'
+        type: string
+        default: ''
+      allow_paid:
+        description: 'Autorizo enviar este audio a ElevenLabs y usar creditos incluidos'
+        type: boolean
+        default: false
+      auto_top_up_off:
+        description: 'He comprobado que Auto Top Up esta desactivado'
+        type: boolean
+        default: false
+      new_audio:
+        description: 'He comprobado que este audio no fue transcrito antes'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elevenlabs-audio
+  cancel-in-progress: false
+
+jobs:
+  scribe:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Descargar codigo autorizado
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Preparar Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+      - name: Pruebas sin credenciales
+        run: node --test scripts/scribe.test.mjs
+      - name: Verificar herramientas de medios
+        if: inputs.operation == 'transcribe'
+        run: command -v ffmpeg && command -v ffprobe
+      - name: Ejecutar operacion autorizada
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SCRIBE_AUDIO_B64: ${{ secrets.SCRIBE_AUDIO_B64 }}
+          SCRIBE_SOURCE_URL: ${{ secrets.SCRIBE_SOURCE_URL }}
+          SCRIBE_OPERATION: ${{ inputs.operation }}
+          SCRIBE_LANGUAGE: ${{ inputs.language }}
+          SCRIBE_SOURCE_SHA256: ${{ inputs.source_sha256 }}
+          SCRIBE_RECIPIENT_PUBLIC_KEY: ${{ inputs.recipient_public_key }}
+          SCRIBE_ALLOW_PAID: ${{ inputs.allow_paid }}
+          SCRIBE_TOP_UP_OFF: ${{ inputs.auto_top_up_off }}
+          SCRIBE_NEW_AUDIO: ${{ inputs.new_audio }}
+          SCRIBE_OUTPUT: ${{ runner.temp }}/scribe-encrypted.json
+        run: node scripts/scribe-actions.mjs
+      - name: Publicar unicamente resultado cifrado
+        if: inputs.operation == 'transcribe'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scribe-encrypted
+          path: ${{ runner.temp }}/scribe-encrypted.json
+          if-no-files-found: error
+          retention-days: 1
