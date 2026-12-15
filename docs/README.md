@@ -41,7 +41,8 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - FFmpeg/FFprobe suministrados por Remotion; sin instalación independiente para el flujo ordinario.
 - SVG/CSS/React para gráficos base; no se necesita D3 para los componentes implementados.
 - El framework es una biblioteca reutilizable, no una plantilla estética universal: cada marca conserva su dirección visual y activos.
-- No hay API de OpenAI obligatoria. ElevenLabs genera voz y tiempos de palabras; Whisper por API queda como opción para otras fuentes de audio.
+- No hay API de OpenAI obligatoria. Para grabaciones, preferir la transcripción del complemento oficial de ElevenLabs en ChatGPT, con material y créditos autorizados; importar las palabras verificadas. Para narración, conservar la integración de voz existente. Whisper por API queda como opción explícita, no como requisito.
+- No añadir servidores de coordinación, Firebase, Cloudflare ni colas propias para transcribir. No mezclar MotionStudio con Boreli/Nimbo ni sus credenciales.
 - No se programan llamadas de pago dentro de CI ni del render. La síntesis en Actions requiere confirmación manual.
 
 ## Guías
@@ -49,7 +50,6 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - [Producción y exportación](production.md).
 - [Framework editorial y manifiesto](editorial-framework.md).
 - [Operación de ElevenLabs y primera producción](first-production.md).
-- [Transcripción remota con ElevenLabs Scribe](scribe-transcription.md).
 - [Mantenimiento, ramas y evidencias](maintenance.md).
 - [Nayarit en Punto](brands/nayarit-en-punto/README.md), [Axl Rivera](brands/axl-rivera/README.md) y [Stay See](brands/stay-see/README.md).
 
