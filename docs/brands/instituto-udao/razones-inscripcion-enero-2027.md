@@ -15,7 +15,8 @@ Primera versión visual para revisión; NO es un master autorizado para publicar
 | 0:34.2–0:45 | Cierre | Tu futuro no se espera. Se construye. ¡Iniciamos clases en enero! Instituto UDAO. ¡Inscríbete hoy y da el siguiente paso hacia tu futuro! |
 
 ## Revisión pendiente
-- La paleta carbón, blanco y lima es una propuesta creativa provisional; no representa colores oficiales. No se ha simulado un logotipo. Incorporar el logotipo y los lineamientos oficiales al recibirlos.
+- La paleta carbón, blanco y lima es una propuesta creativa provisional; no representa colores oficiales.
+- Decisión del solicitante: no incorporar ningún logotipo ni producir un outro institucional dentro de esta composición. El solicitante agregará su propio outro al final, fuera de esta producción. Conservar el cierre publicitario con el inicio en enero y la llamada a inscribirse, sin logotipo.
 - Sábados y enero: información indicada por el solicitante. Confirmar modalidades, oferta, contacto y fechas por plantel antes de publicar.
 - La institución anuncia RVOE federal; confirmar número y vigencia de cada acuerdo aplicable en SIRVOES. El documento dibujado es ilustrativo.
 - La locución está definida como texto, no grabada. Falta incorporar narración, ajustar tiempos con el audio real, música y efectos de sonido. No se ha contratado ningún servicio externo.
