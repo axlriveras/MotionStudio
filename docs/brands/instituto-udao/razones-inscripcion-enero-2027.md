@@ -14,6 +14,13 @@ Primera versión visual para revisión; NO es un master autorizado para publicar
 | 0:28.4–0:34.2 | Cercanía | Número cuatro. Estudia cerca de ti, con nuestros campus en Ixtlán del Río y Las Varas. |
 | 0:34.2–0:45 | Cierre | Tu futuro no se espera. Se construye. ¡Iniciamos clases en enero! Instituto UDAO. ¡Inscríbete hoy y da el siguiente paso hacia tu futuro! |
 
+## Dirección de locución
+- Voz propuesta: Esteban – Impacto & Persuasión (ElevenLabs, ID ZtbLGDpImZRjujtsiX9m), voz masculina joven, español mexicano, descrita en el catálogo como dinámica, convincente y natural para campañas y redes. Selección editorial propuesta; aún no se ha escuchado una toma del guion ni se ha autorizado su generación.
+- Modelo propuesto: eleven_v4. Una toma continua del guion aprobado (108 palabras; 708 caracteres incluyendo separaciones). Ritmo orientativo: 150–160 palabras por minuto, con pausas breves entre razones y margen al final para el outro externo. Los 45 segundos actuales son una referencia, no una duración medida.
+- Interpretación: gancho directo, énfasis en «cuatro razones» y «únicamente los sábados»; enumeración clara y natural; RVOE con dicción precisa; cierre creciente en «enero» e «inscríbete hoy», sin voz institucional solemne. Mantener el texto aprobado.
+- Presupuesto consultado el 15 de diciembre de 2026 mediante una estimación sin generación: 353.9646 créditos, equivalente estimado a 0.0643572 USD para una toma. No se consumieron créditos. Generar solo tras autorización explícita del solicitante y revisión de derechos de la voz.
+- Tras recibir la grabación: inspeccionar duración y pronunciación, recuperar alineación real si está disponible, ajustar límites de escenas a la toma, incorporar pista de voz y diseñar música/efectos sin tapar la locución. Mantener cierre sin logo ni outro incorporado.
+
 ## Revisión pendiente
 - La paleta carbón, blanco y lima es una propuesta creativa provisional; no representa colores oficiales.
 - Decisión del solicitante: no incorporar ningún logotipo ni producir un outro institucional dentro de esta composición. El solicitante agregará su propio outro al final, fuera de esta producción. Conservar el cierre publicitario con el inicio en enero y la llamada a inscribirse, sin logotipo.
