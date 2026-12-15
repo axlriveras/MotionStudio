@@ -107,7 +107,7 @@ Consulta [el flujo audiovisual y los perfiles de entrega](docs/production.md). L
 
 El [framework audiovisual editorial](docs/editorial-framework.md) permite crear producciones parametrizadas, gráficos, tipografía cinética, subtítulos, mapas, animaciones Lottie y mezcla de audio. Incluye comandos de validación y adaptadores opt-in de voz, transcripción y efectos. No contiene composiciones ni identidades de ejemplo.
 
-La generación de narración y consulta de voces de ElevenLabs puede realizarse desde el workflow manual **ElevenLabs - Audio y voces**, con secreto de repositorio y selección dinámica de Voice ID. Consultar las instrucciones de [producción editorial](docs/editorial-framework.md).
+Para transcribir audio real, utilizar preferentemente el complemento oficial de ElevenLabs conectado a ChatGPT; importar texto y marcas por palabra en el proyecto, sin servidores propios ni secretos por video. La generación de narración y consulta de voces de ElevenLabs puede realizarse, como alternativa, desde el workflow manual **ElevenLabs - Audio y voces**, con secreto de repositorio y selección dinámica de Voice ID. Consultar las instrucciones de [producción editorial](docs/editorial-framework.md).
 
 ## Documentación del estudio
 

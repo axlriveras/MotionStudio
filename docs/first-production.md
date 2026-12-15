@@ -2,7 +2,7 @@
 
 ## 1. Estado previo y requisitos
 
-- El framework y la integración manual de ElevenLabs están en main.
+- El framework y la integración manual de ElevenLabs para voz están en main. Para transcribir grabaciones, priorizar el complemento oficial de ElevenLabs conectado a ChatGPT, como en la producción de Emilio; importar una sola vez las palabras y tiempos revisados. No hay servidor adicional ni secreto por video. Los pasos 2 y 3 de esta guía son opcionales, solo para la vía de narración manual por Actions.
 - El propietario confirmó la suscripción Creator y haber guardado `ELEVENLABS_API_KEY` en GitHub Secrets. No se ha leído la clave ni validado en la API real.
 - No se necesita una voz global. Se selecciona un Voice ID autorizado por producción.
 - No se ha iniciado ninguna llamada de pago ni producción de muestra.

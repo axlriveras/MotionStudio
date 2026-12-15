@@ -52,7 +52,8 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 - Las llamadas de IA externas requieren autorización de costes y materiales, credenciales por entorno y `--allow-paid`. Nunca llamar proveedores de pago durante CI o render. Mantener datos de cada marca en su carpeta.
 - Ejecutar `npm test`, `npm run typecheck` y `npm run test:editorial` al modificar el framework. Las pruebas sintéticas son efímeras y no aparecen en Studio.
 
-- Para ElevenLabs en GitHub Actions, usar el workflow manual `elevenlabs.yml` desde main. Consultar voces en modo lectura; obtener autorización explícita por generación y no incluir claves o guiones confidenciales en inputs/logs. Descargar los artefactos y comprobar su contenido antes de añadirlos al proyecto; nunca hacer llamadas pagadas en CI.
+- Para transcribir grabaciones, preferir el complemento oficial de ElevenLabs conectado a ChatGPT, con autorización del material y del consumo. Importar sus palabras y tiempos verificados; no generar una segunda transcripción para cada revisión. Si el complemento solicita elegir el archivo, usar su selector. No añadir servidores, colas, Firebase, Cloudflare, ni secretos por video para esta tarea. Mantener MotionStudio independiente de otros proyectos.
+- Para voces en GitHub Actions, conservar como alternativa opt-in el workflow manual `elevenlabs.yml` desde main. Consultar voces en modo lectura; obtener autorización explícita por generación y no incluir claves o guiones confidenciales en inputs/logs. Descargar los artefactos y comprobar su contenido antes de añadirlos al proyecto; nunca hacer llamadas pagadas en CI.
 
 ## Mantenimiento y entrega
 - Leer `docs/README.md`, `docs/maintenance.md` y `docs/first-production.md` antes de iniciar una producción o tarea de mantenimiento.
