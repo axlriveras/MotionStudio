@@ -5,7 +5,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const pattern = /^production\/([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)$/;
-const brands = {'nayarit-en-punto': 'Nayarit en punto', 'axl-rivera': 'Axl Rivera', 'stay-see': 'Stay See'};
+const brands = {'nayarit-en-punto': 'Nayarit-en-punto', 'axl-rivera': 'Axl-Rivera', 'stay-see': 'Stay-See'};
 const commands = new Set(['studio', 'compositions', 'render', 'still']);
 
 function git(cwd, args, output = 'pipe') {
