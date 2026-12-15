@@ -1,5 +1,15 @@
 # Mantenimiento del repositorio
 
+## Estado vigente y política de cierre (2026-12-15)
+
+La comprobación remota de main en `196ecc5dd8e6d955af044d593ae2adc0ceff80f7` confirmó una única rama permanente (`main`), cero PR abiertos, cero issues abiertos y ningún video, audio o composición de producción en su árbol. Las dos ramas de respaldo anteriores y las ramas de producción/experimentos fueron retiradas; no recrearlas. Las referencias a ramas y recomendaciones administrativas de las auditorías anteriores son evidencia histórica, no inventario vigente. main está protegido y la eliminación automática de ramas fusionadas está habilitada; no se verificaron todos los detalles del ruleset por limitaciones de acceso administrativo.
+
+- Conservar el motor, las identidades, los componentes compartidos y las 28 Skills. Mantener main vacío de producciones. Crear ramas temporales para cada proyecto; no fusionar el material de entregas a main. Retirar las ramas terminadas tras la entrega y autorización del propietario. No reescribir el historial.
+- PR #23 integrado; CI de main y comprobaciones de Dependabot y CodeQL aprobadas. React/React DOM 19.3.1, Remotion 4.0.549, Node 22 y TypeScript 5.9.3.
+- Antes de esta corrección se observaron 24 artefactos temporales (156 943 047 bytes) de pruebas y producciones anteriores, con caducidad del 22 al 29 de diciembre de 2026. No son archivos versionados. La conexión disponible no ofrece borrado de artefactos; no se afirma haberlos eliminado. Se reduce a un día la retención de los fotogramas de CI futuros, conservando el control visual. Las salidas manuales de audio mantienen tres días. No se añaden workflows de limpieza ni se alteran las retenciones de archivos existentes.
+
+Las secciones de auditoría fechadas que siguen describen el estado en su fecha original.
+
 ## Auditoría de seguridad y eficiencia del 2026-12-08
 
 Repositorio confirmado: `axlriveras/MotionStudio`, rama predeterminada `main`. La revisión cubrió configuración pública, ramas, historial Git, Actions, artefactos, dependencias, permisos de workflows, credenciales y tamaño del repositorio.
@@ -66,15 +76,15 @@ Las pruebas de proveedores usan respuestas simuladas. No hay prueba real de Elev
 ## Política de trabajo y limpieza
 
 - Mantener main como rama activa. Las ramas feat/, fix/, chore/ se crean para trabajos concretos y se retiran tras verificar la fusión y ausencia de cambios exclusivos. No basta con `git branch --merged` cuando se usa squash.
-- No alterar los dos respaldos ni ramas con trabajo único o PR abiertos. No recuperar producciones históricas sin autorización.
+- No recrear los respaldos retirados ni recuperar producciones históricas sin autorización. No descartar ramas con trabajo único o PR abiertos salvo decisión expresa del propietario.
 - Revisar CI, dependencias exactas y lockfile antes de integrar código. Usar cambios pequeños y documentados.
 - Para una actualización local posterior a la limpieza: `git fetch --prune origin`, y en main limpio, `git pull --ff-only origin main`. No elimina ramas locales ni trabajo sin confirmar.
-- En la auditoría, delete_branch_on_merge estaba desactivado. Se puede habilitar la eliminación automática de ramas head de PR fusionados en Settings > General > Pull Requests si el propietario lo decide; las ramas temporales sin PR requieren revisión aparte.
+- `delete_branch_on_merge` está habilitado desde la limpieza de diciembre de 2026. Revisar las ramas temporales de producción que no se fusionan y retirarlas con autorización tras la entrega.
 - No exponer secretos, no versionar renders finales, no activar proveedores de pago en CI. Mantener documentación, instrucciones del agente, pruebas y manifiestos sincronizados.
 
 ## Limpieza de experimentos de transcripción (2026-12-15)
 
-La transcripción real de Emilio se obtuvo mediante el complemento oficial de ElevenLabs en ChatGPT y se reutilizó para las revisiones de edición. Se elimina del árbol de mantenimiento la integración manual Scribe de PR 18 (workflow, tres scripts y guía); los experimentos de Whisper local (PR 17), secreto temporal (PR 19), servidor MCP/Cloudflare (PR 20) y cola de ejecución (issue 21) no se incorporan. Se conserva el historial, los respaldos, las producciones de otras ramas, el framework Remotion, la integración de voz y efectos previa y las pruebas de CI. No se crea infraestructura ni se cambian credenciales. Las ramas experimentales no deben reactivarse; su eliminación remota requiere una operación autorizada de GitHub. La V4 de Emilio permanece como entrega privada, fuera de Git. Priorizar soluciones de producción existentes y evitar desarrollos de infraestructura no necesarios.
+La transcripción real de Emilio se obtuvo mediante el complemento oficial de ElevenLabs en ChatGPT y se reutilizó para las revisiones de edición. Se elimina del árbol de mantenimiento la integración manual Scribe de PR 18 (workflow, tres scripts y guía); los experimentos de Whisper local (PR 17), secreto temporal (PR 19), servidor MCP/Cloudflare (PR 20) y cola de ejecución (issue 21) no se incorporan. Se conserva el historial, el framework Remotion, la integración de voz y efectos previa y las pruebas de CI. Posteriormente se retiraron las ramas de experimentos, producciones y respaldos conforme al reinicio solicitado. No se crea infraestructura ni se cambian credenciales. Las ramas experimentales retiradas no deben reactivarse. La V4 de Emilio permanece como entrega privada, fuera de Git. Priorizar soluciones de producción existentes y evitar desarrollos de infraestructura no necesarios.
 
 ## Dependabot: compatibilidad de la cadena audiovisual (2026-12-15)
 

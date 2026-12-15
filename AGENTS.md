@@ -31,7 +31,7 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 5. No inventar ni sustituir logotipos, rostros, documentos, música o material de terceros sin autorización.
 6. Mantener TypeScript, React, Remotion y versiones relacionadas compatibles.
 7. No subir secretos ni renders finales al historial de Git.
-8. Mantener la copia histórica de la limpieza sin modificarla.
+8. Partir de main limpio; no restaurar producciones anteriores ni reescribir el historial.
 
 ## Comandos
 - `npm run dev`
@@ -58,7 +58,8 @@ En `src/Root.tsx` **agrupar las composiciones por marca** con `<Folder name="Nom
 ## Mantenimiento y entrega
 - Leer `docs/README.md`, `docs/maintenance.md` y `docs/first-production.md` antes de iniciar una producción o tarea de mantenimiento.
 - Trabajar sobre main actualizado; para cambios de código, crear una rama de alcance específico, validar con CI y fusionar mediante PR. Revisar las ramas fusionadas y retirar solo las que no tengan trabajo exclusivo ni PR abiertos. En squash merge, verificar el contenido de los commits, no solo la ancestralidad.
-- Conservar main y las dos ramas backup indicadas en `docs/maintenance.md`; no restaurar ni borrar respaldos sin autorización específica.
+- Mantener main como única rama permanente. Al entregar una producción, conservar fuera de Git los recursos y la entrega que el propietario decida guardar; retirar la rama de trabajo cuando esté autorizada su eliminación. No recrear ramas de respaldo antiguas ni fusionar producciones terminadas en main. No borrar trabajo exclusivo sin autorización.
+- Mantener `src/Root.tsx` y las carpetas de proyectos de main vacíos. Los fotogramas de revisión de CI caducan en un día; las salidas manuales de audio, en tres días. No usar artefactos de Actions como archivo permanente.
 - Tras cambiar arquitectura, dependencias, comandos o integraciones, actualizar su documentación y registrar resultados de pruebas y límites conocidos. Distinguir pruebas simuladas, renders técnicos y validación real de proveedores. Mantener `src/Root.tsx` vacío hasta la primera producción solicitada.
 - No activar automáticamente servicios de pago; leer la política de créditos de la producción y obtener autorización. Nunca acceder a un secreto para verificarlo mediante impresión ni conservarlo en archivos de proyecto.
 

@@ -88,16 +88,11 @@ Actualmente Studio **no registra composiciones**; es intencional, porque estamos
 
 No generar proyectos de muestra ni traer composiciones del historial sin solicitarlo.
 
-## Respaldo histórico
+## Estudio limpio
 
-Se conservan dos respaldos históricos, ajenos al desarrollo activo:
+`main` es la única rama permanente; el registro de composiciones y las carpetas de proyectos se mantienen vacíos entre producciones. Las ramas antiguas, incluidos los dos respaldos históricos, se retiraron en la limpieza del 15 de diciembre de 2026. No recrearlas ni importar producciones anteriores sin autorización. Trabajar en ramas temporales y retirarlas al terminar, sin fusionar videos ni recursos de clientes a main. Consulta la [política de mantenimiento](docs/maintenance.md).
 
-- `backup/remotion-completo-antes-de-limpieza-2026-11-12`: estado anterior a la limpieza.
-- `backup/tigre-de-alica-antes-de-reiniciar`: estado del proyecto antes de reiniciarlo.
-
-No restaurar, modificar ni borrar estas ramas sin autorización expresa. Consulta la [política de mantenimiento](docs/maintenance.md).
-
-Las dependencias y las 13 Skills instaladas permanecen disponibles.
+Las dependencias y las 28 Skills especializadas permanecen disponibles (13 de Remotion y 15 audiovisuales). Los fotogramas de prueba de CI caducan en un día; las salidas de audio manual en tres días. Guardar las entregas aprobadas fuera del repositorio.
 
 ## Herramientas de producción
 
@@ -119,4 +114,4 @@ Para transcribir audio real, utilizar preferentemente el complemento oficial de 
 | [Primera producción y operación de ElevenLabs](docs/first-production.md) | Procedimiento desde el guion hasta la entrega |
 | [Mantenimiento y auditoría](docs/maintenance.md) | Ramas, historial, seguridad y verificaciones |
 
-Estado: el estudio está preparado técnicamente y no tiene composiciones registradas. El propietario confirmó la suscripción Creator y la configuración del secreto de ElevenLabs. La conexión real y la calidad artística de una producción todavía deben comprobarse. No se requiere una API de OpenAI para dirigir la producción desde ChatGPT/Codex; Whisper por API es opcional.
+Estado: el estudio está preparado técnicamente y no tiene composiciones registradas. El propietario confirmó la suscripción Creator y la configuración del secreto de ElevenLabs. La transcripción de una grabación mediante el complemento oficial de ElevenLabs en ChatGPT ya se utilizó en una edición entregada fuera de Git; no implica que se haya validado el flujo manual de voz de Actions ni sustituye las pruebas artísticas de futuras producciones. No se requiere una API de OpenAI para dirigir la producción desde ChatGPT/Codex; Whisper por API es opcional.
