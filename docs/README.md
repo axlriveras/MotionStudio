@@ -1,6 +1,6 @@
 # Manual del estudio audiovisual Remotion
 
-Fecha de consolidación: 2026-12-06.
+Última revisión de arquitectura: 2026-12-15.
 
 ## Punto de entrada
 
@@ -33,11 +33,11 @@ Dirección creativa (ChatGPT/Codex)
 | Producción | scripts/project.mjs, scripts/studio.mjs, scripts/media-checks.mjs | Validación, plan de montaje y verificación técnica |
 | Calidad | .github/workflows/ci.yml, scripts/*.test.mjs, scripts/editorial-smoke.mjs | Pruebas unitarias, render técnico y render integral |
 
-Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/editorial/`. El repositorio incluye 13 Skills de Remotion en `.agents/skills/`: best-practices, captions, create, docs, interactivity, license, maps, markup, multimedia, render, saas, studio y upgrade. Consultar la pertinente antes de desarrollar; mantenerlas alineadas al actualizar Remotion.
+Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/editorial/`. El repositorio incluye 28 Skills en `.agents/skills/`: 15 audiovisuales y 13 de Remotion ( best-practices, captions, create, docs, interactivity, license, maps, markup, multimedia, render, saas, studio y upgrade). Consultar la pertinente antes de desarrollar; mantenerlas alineadas al actualizar Remotion.
 
 ## Decisiones de arquitectura
 
-- Remotion y extensiones oficiales a 4.0.543; React y React DOM 19.2.0; TypeScript ~5.9.3. Las versiones exactas resueltas están en package-lock.json.
+- Remotion y extensiones oficiales a 4.0.549; React y React DOM 19.3.1; Node 22 y TypeScript ~5.9.3. Las versiones exactas resueltas están en package-lock.json.
 - FFmpeg/FFprobe suministrados por Remotion; sin instalación independiente para el flujo ordinario.
 - SVG/CSS/React para gráficos base; no se necesita D3 para los componentes implementados.
 - El framework es una biblioteca reutilizable, no una plantilla estética universal: cada marca conserva su dirección visual y activos.
@@ -53,4 +53,4 @@ Los módulos TSX/TS sin ruta completa de la tabla se encuentran en `src/shared/e
 - [Mantenimiento, ramas y evidencias](maintenance.md).
 - [Nayarit en Punto](brands/nayarit-en-punto/README.md), [Axl Rivera](brands/axl-rivera/README.md) y [Stay See](brands/stay-see/README.md).
 
-El estudio se conserva vacío hasta una producción real. Los renders de prueba son efímeros y no se publican ni registran en Studio.
+main se conserva vacío entre producciones. El trabajo audiovisual se realiza en ramas temporales y las entregas se guardan fuera de Git. Los renders de prueba no se registran en Studio; los fotogramas de CI tienen una retención de un día. La integración manual de audio conserva sus resultados tres días.

@@ -79,7 +79,7 @@ jobs:
           path: .cache/nep-review/frame-*.png
           if-no-files-found: error
           include-hidden-files: true
-          retention-days: 7
+          retention-days: 1
 
       - name: Comprobar composiciones cuando existan
         shell: bash
