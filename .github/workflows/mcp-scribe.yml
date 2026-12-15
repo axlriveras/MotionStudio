@@ -1,0 +1,51 @@
+name: MotionStudio MCP - Scribe
+run-name: MotionStudio Scribe ${{ inputs.job_id }}
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        type: string
+        required: true
+      envelope:
+        description: 'Authenticated encrypted job; no raw media, credentials or links'
+        type: string
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: elevenlabs-audio
+  cancel-in-progress: false
+jobs:
+  transcribe:
+    if: github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version-file: .nvmrc
+      - run: node --test scripts/scribe.test.mjs scripts/mcp-bridge.test.mjs
+      - run: command -v ffmpeg && command -v ffprobe
+      - name: Process authorized private source
+        env:
+          JOB_ID: ${{ inputs.job_id }}
+          JOB_ENVELOPE: ${{ inputs.envelope }}
+          BRIDGE_KEY: ${{ secrets.MOTIONSTUDIO_BRIDGE_KEY }}
+          BRIDGE_ENABLED: ${{ vars.MOTIONSTUDIO_BRIDGE_ENABLED }}
+          BRIDGE_PUBLIC_URL: ${{ vars.MOTIONSTUDIO_BRIDGE_PUBLIC_URL }}
+          DRIVE_INBOX_FOLDER_ID: ${{ secrets.MOTIONSTUDIO_DRIVE_INBOX_FOLDER_ID }}
+          DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.MOTIONSTUDIO_DRIVE_SERVICE_ACCOUNT_JSON }}
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          RESULT_PATH: ${{ runner.temp }}/scribe-mcp.enc
+        run: node scripts/mcp-scribe-job.mjs
+      - name: Preserve encrypted recovery result only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scribe-mcp-encrypted
+          path: ${{ runner.temp }}/scribe-mcp.enc
+          if-no-files-found: ignore
+          retention-days: 1

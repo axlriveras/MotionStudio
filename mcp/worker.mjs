@@ -1,0 +1,58 @@
+import {seal,openEnvelope,validId,validSha,validJob,validateResult} from './crypto.mjs';
+const API='https://api.github.com/repos/axlriveras/MotionStudio';
+const WF='/actions/workflows/mcp-scribe.yml';
+const scope='motionstudio:operate';
+const securitySchemes=[{type:'oauth2',scopes:[scope]}];
+const schema=(properties={},required=[])=>({type:'object',properties,required,additionalProperties:false});
+const tools=[
+ {name:'motionstudio_status',description:'Check bridge availability and policy without spending credits.',inputSchema:schema(),annotations:{readOnlyHint:true}},
+ {name:'motionstudio_transcribe',description:'Start ONE Scribe job for a file directly inside the authorized private Drive folder. Requires explicit user permission to send its audio to ElevenLabs and spend included credits, and confirmation Auto Top Up is off. Reuses existing jobs by SHA-256. Maximum 120 seconds and 25 MiB.',inputSchema:schema({fileId:{type:'string'},sourceSha256:{type:'string',description:'SHA-256 of exact original bytes'},language:{type:'string',default:'es'},authorize:{type:'boolean'},autoTopUpOff:{type:'boolean'}},['fileId','sourceSha256','authorize','autoTopUpOff']),annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:true,openWorldHint:true}},
+ {name:'motionstudio_job_status',description:'Read status of a previously submitted job; never retry it.',inputSchema:schema({jobId:{type:'string'}},['jobId']),annotations:{readOnlyHint:true}},
+ {name:'motionstudio_get_transcript',description:'Retrieve the private timestamped words from an existing completed job. Never call the transcription provider again.',inputSchema:schema({jobId:{type:'string'}},['jobId']),annotations:{readOnlyHint:true}}
+].map(t=>({...t,securitySchemes,_meta:{securitySchemes}}));
+function json(data,status=200,headers={}){return Response.json(data,{status,headers:{'Cache-Control':'no-store',...headers}});}
+function resource(e){const u=new URL(e.PUBLIC_URL);if(u.protocol!=='https:'||u.pathname!=='/'||u.search||u.hash||u.username||u.password)throw Error('Configure HTTPS public origin');return u.origin+'/mcp';}
+function challenge(e){return json({error:'authentication_required'},401,{'WWW-Authenticate':`Bearer resource_metadata="${resource(e).replace(/\/mcp$/,'/.well-known/oauth-protected-resource/mcp')}", scope="${scope}"`});}
+export async function authorize(req,e,fetcher=fetch){
+ const bearer=req.headers.get('Authorization')||'';if(!/^Bearer [^\s]{1,8192}$/.test(bearer)||!e.OWNER_SUB||!e.OAUTH_ISSUER||!e.OAUTH_CLIENT_ID||!e.OAUTH_CLIENT_SECRET)return false;
+ const endpoint=new URL(e.OAUTH_INTROSPECTION_URL);if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password)return false;
+ const r=await fetcher(endpoint,{method:'POST',headers:{Authorization:'Basic '+btoa(e.OAUTH_CLIENT_ID+':'+e.OAUTH_CLIENT_SECRET),'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({token:bearer.slice(7),token_type_hint:'access_token'}),redirect:'error',signal:AbortSignal.timeout(8000)});
+ if(!r.ok)return false;const d=await r.json();const aud=Array.isArray(d.aud)?d.aud:[d.aud];return d.active===true&&d.iss===e.OAUTH_ISSUER&&d.sub===e.OWNER_SUB&&aud.includes(resource(e))&&Number.isFinite(d.exp)&&d.exp>Date.now()/1000&&typeof d.scope==='string'&&d.scope.split(/\s+/).includes(scope);
+}
+async function gh(e,path,opts={},fetcher=fetch){if(!e.GITHUB_ACTIONS_TOKEN)throw Error('GitHub bridge not configured');return fetcher(API+path,{...opts,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+e.GITHUB_ACTIONS_TOKEN,'X-GitHub-Api-Version':'2026-03-10','Content-Type':'application/json'},redirect:'error',signal:AbortSignal.timeout(12000)});}
+const rowById=(e,id)=>e.DB.prepare('SELECT * FROM jobs WHERE id=?').bind(id).first();
+const rowBySha=(e,sha)=>e.DB.prepare('SELECT * FROM jobs WHERE sha=?').bind(sha).first();
+function status(row){return {jobId:row.id,state:row.state,runId:row.run_id||null,reviewRequired:['dispatch_uncertain','failed','result_missing'].includes(row.state)};}
+export async function startJob(a,e,fetcher=fetch){
+ if(e.ENABLE_TRANSCRIPTION!=='true'||a?.authorize!==true||a.autoTopUpOff!==true||!validId(a.fileId)||!validSha(a.sourceSha256)||! /^[a-z]{2,3}$/.test(a.language??'es'))throw Error('Transcription disabled, invalid input or missing consent');
+ const prev=await rowBySha(e,a.sourceSha256);if(prev)return {...status(prev),reused:true};
+ const id=crypto.randomUUID();const job={version:1,id,fileId:a.fileId,sha:a.sourceSha256,language:a.language??'es',authorized:true,topUpOff:true,expires:Date.now()+20*60*1000};
+ const envelope=await seal(job,e.BRIDGE_KEY,'job');
+ const insert=await e.DB.prepare('INSERT OR IGNORE INTO jobs (id,sha,state,created_at) VALUES (?, ?, ?, ?)').bind(id,job.sha,'dispatching',Date.now()).run();
+ if(insert.meta.changes!==1){const old=await rowBySha(e,job.sha);if(!old)throw Error('Job reservation failed');return {...status(old),reused:true};}
+ try{const r=await gh(e,WF+'/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{job_id:id,envelope}})},fetcher);if(r.status!==200)throw Error('Dispatch not confirmed');const d=await r.json();if(!Number.isSafeInteger(d.workflow_run_id)||d.workflow_run_id<=0)throw Error('Dispatch not confirmed');await e.DB.prepare("UPDATE jobs SET run_id=COALESCE(run_id,?),state=CASE WHEN result IS NOT NULL THEN 'complete' WHEN claimed_run_id IS NOT NULL THEN 'processing' ELSE 'dispatched' END WHERE id=?").bind(d.workflow_run_id,id).run();}
+ catch{await e.DB.prepare("UPDATE jobs SET state='dispatch_uncertain' WHERE id=? AND result IS NULL AND claimed_run_id IS NULL").bind(id).run();}
+ return status(await rowById(e,id));
+}
+export async function pollJob(id,e,fetcher=fetch){
+ if(!validJob(id))throw Error('Invalid job ID');let row=await rowById(e,id);if(!row)throw Error('Unknown job');if(row.result)return status(row);
+ if(!row.run_id){const r=await gh(e,WF+'/runs?event=workflow_dispatch&per_page=30',{},fetcher);if(!r.ok)return status(row);const runs=(await r.json()).workflow_runs||[];const matches=runs.filter(x=>x.display_title==='MotionStudio Scribe '+id&&Number.isSafeInteger(x.id));if(matches.length===1){await e.DB.prepare('UPDATE jobs SET run_id=COALESCE(run_id,?) WHERE id=?').bind(matches[0].id,id).run();row=await rowById(e,id);}else return status(row);}
+ const r=await gh(e,'/actions/runs/'+row.run_id,{},fetcher);if(!r.ok)return status(row);const d=await r.json();const state=d.status==='completed'?(d.conclusion==='success'?'result_missing':'failed'):'running';await e.DB.prepare('UPDATE jobs SET state=? WHERE id=? AND result IS NULL').bind(state,id).run();return status(await rowById(e,id));
+}
+async function claimJob(req,e){
+ const envelope=await boundedText(req,4096);const claim=await openEnvelope(envelope,e.BRIDGE_KEY,'claim');
+ if(e.ENABLE_TRANSCRIPTION!=='true'||claim?.version!==1||!validJob(claim.id)||!validSha(claim.sha)||!Number.isSafeInteger(claim.runId)||claim.runId<=0||!Number.isSafeInteger(claim.expires)||claim.expires<Date.now()||claim.expires>Date.now()+20*60*1000)throw Error('Invalid claim');
+ const r=await e.DB.prepare("UPDATE jobs SET claimed_run_id=?,run_id=COALESCE(run_id,?),state='processing' WHERE id=? AND sha=? AND claimed_run_id IS NULL AND result IS NULL AND (run_id IS NULL OR run_id=?)").bind(claim.runId,claim.runId,claim.id,claim.sha,claim.runId).run();
+ if(r.meta.changes!==1)throw Error('Job already claimed or not authorized');return json({claimed:true});
+}
+async function acceptResult(req,e){
+ const envelope=await boundedText(req,800000);const result=validateResult(await openEnvelope(envelope,e.BRIDGE_KEY,'result'));
+ const row=await rowById(e,result.id);if(!row||row.sha!==result.sha||row.claimed_run_id!==result.runId||row.run_id!==result.runId)throw Error('Unknown or unclaimed result');
+ if(!row.result){const r=await e.DB.prepare("UPDATE jobs SET result=?,state='complete' WHERE id=? AND sha=? AND result IS NULL AND claimed_run_id=? AND run_id=?").bind(envelope,result.id,result.sha,result.runId,result.runId).run();if(r.meta.changes!==1)throw Error('Result already stored');}
+ return json({accepted:true});
+}
+async function boundedText(req,max){const reader=req.body?.getReader();if(!reader)throw Error('Missing body');const chunks=[];let size=0;while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>max){await reader.cancel();throw Error('Body too large');}chunks.push(value);}const all=new Uint8Array(size);let i=0;for(const c of chunks){all.set(c,i);i+=c.length;}return new TextDecoder().decode(all);}
+async function invoke(name,a,e,fetcher){switch(name){case 'motionstudio_status':return {configured:!!(e.GITHUB_ACTIONS_TOKEN&&e.BRIDGE_KEY&&e.DB),transcriptionEnabled:e.ENABLE_TRANSCRIPTION==='true',maxSeconds:120,maxBytes:25*1024*1024,noAutomaticRetries:true};case 'motionstudio_transcribe':return startJob(a,e,fetcher);case 'motionstudio_job_status':return pollJob(a.jobId,e,fetcher);case 'motionstudio_get_transcript':{const s=await pollJob(a.jobId,e,fetcher);if(s.state!=='complete')return s;const row=await rowById(e,a.jobId);const result=validateResult(await openEnvelope(row.result,e.BRIDGE_KEY,'result'));return {...s,words:result.words,sourceSha256:result.sha,model:result.model};}default:throw Error('Unknown tool');}}
+export function handler(fetcher=fetch){return async(req,e)=>{try{const path=new URL(req.url).pathname;const origin=req.headers.get('Origin');if(origin&&!(e.ALLOWED_ORIGINS||'').split(',').map(x=>x.trim()).includes(origin))return json({error:'origin_not_allowed'},403);if(req.method==='GET'&&['/.well-known/oauth-protected-resource','/.well-known/oauth-protected-resource/mcp'].includes(path))return json({resource:resource(e),authorization_servers:[e.OAUTH_ISSUER],scopes_supported:[scope],bearer_methods_supported:['header']});if(path==='/internal/claim'&&req.method==='POST'){try{return await claimJob(req,e);}catch{return json({error:'claim_rejected'},403);}}if(path==='/internal/result'&&req.method==='POST'){try{return await acceptResult(req,e);}catch{return json({error:'result_rejected'},403);}}if(path!=='/mcp')return json({error:'not_found'},404);if(!await authorize(req,e,fetcher).catch(()=>false))return challenge(e);if(req.method!=='POST')return json({error:'method_not_allowed'},405,{Allow:'POST'});
+ let msg;try{msg=JSON.parse(await boundedText(req,16384));}catch{return json({jsonrpc:'2.0',id:null,error:{code:-32700,message:'Parse error'}},400);}if(!msg||Array.isArray(msg)||msg.jsonrpc!=='2.0'||typeof msg.method!=='string')return json({jsonrpc:'2.0',id:null,error:{code:-32600,message:'Invalid request'}},400);const id=msg.id;const rpc=result=>json({jsonrpc:'2.0',id,result});if(id===undefined)return new Response(null,{status:202});switch(msg.method){case 'initialize':{const versions=['2025-11-25','2025-06-18','2025-03-26'];return rpc({protocolVersion:versions.includes(msg.params?.protocolVersion)?msg.params.protocolVersion:versions[0],capabilities:{tools:{}},serverInfo:{name:'MotionStudio',version:'0.1.0'}});}case 'ping':return rpc({});case 'tools/list':return rpc({tools});case 'tools/call':{try{const result=await invoke(msg.params?.name,msg.params?.arguments||{},e,fetcher);return rpc({content:[{type:'text',text:JSON.stringify(result)}],structuredContent:result});}catch{return rpc({isError:true,content:[{type:'text',text:'Operation rejected or unavailable. Check configuration and existing job status; do not retry transcription automatically.'}]});}}default:return json({jsonrpc:'2.0',id,error:{code:-32601,message:'Method not found'}});}}catch{return json({error:'bridge_unavailable'},503);}};}
+export default {fetch:handler()};
