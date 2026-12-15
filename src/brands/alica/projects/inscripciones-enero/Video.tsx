@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Sequence, interpolate, useCurrentFrame, spring, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, staticFile, Sequence, interpolate, useCurrentFrame, spring, useVideoConfig} from 'remotion';
 
 const ink='#14263D', paper='#F4F1E9', accent='#C6E875';
 const beats=[
@@ -30,4 +30,5 @@ function Scene({beat,index}:{beat:typeof beats[number];index:number}){
  <div style={{position:'absolute',left:90,right:90,bottom:190,height:5,background:dark?'#ffffff30':'#14263D30'}}><div style={{height:5,width:`${100*f/duration}%`,background:dark?accent:ink}}/></div>
  </AbsoluteFill>;
 }
-export const Video:React.FC=()=> <AbsoluteFill>{beats.map((beat,index)=><Sequence key={beat.from} from={beat.from} durationInFrames={beat.end-beat.from}><Scene beat={beat} index={index}/></Sequence>)}</AbsoluteFill>;
+export type VideoProps = { narrationFile: string };
+export const Video:React.FC<VideoProps>=({narrationFile})=> <AbsoluteFill>{narrationFile ? <Audio src={staticFile(narrationFile)} volume={1}/> : null}{beats.map((beat,index)=><Sequence key={beat.from} from={beat.from} durationInFrames={beat.end-beat.from}><Scene beat={beat} index={index}/></Sequence>)}</AbsoluteFill>;
