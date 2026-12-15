@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process';
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync, symlinkSync} from 'node:fs';
 import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {discover, production, snapshot} from './active-studio.mjs';
+import {discover, finish, production, snapshot} from './active-studio.mjs';
 
 const repo = fileURLToPath(new URL('../', import.meta.url));
 const cache = join(repo, '.cache');
@@ -143,4 +143,33 @@ test('Remotion enumera composiciones de dos ramas reales', {skip: process.env.MO
   assert.equal(result.status, 0, String(result.stderr) + String(result.stdout));
   assert.match(result.stdout, /AxlVideoA/);
   assert.match(result.stdout, /StayVideoB/);
+});
+
+test('cierre autorizado por SHA exacto sin alterar otras ramas ni entregas', (t) => {
+  const {viewer, author} = fixture(t);
+  const project = discover(viewer).find((p) => p.project === 'video-a');
+  put(viewer, 'out/final.mp4', Buffer.from([25, 50]));
+  assert.throws(() => finish(viewer, 'axl-rivera/video-a', project.sha, false), /Confirma/);
+  assert.throws(() => finish(viewer, 'axl-rivera/video-a', '0'.repeat(40), true), /cambió/);
+  git(author, 'switch', 'production/axl-rivera/video-a');
+  makeProject(author, 'axl-rivera', 'video-a', 'AxlVideoA', Buffer.from([99]));
+  commit(author);
+  git(author, 'push', 'origin', 'production/axl-rivera/video-a');
+  assert.throws(() => finish(viewer, 'axl-rivera/video-a', project.sha, true), /cambió/);
+  const latest = discover(viewer).find((p) => p.project === 'video-a');
+  assert.equal(finish(viewer, 'axl-rivera/video-a', latest.sha, true), latest.name);
+  assert.equal(discover(viewer).some((p) => p.name === latest.name), false);
+  assert.equal(discover(viewer).some((p) => p.project === 'video-b'), true);
+  assert.deepEqual(readFileSync(join(viewer, 'out/final.mp4')), Buffer.from([25, 50]));
+  assert.equal(git(viewer, 'branch', '--show-current'), 'main');
+});
+
+test('Studio vacío en main sin ninguna rama de producción', (t) => {
+  const {viewer, author} = fixture(t);
+  for (const p of discover(viewer)) git(author, 'push', 'origin', '--delete', p.name);
+  const view = snapshot(viewer);
+  t.after(view.cleanup);
+  assert.deepEqual(view.projects, []);
+  assert.doesNotMatch(readFileSync(view.entry, 'utf8'), /<Folder name=/);
+  assert.equal(git(viewer, 'branch', '--show-current'), 'main');
 });
