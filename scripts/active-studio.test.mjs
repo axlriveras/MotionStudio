@@ -89,8 +89,8 @@ test('catálogo múltiple, aislamiento, actualización, filtro y retirada sin ca
   assert.match(warnings[0], /borrador/);
   assert.deepEqual(discover(viewer, {fetch: false}).map((p) => p.ready), [false, true, true]);
   const entry = readFileSync(first.entry, 'utf8');
-  assert.match(entry, /Axl Rivera/);
-  assert.match(entry, /Stay See/);
+  assert.match(entry, /Axl-Rivera/);
+  assert.match(entry, /Stay-See/);
   assert.match(entry, /video-a\/register/);
   assert.match(entry, /video-b\/register/);
   assert.equal(existsSync(join(first.directory, 'src/Root.tsx')), false);
