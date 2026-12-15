@@ -14,7 +14,7 @@ function git(cwd, args, output = 'pipe') {
     stdio: ['ignore', output, 'pipe'],
   });
   if (r.error) throw r.error;
-  if (r.status !== 0) throw Error('git ' + args[0] + ': ' + (r.stderr || r.signal || r.status).trim?.());
+  if (r.status !== 0) throw Error('git ' + args[0] + ': ' + String(r.stderr || r.signal || r.status).trim());
   return r.stdout || '';
 }
 
@@ -94,7 +94,7 @@ export function registry(projects) {
     groups.get(p.brand).push('    <Folder name={' + JSON.stringify(p.project) + '}><Project' + i + ' /></Folder>');
   });
   const folders = [...groups].map(([brand, rows]) =>
-    '  <Folder name={' + JSON.stringify(brands[brand] || brand) + '}>\n' + rows.join('\n') + '\n  </Folder>',
+    '  <Folder name={' + JSON.stringify(Object.hasOwn(brands, brand) ? brands[brand] : brand) + '}>\n' + rows.join('\n') + '\n  </Folder>',
   );
   return [
     "import React from 'react';",
@@ -141,6 +141,25 @@ export function snapshot(cwd, {branch, fetch = true, select = '', warn = console
   }
 }
 
+// Acknowledgement and an exact expected commit are required. Deletion is scoped to
+// one production ref; a concurrent push prevents it. Never merge a video into main.
+export function finish(cwd, selection, expectedSha, confirmed) {
+  if (!confirmed || !/^[0-9a-f]{40}$/.test(expectedSha || '')) {
+    throw Error('Confirma la entrega y especifica el SHA completo de la producción.');
+  }
+  const name = 'production/' + selection;
+  if (!production(name, expectedSha)) throw Error('Identificador de producción inválido.');
+  const current = git(cwd, ['branch', '--show-current']).trim();
+  if (current !== 'main') throw Error('Cierra las producciones desde main.');
+  const project = discover(cwd).find((p) => p.name === name);
+  if (!project || project.sha !== expectedSha) throw Error('La rama no existe o cambió: revisa su SHA.');
+  const ref = 'refs/heads/' + name;
+  // Force-with-lease protects the deletion against a concurrent update; no commit is rewritten.
+  git(cwd, ['push', '--force-with-lease=' + ref + ':' + expectedSha, 'origin', ':' + ref]);
+  discover(cwd);
+  return name;
+}
+
 function runCli(cwd, args) {
   const cli = join(cwd, 'node_modules', '@remotion', 'cli', 'remotion-cli.js');
   return new Promise((done, reject) => {
@@ -168,7 +187,15 @@ async function main() {
     if (args.length) throw Error('Uso: npm run project:list');
     const projects = discover(root);
     if (!projects.length) console.log('No hay producciones activas.');
-    for (const p of projects) console.log(p.name + ' | ' + p.sha.slice(0, 8) + ' | ' + (p.ready ? 'lista' : 'sin registro'));
+    for (const p of projects) console.log(p.name + ' | ' + p.sha + ' | ' + (p.ready ? 'lista' : 'sin registro'));
+    return;
+  }
+  if (command === 'finish') {
+    if (args.length !== 3 || args[2] !== '--confirm-delivery') {
+      throw Error('Uso: npm run project:finish -- marca/proyecto SHA_COMPLETO --confirm-delivery');
+    }
+    console.log('Producción retirada: ' + finish(root, args[0], args[1], true));
+    console.log('Reabre Studio para actualizar el catálogo. Los renders de out/ no se borran.');
     return;
   }
   if (!commands.has(command)) throw Error('Comando de Studio desconocido.');
