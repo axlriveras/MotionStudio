@@ -33,7 +33,7 @@ Si falla:
 
 Definir marca, tema, público, duración, plataforma, gancho y objetivo. Investigar hechos y guardar sus fuentes y derechos en `docs/brands/<marca>/<proyecto>.md`. Preparar guion y storyboard con propósito, composición, movimiento, texto, duración, referencia artística, recursos y sonido de cada escena. Para comprobar calidad, se recomienda una prueba de 30–45 s, salvo que el propietario indique otra duración.
 
-Crear el código en `src/brands/<marca>/projects/<proyecto>/` y los activos en `public/brands/<marca>/projects/<proyecto>/`. Usar un tema diseñado para la marca; no inventar sus logos, identidades o música. Las ilustraciones propias, los diagramas y los clips externos pueden combinarse con los once tipos de escenas y componentes personalizados. Los mapas necesitan geometrías reales.
+Crear una rama `production/<marca>/<proyecto>` desde main actualizado. Crear el código en `src/brands/<marca>/projects/<proyecto>/` y los activos en `public/brands/<marca>/projects/<proyecto>/`. Usar un tema diseñado para la marca; no inventar sus logos, identidades o música. Las ilustraciones propias, los diagramas y los clips externos pueden combinarse con los once tipos de escenas y componentes personalizados. Los mapas necesitan geometrías reales.
 
 Tras aprobar la voz, mover el MP3 y su JSON de palabras al proyecto. Inspeccionar audio y recursos, decidir los cortes y traducir tiempos de fuente a tiempos del montaje. Preparar un manifiesto conforme a `src/shared/editorial/schema.ts`. Ejecutar:
 
@@ -43,7 +43,7 @@ npm run project:validate -- src/brands/<marca>/projects/<proyecto>/manifest.json
 npm run project:plan -- src/brands/<marca>/projects/<proyecto>/manifest.json
 ```
 
-Sustituir los marcadores por las rutas reales. Registrar la composición en Root.tsx, agrupada por marca, usando un ID único y sus dimensiones, FPS y duración. Elegir el perfil vertical 1080x1920 a 30 FPS cuando se solicite un reel vertical; otros formatos son posibles. Los tiempos de escena y pista están en frames; las palabras en ms. Restar los solapamientos para el total.
+Sustituir los marcadores por las rutas reales. Registrar la composición en `register.tsx` de la carpeta del proyecto, con exportación por defecto y un ID globalmente único; confirmar y subir la rama. El Studio abierto desde main agrupa automáticamente las producciones activas. Elegir el perfil vertical 1080x1920 a 30 FPS cuando se solicite un reel vertical; otros formatos son posibles. Los tiempos de escena y pista están en frames; las palabras en ms. Restar los solapamientos para el total.
 
 ## 5. Revisión y entrega
 
@@ -58,3 +58,5 @@ npm run media:verify -- out/<marca>/<proyecto>/video.mp4 vertical --require-audi
 Ajustar el frame, formato y exigencia de audio al proyecto. Antes del render largo, comprobar una secuencia corta y fotogramas representativos. Revisar diseño, continuidad, ritmo, calidad de ilustraciones, legibilidad, safe zones, datos, subtítulos, mezcla, pronunciación, derechos y licencia de Remotion para el uso correspondiente. Escuchar y visualizar la exportación completa; FFprobe no detecta problemas editoriales ni mide automáticamente LUFS/clipping.
 
 Los renders finales se guardan en out/, no se versionan. Registrar decisiones, fuentes, voz utilizada, tiempos, revisiones y créditos efectivamente consumidos en el documento del proyecto sin incluir credenciales. El primer resultado real es el criterio artístico; una prueba técnica aprobada no demuestra equivalencia con el video de referencia.
+
+Consultar [Studio de producciones activas](active-studio.md) para abrir, refrescar y cerrar la producción tras la entrega autorizada.
