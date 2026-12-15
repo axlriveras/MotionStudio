@@ -16,7 +16,7 @@ Se podrán incorporar más marcas creando nuevas carpetas con la misma convenci�
 
 ```text
 src/
-  Root.tsx                       # Registro de composiciones (vacío por ahora)
+  Root.tsx                       # Registro local del motor (vacío en main)
   index.ts
   brands/
     nayarit-en-punto/
@@ -57,11 +57,11 @@ Ejemplo: video llamado `historia-de-nayarit` para **Nayarit en Punto**:
 - Imágenes, video y audio: `public/brands/nayarit-en-punto/projects/historia-de-nayarit/`
 - Guion, fuentes, créditos y derechos: `docs/brands/nayarit-en-punto/historia-de-nayarit.md`
 - ID de composición único, con prefijo de marca (por ejemplo, `NEPHistoriaDeNayaritVertical`).
-- Registrar cada composición en `src/Root.tsx` **solo** cuando exista y esté lista para revisión.
+- Crear `production/nayarit-en-punto/historia-de-nayarit` desde main actualizado. Registrar las composiciones reales mediante un `register.tsx` con exportación por defecto dentro de la carpeta del proyecto; no modificar `src/Root.tsx`.
 
 Las marcas pueden compartir componentes a través de `src/shared/`, pero sus recursos y campañas permanecen separados. Evitar almacenar imágenes o videos fuera de la marca correspondiente.
 
-Cuando existan composiciones, **Remotion Studio también las agrupará por marca**, utilizando `<Folder name="Nayarit en Punto">`, `<Folder name="Axl Rivera">`, etc. en `src/Root.tsx`. Una marca sin videos todavía no aparecerá en Studio; sí será visible en el explorador de VS Code.
+**Remotion Studio agrupa automáticamente las producciones activas por marca y proyecto.** Consulta las ramas de producción remotas al iniciar desde main. No se muestran composiciones inventadas ni borradores sin registro.
 
 ## Cómo iniciar
 
@@ -76,12 +76,12 @@ Validación:
 npm run typecheck
 ```
 
-Actualmente Studio **no registra composiciones**; es intencional, porque estamos empezando desde cero. `npm run compositions` se utiliza cuando ya hay composiciones registradas.
+Puedes mantener VS Code en `main`: `npm run dev` sincroniza el catálogo de ramas de producción confirmadas. Para ver nuevos commits, detén y vuelve a abrir Studio. `npm run project:list` muestra las producciones activas. Consulta la [guía del Studio de producciones activas](docs/active-studio.md) para el contrato, comandos y cierre seguro.
 
 ## Cómo trabajar
 
 1. Elegir la marca.
-2. Crear una carpeta de proyecto dentro de esa marca.
+2. Crear una rama temporal `production/<marca>/<proyecto>` y las carpetas del proyecto dentro de esa marca.
 3. Definir formato, duración, guion y recursos propios.
 4. Crear una primera prueba corta y comprobar su resultado visual en Remotion Studio.
 5. Desarrollar el resto de la producción solo después de validar la prueba.
@@ -90,7 +90,7 @@ No generar proyectos de muestra ni traer composiciones del historial sin solicit
 
 ## Estudio limpio
 
-`main` es la única rama permanente; el registro de composiciones y las carpetas de proyectos se mantienen vacíos entre producciones. Las ramas antiguas, incluidos los dos respaldos históricos, se retiraron en la limpieza del 15 de diciembre de 2026. No recrearlas ni importar producciones anteriores sin autorización. Trabajar en ramas temporales y retirarlas al terminar, sin fusionar videos ni recursos de clientes a main. Consulta la [política de mantenimiento](docs/maintenance.md).
+`main` es la única rama permanente; el registro de composiciones y las carpetas de proyectos se mantienen vacíos entre producciones. Las ramas antiguas, incluidos los dos respaldos históricos, se retiraron en la limpieza del 15 de diciembre de 2026. No recrearlas ni importar producciones anteriores sin autorización. Trabajar en ramas temporales `production/<marca>/<proyecto>` y retirarlas tras entregar, respaldar lo autorizado y confirmar el cierre con `npm run project:finish`; nunca fusionar videos ni recursos de clientes a main. Consulta la [política de mantenimiento](docs/maintenance.md).
 
 Las dependencias y las 28 Skills especializadas permanecen disponibles (13 de Remotion y 15 audiovisuales). Los fotogramas de prueba de CI caducan en un día; las salidas de audio manual en tres días. Guardar las entregas aprobadas fuera del repositorio.
 
@@ -109,9 +109,10 @@ Para transcribir audio real, utilizar preferentemente el complemento oficial de 
 | Documento | Propósito |
 | --- | --- |
 | [Índice y arquitectura](docs/README.md) | Mapa del sistema y decisiones técnicas |
+| [Studio de producciones activas](docs/active-studio.md) | Catálogo multirama, Codespaces y cierre seguro |
 | [Flujo de producción](docs/production.md) | Instalación, renderizado y control de calidad |
 | [Framework editorial](docs/editorial-framework.md) | Componentes, contrato de escenas, audio y comandos |
 | [Primera producción y operación de ElevenLabs](docs/first-production.md) | Procedimiento desde el guion hasta la entrega |
 | [Mantenimiento y auditoría](docs/maintenance.md) | Ramas, historial, seguridad y verificaciones |
 
-Estado: el estudio está preparado técnicamente y no tiene composiciones registradas. El propietario confirmó la suscripción Creator y la configuración del secreto de ElevenLabs. La transcripción de una grabación mediante el complemento oficial de ElevenLabs en ChatGPT ya se utilizó en una edición entregada fuera de Git; no implica que se haya validado el flujo manual de voz de Actions ni sustituye las pruebas artísticas de futuras producciones. No se requiere una API de OpenAI para dirigir la producción desde ChatGPT/Codex; Whisper por API es opcional.
+Estado: el motor de main no contiene composiciones de producción; el catálogo se construye al abrir Studio desde las ramas activas. El propietario confirmó la suscripción Creator y la configuración del secreto de ElevenLabs. La transcripción de una grabación mediante el complemento oficial de ElevenLabs en ChatGPT ya se utilizó en una edición entregada fuera de Git; no implica que se haya validado el flujo manual de voz de Actions ni sustituye las pruebas artísticas de futuras producciones. No se requiere una API de OpenAI para dirigir la producción desde ChatGPT/Codex; Whisper por API es opcional.
