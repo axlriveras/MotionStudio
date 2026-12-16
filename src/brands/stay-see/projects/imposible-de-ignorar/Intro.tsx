@@ -24,10 +24,10 @@ export function Intro(){
  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff4df"/><stop offset="1" stopColor="#f4dfbd"/></linearGradient><pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#8e7863" opacity=".13"/></pattern></defs>
  <rect width="1080" height="1920" fill="url(#paper)"/><rect width="1080" height="1920" fill="url(#grain)"/><g opacity=".95" transform={`translate(0,${Math.sin(f*.025)*22})`}><path d="M-120 1100 Q-80 710 270 820 T660 1050 Q790 1330 360 1430 T-120 1100" fill="#ed0062"/><path d="M690 770 Q1050 610 1170 890 L1160 1390 Q860 1500 740 1250 T690 770" fill="#ff6700"/></g>
  {[0,1,2,3].map(i=><rect key={i} x={90+i*230} y="200" width="210" height="5" rx="2.5" fill={i===0?accent:'#d9d0c4'}/>)}
- <text x="90" y="275" fontSize="25" letterSpacing="5" fontWeight="700" fill={accent}>STAY SEE | 2026</text>
+ <text x="90" y="275" fontSize="25" letterSpacing="5" fontWeight="700" fill={accent} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">STAY SEE | 2026</text>
  <g opacity={first*(1-leave)} transform={`translate(0,${(1-first)*65-leave*120})`}>
- <text x="90" y="445" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="91" fill={ink}>Si nadie recuerda</text>
- <text x="90" y="570" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="130" fill={accent} stroke="white" strokeWidth="7" paintOrder="stroke" opacity={second}>tu marca...</text>
+ <text x="90" y="445" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="91" fill={ink} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">Si nadie recuerda</text>
+ <text x="90" y="570" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="130" fill={accent} opacity={second} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">tu marca...</text>
  </g>
  {[0,1,2].map(i=><Post key={i} i={i} frame={f}/>)}
  <g opacity={button*(1-leave)} transform={`translate(540,1320) scale(${(.9+button*.1)*(1-click*.06)})`}>
@@ -35,11 +35,11 @@ export function Intro(){
  </g>
  <g opacity={ease(f,73,85)*(1-leave)} transform={`translate(${820-click*190},${1450-click*110})`}><path d="M0 0 L0 64 L17 47 L32 72 L44 65 L28 41 L53 39 Z" fill="#fff" stroke={ink} strokeWidth="4"/></g>
  <g opacity={question} transform={`translate(0,${(1-question)*95})`}>
- <text x="540" y="790" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink}>¿De qué sirve</text>
- <text x="540" y="920" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink}>que todos</text>
- <text x="540" y="1065" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="150" fill={accent}>la vean?</text>
+ <text x="540" y="790" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">¿De qué sirve</text>
+ <text x="540" y="920" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">que todos</text>
+ <text x="540" y="1065" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="150" fill={accent} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">la vean?</text>
  <path d={`M285 1110 Q540 1140 ${285+510*ease(f,143,165)} 1110`} stroke={accent} strokeWidth="5" fill="none" strokeLinecap="round"/>
  </g>
- <text x="540" y="1630" textAnchor="middle" fontSize="31" fill={ink} opacity={ease(f,45,60)*(1-question)}>Visibilidad no es lo mismo que memoria.</text>
+ <text x="540" y="1630" textAnchor="middle" fontSize="31" fill={ink} opacity={ease(f,45,60)*(1-question)} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">Visibilidad no es lo mismo que memoria.</text>
  </svg></AbsoluteFill>;
 }
