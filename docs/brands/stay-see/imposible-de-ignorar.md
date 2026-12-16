@@ -1,6 +1,6 @@
 # Imposible de ignorar
 
-Reel vertical 1080x1920, 30 fps. Dirección aprobada: showreel experimental, maximalista, tipografía cinética, profundidad y cambios de perspectiva. Sin logo ni outro; el propietario añadirá su outro. Paleta provisional negra, blanca, violeta y verde ácido; no representa identidad oficial. Sin servicios de pago.
+Reel vertical 1080x1920, 30 fps. Dirección V2 aprobada: motion graphics editorial contemporáneo, fondos crema, serif y cursivas, microinteracciones, transiciones fluidas y profundidad sutil. Sin logo ni outro; el propietario añadirá su outro. Paleta provisional crema, tinta y terracota, no identidad oficial. Sin servicios de pago.
 
 ## Guion aprobado
 
@@ -22,6 +22,6 @@ Stay See.
 
 Haz que tu marca sea imposible de ignorar.
 
-## Primera escena
+## Primera escena V2
 
-ID StaySeeImposibleDeIgnorarIntro, 180 frames. 0–34 SI NADIE; 34–66 RECUERDA; 66–96 TU MARCA; 96–132 ¿DE QUÉ SIRVE QUE; 132–180 TODOS LA VEAN? Intervalos exclusivos al final. Geometría procedural propia, sin activos externos. Tiempos provisionales hasta locución real. Sin audio por ahora. Pendientes typecheck, render GL angle y revisión visual. No es el máster completo.
+ID StaySeeImposibleDeIgnorarIntro, 180 frames. Entrada tipográfica, tres publicaciones ilustradas originales, botón y cursor, salida escalonada y pregunta final con subrayado animado. SVG y React, sin dependencias nuevas. Tiempos provisionales hasta locución real. Sin audio por ahora. Pendientes typecheck y revisión visual. La V1 tridimensional queda descartada.
