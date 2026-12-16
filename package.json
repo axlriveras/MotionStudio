@@ -37,7 +37,8 @@
     "project:list": "node scripts/active-studio.mjs list",
     "project:finish": "node scripts/active-studio.mjs finish",
     "test:active-studio": "MOTIONSTUDIO_ACTIVE_RENDER=1 node --test scripts/active-studio.test.mjs",
-    "export:premiere": "node scripts/export-premiere.mjs"
+    "export:premiere": "node scripts/export-premiere.mjs",
+    "export:premiere:render": "node scripts/render-premiere.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.8.2",
