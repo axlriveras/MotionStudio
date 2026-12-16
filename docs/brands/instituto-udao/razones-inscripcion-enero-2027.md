@@ -1,6 +1,6 @@
 # Instituto UDAO — cuatro razones para inscribirte, enero 2027
 
-## Estado
+## Estado anterior (V2, histórico)
 Exportación audiovisual V2 realizada y entregada fuera de Git para revisión previa a publicación. Composición vertical 1080 × 1920, 30 fps, 1410 frames (47 s). Todo el diseño está creado mediante SVG y animación determinista dependiente del frame; sin fotografías, stock ni servicios externos.
 
 ## Escenas y locución aprobada
@@ -31,3 +31,10 @@ Exportación audiovisual V2 realizada y entregada fuera de Git para revisión pr
 
 ## Studio
 Reiniciar Studio desde main para sincronizar la rama de producción. Buscar la composición InstitutoUdao-RazonesInscripcion-Enero2027. No fusionar la producción a main.
+
+## V3 — revisión creativa del 15 de diciembre de 2026
+- Versión activa: `art-v3.ts`, `geography.ts` y `register.tsx`; `art.ts` se conserva como referencia de V2. Mismo ID, 1080 × 1920, 30 fps, 1410 frames; cortes originales. Tipografía cinética, contraste editorial carbón/papel/lima (paleta provisional), siete escenas diferenciadas y transiciones diagonales. El 4 se construye con `THREE.ExtrudeGeometry`, cámara perspectiva, iluminación direccional y proyección de caras a SVG; no usa WebGL. Los demás objetos usan composición vectorial y profundidad por capas. No se agregan logotipo, outro, música ni efectos.
+- Mapa: contorno MX-NAY de https://github.com/amcharts/amcharts4-geodata/blob/master/dist/es2015/json/mexicoHigh.json, geometría proyectada equirectangular con corrección de coseno de latitud 0.93. Licencia original incluida en `AMCHARTS-GEODATA-LICENSE.txt`; atribución en pantalla. Localidades aproximadas (no domicilios de los campus): Ixtlán del Río 21.038, -104.3697 (https://mapcarta.com/es/Municipio_de_Ixtl%C3%A1n_del_R%C3%ADo); Las Varas 21.18057, -105.1365 (https://mapcarta.com/es/20344002). No representar rutas ni distancias. Verificar RVOE y datos institucionales antes de publicación.
+- Audio: `UDao_Locucion.m4a` aprobado, 47 s, AAC estéreo 48 kHz. La producción busca únicamente esa pista, no la mezcla antigua. La pista limpia se mantiene fuera del repositorio público; si no está disponible, Studio muestra imagen sin voz. Preview local incluye los mismos paquetes AAC sin recodificación, SHA256 a6186ecac6d2a2c952a0ad53fecc896245ee72cec549630f38bbf26e20e84490. No se generó otra voz ni se consumieron créditos.
+- QA: TypeScript estricto de los cuatro módulos de producción/entrada temporal aprobado con las dependencias Remotion 4.0.549, Three 0.187.0 y React 19.3.1. Se inspeccionaron 14 fotogramas de retención/acentos, se corrigió la superposición del 4 con el titular y se revisaron 12 fotogramas del video en límites de escena. Cortes usan barrido lima intencional, no cuadros negros. Preview H.264 540 × 960, 30 fps, 1410 frames, 47 s, AAC, decodificación completa OK; sonoridad -16.7 LUFS, pico verdadero -1.9 dBFS. Rasterizado local mediante el generador SVG/Three de la composición y FFmpeg; no es máster 1080p. El intento de render Remotion con Chrome Headless Shell llegó a `prepareServer` pero falló por `uv_interface_addresses` del entorno. Falta confirmar Studio en Codespaces y render 1080p. No se modificaron dependencias del repositorio, main ni workflows.
+- Entregables privados fuera de Git: `Instituto_UDAO_V3_Preview.mp4` y `Instituto_UDAO_V3_Fotogramas.png`. Revisión creativa pendiente de aprobación del solicitante. No cerrar rama.
