@@ -7,12 +7,13 @@ const serif='Arial, Helvetica, sans-serif';
 type StickerName='camera'|'laptop'|'tablet'|'smartphone'|'lens'|'megaphone';
 const stickerDir='brands/stay-see/projects/imposible-de-ignorar/stickers';
 function Sticker({name,t,start=0,x,y,w,h,angle=0,dx=0,dy=85}:{name:StickerName;t:number;start?:number;x:number;y:number;w:number;h:number;angle?:number;dx?:number;dy?:number}){
- const p=ease(t,start,start+23);
+ const span=name==='camera'?16:name==='lens'?30:name==='megaphone'?19:26;
+ const p=ease(t,start,start+span);
  const settle=Math.sin(Math.PI*p);
  const drift=Math.sin(Math.max(0,t-start-23)*.065)*5*p;
- return <g opacity={p} transform={`translate(${x+dx*(1-p)},${y+dy*(1-p)+drift}) rotate(${angle+(1-p)*-12+settle*3}) scale(${.72+.28*p+.06*settle})`}>
+ return <g opacity={p} transform={`translate(${x+dx*(1-p)},${y+dy*(1-p)+drift}) rotate(${angle+(1-p)*(name==='lens'?65:name==='tablet'?18:-12)+settle*3}) scale(${.82+.18*p+.035*settle})`}>
  <foreignObject x={-w/2} y={-h/2} width={w} height={h} style={{overflow:'visible'}}>
- <Img src={staticFile(`${stickerDir}/${name}.png`)} style={{display:'block',width:'100%',height:'100%',objectFit:'contain',filter:'drop-shadow(0px 12px 9px rgba(21,21,21,.22))'}}/>
+ <Img src={staticFile(`${stickerDir}/${name}.png`)} style={{display:'block',width:'100%',height:'100%',objectFit:'contain',filter:'drop-shadow(0px 5px 4px rgba(21,21,21,.12))'}}/>
  </foreignObject></g>;
 }
 function Title({lines,y=390,center=false,dark=false}:{lines:string[];y?:number;center?:boolean;dark?:boolean}){
@@ -30,7 +31,7 @@ function Problem(){
  const f=useCurrentFrame(), focus=ease(f,125,155), p=ease(f,0,30);
  return <Frame index={1}><Title lines={f<125?['Publicar contenido','es fácil.']:['Lo difícil es','captar la atención.']}/>
  <g opacity={p} transform={`translate(0,${-focus*35})`}>
- <path d="M0 830 L1080 650 L1080 1350 L0 1530Z" fill={accent}/>
+ <path d="M0 830 L1080 650 L1080 1350 L0 1530Z" fill={accent}/><text x="55" y="1250" fontSize="180" fontWeight="900" letterSpacing="-10" fill={paper} opacity={focus}>MIRA.</text>
  {Array.from({length:5},(_,i)=>{const y=760+i*165-((f*9)%165);return <g key={i} opacity={(1-focus)*.8} transform={`translate(65,${y}) rotate(-12)`}><rect width="245" height="130" rx="12" fill={i%2?paper:green}/><circle cx="65" cy="65" r="35" fill={ink}/><path d="M115 45h100 M115 70h75" stroke={ink} strokeWidth="9"/></g>})}
  <Sticker name="smartphone" t={f} x={625-85*focus} y={1070} w={690+80*focus} h={900+100*focus} angle={-13+19*focus} dx={360} dy={180}/>
  <g opacity={focus} transform="rotate(-5 540 1480)"><rect x="115" y="1415" width="850" height="125" fill={ink}/><text x="540" y="1495" textAnchor="middle" fontSize="48" fontWeight="900" fill={paper}>Que alguien te recuerde.</text></g></g></Frame>;
@@ -48,17 +49,20 @@ function Services(){
  <g opacity={p}>
  {phase===0?<><path d="M0 950 L1080 650 L1080 1330 L0 1510Z" fill={paper}/>
  <g transform="rotate(-9 280 880)">{['Analizar','Planear','Conectar'].map((s,i)=><g key={s} opacity={ease(t,12+i*9,28+i*9)}><rect x="75" y={710+i*100} width="340" height="78" fill={i===1?ink:accent}/><text x="100" y={765+i*100} fontSize="44" fontWeight="900" fill="white">{s}</text></g>)}</g>
+ <text x="105" y="1300" fontSize="155" fontWeight="900" letterSpacing="-8" fill={ink} opacity={ease(t,5,24)}>PLAN.</text>
  <Sticker name="laptop" t={t} x={665} y={1160} w={850} h={650} angle={-12} dx={450} dy={140}/></>:phase===1?<><path d="M0 740 Q500 560 1080 890 L1080 1450 Q400 1550 0 1280Z" fill={green}/>
  <path d="M110 1150 Q90 680 490 810 T920 740" fill="none" stroke={paper} strokeWidth="24" strokeLinecap="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(t,5,45)}/>
  {[accent,paper,ink].map((color,i)=><circle key={color} cx={180+i*110} cy={840} r={48*ease(t,i*6,i*6+20)} fill={color}/>)}
+ <text x="95" y="1040" fontSize="185" fontWeight="900" letterSpacing="-10" fill={ink} opacity={ease(t,5,22)}>IDEAS</text>
  <Sticker name="tablet" t={t} x={635} y={1140} w={800} h={720} angle={14} dx={-320} dy={220}/>
  <g transform="rotate(-8 250 1350)"><rect x="70" y="1290" width="390" height="115" fill={accent}/><text x="265" y="1370" textAnchor="middle" fontSize="76" fontWeight="900" fill="white">Crear.</text></g></>:<>
  <circle cx="600" cy="1090" r={430*p} fill={accent}/><circle cx="600" cy="1090" r={355*p} fill="none" stroke={paper} strokeWidth="4"/>
+ <text x="540" y="910" textAnchor="middle" fontSize="170" fontWeight="900" letterSpacing="-9" fill={paper} opacity={ease(t,0,15)}>ACCIÓN</text>
  <Sticker name="camera" t={t} x={375} y={1060} w={690} h={670} angle={-9} dx={-420} dy={60}/>
  <Sticker name="lens" t={t} start={10} x={830} y={1290} w={480} h={440} angle={22-38*ease(t,12,70)} dx={320} dy={250}/>
  <path d="M90 780h100 M90 780v100 M990 1370h-100 M990 1370v-100" stroke={paper} strokeWidth="7" fill="none"/>
  </>}
- </g><rect x="65" y="1510" width="950" height="100" fill={ink}/><text x="540" y="1580" textAnchor="middle" fontSize={phase===2?65:90} fontWeight="900" fill={paper}>{labels[phase]}</text>
+ </g><g transform={`translate(0,${(1-ease(t,15,32))*45})`} opacity={ease(t,15,32)}><text x="90" y="1570" fontSize={phase===2?65:105} fontWeight="900" letterSpacing="-3" fill={paper}>{labels[phase]}</text><path d={`M90 1600 H${90+850*ease(t,20,45)}`} stroke={phase===1?green:accent} strokeWidth="10"/></g>
  {phase===2&&t>78?<circle cx="830" cy="1290" r={1500*ease(t,78,89)} fill={accent}/>:null}</Frame>;
 }
 function Difference(){
@@ -72,7 +76,7 @@ function Remember(){
  const labels=['Destacar.','Conectar.','Ser recordado.'];
  return <Frame index={5}><text x="540" y="405" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="54" fill={ink}>No seas una publicación más.</text>
  <g opacity={p} transform={`translate(540,1000) scale(${.8+p*.2})`}>
- {phase===0?Array.from({length:9},(_,i)=><rect key={i} x={(i%3-1)*210-85} y={(Math.floor(i/3)-1)*210-85} width="170" height="170" rx="18" fill={i===4?accent:'#e7d6bc'} transform={i===4?`rotate(${-12*p}) scale(1.25)`:undefined}/>):phase===1?<><circle cx="0" cy="0" r="420" fill={paper}/>{[0,1,2].map(i=><path key={i} d={`M${110+i*95} -${120+i*85} Q${230+i*100} 0 ${110+i*95} ${120+i*85}`} fill="none" stroke={ink} strokeWidth="12" opacity={ease(t,15+i*8,30+i*8)}/>)}<Sticker name="megaphone" t={t} start={0} x={-100} y={25} w={790} h={740} angle={-16} dx={-420} dy={160}/></>:<>{[0,1,2].map(i=><circle key={i} r={100+i*85+p*25+8*Math.sin(t*.09-i*.5)} fill="none" stroke={accent} strokeWidth={7-i*2} opacity={1-i*.25}/>)}<circle r="65" fill={accent}/></>}
+ {phase===0?Array.from({length:9},(_,i)=><rect key={i} x={(i%3-1)*210-85} y={(Math.floor(i/3)-1)*210-85} width="170" height="170" rx="18" fill={i===4?accent:'#e7d6bc'} transform={i===4?`rotate(${-12*p}) scale(1.25)`:undefined}/>):phase===1?<><circle cx="0" cy="0" r="420" fill={paper}/><text x="-400" y="-220" fontSize="140" fontWeight="900" letterSpacing="-6" fill={ink} opacity={ease(t,0,20)}>HAZTE</text><text x="-400" y="-100" fontSize="140" fontWeight="900" letterSpacing="-6" fill={ink} opacity={ease(t,8,28)}>OÍR.</text>{[0,1,2].map(i=><path key={i} d={`M${110+i*95} -${120+i*85} Q${230+i*100} 0 ${110+i*95} ${120+i*85}`} fill="none" stroke={ink} strokeWidth="12" opacity={ease(t,15+i*8,30+i*8)}/>)}<Sticker name="megaphone" t={t} start={0} x={-100} y={25} w={790} h={740} angle={-16} dx={-420} dy={160}/></>:<>{[0,1,2].map(i=><circle key={i} r={100+i*85+p*25+8*Math.sin(t*.09-i*.5)} fill="none" stroke={accent} strokeWidth={7-i*2} opacity={1-i*.25}/>)}<circle r="65" fill={accent}/></>}
  </g><text x="540" y="1510" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize={phase===2?105:145} fill={ink} opacity={p}>{labels[phase]}</text></Frame>;
 }
 function Closing(){
