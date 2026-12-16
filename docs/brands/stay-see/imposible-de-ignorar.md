@@ -56,3 +56,24 @@ Se incorporan los seis recortes PNG originales del ZIP autorizado `stay-see-stic
 ## V6 — collage editorial
 
 Rediseño autorizado de Problem, Services y fase Conectar de Remember: objetos fotográficos a gran escala, eliminación del teléfono duplicado y ventanas genéricas, diagonales, trazos y ondas, lente con transición circular. Se reutilizan los seis PNG existentes. Intro, Closing, Solution, Difference, registro y duración permanecen intactos. Código: 394e4026dbab6aae7a86096e4214ae129160505f. Pendientes typecheck y revisión visual de esta versión; las verificaciones V5 no se extrapolan a V6.
+
+
+## Versión activa con locución
+
+La composición completa StaySeeImposibleDeIgnorar dura 1530 fotogramas a 30 fps. Conserva el montaje pop art sin stickers de 3773aa4 y ajusta los momentos de entrada de los gráficos a la voz. La muestra independiente de la intro sigue en silencio.
+
+ElevenLabs v4, Esteban (Impact & Persuasion), español mexicano, segunda toma de 41.44 s. Se editaron las pausas y el tempo por frase en 16 fragmentos. El recurso local public/brands/stay-see/projects/imposible-de-ignorar/locucion.mp3 se reproduce desde el primer fotograma. Sin llamadas externas durante la reproducción o el render, sin música ni efectos. No se incorpora el outro.
+
+### Texto grabado
+
+Si nadie recuerda tu marca… ¿de qué sirve que todos la vean?
+
+Hoy, publicar contenido es fácil. Lo difícil es conseguir que alguien deje de deslizar, te preste atención y te recuerde.
+
+Ahí es donde entramos nosotros. En Stay See combinamos estrategia, creatividad y producción audiovisual para transformar la manera en que las marcas conectan con las personas.
+
+No creamos contenido por llenar espacios. Creamos contenido con intención, identidad y propósito.
+
+Porque tu negocio no necesita ser una publicación más entre miles. Necesita destacar. Conectar. Ser recordado.
+
+Stay See. Haz que tu marca sea imposible de ignorar.
