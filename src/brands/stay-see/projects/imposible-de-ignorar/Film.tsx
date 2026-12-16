@@ -1,0 +1,65 @@
+import React from 'react';
+import {AbsoluteFill, Sequence, useCurrentFrame, interpolate, Easing} from 'remotion';
+import {Intro} from './Intro';
+const ink='#28241f', accent='#bd563e', paper='#faf6ee', green='#79836b';
+const ease=(f:number,a:number,b:number)=>interpolate(f,[a,b],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(.22,1,.36,1)});
+const serif='Georgia, Times New Roman, serif';
+function Title({lines,y=390,center=false}:{lines:string[];y?:number;center?:boolean}){
+ const f=useCurrentFrame();
+ return <g>{lines.map((line,i)=>{const p=ease(f,i*9,i*9+23);return <text key={i} x={center?540:90} y={y+i*116+(1-p)*45} textAnchor={center?'middle':'start'} fontFamily={serif} fontSize={line.length>19?77:96} fontStyle={i===lines.length-1?'italic':'normal'} fill={i===lines.length-1?accent:ink} opacity={p}>{line}</text>})}</g>;
+}
+function Frame({index,children}:{index:number;children:React.ReactNode}){
+ return <AbsoluteFill style={{background:paper}}><svg viewBox="0 0 1080 1920" width="100%" height="100%" fontFamily="Arial, sans-serif">
+ <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#faf7ef"/><stop offset="1" stopColor="#f1e0d5"/></linearGradient><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#8e7863" opacity=".13"/></pattern></defs>
+ <rect width="1080" height="1920" fill="url(#bg)"/><rect width="1080" height="1920" fill="url(#dots)"/>
+ {Array.from({length:7},(_,i)=><rect key={i} x={90+i*130} y="200" width="120" height="5" rx="2.5" fill={i<=index?accent:'#d9d0c4'}/>)}
+ {children}</svg></AbsoluteFill>;
+}
+function Problem(){
+ const f=useCurrentFrame(), stop=ease(f,85,110), focus=ease(f,135,160);
+ return <Frame index={1}><Title lines={f<125?['Publicar contenido','es fácil.']:['Lo difícil es','captar la atención.']}/>
+ <g transform={`translate(540,1050) scale(${.88+focus*.13})`}>
+ <rect x="-240" y="-365" width="480" height="730" rx="54" fill="#ded1c4"/><rect x="-228" y="-353" width="456" height="706" rx="45" fill="#fffdf8" stroke={ink} strokeWidth="3"/>
+ <svg x="-200" y="-300" width="400" height="590" viewBox="0 0 400 590" overflow="hidden">
+ {Array.from({length:8},(_,i)=>{const y=i*260-((Math.min(f,110)*9)*(1-stop)+990*stop)%1560;return <g key={i} transform={`translate(0,${y})`}><rect width="400" height="240" rx="18" fill={['#e5b6a2','#c9cbb5','#e9ddc6'][i%3]}/><circle cx="200" cy="105" r="65" fill={i%2?green:accent}/><rect x="22" y="190" width="220" height="9" rx="4" fill="#fff"/><rect x="22" y="210" width="130" height="7" rx="3" fill="#fff"/></g>})}
+ </svg><rect x="-55" y="-337" width="110" height="12" rx="6" fill={ink}/>
+ <rect x="-110" y="325" width="220" height="8" rx="4" fill={ink}/></g>
+ <g opacity={focus}><rect x="275" y="1490" width="530" height="88" rx="44" fill={ink}/><text x="540" y="1546" textAnchor="middle" fontSize="34" fill="white">Que alguien te recuerde.</text></g></Frame>;
+}
+function Solution(){
+ const f=useCurrentFrame(), p=ease(f,15,65);
+ return <Frame index={2}><Title lines={['Ahí es donde','entramos nosotros.']} center/>
+ {['Estrategia','Creatividad','Producción'].map((s,i)=>{const q=ease(f,10+i*9,65+i*9);return <g key={s} transform={`translate(${540+(i-1)*300*(1-p)},${820+i*155*q}) rotate(${(i-1)*22*(1-p)})`} opacity={q}><rect x="-325" y="-60" width="650" height="120" rx="60" fill={i===1?accent:'#fffdf8'} stroke={i===1?accent:'#d8cec1'} strokeWidth="2"/><text textAnchor="middle" y="16" fontFamily={serif} fontSize="57" fill={i===1?'white':ink}>{s}</text></g>})}
+ <path d="M540 1260 L540 1450" stroke={accent} strokeWidth="4" strokeDasharray="8 12" opacity={p}/><circle cx="540" cy="1450" r={12+10*p} fill={accent}/></Frame>;
+}
+function Services(){
+ const f=useCurrentFrame(), phase=Math.min(2,Math.floor(f/90)), t=f-phase*90,p=ease(t,0,20);
+ const labels=['Estrategia','Creatividad','Producción audiovisual'];
+ return <Frame index={3}><Title lines={['Ideas que','conectan.']}/>
+ <g opacity={p} transform={`translate(0,${(1-p)*70})`}>
+ <rect x="100" y="690" width="880" height="700" rx="28" fill="#fffdf8" stroke="#ded4c7" strokeWidth="2"/>
+ <rect x="100" y="690" width="880" height="75" rx="28" fill="#e9dfd2"/>{[0,1,2].map(i=><circle key={i} cx={140+i*29} cy="727" r="8" fill={i===0?accent:'#b6ac9f'}/>)}
+ <text x="540" y="740" textAnchor="middle" fontSize="26" fill={ink}>{labels[phase]}</text>
+ {phase===0?<g>{[0,1,2,3].map(i=><g key={i}><rect x="165" y={820+i*120} width="750" height="90" rx="12" fill="#f1ece3"/><circle cx="210" cy={865+i*120} r="20" fill={green}/><path d={`M200 ${865+i*120} l8 9 l15 -19`} stroke="white" strokeWidth="4" fill="none"/><rect x="260" y={850+i*120} width={480*ease(t,i*8,i*8+25)} height="12" rx="6" fill={accent}/></g>)}</g>:phase===1?<g><rect x="165" y="810" width="750" height="510" rx="10" fill="#e5b6a2"/><circle cx={540+Math.sin(t*.04)*75} cy="1040" r="165" fill={accent}/><text x="540" y="1070" textAnchor="middle" fontFamily={serif} fontSize="95" fontStyle="italic" fill="white">Crear.</text><rect x="290" y="870" width="500" height="350" fill="none" stroke="white" strokeDasharray="10 8" strokeWidth="3"/></g>:<g><rect x="165" y="810" width="750" height="300" rx="12" fill={ink}/><circle cx="540" cy="960" r="70" fill="#fffdf8"/><path d="M520 925 L520 995 L575 960 Z" fill={accent}/>{[0,1,2].map(i=><rect key={i} x={165+i*45} y={1150+i*55} width={620-i*100} height="40" rx="7" fill={[accent,green,'#d9c3aa'][i]}/>)}<line x1={180+700*ease(t,0,85)} x2={180+700*ease(t,0,85)} y1="1130" y2="1320" stroke={ink} strokeWidth="4"/></g>}
+ </g><text x="540" y="1510" textAnchor="middle" fontSize="38" fill={ink}>{labels[phase]}</text></Frame>;
+}
+function Difference(){
+ const f=useCurrentFrame(), p=ease(f,65,105);
+ return <Frame index={4}><Title lines={['No es llenar','espacios.']}/>
+ <g transform={`translate(0,${-p*100})`} opacity={1-p}>{Array.from({length:9},(_,i)=><rect key={i} x={135+i%3*275} y={720+Math.floor(i/3)*185} width="245" height="155" rx="12" fill="#ded7cc"/>)}<path d="M160 740 L920 1250 M920 740 L160 1250" stroke={accent} strokeWidth="12" strokeLinecap="round" opacity={ease(f,30,55)}/></g>
+ <g opacity={p} transform={`translate(0,${(1-p)*90})`}>{['Intención','Identidad','Propósito'].map((s,i)=><g key={s}><circle cx="150" cy={800+i*200} r="32" fill={accent}/><path d={`M134 ${800+i*200} l12 12 l23 -27`} stroke="white" strokeWidth="5" fill="none"/><text x="215" y={825+i*200} fontFamily={serif} fontSize="94" fill={ink}>{s}</text><line x1="215" x2="900" y1={865+i*200} y2={865+i*200} stroke="#d8cec1" strokeWidth="2"/></g>)}</g></Frame>;
+}
+function Remember(){
+ const f=useCurrentFrame(), phase=Math.min(2,Math.floor(f/70)),t=f-phase*70,p=ease(t,0,20);
+ const labels=['Destacar.','Conectar.','Ser recordado.'];
+ return <Frame index={5}><text x="540" y="405" textAnchor="middle" fontFamily={serif} fontSize="65" fill={ink}>No seas una publicación más.</text>
+ <g opacity={p} transform={`translate(540,1000) scale(${.8+p*.2})`}>
+ {phase===0?Array.from({length:9},(_,i)=><rect key={i} x={(i%3-1)*210-85} y={(Math.floor(i/3)-1)*210-85} width="170" height="170" rx="18" fill={i===4?accent:'#ded7cc'} transform={i===4?`rotate(${-12*p}) scale(1.25)`:undefined}/>):phase===1?<><circle cx={-230+120*p} cy="0" r="180" fill={accent} opacity=".85"/><circle cx={230-120*p} cy="0" r="180" fill={green} opacity=".85"/></>:<>{[0,1,2].map(i=><circle key={i} r={100+i*85+p*25} fill="none" stroke={accent} strokeWidth={7-i*2} opacity={1-i*.25}/>)}<circle r="65" fill={accent}/></>}
+ </g><text x="540" y="1510" textAnchor="middle" fontFamily={serif} fontStyle="italic" fontSize={phase===2?105:145} fill={accent} opacity={p}>{labels[phase]}</text></Frame>;
+}
+function Closing(){
+ const f=useCurrentFrame(), p=ease(f,0,25), q=ease(f,40,70);
+ return <Frame index={6}><g opacity={p}><text x="540" y="660" textAnchor="middle" fontFamily={serif} fontSize="104" fill={ink}>Haz que tu marca</text><text x="540" y="800" textAnchor="middle" fontFamily={serif} fontSize="104" fill={ink}>sea</text><text x="540" y="980" textAnchor="middle" fontFamily={serif} fontSize="150" fontStyle="italic" fill={accent} opacity={q}>imposible</text><text x="540" y="1120" textAnchor="middle" fontFamily={serif} fontSize="125" fill={ink} opacity={q}>de ignorar.</text><path d={`M200 1020 Q540 1050 ${200+680*ease(f,70,105)} 1020`} fill="none" stroke={accent} strokeWidth="5" strokeLinecap="round"/></g></Frame>;
+}
+export const duration=1530;
+export function Film(){return <AbsoluteFill>{[{C:Intro,d:180},{C:Problem,d:240},{C:Solution,d:120},{C:Services,d:270},{C:Difference,d:270},{C:Remember,d:270},{C:Closing,d:180}].map(({C,d},i,a)=><Sequence key={i} from={a.slice(0,i).reduce((s,v)=>s+v.d,0)} durationInFrames={d}><C/></Sequence>)}</AbsoluteFill>;}
