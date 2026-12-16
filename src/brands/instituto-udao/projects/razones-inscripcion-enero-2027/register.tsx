@@ -1,19 +1,17 @@
 import React from 'react';
 import {AbsoluteFill, Composition, getStaticFiles, useCurrentFrame} from 'remotion';
 import {Audio} from '@remotion/media';
-import {DURATION, FPS, HEIGHT, WIDTH, renderFrame} from './art';
+import {DURATION,FPS,HEIGHT,WIDTH,renderFrameV3} from './art-v3';
 
-const MIX_PATH = 'brands/instituto-udao/projects/razones-inscripcion-enero-2027/mezcla.m4a';
-
-const UdaoAdmissions: React.FC = () => {
-  const frame = useCurrentFrame();
-  const mix = getStaticFiles().find((file) => file.name === MIX_PATH);
-  return <AbsoluteFill style={{backgroundColor:'#11151C'}}>
-    <AbsoluteFill dangerouslySetInnerHTML={{__html:renderFrame(frame)}} />
-    {mix ? <Audio src={mix.src} /> : null}
-  </AbsoluteFill>;
+const VOICE_PATH='brands/instituto-udao/projects/razones-inscripcion-enero-2027/UDao_Locucion.m4a';
+const UdaoAdmissionsV3:React.FC=()=>{
+ const frame=useCurrentFrame();
+ const voice=getStaticFiles().find(file=>file.name===VOICE_PATH);
+ return <AbsoluteFill style={{backgroundColor:'#0C1818'}}>
+  <AbsoluteFill dangerouslySetInnerHTML={{__html:renderFrameV3(frame)}}/>
+  {voice?<Audio src={voice.src}/>:null}
+ </AbsoluteFill>;
 };
-
-export default function Register() {
-  return <Composition id="InstitutoUdao-RazonesInscripcion-Enero2027" component={UdaoAdmissions} durationInFrames={DURATION} fps={FPS} width={WIDTH} height={HEIGHT} />;
+export default function Register(){
+ return <Composition id="InstitutoUdao-RazonesInscripcion-Enero2027" component={UdaoAdmissionsV3} durationInFrames={DURATION} fps={FPS} width={WIDTH} height={HEIGHT}/>;
 }
