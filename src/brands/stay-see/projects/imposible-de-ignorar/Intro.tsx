@@ -1,45 +1,42 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
-
-const ink='#151515', accent='#ed0062', paper='#f8edda';
+const ink='#151515', pink='#ed0062', paper='#f8edda', orange='#ff6700';
 const ease=(f:number,a:number,b:number)=>interpolate(f,[a,b],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp',easing:Easing.bezier(.22,1,.36,1)});
-const serif='Arial, Helvetica, sans-serif';
-function Post({i,frame}:{i:number;frame:number}){
- const p=ease(frame,28+i*6,53+i*6), out=ease(frame,101+i*4,128+i*4);
- const colors=['#ff6700','#151515','#ed0062'];
- return <g transform={`translate(${190+i*245},${760+(1-p)*230-out*500+Math.abs(i-1)*45}) rotate(${(i-1)*9*p},130,190)`} opacity={p*(1-out)}>
- <rect x="0" y="12" width="260" height="380" rx="24" fill="#42352a" opacity=".08"/>
- <rect width="260" height="380" rx="24" fill="#fffdf8" stroke="white" strokeWidth="14"/>
- <rect x="20" y="20" width="220" height="235" rx="12" fill={colors[i]}/>
- {i===0?<><circle cx="130" cy="130" r="78" fill="#ed0062"/><path d="M45 200 Q130 45 215 200" fill="none" stroke="#f6d9c7" strokeWidth="4"/></>:i===1?<><text x="130" y="120" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="46" fill="#ffffff">Make</text><text x="130" y="170" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="45" fill="#ffffff">it matter.</text></>:<><ellipse cx="130" cy="130" rx="75" ry="92" fill="#ff6700"/><ellipse cx="130" cy="130" rx="44" ry="61" fill="#ed0062"/></>}
- <rect x="22" y="277" width="140" height="10" rx="5" fill="#aaa297"/><rect x="22" y="299" width="207" height="8" rx="4" fill="#e2dcd2"/>
- <path d="M26 342 C10 326 35 316 42 332 C49 316 74 326 58 342 L42 356 Z" fill="none" stroke="#8b8175" strokeWidth="3"/>
- <circle cx="88" cy="340" r="12" fill="none" stroke="#8b8175" strokeWidth="3"/>
- </g>;
-}
 export function Intro(){
- const f=useCurrentFrame(), first=ease(f,0,22), second=ease(f,15,39), question=ease(f,116,143), leave=ease(f,105,125), button=ease(f,65,85), click=ease(f,88,96);
- return <AbsoluteFill style={{background:paper,fontFamily:'Arial, sans-serif',color:ink}}>
- <svg viewBox="0 0 1080 1920" width="100%" height="100%">
- <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff4df"/><stop offset="1" stopColor="#f4dfbd"/></linearGradient><filter id="grainNoise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="27" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
- <rect width="1080" height="1920" fill="url(#paper)"/><rect width="1080" height="1920" fill="#ffffff" filter="url(#grainNoise)" opacity=".055"/><g opacity=".95" transform={`translate(0,${Math.sin(f*.025)*22})`}><path d="M-120 1100 Q-80 710 270 820 T660 1050 Q790 1330 360 1430 T-120 1100" fill="#ed0062"/><path d="M690 770 Q1050 610 1170 890 L1160 1390 Q860 1500 740 1250 T690 770" fill="#ff6700"/></g>
- 
- 
- <g opacity={first*(1-leave)} transform={`translate(0,${(1-first)*65-leave*120})`}>
- <text x="90" y="445" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="91" fill={ink}>Si nadie recuerda</text>
- <text x="90" y="570" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="130" fill="#a90043" opacity={second}>tu marca...</text>
+ const f=useCurrentFrame(), a=ease(f,0,20), b=ease(f,12,35), c=ease(f,28,55), wipe=ease(f,96,116), q=ease(f,110,132), end=ease(f,130,152);
+ return <AbsoluteFill style={{background:paper,fontFamily:'Arial, Helvetica, sans-serif'}}>
+ <svg viewBox="0 0 1080 1920" width="100%" height="100%" fontWeight="900">
+ <defs>
+ <pattern id="introDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="3.2" fill={ink}/></pattern>
+ <pattern id="introLightDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="3" fill={paper}/></pattern>
+ <clipPath id="introCircle"><circle cx="760" cy="1040" r="440"/></clipPath>
+ </defs>
+ <rect width="1080" height="1920" fill={paper}/>
+ <g opacity={a} transform={`translate(0,${(1-a)*65})`}>
+ <text x="100" y="410" fontSize="100" letterSpacing="-5" fill={ink}>Si nadie</text>
+ <text x="100" y="550" fontSize="144" letterSpacing="-7" fill={ink} opacity={b}>recuerda</text>
  </g>
- {[0,1,2].map(i=><Post key={i} i={i} frame={f}/>)}
- <g opacity={button*(1-leave)} transform={`translate(540,1320) scale(${(.9+button*.1)*(1-click*.06)})`}>
- <rect x="-210" y="-48" width="420" height="96" rx="48" fill={ink}/><text textAnchor="middle" y="13" fontSize="35" fill="white">¿Te recuerdan?</text>
+ <g opacity={c} transform={`translate(${(1-c)*240},0)`}>
+ <circle cx="760" cy="1040" r="440" fill={orange}/>
+ <g clipPath="url(#introCircle)"><rect x="540" y="620" width="540" height="860" fill="url(#introDots)" opacity=".22"/></g>
+ <g transform="rotate(-8 500 1020)">
+ <rect x="55" y="815" width="925" height="345" fill={ink} transform="translate(13 15)"/>
+ <rect x="55" y="815" width="925" height="345" fill={pink}/>
+ <text x="100" y="955" fontSize="132" letterSpacing="-6" fill={paper}>TU</text>
+ <text x="100" y="1100" fontSize="176" letterSpacing="-9" fill={paper}>MARCA.</text>
  </g>
- <g opacity={ease(f,73,85)*(1-leave)} transform={`translate(${820-click*190},${1450-click*110})`}><path d="M0 0 L0 64 L17 47 L32 72 L44 65 L28 41 L53 39 Z" fill="#fff" stroke={ink} strokeWidth="4"/></g>
- <g opacity={question} transform={`translate(0,${(1-question)*95})`}><rect x="65" y="650" width="950" height="540" rx="42" fill="#fffaf0"/>
- <text x="540" y="790" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink}>¿De qué sirve</text>
- <text x="540" y="920" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink}>que todos</text>
- <text x="540" y="1065" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="150" fill="#a90043">la vean?</text>
- <path d={`M285 1110 Q${285+255*ease(f,143,165)} ${1110+30*ease(f,143,165)} ${285+510*ease(f,143,165)} 1110`} stroke={accent} strokeWidth="5" fill="none" strokeLinecap="round"/>
+ <path d="M100 1340 H350 M100 1360 H270" stroke={ink} strokeWidth="7"/>
  </g>
- <text x="540" y="1630" textAnchor="middle" fontSize="31" fill={ink} opacity={ease(f,45,60)*(1-question)}>Visibilidad no es lo mismo que memoria.</text>
+ <g transform={`translate(0,${1920*(1-wipe)})`}><rect width="1080" height="1920" fill={ink}/><path d="M760 0 H1080 V1920 H980Z" fill="url(#introLightDots)" opacity=".35"/></g>
+ <g opacity={q} transform={`translate(0,${(1-q)*70})`}>
+ <text x="100" y="570" fontSize="94" letterSpacing="-4" fill={paper}>¿De qué sirve</text>
+ <text x="100" y="700" fontSize="112" letterSpacing="-5" fill={paper}>que todos</text>
+ <g transform={`translate(${(1-end)*-200},0) rotate(-5 500 1050)`} opacity={end}>
+ <rect x="75" y="860" width="850" height="340" fill={orange}/>
+ <text x="110" y="1000" fontSize="150" letterSpacing="-7" fill={ink}>LA</text>
+ <text x="110" y="1150" fontSize="174" letterSpacing="-8" fill={ink}>VEAN?</text>
+ </g>
+ <path d="M110 1320 H880" stroke={pink} strokeWidth="14" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(f,145,165)}/>
+ </g>
  </svg></AbsoluteFill>;
 }
