@@ -25,3 +25,7 @@ Haz que tu marca sea imposible de ignorar.
 ## Primera escena V2
 
 ID StaySeeImposibleDeIgnorarIntro, 180 frames. Entrada tipográfica, tres publicaciones ilustradas originales, botón y cursor, salida escalonada y pregunta final con subrayado animado. SVG y React, sin dependencias nuevas. Tiempos provisionales hasta locución real. Sin audio por ahora. Pendientes typecheck y revisión visual. La V1 tridimensional queda descartada.
+
+## Montaje visual V2
+
+Introducción aprobada por el propietario, blob 52b8cb83a69116e6dffd1492b8965c1448a5f9ba conservado. Composición StaySeeImposibleDeIgnorar, 1530 frames (51 s), sin audio. Intervalos: intro 0–180; problema 180–420; solución 420–540; servicios 540–810; diferencia 810–1080; destacar/conectar/recordar 1080–1350; cierre 1350–1530. Interfaces y geometrías ilustrativas originales, no portafolio real. Cortes entre escenas, animaciones internas deterministas. Duraciones provisionales hasta locución; pendiente revisión de ritmo, tipografía, transiciones, typecheck y render. Sin logo ni outro.
