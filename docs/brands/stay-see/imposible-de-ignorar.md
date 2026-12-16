@@ -46,3 +46,9 @@ Se incorporan los seis recortes PNG originales del ZIP autorizado `stay-see-stic
 | laptop.png | 233957 | `40533de27f58a461ca53e6906ee2388c1bdc854d7a70bdd2c9365a5feefc78f8` |
 | megaphone.png | 278153 | `9f936563bcfc7b48d22d7facdf255e39d7e116b936ee939adc05e15f9cf8e159` |
 | smartphone.png | 191886 | `9d87da89d6dc12325f31d5fc974dd2779421811144b75a16a481c437d0d03b32` |
+
+### Validación de la integración
+
+- PNG originales verificados con Pillow; dimensiones: cámara 473×453, laptop 519×397, tablet 457×409, smartphone 357×464, lente 468×391 y megáfono 472×454. Los seis SHA Git coinciden con los bytes del ZIP.
+- TypeScript 5.9.3, React 19.3.1 y Remotion 4.0.549: `tsc --noEmit` exitoso sobre una copia aislada de la composición real y su registro. Enumeración de la composición confirmada: 1530 frames, 1080×1920, 30 fps.
+- Render local de fotogramas reales a escala 0.5: 308, 345, 565, 590, 655, 680, 745, 775, 1195 y 1220. Se revisaron las entradas y poses de los objetos, sus contornos y el contraste de los títulos. Sin render máster; revisión continua y pruebas generales del motor (`doctor`, `npm test`) pendientes por falta de checkout completo.
