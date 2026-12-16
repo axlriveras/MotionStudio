@@ -38,7 +38,7 @@ export function Intro(){
  <text x="540" y="790" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink}>¿De qué sirve</text>
  <text x="540" y="920" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="112" fill={ink}>que todos</text>
  <text x="540" y="1065" textAnchor="middle" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="150" fill="#a90043">la vean?</text>
- <path d={`M285 1110 Q540 1140 ${285+510*ease(f,143,165)} 1110`} stroke={accent} strokeWidth="5" fill="none" strokeLinecap="round"/>
+ <path d={`M285 1110 Q${285+255*ease(f,143,165)} ${1110+30*ease(f,143,165)} ${285+510*ease(f,143,165)} 1110`} stroke={accent} strokeWidth="5" fill="none" strokeLinecap="round"/>
  </g>
  <text x="540" y="1630" textAnchor="middle" fontSize="31" fill={ink} opacity={ease(f,45,60)*(1-question)}>Visibilidad no es lo mismo que memoria.</text>
  </svg></AbsoluteFill>;
