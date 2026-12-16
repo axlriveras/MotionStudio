@@ -12,8 +12,8 @@ function Frame({index,children}:{index:number;children:React.ReactNode}){
  const f=useCurrentFrame(); const dark=index===3||index===6; const bg=dark?ink:index===2?accent:index===5?green:paper; return <AbsoluteFill style={{background:bg}}><svg viewBox="0 0 1080 1920" width="100%" height="100%" fontFamily="Arial, sans-serif">
  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff4df"/><stop offset="1" stopColor="#f4dfbd"/></linearGradient><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#8e7863" opacity=".13"/></pattern></defs>
  <rect width="1080" height="1920" fill={index===1||index===4?"url(#bg)":bg}/><rect width="1080" height="1920" fill="url(#dots)"/><g opacity={dark?.32:index===2||index===5?.45:.95} transform={`translate(${index%2?35:-35},${Math.sin(f*.025)*22}) rotate(${index%2?8:-8},540,1050)`}><path d="M-120 1100 Q-80 710 270 820 T660 1050 Q790 1330 360 1430 T-120 1100" fill="#ed0062"/><path d="M690 770 Q1050 610 1170 890 L1160 1390 Q860 1500 740 1250 T690 770" fill="#ff6700"/></g>
- {Array.from({length:7},(_,i)=><rect key={i} x={90+i*130} y="200" width="120" height="5" rx="2.5" fill={i<=index?accent:'#d9d0c4'}/>)}
- <text x="90" y="275" fontSize="26" fontWeight="700" letterSpacing="5" fill={ink} stroke="#fffaf0" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke fill">STAY SEE | 2026</text><text x="990" y="275" textAnchor="end" fontSize="26" fill={ink} stroke="#fffaf0" strokeWidth={3} strokeLinejoin="round" paintOrder="stroke fill">{String(index+1).padStart(2,"0")}—07</text>{children}</svg></AbsoluteFill>;
+ 
+ {children}</svg></AbsoluteFill>;
 }
 function Problem(){
  const f=useCurrentFrame(), focus=ease(f,135,160);
