@@ -21,8 +21,8 @@ export function Intro(){
  const f=useCurrentFrame(), first=ease(f,0,22), second=ease(f,15,39), question=ease(f,116,143), leave=ease(f,105,125), button=ease(f,65,85), click=ease(f,88,96);
  return <AbsoluteFill style={{background:paper,fontFamily:'Arial, sans-serif',color:ink}}>
  <svg viewBox="0 0 1080 1920" width="100%" height="100%">
- <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff4df"/><stop offset="1" stopColor="#f4dfbd"/></linearGradient><pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#8e7863" opacity=".13"/></pattern></defs>
- <rect width="1080" height="1920" fill="url(#paper)"/><rect width="1080" height="1920" fill="url(#grain)"/><g opacity=".95" transform={`translate(0,${Math.sin(f*.025)*22})`}><path d="M-120 1100 Q-80 710 270 820 T660 1050 Q790 1330 360 1430 T-120 1100" fill="#ed0062"/><path d="M690 770 Q1050 610 1170 890 L1160 1390 Q860 1500 740 1250 T690 770" fill="#ff6700"/></g>
+ <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff4df"/><stop offset="1" stopColor="#f4dfbd"/></linearGradient><filter id="grainNoise" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" seed="27" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter></defs>
+ <rect width="1080" height="1920" fill="url(#paper)"/><rect width="1080" height="1920" fill="#ffffff" filter="url(#grainNoise)" opacity=".055"/><g opacity=".95" transform={`translate(0,${Math.sin(f*.025)*22})`}><path d="M-120 1100 Q-80 710 270 820 T660 1050 Q790 1330 360 1430 T-120 1100" fill="#ed0062"/><path d="M690 770 Q1050 610 1170 890 L1160 1390 Q860 1500 740 1250 T690 770" fill="#ff6700"/></g>
  
  
  <g opacity={first*(1-leave)} transform={`translate(0,${(1-first)*65-leave*120})`}>
