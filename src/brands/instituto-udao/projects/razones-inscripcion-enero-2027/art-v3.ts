@@ -48,7 +48,11 @@ function hook(t:number){
  return block(['SIN CONOCER','ESTAS'],103,460,87,PAPER,u,0)+reveal(shadow(536,1315,290,42)+number4(550,945,575,-.62+.22*e(u,0,36),.11),u,3,85)+reveal(text('RAZONES',540,1455,133,LIME,900,'middle'),u,15);
 }
 function intro(t:number){
- return reveal(shadow(530,1260,310,50)+number4(533,900,578,-.52+.32*e(t,0,100),.11),t,0,70)+block(['RAZONES PARA','ESTUDIAR'],105,382,70,PAPER,t,3)+reveal(rule(108,1300,860,LIME)+text('INSTITUTO UNIVERSITARIO',110,1375,48,PAPER,800,'start',.3)+text('DEL ÁLICA DE OCCIDENTE',110,1440,48,PAPER,800,'start',.1),t,18);
+ const drift=22*(1-e(t,0,112));
+ const lines=Array.from({length:9},(_,i)=>path(`M${-420+i*145+drift} 1920 L${580+i*145+drift} 0`,'none','#284238',2)).join('');
+ const title=['INSTITUTO','UNIVERSITARIO','DEL ÁLICA DE','OCCIDENTE?'];
+ const copy=title.map((s,i)=>reveal(text(s,100,808+i*128,112,PAPER,800,'start',-3),t,18+i*9,38)).join('');
+ return group(lines,0,0,.55)+reveal(rect(104,460,136,16,LIME)+text('¿POR QUÉ ESTUDIAR EN EL',104,610,56,LIME,700,'start',0),t,2,30)+copy+reveal(rule(104,1296,872,LIME)+arrow(104,1412,156,LIME),t,53,22);
 }
 function calendar(t:number){
  let body=header('01','FLEXIBILIDAD',t,false)+block(['ESTUDIA SOLO','LOS SÁBADOS'],102,478,97,INK,t,5);
