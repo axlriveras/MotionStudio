@@ -52,3 +52,7 @@ Se incorporan los seis recortes PNG originales del ZIP autorizado `stay-see-stic
 - PNG originales verificados con Pillow; dimensiones: cámara 473×453, laptop 519×397, tablet 457×409, smartphone 357×464, lente 468×391 y megáfono 472×454. Los seis SHA Git coinciden con los bytes del ZIP.
 - TypeScript 5.9.3, React 19.3.1 y Remotion 4.0.549: `tsc --noEmit` exitoso sobre una copia aislada de la composición real y su registro. Enumeración de la composición confirmada: 1530 frames, 1080×1920, 30 fps.
 - Render local de fotogramas reales a escala 0.5: 308, 345, 565, 590, 655, 680, 745, 775, 1195 y 1220. Se revisaron las entradas y poses de los objetos, sus contornos y el contraste de los títulos. Sin render máster; revisión continua y pruebas generales del motor (`doctor`, `npm test`) pendientes por falta de checkout completo.
+
+## V6 — collage editorial
+
+Rediseño autorizado de Problem, Services y fase Conectar de Remember: objetos fotográficos a gran escala, eliminación del teléfono duplicado y ventanas genéricas, diagonales, trazos y ondas, lente con transición circular. Se reutilizan los seis PNG existentes. Intro, Closing, Solution, Difference, registro y duración permanecen intactos. Código: 394e4026dbab6aae7a86096e4214ae129160505f. Pendientes typecheck y revisión visual de esta versión; las verificaciones V5 no se extrapolan a V6.
