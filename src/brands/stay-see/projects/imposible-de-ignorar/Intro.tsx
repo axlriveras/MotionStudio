@@ -23,8 +23,8 @@ export function Intro(){
  <svg viewBox="0 0 1080 1920" width="100%" height="100%">
  <defs><linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#fff4df"/><stop offset="1" stopColor="#f4dfbd"/></linearGradient><pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".65" fill="#8e7863" opacity=".13"/></pattern></defs>
  <rect width="1080" height="1920" fill="url(#paper)"/><rect width="1080" height="1920" fill="url(#grain)"/><g opacity=".95" transform={`translate(0,${Math.sin(f*.025)*22})`}><path d="M-120 1100 Q-80 710 270 820 T660 1050 Q790 1330 360 1430 T-120 1100" fill="#ed0062"/><path d="M690 770 Q1050 610 1170 890 L1160 1390 Q860 1500 740 1250 T690 770" fill="#ff6700"/></g>
- {[0,1,2,3].map(i=><rect key={i} x={90+i*230} y="200" width="210" height="5" rx="2.5" fill={i===0?accent:'#d9d0c4'}/>)}
- <text x="90" y="275" fontSize="25" letterSpacing="5" fontWeight="700" fill={accent} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">STAY SEE | 2026</text>
+ 
+ 
  <g opacity={first*(1-leave)} transform={`translate(0,${(1-first)*65-leave*120})`}>
  <text x="90" y="445" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontSize="91" fill={ink} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">Si nadie recuerda</text>
  <text x="90" y="570" fontFamily={serif} fontWeight="900" letterSpacing="-3" fontStyle="italic" fontSize="130" fill={accent} opacity={second} stroke="#fffaf0" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke fill">tu marca...</text>
