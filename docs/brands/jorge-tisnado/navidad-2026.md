@@ -1,0 +1,5 @@
+# Navidad familiar
+JorgeTisnadoNavidad2026 · 910 × 512 · 30 fps · 1050 cuadros.
+Fuente familiar proporcionada por el usuario con mezcla original. Uso limitado a esta edición. Sin medios privados en Git. Para Studio, facilitar localmente public/brands/jorge-tisnado/projects/navidad-2026/1224.mp4. La composición es una referencia editable, con tipografía y gamma aproximadas.
+Para reproducir el MP4 ejecutar export.py desde un directorio de trabajo vacío que contenga únicamente 1224.mp4. Requiere Python, Pillow, NumPy, FFmpeg con libass, Playfair Display Italic y DejaVu Sans. Genera shade.png, titles.ass y Navidad-Tisnado.mp4. Sobrescribe esas salidas.
+Rótulos editoriales de cuatro segundos desde 1, 7, 13 y 20 s. Fundido a tarjeta entre 25 y 25.6 s. Exportación local verificada a −16.1 LUFS y pico real −1.5 dBTP. Studio pendiente de validación.
